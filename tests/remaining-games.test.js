@@ -27,6 +27,7 @@ test('Millionär uses ten manually authored questions, four choices and safety c
   assert.match(millionaire, /r\.level===5\?5/);
   assert.match(millionaire, /r\.level===10\?'won'/);
   assert.match(millionaire, /Antwort fixieren/);
+  assert.match(millionaire, /r.level===10\?10/);
   assert.match(millionaireRules, /identische Zehner-Leiter/);
 });
 
@@ -34,6 +35,7 @@ test('Krakel supports a hidden word, pointer drawing, undo, clear and timed roun
   assert.match(krakel, /PointerEvent<HTMLCanvasElement>/);
   assert.match(krakel, /onPointerDown/);
   assert.match(krakel, /Rückgängig/);
+  assert.match(krakel, /aria-label="Radierer"/);
   assert.match(krakel, /setStrokes\(\[\]\)/);
   assert.match(krakel, /setPhase\('round-ended'\)/);
   assert.match(krakelRules, /Maus und Touch/);
@@ -44,6 +46,7 @@ test('Mission gates stations, reveals hints individually and supports reopening 
   assert.match(mission, /completed\.includes\(s\.id\)/);
   assert.match(mission, /const reopen=/);
   assert.match(mission, /Musterlösung anzeigen/);
+  assert.match(mission, /Gemeinsames Ziel statt Konkurrenzwertung/);
   assert.match(missionRules, /Stationen bleiben bis zum Abschluss der vorherigen gesperrt/);
 });
 
