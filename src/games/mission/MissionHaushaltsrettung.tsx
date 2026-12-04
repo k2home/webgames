@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, FileText, Flag, Lightbulb, Lock, RotateCcw, ShieldCheck, Users } from 'lucide-react';
 
 type Chapter = { id: number; title: string; subtitle: string; goal: string };
-type EndingOption = { id: string; label: string; title: string; explanation: string; summary: string; };\ntype Puzzle = { id: string; title: string; scene: string; task: string; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
+type EndingOption = { id: string; label: string; title: string; explanation: string; summary: string; };
+type Puzzle = { id: string; title: string; scene: string; task: string; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
 type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
 type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
