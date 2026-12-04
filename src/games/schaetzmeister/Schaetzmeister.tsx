@@ -34,7 +34,7 @@ export default function Schaetzmeister({ onExit }: { onExit: () => void }) {
   const [query, setQuery] = useState('');
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
-  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(() => Object.keys(CATEGORIES));
 
   useEffect(() => {
     let active = true;
@@ -44,12 +44,12 @@ export default function Schaetzmeister({ onExit }: { onExit: () => void }) {
     return () => { active = false; };
   }, []);
 
-  const available = useMemo(() => questions.filter(q => categoryFilter === 'all' || q.category === categoryFilter), [questions, categoryFilter]);
+  const available = useMemo(() => questions.filter(q => selectedCategories.includes(q.category)), [questions, selectedCategories]);
   const leaderboard = [...teams].sort((a,b) => b.total-a.total);
   const completed = rounds.length;
   const allEntered = teams.length > 0 && estimates.length === teams.length && estimates.every(item => item.value.trim() !== '' && Number.isFinite(Number(item.value)));
 
-  function addTeam() { setTeams(items => [...items, {id:'team-'+Date.now()+'-'+items.length,name:'Team '+(items.length+1),total:0}]); }
+  function toggleCategory(category:string) { setSelectedCategories(items => items.includes(category) ? items.filter(item => item !== category) : [...items, category]); }\n  function addTeam() { setTeams(items => [...items, {id:'team-'+Date.now()+'-'+items.length,name:'Team '+(items.length+1),total:0}]); }
   function updateTeam(id:string, name:string) { setTeams(items => items.map(team => team.id===id?{...team,name}:team)); }
   function removeTeam(id:string) { if (teams.length <= 1) return; setTeams(items=>items.filter(team=>team.id!==id)); }
   function chooseQuestion(previousUsed = usedIds, roundHistory = rounds) {
@@ -117,7 +117,7 @@ export default function Schaetzmeister({ onExit }: { onExit: () => void }) {
         <div className="schaetz-team-list">{teams.map((team,index)=><div className="schaetz-team-row" key={team.id}><span>{index+1}</span><input aria-label={'Name von '+team.name} value={team.name} onChange={e=>updateTeam(team.id,e.target.value)}/><button className="icon-button" disabled={teams.length<=1} onClick={()=>removeTeam(team.id)} aria-label="Team entfernen"><X size={16}/></button></div>)}</div>
         <button className="subtle-button" onClick={addTeam}><Plus size={15}/> Team hinzufügen</button>
         <div className="panel-divider"/>
-        <label className="schaetz-field">Themenauswahl<select value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)}><option value="all">Alle Themen – ausgewogen gemischt</option>{Object.entries(CATEGORIES).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+        <fieldset className="schaetz-category-field"><legend>Themenauswahl</legend><div className="schaetz-category-grid">{Object.entries(CATEGORIES).map(([key,label])=><label className="schaetz-category-option" key={key}><input type="checkbox" checked={selectedCategories.includes(key)} onChange={()=>toggleCategory(key)}/><span>{label}</span></label>)}</div><small>{selectedCategories.length} von {Object.keys(CATEGORIES).length} Themen ausgewählt</small></fieldset>
         <div className="schaetz-info"><Shuffle size={16}/> Zufällige Auswahl ohne Wiederholung bis alle Fragen des gewählten Bereichs gespielt wurden.</div>
         {message&&<p className="editor-error">{message}</p>}
         <button className="primary-button full" onClick={begin}>Spiel starten <Trophy size={16}/></button>
