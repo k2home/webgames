@@ -45,13 +45,13 @@ test('Krakel supports a hidden word, pointer drawing, undo, clear and timed roun
   assert.match(krakelRules, /Maus und Touch/);
 });
 
-test('Mission gates stations, reveals hints individually and supports reopening completed stations', () => {
-  assert.match(mission, /revealHint/);
-  assert.match(mission, /completed\.includes\(s\.id\)/);
-  assert.match(mission, /const reopen=/);
-  assert.match(mission, /Musterlösung anzeigen/);
-  assert.match(mission, /Gemeinsames Ziel statt Konkurrenzwertung/);
-  assert.match(missionRules, /Stationen bleiben bis zum Abschluss der vorherigen gesperrt/);
+test('Mission campaign offers four playable puzzles in chapter one and gates later chapters', () => {
+  assert.match(mission, /Die erste Alarmmeldung/);
+  assert.match(mission, /Die Lücke in Zahlen/);
+  assert.match(mission, /Drei Zahlen, drei Bedeutungen/);
+  assert.match(mission, /Der Auftrag für den Krisenstab/);
+  assert.match(mission, /chapter\.id > unlockedThrough && !campaign\.completed\.includes\(chapter\.id\)/);
+  assert.match(missionRules, /Kapitel 1 – Der Schock im Rathaus/);
 });
 
 test('survey board hides answers, prevents double scoring and offers a single steal attempt', () => {
