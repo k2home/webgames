@@ -9,7 +9,7 @@ const blankQuestion = (): Question => ({ id: uid(), text: '', options: ['','',''
 
 export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const [teams,setTeams] = useState<Team[]>([{id:uid(),name:'Team 1'},{id:uid(),name:'Team 2'}]);
-  const [questions,setQuestions] = useState<Question[]>(Array.from({length:10},(_,i)=>blankQuestion(i+1)));
+  const [questions,setQuestions] = useState<Question[]>(Array.from({length:10},()=>blankQuestion()));
   const [runs,setRuns] = useState<Run[]>([]);
   const [activeTeam,setActiveTeam] = useState(0);
   const [phase,setPhase] = useState<'setup'|'question'|'locked'|'reveal'|'team-result'|'finished'>('setup');
