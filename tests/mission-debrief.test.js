@@ -79,3 +79,19 @@ test('Campaign content registry unlocks the third chapter and has its own debrie
   assert.match(source, /3: 'Das Stadtteilzentrum wird voraussichtlich 10,2 Mio\. € kosten/);
   assert.match(source, /current\.chapterProgress\[selectedChapter\]/);
 });
+
+test('Chapter four adds four grant puzzles with consistent funding calculations', () => {
+  assert.match(source, /Was ist überhaupt förderfähig/);
+  assert.match(source, /Den möglichen Zuschuss berechnen/);
+  assert.match(source, /Was bleibt bei der Stadt/);
+  assert.match(source, /Der riskante nächste Schritt/);
+  assert.match(source, /answer: '1200000'/);
+  assert.match(source, /answer: '9000000'/);
+  assert.match(spec, /Kapitel 4 – Die Akte Fördermittel/);
+});
+
+test('Campaign content registry includes chapter four and its funding debrief', () => {
+  assert.match(source, /4: chapterFourPuzzles/);
+  assert.match(source, /4: 'Die Förderakte verspricht im fiktiven Szenario höchstens 1,2 Mio/);
+  assert.match(source, /current\.chapterProgress\[selectedChapter\]/);
+});
