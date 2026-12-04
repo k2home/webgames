@@ -63,4 +63,4 @@ SERVER_IP="$(hostname -I 2>/dev/null | awk '{print $1}')"
 echo
 echo "Webgames wurde installiert."
 echo "Aufruf: http://${DOMAIN/_/$SERVER_IP}"
-echo "Update später mit: sudo $INSTALL_DIR/update.sh"
+echo "Update später mit: sudo bash $INSTALL_DIR/update.sh"
