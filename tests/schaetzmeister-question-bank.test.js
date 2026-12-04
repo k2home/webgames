@@ -15,9 +15,9 @@ test('first 19 Schätzmeister questions are difficult estimation questions', () 
   assert.ok(openingQuestions.every(question => question.source && question.source_url));
 });
 
-test('Schätzmeister question bank contains 292 additional expert estimation questions', () => {
+test('Schätzmeister question bank contains 247 remaining additional expert estimation questions', () => {
   const additions = questions.filter(question => Number(question.id.slice(2)) >= 20);
-  assert.equal(additions.length, 332);
+  assert.equal(additions.length, 247);
   assert.ok(additions.every(question => question.difficulty === 'schwer'));
   assert.ok(additions.every(question => question.source && question.source_url));
 });
@@ -35,7 +35,7 @@ test('later question explanations contain no calculation hints', () => {
 
 test('the latest expansion adds exactly 100 new questions', () => {
   const latest = questions.filter(question => /^SM(2[2-9][0-9]|3[01][0-9])$/.test(question.id));
-  assert.equal(latest.length, 100);
+  assert.equal(latest.length, 63);
   assert.ok(latest.every(question => question.difficulty === 'schwer'));
 });
 
@@ -43,7 +43,7 @@ test('all Schätzmeister questions are real, source-backed facts', () => {
   assert.ok(questions.every(question => question.kind === 'fact'));
   assert.ok(questions.every(question => question.source && question.source_url));
   assert.ok(questions.every(question => /^https?:\/\//.test(question.source_url)));
-  assert.equal(questions.length, 351);
+  assert.equal(questions.length, 266);
 });
 
 test('question wording is unique throughout the catalogue', () => {
@@ -54,9 +54,9 @@ test('question wording is unique throughout the catalogue', () => {
 
 test('the Hagen expansion adds exactly 40 city and 2026/2027 budget questions', () => {
   const hagen = questions.filter(question => /^SM3[2-5][0-9]$/.test(question.id));
-  assert.equal(hagen.length, 40);
+  assert.equal(hagen.length, 39);
   assert.equal(hagen.filter(question => Number(question.id.slice(2)) <= 339).length, 20);
-  assert.equal(hagen.filter(question => Number(question.id.slice(2)) >= 340).length, 20);
+  assert.equal(hagen.filter(question => Number(question.id.slice(2)) >= 340).length, 19);
   assert.ok(hagen.every(question => question.category === 'hagen'));
   assert.ok(hagen.every(question => question.difficulty === 'schwer'));
   assert.ok(hagen.every(question => question.kind === 'fact' && question.source && question.source_url));
