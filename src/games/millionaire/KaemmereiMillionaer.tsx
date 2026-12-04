@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Check, ChevronRight, Flag, Lock, Plus, RotateCcw, Shield, Trophy, Users, X } from 'lucide-react';
+import { ArrowLeft, Check, ChevronRight, Lock, Plus, RotateCcw, Shield, Trophy, Users, X } from 'lucide-react';
 
 type Team = { id: string; name: string };
 type Question = { id: string; text: string; options: [string,string,string,string]; correct: number; note: string };
 type Run = { teamId: string; level: number; secured: number; status: 'waiting'|'playing'|'won'|'lost' };
 const uid = () => Math.random().toString(36).slice(2,10);
-const blankQuestion = (level:number): Question => ({ id: uid(), text: '', options: ['','','',''], correct: 0, note: '' });
+const blankQuestion = (): Question => ({ id: uid(), text: '', options: ['','','',''], correct: 0, note: '' });
 
 export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const [teams,setTeams] = useState<Team[]>([{id:uid(),name:'Team 1'},{id:uid(),name:'Team 2'}]);
@@ -18,7 +18,6 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const [message,setMessage] = useState('');
   const currentRun = runs[activeTeam];
   const currentQuestion = questions[(currentRun?.level ?? 1)-1];
-  const allReady = questions.every(q=>q.text.trim() && q.options.every(o=>o.trim()) && q.options.filter(Boolean).length===4);
   const ranking = useMemo(()=>[...runs].sort((a,b)=>b.secured-a.secured || b.level-a.level),[runs]);
   const patchQuestion = (index:number, patch:Partial<Question>) => setQuestions(old=>old.map((q,i)=>i===index?{...q,...patch}:q));
   const patchOption = (index:number, option:number, value:string) => setQuestions(old=>old.map((q,i)=>i===index?{...q,options:q.options.map((o,j)=>j===option?value:o) as Question['options']} : q));
@@ -46,9 +45,7 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
       if(next>=0)chooseTeam(next); else setPhase('finished');
     } else { setRuns(old=>old.map((r,i)=>i===activeTeam?{...r,level:r.level+1}:r));setSelected(null);setShowNote(false);setPhase('question'); }
   };
-  const endGame = () => setPhase('finished');
   const currentStatus=runs[activeTeam]?.status;
-  const finishLabel=currentStatus==='won'?'Alle zehn Stufen geschafft':currentStatus==='lost'?'Durchgang beendet':'Richtige Antwort';
   return <main className="shell millionaire-shell">
     <header className="topbar"><button className="back-button" onClick={phase==='setup'?onExit:()=>setPhase('setup')}><ArrowLeft size={17}/>{phase==='setup'?'Zur Spieleübersicht':'Zur Vorbereitung'}</button><a className="brand" href="#" onClick={e=>e.preventDefault()}>webgames</a><span className="top-note"><Trophy size={15}/> Kämmerei-Millionär</span></header>
     {phase==='setup'&&<section className="millionaire-layout">
