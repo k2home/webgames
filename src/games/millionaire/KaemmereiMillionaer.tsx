@@ -26,7 +26,9 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const start = () => {
     if(teams.length<2 || teams.some(t=>!t.name.trim())) return setMessage('Bitte mindestens zwei Teams mit Namen eintragen.');
     const missing=questions.findIndex(q=>!q.text.trim()||q.options.some(o=>!o.trim())||q.correct<0);
-    if(missing>=0) return setMessage('Bitte alle zehn Fragen, vier Antwortmöglichkeiten und die jeweils richtige Antwort markieren.');
+    if(missing>=0) return setMessage(`Bitte Stufe ${missing+1}: Frage, vier Antwortmöglichkeiten und richtige Antwort vollständig pflegen.`);
+    const duplicate=questions.findIndex(q=>new Set(q.options.map(o=>o.trim().toLocaleLowerCase('de'))).size!==4);
+    if(duplicate>=0) return setMessage(`Bitte Stufe ${duplicate+1}: Alle vier Antwortmöglichkeiten müssen unterschiedlich sein.`);
     setRuns(teams.map(t=>({teamId:t.id,level:1,secured:0,status:'waiting'})));
     setActiveTeam(0);setSelected(null);setHiddenOptions([]);setUsedFiftyFifty([]);setMessage('');setPhase('question');
   };
