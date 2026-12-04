@@ -36,8 +36,8 @@ test('Chapter one progress and correct verification survive browser reloads', ()
 });
 
 test('Chapter one explains the difference between result, investment finance and liquidity', () => {
-  assert.match(source, /Ergebnislage, Liquidität und Investitionsfinanzierung/);
-  assert.match(source, /Ein Kredit ist eine Finanzierung, kein ordentlicher Ertrag/);
+  assert.match(source, /Ergebnisgröße, investitionsbezogene Finanzierung und stichtagsbezogener Liquiditätsbestand/);
+  assert.match(source, /Ein Kredit ist kein Ertrag/);
   assert.match(spec, /kein Rechtsrat oder Ersatz für die konkrete Haushaltsplanung/);
 });
 
