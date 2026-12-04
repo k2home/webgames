@@ -89,16 +89,6 @@ export default function KaemmereiBuzzer({ onExit }: { onExit: () => void }) {
     setMessage('');
     setPhase('question');
   }
-  function newRound() {
-    setDraftPrompt('');
-    setDraftNote('');
-    setPrompt('');
-    setModeratorNote('');
-    setBuzzedTeamId(null);
-    setShowNote(false);
-    setMessage('');
-    setPhase('finished');
-  }
   function backToSetup() {
     setPhase('setup');
     setMessage('');
