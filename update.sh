@@ -51,7 +51,7 @@ systemctl enable --now webgames-api
 # Bestehende Webgames-Nginx-Konfiguration um den lokalen API-Proxy ergänzen.
 NGINX_SITE="/etc/nginx/sites-available/webgames"
 if [[ -f "$NGINX_SITE" ]] && ! grep -q 'location /api/' "$NGINX_SITE"; then
-  sed -i '/location \/ {/i\\    location /api/ {\n        proxy_pass http://127.0.0.1:3001;\n        proxy_http_version 1.1;\n        proxy_set_header Host \\$host;\n        proxy_set_header X-Real-IP \\$remote_addr;\n        client_max_body_size 6m;\n    }\n' "$NGINX_SITE"
+  sed -i '/location \/ {/i\\    location /api/ {\n        proxy_pass http://127.0.0.1:3001;\n        proxy_http_version 1.1;\n        proxy_set_header Host \$host;\n        proxy_set_header X-Real-IP \$remote_addr;\n        client_max_body_size 6m;\n    }\n' "$NGINX_SITE"
 fi
 
 if command -v nginx >/dev/null 2>&1; then nginx -t;systemctl reload nginx;fi
