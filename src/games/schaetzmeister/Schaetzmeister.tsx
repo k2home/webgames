@@ -49,7 +49,8 @@ export default function Schaetzmeister({ onExit }: { onExit: () => void }) {
   const completed = rounds.length;
   const allEntered = teams.length > 0 && estimates.length === teams.length && estimates.every(item => item.value.trim() !== '' && Number.isFinite(Number(item.value)));
 
-  function toggleCategory(category:string) { setSelectedCategories(items => items.includes(category) ? items.filter(item => item !== category) : [...items, category]); }\n  function addTeam() { setTeams(items => [...items, {id:'team-'+Date.now()+'-'+items.length,name:'Team '+(items.length+1),total:0}]); }
+  function toggleCategory(category:string) { setSelectedCategories(items => items.includes(category) ? items.filter(item => item !== category) : [...items, category]); }
+  function addTeam() { setTeams(items => [...items, {id:'team-'+Date.now()+'-'+items.length,name:'Team '+(items.length+1),total:0}]); }
   function updateTeam(id:string, name:string) { setTeams(items => items.map(team => team.id===id?{...team,name}:team)); }
   function removeTeam(id:string) { if (teams.length <= 1) return; setTeams(items=>items.filter(team=>team.id!==id)); }
   function chooseQuestion(previousUsed = usedIds, roundHistory = rounds) {
