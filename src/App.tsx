@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Gamepad2, Landmark, Pencil, Sparkles, Target, Trophy, Users, Zap } from 'lucide-react';
 import TabuGame from './games/tabu/TabuGame';
 import GameFramework from './games/framework/GameFramework';
+import Schaetzmeister from './games/schaetzmeister/Schaetzmeister';
 import { newGames, type GameDefinition, type GameId } from './games/framework/gameDefinitions';
 
 function GameIcon({ icon }: { icon: string }) {
@@ -17,15 +18,16 @@ function GameIcon({ icon }: { icon: string }) {
 }
 
 function NewGameCard({ game, onSelect }: { game: GameDefinition; onSelect: (id: GameId) => void }) {
+  const ready = game.id === 'schaetzmeister';
   return <button className="game-card" onClick={() => onSelect(game.id)}>
     <div className="card-art framework-card-art">
       <GameIcon icon={game.icon} />
-      <span className="framework-card-label">SPIELGERÜST</span>
+      <span className="framework-card-label">{ready ? 'SPIELBEREIT' : 'SPIELGERÜST'}</span>
     </div>
     <div className="card-body">
-      <div className="card-title"><h3>{game.title}</h3><span className="soon">VORBEREITET</span></div>
+      <div className="card-title"><h3>{game.title}</h3><span className={ready ? 'available' : 'soon'}>{ready ? 'SPIELBEREIT' : 'VORBEREITET'}</span></div>
       <p>{game.cardDescription}</p>
-      <div className="card-meta"><span><Users size={15}/> Spielmeister-Modus</span><strong>Öffnen <ArrowRight size={15}/></strong></div>
+      <div className="card-meta"><span><Users size={15}/> Spielmeister-Modus</span><strong>{ready ? 'Spielen' : 'Öffnen'} <ArrowRight size={15}/></strong></div>
     </div>
   </button>;
 }
@@ -36,6 +38,7 @@ export default function App() {
   const game = newGames.find(item => item.id === selectedGame);
 
   if (tabu) return <TabuGame onExit={() => setTabu(false)} />;
+  if (selectedGame === 'schaetzmeister') return <Schaetzmeister onExit={() => setSelectedGame(null)} />;
   if (game) return <GameFramework game={game} onExit={() => setSelectedGame(null)} />;
 
   return <main className="shell">
@@ -50,7 +53,7 @@ export default function App() {
     </section>
     <div className="section-heading">
       <div><div className="eyebrow">SPIELEBIBLIOTHEK</div><h2>Was spielen wir heute?</h2></div>
-      <span className="muted">7 Spiele · 1 spielbereit</span>
+      <span className="muted">7 Spiele · 2 spielbereit</span>
     </div>
     <section className="game-grid">
       <button className="game-card" onClick={() => setTabu(true)}>
