@@ -3,7 +3,7 @@ import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, FileText, Flag, Li
 
 type Chapter = { id: number; title: string; subtitle: string; goal: string };
 type EndingOption = { id: string; label: string; title: string; explanation: string; summary: string; };
-type Puzzle = { id: string; title: string; scene: string; task: string; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
+type Puzzle = { id: string; title: string; scene: string; task: string; evidence?: string[]; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
 type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
 type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
@@ -22,51 +22,79 @@ const chapters: Chapter[] = [
 
 const chapterOnePuzzles: Puzzle[] = [
   {
-    id: 'notice', title: 'Die erste Alarmmeldung', scene: '08:12 Uhr · Büro der Kämmereileitung',
-    task: 'Im Postfach liegt eine Eilmeldung. Welche Aussage beschreibt den Kern des Problems, das die Kämmerei jetzt zuerst untersuchen muss?',
+    id: 'notice', title: 'Die erste Alarmmeldung', scene: '08:12 Uhr · Büro der Kämmereileitung · E-Mail und Vorbericht',
+    task: 'Die Bürgermeisterin verlangt eine erste Lageeinschätzung, bevor sie den Verwaltungsvorstand informiert. Prüfe die Aktenauszüge: Welche Schlussfolgerung ist durch die vorliegenden Informationen tatsächlich gedeckt – und welche wäre voreilig?',
+    evidence: [
+      'E-Mail der Kämmereileitung, 07:58 Uhr: „Der Entwurf des Haushaltsplans weist im kommenden Jahr ein negatives ordentliches Ergebnis aus. Die Aufstellung ist noch nicht abgeschlossen.“',
+      'Vorbericht, Arbeitsstand 30. November: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €.',
+      'Liquiditätsübersicht: Für den nächsten Monat sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
+      'Investitionsübersicht: Für bereits beschlossene Investitionen sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
+    ],
     type: 'choice',
-    options: ['Der Ergebnishaushalt weist nach aktuellem Planungsstand einen Fehlbetrag aus.', 'Die Stadt ist zahlungsunfähig und kann heute keine Rechnungen mehr bezahlen.', 'Die Stadt darf keine Investitionen mehr tätigen.', 'Der Jahresabschluss ist bereits festgestellt und kann nicht mehr geändert werden.'],
-    answer: 'Der Ergebnishaushalt weist nach aktuellem Planungsstand einen Fehlbetrag aus.',
-    hints: ['Lies genau: Es geht um eine Prognose für das kommende Haushaltsjahr.', 'Ein geplanter Fehlbetrag ist nicht dasselbe wie eine akute Zahlungsunfähigkeit.', 'Gesucht ist die Aussage, die sich unmittelbar aus einem negativen geplanten Jahresergebnis ergibt.'],
-    explanation: 'Richtig. Die Meldung beschreibt zunächst eine planerische Schieflage im Ergebnishaushalt. Daraus folgt nicht automatisch, dass die Stadt heute ihre Rechnungen nicht bezahlen kann. Ergebnislage, Liquidität und Investitionsfinanzierung müssen getrennt betrachtet werden.'
+    options: [
+      'Die Stadt ist nachweislich zahlungsunfähig; der negative Ergebnisplan beweist, dass fällige Rechnungen nicht mehr bedient werden können.',
+      'Der Arbeitsstand zeigt eine geplante Unterdeckung im ordentlichen Ergebnis. Ob zusätzlich ein Liquiditätsengpass besteht, muss anhand einer aktualisierten Finanz- und Liquiditätsplanung geprüft werden.',
+      'Die Stadt verfügt über einen Überschuss von 2,5 Mio. €, weil die geplanten Investitionskredite den Fehlbetrag übersteigen.',
+      'Die Haushaltskrise ist bereits abschließend festgestellt; weitere Prognosen oder Änderungen am Entwurf sind nicht mehr zulässig.'
+    ],
+    answer: 'Der Arbeitsstand zeigt eine geplante Unterdeckung im ordentlichen Ergebnis. Ob zusätzlich ein Liquiditätsengpass besteht, muss anhand einer aktualisierten Finanz- und Liquiditätsplanung geprüft werden.',
+    hints: ['Trenne die Aussage über das geplante Jahresergebnis von der Frage, ob heute fällige Zahlungen geleistet werden können.', 'Die Kreditaufnahme ist kein Ertrag. Außerdem ist der Haushaltsentwurf ausdrücklich noch in Bearbeitung.', 'Gesucht ist die stärkste Schlussfolgerung, die sich aus den Unterlagen ergibt, ohne eine nicht belegte Zahlungsunfähigkeit zu behaupten.'],
+    explanation: 'Richtig. Belegt ist zunächst ein negatives ordentliches Ergebnis im noch nicht abgeschlossenen Planungsstand. Die Zahlungsfähigkeit lässt sich daraus nicht ableiten: Dafür braucht es eine aktuelle Liquiditätsplanung mit Fälligkeiten, Ein- und Auszahlungen sowie verfügbaren Kredit- und Kassenmitteln. Die Investitionskredite finanzieren Investitionen und verbessern nicht das ordentliche Ergebnis.'
   },
   {
-    id: 'gap', title: 'Die Lücke in Zahlen', scene: '08:26 Uhr · Vorläufige Eckdaten des Haushalts',
-    task: 'Die vorläufige Planung nennt ordentliche Erträge von 48.600.000 € und ordentliche Aufwendungen von 52.100.000 €. Wie hoch ist der Fehlbetrag aus dem Saldo der ordentlichen Erträge und Aufwendungen? Gib den Betrag in Euro ohne Tausendertrennzeichen ein.',
-    type: 'number', answer: '3500000', placeholder: 'z. B. 3500000',
-    hints: ['Der Saldo ergibt sich aus Erträgen minus Aufwendungen.', '52.100.000 € liegen über 48.600.000 €.', 'Ziehe 48.600.000 € von 52.100.000 € ab.'],
-    explanation: 'Genau: 52.100.000 € − 48.600.000 € = 3.500.000 €. Der ordentliche Fehlbetrag beträgt damit 3,5 Mio. €. Das ist die zentrale Ausgangszahl der Krise – noch keine Aussage über den Kassenbestand.'
+    id: 'gap', title: 'Die Lücke in Zahlen', scene: '08:26 Uhr · Vorläufige Eckdaten und Kontennachweis',
+    task: 'Prüfe die Kontenübersicht und ermittle den Fehlbetrag des ordentlichen Ergebnisses. Die außerordentlichen Erträge sind ausdrücklich nicht in den ordentlichen Erträgen enthalten und dürfen für diese Kennzahl nicht gegengerechnet werden. Gib den Fehlbetrag in Euro ohne Tausendertrennzeichen ein.',
+    evidence: [
+      'ORDENTLICHE ERTRÄGE: Steuern und ähnliche Abgaben 18.400.000 €; Zuwendungen und allgemeine Umlagen 10.200.000 €; Leistungsentgelte 7.800.000 €; sonstige ordentliche Erträge 12.200.000 €.',
+      'ORDENTLICHE AUFWENDUNGEN: Personal 23.400.000 €; Sach- und Dienstleistungen 8.600.000 €; Transferaufwendungen 16.800.000 €; bilanzielle Abschreibungen 3.300.000 €.',
+      'Zusatzvermerk: Außerordentliche Erträge aus einem einmaligen Vorgang: 900.000 €. Diese Position gehört nicht zum ordentlichen Ergebnis.',
+      'Kontrollsummen des Vorberichts: Ordentliche Erträge 48.600.000 €; ordentliche Aufwendungen 52.100.000 €.'
+    ],
+    type: 'number', answer: '3500000', placeholder: 'Fehlbetrag in Euro',
+    hints: ['Bilde zunächst die Summe der vier ordentlichen Ertragspositionen und kontrolliere sie mit der Kontrollsumme.', 'Prüfe anschließend die vier ordentlichen Aufwandspositionen. Die außerordentlichen Erträge gehören nicht in diesen Saldo.', '52.100.000 € minus 48.600.000 €. Nicht die 900.000 € außerordentlichen Erträge abziehen.'],
+    explanation: 'Genau: Die vier ordentlichen Ertragspositionen ergeben 48.600.000 €, die vier ordentlichen Aufwandspositionen 52.100.000 €. Daraus folgt ein negatives ordentliches Ergebnis von 3.500.000 €. Die außerordentlichen Erträge von 900.000 € verändern diese Kennzahl nicht. Gerade die Prüfung der Kontenzuordnung verhindert, dass unterschiedliche Ergebnisbestandteile vermischt werden.'
   },
   {
     id: 'separation', title: 'Drei Zahlen, drei Bedeutungen', scene: '08:41 Uhr · Aktennotiz aus dem Finanzdezernat',
-    task: 'In einer Aktennotiz stehen drei Werte: ordentlicher Fehlbetrag 3,5 Mio. €, geplanter Investitionskredit 6,0 Mio. € und liquide Mittel zum Stichtag 4,2 Mio. €. Welche Einordnung ist fachlich am saubersten?',
+    task: 'Ein Mitglied des Verwaltungsvorstands schlägt vor, die drei Werte zu saldieren und nur eine „Netto-Krisenzahl“ zu kommunizieren. Welche fachliche Bewertung der Aktennotiz ist korrekt?',
+    evidence: [
+      'A · Ordentliches Ergebnis: Fehlbetrag von 3,5 Mio. € im Planungsentwurf.',
+      'B · Investitionsfinanzierung: vorgesehene Investitionskreditaufnahme von 6,0 Mio. € für konkrete Investitionsmaßnahmen.',
+      'C · Liquidität: ausgewiesener Bestand liquider Mittel von 4,2 Mio. € zum letzten Stichtag; die zwischenzeitlichen Zahlungsströme sind noch nicht vollständig verarbeitet.',
+      'Prüfhinweis: Die drei Angaben haben unterschiedliche Bezugsgrößen und Zeitpunkte. Die Liquiditätszahl ist ein Stichtagsbestand, keine Prognose für den gesamten Planungszeitraum.'
+    ],
     type: 'choice',
     options: [
-      'Alle drei Beträge sind Teile desselben Jahresfehlbetrags und müssen addiert werden.',
-      'Der Fehlbetrag betrifft das geplante ordentliche Ergebnis; Investitionskredit und liquide Mittel beschreiben andere finanzwirtschaftliche Sachverhalte.',
-      'Die liquiden Mittel gleichen den Fehlbetrag automatisch aus und stellen den Haushalt damit ausgeglichen dar.',
-      'Der Investitionskredit ist ein Ertrag und verringert deshalb den Fehlbetrag.'
+      'Die 6,0 Mio. € Kreditaufnahme sind als Ertrag anzusetzen; dadurch wird aus dem Fehlbetrag ein Überschuss von 2,5 Mio. €.',
+      'Die 4,2 Mio. € liquiden Mittel sind vollständig gegen den Fehlbetrag zu rechnen; damit ist das Jahresergebnis bereits ausgeglichen.',
+      'Die drei Werte müssen getrennt erläutert werden: Ergebnisgröße, investitionsbezogene Finanzierung und stichtagsbezogener Liquiditätsbestand beantworten unterschiedliche Fragen.',
+      'Die 3,5 Mio. € und 6,0 Mio. € sind zu addieren; der Liquiditätsbestand ist als zusätzlicher Aufwand zu berücksichtigen.'
     ],
-    answer: 'Der Fehlbetrag betrifft das geplante ordentliche Ergebnis; Investitionskredit und liquide Mittel beschreiben andere finanzwirtschaftliche Sachverhalte.',
-    hints: ['Nicht jede Zahl im Finanzbericht gehört in die Ergebnisrechnung.', 'Ein Kredit ist eine Finanzierung, kein ordentlicher Ertrag.', 'Unterscheide Ergebnisplanung, Investitionsfinanzierung und Liquiditätsbestand.'],
-    explanation: 'Richtig. Der ordentliche Fehlbetrag, die Finanzierung von Investitionen und der Bestand liquider Mittel dürfen nicht zu einer einzigen Defizitzahl vermischt werden. Für die weitere Analyse braucht das Krisenteam getrennte Sichtweisen auf Ergebnis, Finanzierung und Liquidität.'
+    answer: 'Die drei Werte müssen getrennt erläutert werden: Ergebnisgröße, investitionsbezogene Finanzierung und stichtagsbezogener Liquiditätsbestand beantworten unterschiedliche Fragen.',
+    hints: ['Achte auf die unterschiedlichen Bezugsgrößen: Jahresergebnis, Finanzierung bestimmter Investitionen und Bestand zu einem Stichtag.', 'Ein Kredit ist kein Ertrag. Ein vorhandener Zahlungsmittelbestand ist auch keine Ertragsposition.', 'Nur die dritte Antwort wahrt die fachliche Trennung und berücksichtigt zudem den unterschiedlichen zeitlichen Bezug.'],
+    explanation: 'Richtig. Der Fehlbetrag ist eine Ergebnisgröße des Planungszeitraums. Der Investitionskredit ist eine Finanzierung für Investitionen. Die liquiden Mittel sind ein Bestand zu einem bestimmten Stichtag und sagen ohne aktualisierte Zahlungsplanung wenig über die Zahlungsfähigkeit zu späteren Fälligkeitsterminen aus. Eine Saldierung wäre fachlich irreführend.'
   },
   {
-    id: 'briefing', title: 'Der Auftrag für den Krisenstab', scene: '09:05 Uhr · Besprechungsraum 2.14',
-    task: 'Die Bürgermeisterin bittet um eine belastbare erste Arbeitsrichtung. Welche Vorgehensweise ist angesichts der vorliegenden Informationen am sinnvollsten?',
+    id: 'briefing', title: 'Der Auftrag für den Krisenstab', scene: '09:05 Uhr · Besprechungsraum 2.14 · Entscheidungsvorlage',
+    task: 'Die Bürgermeisterin benötigt bis zum Nachmittag einen belastbaren Prüfauftrag. Welche Vorlage verbindet die richtige Reihenfolge der Analyse mit einer sachgerechten Behandlung der unterschiedlichen Finanzgrößen?',
+    evidence: [
+      'Bekannt: Negatives ordentliches Ergebnis von 3,5 Mio. € im noch vorläufigen Planungsstand.',
+      'Noch offen: Welche Ertrags- und Aufwandsansätze beruhen auf belastbaren Prognosen? Welche Abweichungsrisiken bestehen? Sind die unterjährigen Entwicklungen bereits vollständig eingearbeitet?',
+      'Noch offen: Wie entwickelt sich die Liquidität unter Berücksichtigung von Fälligkeiten, Investitionsauszahlungen, Kreditabrufen und zweckgebundenen Mitteln?',
+      'Rahmenbedingung: Beschlossene und vertraglich gebundene Verpflichtungen dürfen nicht mit frei disponiblen Planungsansätzen gleichgesetzt werden.'
+    ],
     type: 'choice',
     options: [
-      'Sofort alle freiwilligen Leistungen pauschal um zehn Prozent kürzen.',
-      'Den Investitionskredit streichen und den Betrag als Einsparung im Ergebnishaushalt verbuchen.',
-      'Die größten Ertrags- und Aufwandspositionen auf Planungsannahmen und Abweichungsrisiken prüfen; Ergebnis, Investitionen und Liquidität getrennt ausweisen.',
-      'Die liquiden Mittel vollständig einsetzen und die Ursachenanalyse beenden.'
+      'Unmittelbar alle freiwilligen Leistungen pauschal um zehn Prozent kürzen und die Wirkung als gesicherte Ergebnisverbesserung ausweisen.',
+      'Die Investitionskredite vollständig streichen und den Betrag als Einsparung im ordentlichen Ergebnis verbuchen.',
+      'Zuerst die größten Ertrags- und Aufwandspositionen samt Annahmen, Bindungen und Risiken plausibilisieren; parallel eine rollierende Liquiditätsplanung erstellen und Investitionsfinanzierung separat darstellen.',
+      'Den Stichtagsbestand liquider Mittel vollständig zur Deckung des Fehlbetrags einsetzen und die weitere Ursachenanalyse aussetzen.'
     ],
-    answer: 'Die größten Ertrags- und Aufwandspositionen auf Planungsannahmen und Abweichungsrisiken prüfen; Ergebnis, Investitionen und Liquidität getrennt ausweisen.',
-    hints: ['Eine belastbare Diagnose kommt vor pauschalen Sparbeschlüssen.', 'Eine Kreditaufnahme zu ändern ist nicht automatisch eine Ergebnisverbesserung.', 'Suche die Option, die Ursachen prüft und die drei finanzwirtschaftlichen Ebenen auseinanderhält.'],
-    explanation: 'Genau. Erst müssen Ursachen, Größenordnungen und Risiken belastbar sein. Pauschale Kürzungen oder die Verwechslung von Kreditfinanzierung und Ergebnisverbesserung würden die Diagnose verzerren. Der nächste Hinweis führt deshalb zur Gewerbesteuerplanung.'
+    answer: 'Zuerst die größten Ertrags- und Aufwandspositionen samt Annahmen, Bindungen und Risiken plausibilisieren; parallel eine rollierende Liquiditätsplanung erstellen und Investitionsfinanzierung separat darstellen.',
+    hints: ['Eine belastbare Diagnose muss Planungsannahmen und tatsächliche Bindungen auseinanderhalten.', 'Ergebnisprüfung und Liquiditätssteuerung können parallel laufen, sind aber nicht dieselbe Rechnung.', 'Wähle die Option, die Ergebnisprognose, rollierende Zahlungsplanung und Investitionsfinanzierung getrennt behandelt.'],
+    explanation: 'Genau. Der Krisenstab sollte zunächst die Ergebnisplanung anhand der größten Positionen, ihrer Annahmen, Risiken und Bindungen plausibilisieren. Gleichzeitig ist eine rollierende Liquiditätsplanung erforderlich, die Fälligkeiten und Investitionszahlungen berücksichtigt. Erst eine solche getrennte und belastbare Bestandsaufnahme schafft eine Grundlage für gezielte Maßnahmen – nicht pauschale Kürzungen oder rechnerische Scheinlösungen.'
   }
 ];
-
 
 const chapterTwoPuzzles: Puzzle[] = [
   { id: 'tax-forecast', title: 'Die Zahl im Vorbericht', scene: '10:18 Uhr · Fachbereich Steuern und Abgaben', task: 'Im Vorbericht stehen drei Werte: Ansatz im Haushaltsplan 12.400.000 €, aktuelle Jahresprognose 9.100.000 € und Zahlungseingänge bis Ende September 4.700.000 €. Welche Zahl beschreibt die derzeit erwarteten Gewerbesteuererträge des gesamten Jahres?', type: 'choice', options: ['12.400.000 € – der beschlossene Planansatz', '9.100.000 € – die aktuelle Jahresprognose', '4.700.000 € – die Zahlungseingänge bis Ende September', '26.200.000 € – die Summe aller drei Werte'], answer: '9.100.000 € – die aktuelle Jahresprognose', hints: ['Achte auf den Unterschied zwischen Plan, Prognose und bereits eingegangenen Zahlungen.', 'Die Zahlungseingänge beziehen sich nur auf einen Teil des Jahres.', 'Gesucht ist ausdrücklich der aktuell erwartete Jahreswert, nicht der Planansatz und nicht der bisherige Kassenfluss.'], explanation: 'Richtig. Für die aktuelle Erwartung ist die Jahresprognose von 9,1 Mio. € maßgeblich. Der Planansatz bleibt der Vergleichswert; die bis September eingegangenen 4,7 Mio. € sind ein unterjähriger Zahlungsstand und dürfen nicht ohne weitere Prüfung als Jahresergebnis hochgerechnet werden.' },
@@ -308,7 +336,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
       {!chapterDone ? <>
-        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p></div>
+        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p>{puzzle.evidence && <div className="campaign-evidence"><div className="eyebrow">AKTENAUSZÜGE · PRÜFGRUNDLAGE</div>{puzzle.evidence.map((item, index) => <p key={index}>{item}</p>)}</div>}</div>
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">DEINE ERMITTLUNG</div>
