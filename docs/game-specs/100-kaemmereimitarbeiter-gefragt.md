@@ -4,32 +4,27 @@
 Moderiertes Aufdeckspiel nach dem Prinzip einer Umfrage-Show. Eine Frage und mehrere vorbereitete Antworten liegen verdeckt. Teams nennen Antworten; der Spielmeister deckt passende Felder auf und verwaltet Fehlversuche und Punkte.
 
 ## Rollen
-- Spielmeister: zeigt Frage, nimmt Zurufe entgegen, deckt Antworten auf, registriert Fehlversuche und verwaltet Punkte.
+- Spielmeister: pflegt Frage, Antworten und Punktwerte, nimmt Zurufe entgegen, deckt Antworten auf, registriert Fehlversuche und verwaltet Punkte.
 - Teams: beraten sich und nennen Antworten mündlich.
 
 ## Ablauf
-1. Teams und Spieloptionen vorbereiten.
-2. Frage und verdeckte Antworttafel anzeigen.
-3. Team nennt Antwort.
-4. Spielmeister ordnet den Zuruf einer Antwort zu und deckt das Feld auf.
-5. Trefferpunkte anzeigen.
-6. Fehlversuche je nach Regelwerk zählen.
-7. Runde beenden, Punkte übertragen und nächste Frage starten.
-
-## UI-Rahmen
-Setup mit Teams, Fehlversuchsgrenze und Wertungsoptionen; Spielansicht mit Frage, verdeckter Antworttafel, Teamstatus und Fehlversuchen; Moderation mit Antwortauswahl, Aufdecken, Fehlversuch und Rundenende; Ergebnisübersicht.
-
-## Zustände
-setup, question, answer-revealed, strike, round-complete, finished.
+1. Teams, Fehlversuchsgrenze, Umfragefrage sowie mindestens drei Antworten mit manuell gepflegten Punktwerten vorbereiten.
+2. Startteam wird angezeigt; Antworttafel startet vollständig verdeckt.
+3. Team nennt eine Antwort. Spielmeister ordnet den Zuruf manuell einem passenden Antwortfeld zu und deckt es auf.
+4. Punktwert wird dem Rundenkonto hinzugefügt; aufgedeckte Felder können nicht erneut gewertet werden.
+5. Bei drei Fehlversuchen (konfigurierbar) erhält das nächste Team eine einmalige Übernahmechance.
+6. Bei richtiger Übernahme erhält dieses Team das gesamte Rundenkonto. Bei falscher Übernahme gehen die bis dahin aufgedeckten Punkte an das Startteam.
+7. Werden alle Antworten ohne drei Fehlversuche aufgedeckt, erhält das aktive Team das Rundenkonto.
+8. Startteam wechselt für die nächste Frage. Fragen, Antworten und Punktwerte werden pro Runde neu durch die Spielleitung eingetragen.
 
 ## Wertung
-Punkte je Antwort und Regeln für Teamwechsel/Übernahme vor Implementierung festlegen. Keine Umfragewerte oder Punktzahlen vorgeben.
-
-## Datenmodell – später
-Fragen-ID, Fragetext, Antwortliste mit Antworttext und Gewichtung/Punktwert, optionale Kategorie und Quelle/Notiz. Noch keine Fragen, Antworten oder Umfragewerte anlegen.
+Keine Umfragewerte oder Punktzahlen vorgeben. Alle Antworttexte und Punktwerte werden manuell durch die Spielleitung gepflegt. Fehlversuchsgrenze ist konfigurierbar (2 bis 5, Standard 3).
 
 ## Technische Leitplanken
-Antworten vor Aufdeckung verbergen; sinngleiche Zurufe manuell zuordnen können; aufgedeckte Felder und Fehlversuche klar unterscheiden; Antworten nicht doppelt werten; keine Teilnehmergeräte voraussetzen.
+Antworten vor Aufdeckung verbergen; sinngleiche Zurufe manuell zuordnen können; aufgedeckte Felder und Fehlversuche klar unterscheiden; Antworten nicht doppelt werten; keine Teilnehmergeräte voraussetzen. Keine vorbefüllten Umfragefragen, Antworten oder erfundenen Umfragewerte.
+
+## Zustände
+setup, question, steal, result, finished.
 
 ## Abnahme
-Antworttafel startet verdeckt; Spielmeister deckt Antworten gezielt auf; Fehlversuche und Punkte zentral verwaltet; aufgedeckte Antworten nicht doppelt wertbar.
+Antworttafel startet verdeckt; Spielmeister deckt Antworten gezielt auf; Fehlversuche und Punkte zentral verwaltet; Übernahmechance ist einmalig; aufgedeckte Antworten sind nicht doppelt wertbar.
