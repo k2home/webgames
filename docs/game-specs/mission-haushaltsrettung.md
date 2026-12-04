@@ -3,7 +3,7 @@
 ## Zweck und Spielidee
 Storydriven Einzel- oder Kleingruppen-Kampagne über eine fiktive kommunale Haushaltskrise. Die Spielenden übernehmen die Rolle eines kleinen Krisenteams innerhalb der Kämmerei und versuchen, die Stadt durch Analyse, Entscheidungen und einen tragfähigen Konsolidierungsplan zu führen.
 
-Die Kampagne besteht aus zehn zusammenhängenden, einzeln abschließbaren Kapiteln. Jedes Kapitel soll einen eigenen Spannungsbogen und einen klaren Abschluss besitzen; die Kapitel bauen erzählerisch und im Fortschritt aufeinander auf.
+Die Kampagne besteht aus zehn zusammenhängenden, einzeln abschließbaren Kapiteln. Jedes Kapitel besitzt einen eigenen Spannungsbogen und einen klaren Abschluss. Die Kapitel bauen erzählerisch und im Fortschritt aufeinander auf.
 
 ## Zielgruppe und Spielmodus
 - Zielgruppe: Mitarbeiterinnen und Mitarbeiter der Kämmerei einer kommunalen Stadtverwaltung.
@@ -29,12 +29,38 @@ Die Kampagne besteht aus zehn zusammenhängenden, einzeln abschließbaren Kapite
 - Kapitel werden grundsätzlich in Reihenfolge freigeschaltet.
 - Jedes Kapitel kann einzeln geöffnet, bearbeitet und abgeschlossen werden.
 - Bereits abgeschlossene Kapitel bleiben erneut aufrufbar.
-- Der Kampagnenfortschritt und die gewählte Spielart werden lokal im Browser gespeichert.
+- Kampagnenstand, gelöste Rätsel, bereits geprüfte richtige Antworten und geöffnete Hinweise werden lokal im Browser gespeichert.
 - Ein vollständiger Neustart ist über eine ausdrücklich bestätigte Zurücksetzen-Funktion möglich.
-- Der technische Rahmen enthält zunächst nur Kapitelüberschriften und grobe Ziele. Er enthält ausdrücklich noch keine ausgearbeiteten Szenen, Aufgaben, Rätsel, Musterlösungen oder konkreten Spieldaten.
+- Bei nicht verfügbarem Browserspeicher bleibt der aktuelle Spielstand bis zum Verlassen der Sitzung erhalten; eine dauerhafte Speicherung ist dann nicht garantiert.
 
-## Geplanter Aufbau eines Kapitels
-Die konkrete Ausgestaltung folgt in einem separaten Arbeitsschritt. Als wiederkehrendes Grundgerüst sind vorgesehen:
+## Kapitel 1 – Der Schock im Rathaus
+
+### Dramaturgische Funktion
+Das Auftaktkapitel führt die fiktive Stadt und das Krisenteam ein. Die Spielenden erhalten eine Eilmeldung, müssen den Begriff des Haushaltsproblems richtig einordnen und die vorläufige Ergebnislücke berechnen. Zugleich wird die Grundlage für die folgenden Kapitel gelegt: Ergebnisplanung, Investitionsfinanzierung und Liquidität sind unterschiedliche Perspektiven und dürfen nicht vermischt werden.
+
+### Fiktive Ausgangslage
+Alle Zahlen und Vorgänge dieses Kapitels sind ausdrücklich erfunden und dienen ausschließlich dem Spiel. Die Stadt steht vor der Aufstellung ihres nächsten Haushalts. Eine vorläufige Planung weist ordentliche Erträge von 48.600.000 € und ordentliche Aufwendungen von 52.100.000 € aus. Daneben nennt eine interne Aktennotiz einen geplanten Investitionskredit von 6.000.000 € und liquide Mittel von 4.200.000 € zum Stichtag. Diese Beträge haben unterschiedliche Funktionen und dürfen nicht zu einem einzigen Fehlbetrag addiert oder saldiert werden.
+
+### Szenen und Rätsel
+1. **Die erste Alarmmeldung** – Einordnung einer Eilmeldung. Gesucht ist die Aussage, die durch einen geplanten Fehlbetrag im Ergebnishaushalt tatsächlich gestützt wird. Die Aufgabe grenzt einen planerischen Fehlbetrag von akuter Zahlungsunfähigkeit, Investitionsstopp und bereits festgestelltem Jahresabschluss ab.
+2. **Die Lücke in Zahlen** – Berechnung des Saldos aus ordentlichen Erträgen und ordentlichen Aufwendungen. Erwartete Rechnung: 52.100.000 € − 48.600.000 € = 3.500.000 € Fehlbetrag. Die Eingabe erfolgt als Eurobetrag ohne Tausendertrennzeichen; Punkte und Leerzeichen werden bei der Prüfung toleriert.
+3. **Drei Zahlen, drei Bedeutungen** – Fachliche Zuordnung von ordentlichem Fehlbetrag, Investitionskredit und Bestand liquider Mittel. Die richtige Lösung trennt Ergebnisplanung, Investitionsfinanzierung und Liquiditätsbestand.
+4. **Der Auftrag für den Krisenstab** – Auswahl einer sachgerechten ersten Arbeitsrichtung: wesentliche Ertrags- und Aufwandspositionen und ihre Annahmen prüfen, Risiken quantifizieren und Ergebnis, Investitionen sowie Liquidität getrennt ausweisen. Pauschale Kürzungen oder die Verbuchung eines Kredits als Ertrag sind keine tragfähige Diagnose.
+
+### Hilfesystem und Rückmeldung
+- Jedes Rätsel bietet bis zu drei nacheinander freischaltbare Hinweise.
+- Falsche Antworten führen nicht zu Punktabzug oder einem dauerhaften Scheitern. Die Spielenden können erneut überlegen.
+- Nach richtiger Antwort folgt eine fachliche Erläuterung, bevor das nächste Rätsel freigegeben wird.
+- Antwortprüfung und Hinweisfortschritt bleiben im lokalen Browser gespeichert.
+
+### Kapitelabschluss und Übergang
+Nach vier gelösten Rätseln fasst die Abschlussansicht die ermittelte Ergebnislücke von 3,5 Mio. € zusammen. Der Übergang führt zur auffälligen Gewerbesteuerplanung in Kapitel 2.
+
+### Fachliche Abgrenzung
+Das Kapitel verwendet vereinfachte, fiktive Beispieldaten und ist kein Rechtsrat oder Ersatz für die konkrete Haushaltsplanung einer Kommune. Es behauptet insbesondere nicht, dass aus einem geplanten Fehlbetrag unmittelbar Zahlungsunfähigkeit folgt oder dass die genannten Liquiditäts- und Kreditwerte den Fehlbetrag ausgleichen.
+
+## Geplanter Aufbau der weiteren Kapitel
+Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
 2. mehrere aufeinander aufbauende interaktive Rätsel oder Arbeitsaufträge,
 3. neue Informationen oder eine Wendung innerhalb der Geschichte,
@@ -42,7 +68,7 @@ Die konkrete Ausgestaltung folgt in einem separaten Arbeitsschritt. Als wiederke
 5. Kapitelabschluss mit Zusammenfassung und Freischaltung des nächsten Abschnitts.
 
 ## Geplante Interaktionsformen
-Je nach Kapitel kommen unter anderem Zahlen- und Rechenaufgaben mit Eingabefeldern, Dokumenten- und Beleganalysen, Zuordnungs- und Sortieraufgaben, Logikrätsel sowie Entscheidungs- und Budgetsimulationen infrage. Die konkrete Auswahl wird erst bei der inhaltlichen Ausarbeitung festgelegt.
+Je nach Kapitel kommen Zahlen- und Rechenaufgaben mit Eingabefeldern, Dokumenten- und Beleganalysen, Zuordnungs- und Sortieraufgaben, Logikrätsel sowie Entscheidungs- und Budgetsimulationen infrage. Die konkrete Auswahl wird kapitelweise festgelegt.
 
 ## Technische Leitplanken
 - React-/TypeScript-Bestand und vorhandene Gestaltungsmuster weiterverwenden.
@@ -52,10 +78,10 @@ Je nach Kapitel kommen unter anderem Zahlen- und Rechenaufgaben mit Eingabefelde
 - Aufgaben müssen direkt in der Webseite lösbar sein; Papier und Stift sind optionale Hilfsmittel.
 - Keine Platzhalter als echte Rätsel oder fertige Spielinhalte ausgeben.
 
-## Abnahme des Rahmens
+## Abnahme
 - Kampagnenübersicht mit zehn Kapiteln vorhanden.
 - Einzel- und Kleingruppenmodus auswählbar.
 - Kapitel-Freischaltung und Abschlussstatus funktionieren.
-- Fortschritt bleibt nach Neuladen im selben Browser erhalten.
-- Kapitel können einzeln erneut geöffnet werden.
+- Fortschritt, gelöste Rätsel und Hinweise bleiben nach Neuladen im selben Browser erhalten.
+- Richtige Antworten werden bestätigt, fachlich erläutert und erst danach wird das nächste Rätsel freigegeben.
 - Noch nicht ausgearbeitete Kapitelinhalte sind klar als solche gekennzeichnet.
