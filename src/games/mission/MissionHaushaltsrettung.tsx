@@ -149,7 +149,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const revealHint = () => {
     if (!puzzle || selectedChapter === null) return;
     setCampaign(current => {
-      const progress = current.chapterProgress[1] || initialChapterProgress();
+      const progress = current.chapterProgress[selectedChapter] || initialChapterProgress();
       const count = progress.hints[puzzle.id] || 0;
       if (count >= 3) return current;
       return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, hints: { ...progress.hints, [puzzle.id]: count + 1 } } } };
@@ -224,7 +224,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
         </>}
       </section>
     </section> : selected && currentPuzzles ? <section className="campaign-chapter-view">
-      <div className="campaign-chapter-topline"><span className="eyebrow">KAPITEL 01 / 10 · DER AUFTAKT</span><span className="campaign-step-count">{chapterDone ? 'Kapitel abgeschlossen' : `Aufgabe ${Math.min(currentProgress.step + 1, currentPuzzles.length)} von ${currentPuzzles.length}`}</span></div>
+      <div className="campaign-chapter-topline"><span className="eyebrow">KAPITEL {String(selected.id).padStart(2, '0')} / 10</span><span className="campaign-step-count">{chapterDone ? 'Kapitel abgeschlossen' : `Aufgabe ${Math.min(currentProgress.step + 1, currentPuzzles.length)} von ${currentPuzzles.length}`}</span></div>
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
       {!chapterDone ? <>
@@ -239,7 +239,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
           <div className="campaign-hints"><div><Lightbulb size={16}/> Hinweise</div><span>{currentProgress.hints[puzzle.id] || 0} / 3 geöffnet</span></div>
           <div className="campaign-hint-list">{puzzle.hints.map((hint, index) => <div key={index}>{index < (currentProgress.hints[puzzle.id] || 0) ? <p>{hint}</p> : index === (currentProgress.hints[puzzle.id] || 0) ? <button className="subtle-button" onClick={revealHint}>Hinweis {index + 1} anzeigen</button> : <small>Hinweis {index + 1} noch gesperrt</small>}</div>)}</div>
         </section>
-      </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>Die erste Lage ist geklärt.</h2><p>{chapterSummaries[selected.id]}</p><div className="campaign-unlock-note"><Lock size={16}/> Kapitel 02 wird mit dem Abschluss freigeschaltet.</div><button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
+      </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>{selected.id === 1 ? 'Die erste Lage ist geklärt.' : 'Die Ermittlung ist abgeschlossen.'}</h2><p>{chapterSummaries[selected.id]}</p>{selected.id < 10 && <div className="campaign-unlock-note"><Lock size={16}/> Kapitel {String(selected.id + 1).padStart(2, '0')} wird mit dem Abschluss freigeschaltet.</div>}<button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
       <div className="campaign-controls"><button className="subtle-button" onClick={() => { setSelectedChapter(null); setFeedback(null); }}>Zur Kapitelübersicht</button><span>Fortschritt wird automatisch im Browser gespeichert.</span></div>
     </section> : selected ? <section className="campaign-chapter-view">
       <div className="eyebrow">KAPITEL {String(selected.id).padStart(2, '0')} / 10 · KAMPAGNENABSCHNITT</div><h1>{selected.title}</h1><p className="campaign-chapter-subtitle">{selected.subtitle}</p>
