@@ -633,3 +633,52 @@
 .millionaire-results span{color:#a8a9ba}.millionaire-results b{color:#e7bd63}
 @media(max-width:850px){.millionaire-layout{grid-template-columns:1fr;gap:22px}.millionaire-intro{position:static;padding:0}}
 @media(max-width:600px){.millionaire-panel,.millionaire-actions{padding:17px}.millionaire-options,.millionaire-answer-grid{grid-template-columns:1fr}.millionaire-rungs{grid-template-columns:repeat(5,1fr)}.millionaire-play-head{align-items:flex-start;flex-direction:column}.millionaire-results>div{grid-template-columns:1fr auto}.millionaire-results span{grid-column:1}}
+
+
+/* Kämmerei-Krakel */
+.krakel-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;padding:52px 0 78px;align-items:start}
+.krakel-intro{position:sticky;top:28px;padding-top:20px}
+.krakel-intro h1{font-size:clamp(42px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:16px 0}
+.krakel-intro h1 span{color:#65c7d5}
+.krakel-intro p{color:#a8a9ba;line-height:1.8;font-size:14px}
+.krakel-note{display:flex;gap:10px;margin-top:20px;color:#a6e2e8;font-size:12px;line-height:1.6}
+.krakel-note svg{flex:none}
+.krakel-panel,.krakel-actions,.krakel-history{background:#191b28;border:1px solid #ffffff18;border-radius:17px;padding:23px;min-width:0}
+.krakel-teams{display:grid;gap:8px;margin:16px 0 12px}
+.krakel-team{display:flex;align-items:center;gap:9px}
+.krakel-team>span{width:24px;color:#8f91a4;text-align:center;font-size:11px}
+.krakel-team input,.krakel-settings input,.krakel-settings select,.krakel-label input{width:100%;min-width:0;background:#11131e;border:1px solid #343647;color:#f2f1f8;border-radius:8px;padding:11px;font:inherit}
+.krakel-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.krakel-settings label,.krakel-label{display:grid;gap:7px;color:#bdb9cc;font-size:11px}
+.krakel-label{margin:18px 0}
+.krakel-play{padding:38px 0 75px}
+.krakel-play-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.krakel-play-head h1{font-size:36px;margin:8px 0}
+.krakel-timer{display:flex;align-items:center;gap:9px;background:#28243b;border:1px solid #65c7d555;border-radius:12px;padding:12px 16px;color:#9be7ef;font:800 24px Manrope}
+.krakel-scores{display:flex;gap:9px;overflow-x:auto;margin-bottom:18px}
+.krakel-scores>div{min-width:125px;flex:1;display:grid;gap:5px;background:#191b28;border:1px solid #ffffff18;border-radius:10px;padding:12px;color:#aaaabc;font-size:11px}
+.krakel-scores strong{font:800 23px Manrope;color:#9be7ef}
+.krakel-secret{max-width:620px;margin:36px auto;background:#191b28;border:1px solid #65c7d555;border-radius:17px;padding:26px;text-align:center}
+.krakel-secret h2{font-size:clamp(30px,5vw,48px);color:#9be7ef;margin:20px 0}
+.krakel-secret p{color:#a8a9ba;font-size:12px;line-height:1.7;margin:20px 0}
+.krakel-canvas-wrap{overflow:hidden;background:#191b28;border:1px solid #ffffff20;border-radius:15px;padding:12px}
+.krakel-canvas-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.krakel-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.krakel-tools>button:not(.subtle-button){width:34px;height:34px;border:1px solid #ffffff30;border-radius:8px;background:#11131e;display:grid;place-items:center}
+.krakel-tools>button.selected{border:2px solid #65c7d5}
+.krakel-tools>button span{width:17px;height:17px;border-radius:50%}
+.krakel-tools label{display:flex;align-items:center;gap:7px;color:#a8a9ba;font-size:10px}
+.krakel-tools input[type=range]{width:75px;accent-color:#65c7d5}
+.krakel-canvas{display:block;width:100%;height:auto;aspect-ratio:1000/620;border-radius:8px;background:#fffdf7;touch-action:none;cursor:crosshair}
+.krakel-actions{display:grid;gap:12px;margin-top:16px}
+.krakel-actions>p{color:#a8a9ba;font-size:12px}
+.krakel-hit{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #5cc18a66;border-radius:9px;background:#1d493a;color:#a8f0c9;padding:14px;font-weight:750}
+.krakel-verdict{color:#9be7ef;font:750 18px Manrope}
+.krakel-result{display:flex;justify-content:space-between;gap:10px;padding:12px;background:#11131e;border-radius:8px;color:#ddd9e8;font-size:12px}
+.krakel-result b{color:#9be7ef}
+.krakel-history{margin-top:16px}
+.krakel-history h2{font-size:17px;margin:0 0 12px}
+.krakel-history>div{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;border-top:1px solid #ffffff12;padding:11px 0;color:#a8a9ba;font-size:11px}
+.krakel-history strong{color:#ddd9e8}.krakel-history small{color:#8f91a4}
+@media(max-width:850px){.krakel-layout{grid-template-columns:1fr;gap:22px}.krakel-intro{position:static;padding:0}}
+@media(max-width:600px){.krakel-panel,.krakel-actions,.krakel-history{padding:17px}.krakel-settings{grid-template-columns:1fr}.krakel-play-head{align-items:flex-start}.krakel-canvas-toolbar{align-items:flex-start}.krakel-history>div{grid-template-columns:1fr 1fr}.krakel-history small{grid-column:2}}
