@@ -35,7 +35,7 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
     if(selected===null)return;
     const correct=selected===currentQuestion.correct;
     setRuns(old=>old.map((r,i)=>i!==activeTeam?r:correct
-      ? {...r,level:r.level+1,secured:r.level===5?5:r.secured,status:r.level===10?'won':'playing'}
+      ? {...r,secured:r.level===5?5:r.secured,status:r.level===10?'won':'playing'}
       : {...r,status:'lost'}));
     setPhase('reveal');
   };
@@ -44,7 +44,7 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
     if(run.status==='won'||run.status==='lost') { 
       const next=runs.findIndex((r,i)=>i>activeTeam&&r.status==='waiting');
       if(next>=0)chooseTeam(next); else setPhase('finished');
-    } else { setSelected(null);setShowNote(false);setPhase('question'); }
+    } else { setRuns(old=>old.map((r,i)=>i===activeTeam?{...r,level:r.level+1}:r));setSelected(null);setShowNote(false);setPhase('question'); }
   };
   const endGame = () => setPhase('finished');
   const currentStatus=runs[activeTeam]?.status;
