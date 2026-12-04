@@ -139,7 +139,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const advancePuzzle = () => {
     if (!puzzle || selectedChapter === null) return;
     setCampaign(current => {
-      const progress = current.chapterProgress[1] || initialChapterProgress();
+      const progress = current.chapterProgress[selectedChapter] || initialChapterProgress();
       if (!progress.verified.includes(puzzle.id) || progress.solved.includes(puzzle.id)) return current;
       return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, solved: [...progress.solved, puzzle.id], step: Math.min((chapterPuzzles[selectedChapter] || []).length, progress.step + 1) } } };
     });
@@ -224,19 +224,19 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
         </>}
       </section>
     </section> : selected && currentPuzzles ? <section className="campaign-chapter-view">
-      <div className="campaign-chapter-topline"><span className="eyebrow">KAPITEL 01 / 10 · DER AUFTAKT</span><span className="campaign-step-count">{chapterDone ? 'Kapitel abgeschlossen' : `Aufgabe ${Math.min(currentProgress.step + 1, currentPuzzles.length)} von ${chapterOnePuzzles.length}`}</span></div>
+      <div className="campaign-chapter-topline"><span className="eyebrow">KAPITEL 01 / 10 · DER AUFTAKT</span><span className="campaign-step-count">{chapterDone ? 'Kapitel abgeschlossen' : `Aufgabe ${Math.min(currentProgress.step + 1, currentPuzzles.length)} von ${currentPuzzles.length}`}</span></div>
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
-      {!chapterOneDone ? <>
+      {!chapterDone ? <>
         <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p></div>
         <section className="campaign-puzzle-panel">
-          <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < chapterOneProgress.step ? 'done' : index === chapterOneProgress.step ? 'current' : ''}>{index < chapterOneProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
+          <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === chapterOneProgress.step ? 'current' : ''}>{index < chapterOneProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">DEINE ERMITTLUNG</div>
           {puzzle.type === 'choice' ? <div className="campaign-answer-options">{puzzle.options?.map(option => <button key={option} className={answer === option ? 'chosen' : ''} onClick={() => { setAnswer(option); setFeedback(null); }}>{option}</button>)}</div> : <label className="campaign-number-answer">Betrag in Euro<input inputMode="numeric" value={answer} onChange={event => { setAnswer(event.target.value); setFeedback(null); }} onKeyDown={event => { if (event.key === 'Enter') submitAnswer(); }} placeholder={puzzle.placeholder}/></label>}
           <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
           {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
-          {(feedback === 'correct' || chapterOneProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{chapterOneProgress.step === chapterOnePuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
-          <div className="campaign-hints"><div><Lightbulb size={16}/> Hinweise</div><span>{chapterOneProgress.hints[puzzle.id] || 0} / 3 geöffnet</span></div>
+          {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{chapterOneProgress.step === chapterOnePuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
+          <div className="campaign-hints"><div><Lightbulb size={16}/> Hinweise</div><span>{currentProgress.hints[puzzle.id] || 0} / 3 geöffnet</span></div>
           <div className="campaign-hint-list">{puzzle.hints.map((hint, index) => <div key={index}>{index < (chapterOneProgress.hints[puzzle.id] || 0) ? <p>{hint}</p> : index === (chapterOneProgress.hints[puzzle.id] || 0) ? <button className="subtle-button" onClick={revealHint}>Hinweis {index + 1} anzeigen</button> : <small>Hinweis {index + 1} noch gesperrt</small>}</div>)}</div>
         </section>
       </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>Die erste Lage ist geklärt.</h2><p>{chapterSummaries[selected.id]}</p><div className="campaign-unlock-note"><Lock size={16}/> Kapitel 02 wird mit dem Abschluss freigeschaltet.</div><button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
