@@ -13,7 +13,7 @@ export default function MissionHaushaltsrettung({onExit}:{onExit:()=>void}){
  const [current,setCurrent]=useState(0);const [completed,setCompleted]=useState<string[]>([]);
  const [revealed,setRevealed]=useState<number[]>([]);const [elapsed,setElapsed]=useState(0);const [timed,setTimed]=useState(true);
  const [message,setMessage]=useState('');const [showSolution,setShowSolution]=useState(false);
- useEffect(()=>{if(phase!=='active'&&phase!=='review')return;const id=window.setInterval(()=>setElapsed(v=>v+1),1000);return()=>window.clearInterval(id);},[phase]);
+ useEffect(()=>{if(!timed||(phase!=='active'&&phase!=='review'))return;const id=window.setInterval(()=>setElapsed(v=>v+1),1000);return()=>window.clearInterval(id);},[phase,timed]);
  const station=stations[current];const allComplete=completed.length===stations.length;
  const update=(id:string,patch:Partial<Station>)=>setStations(old=>old.map(s=>s.id===id?{...s,...patch}:s));
  const start=()=>{if(teams.length<1||teams.some(t=>!t.name.trim()))return setMessage('Bitte mindestens ein Team benennen.');const missing=stations.findIndex(s=>!s.task.trim());if(missing>=0)return setMessage('Bitte für jede Station eine Aufgabenstellung eintragen.');setCurrent(0);setCompleted([]);setRevealed([]);setElapsed(0);setShowSolution(false);setMessage('');setPhase('active');};
