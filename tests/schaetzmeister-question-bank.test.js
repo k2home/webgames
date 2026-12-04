@@ -15,9 +15,9 @@ test('first 19 Schätzmeister questions are difficult estimation questions', () 
   assert.ok(openingQuestions.every(question => question.source && question.source_url));
 });
 
-test('Schätzmeister question bank contains 247 remaining additional expert estimation questions', () => {
+test('Schätzmeister question bank contains 287 remaining additional expert estimation questions', () => {
   const additions = questions.filter(question => Number(question.id.slice(2)) >= 20);
-  assert.equal(additions.length, 247);
+  assert.equal(additions.length, 287);
   assert.ok(additions.every(question => question.difficulty === 'schwer'));
   assert.ok(additions.every(question => question.source && question.source_url));
 });
@@ -43,7 +43,7 @@ test('all Schätzmeister questions are real, source-backed facts', () => {
   assert.ok(questions.every(question => question.kind === 'fact'));
   assert.ok(questions.every(question => question.source && question.source_url));
   assert.ok(questions.every(question => /^https?:\/\//.test(question.source_url)));
-  assert.equal(questions.length, 266);
+  assert.equal(questions.length, 306);
 });
 
 test('question wording is unique throughout the catalogue', () => {
@@ -60,4 +60,16 @@ test('the Hagen expansion adds exactly 40 city and 2026/2027 budget questions', 
   assert.ok(hagen.every(question => question.category === 'hagen'));
   assert.ok(hagen.every(question => question.difficulty === 'schwer'));
   assert.ok(hagen.every(question => question.kind === 'fact' && question.source && question.source_url));
+});
+
+test('the latest expansion adds 40 questions from exactly 20 distinct sources', () => {
+  const latest = questions.filter(question => /^SM3[6-9][0-9]$/.test(question.id));
+  assert.equal(latest.length, 40);
+  assert.equal(new Set(latest.map(question => question.source)).size, 20);
+  assert.equal(new Set(latest.map(question => question.source_url)).size, 20);
+  const sourceCounts = new Map();
+  for (const question of latest) sourceCounts.set(question.source, (sourceCounts.get(question.source) || 0) + 1);
+  assert.ok([...sourceCounts.values()].every(count => count === 2));
+  assert.ok(latest.every(question => question.kind === 'fact' && question.difficulty === 'schwer'));
+  assert.ok(latest.every(question => question.source && /^https:\\/\\//.test(question.source_url)));
 });
