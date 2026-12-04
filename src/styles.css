@@ -864,3 +864,35 @@
 .campaign-completed-note{display:flex;align-items:center;gap:8px;color:#9ae3bd;font-size:12px}
 @media(max-width:850px){.campaign-layout{grid-template-columns:1fr;gap:24px}.campaign-hero{position:static;padding-top:0}.campaign-hero h1{font-size:46px}}
 @media(max-width:600px){.campaign-panel{padding:18px}.campaign-mode-select{grid-template-columns:1fr}.campaign-chapter-row{gap:9px;padding:11px 9px}.campaign-chapter-status{font-size:8px}.campaign-chapter-view{padding-top:35px}.campaign-controls{align-items:stretch;flex-direction:column}.campaign-controls button{width:100%}}
+
+
+/* Mission chapter gameplay – narrative documents, puzzle controls and feedback */
+.campaign-chapter-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.campaign-step-count{color:#aaaabc;font-size:11px}
+.campaign-story-meta{display:flex;align-items:center;gap:8px;color:#a795ff;font-size:10px;font-weight:700;letter-spacing:.6px}
+.campaign-puzzle-panel{margin:18px 0;padding:24px;background:#191b28;border:1px solid #ffffff18;border-radius:16px}
+.campaign-puzzle-progress{display:flex;gap:8px;margin-bottom:22px}
+.campaign-puzzle-progress span{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#303144;color:#85879a;font-size:10px;font-weight:700}
+.campaign-puzzle-progress span.current{background:#55458f;color:#fff;border:1px solid #a795ff}
+.campaign-puzzle-progress span.done{background:#1e493b;color:#9ae3bd}
+.campaign-answer-options{display:grid;gap:9px;margin:17px 0}
+.campaign-answer-options button{width:100%;text-align:left;padding:13px 15px;border:1px solid #ffffff20;border-radius:9px;background:#11131e;color:#d9d7e4;font-size:12px;line-height:1.55}
+.campaign-answer-options button:hover,.campaign-answer-options button.chosen{border-color:#9b87ff;background:#28233e;color:#fff}
+.campaign-number-answer{display:grid;gap:8px;margin:20px 0;color:#aaaabc;font-size:11px}
+.campaign-number-answer input{width:100%;padding:14px;background:#11131e;border:1px solid #45465b;border-radius:9px;color:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+.campaign-feedback{margin:14px 0;padding:15px;border-radius:10px;font-size:12px;line-height:1.7}
+.campaign-feedback.incorrect{background:#482a353d;border:1px solid #ffabb244;color:#ffc1c7}
+.campaign-feedback.correct{background:#1e493b55;border:1px solid #6ec69b55;color:#c5f3d9}
+.campaign-feedback.correct strong{display:flex;align-items:center;gap:8px;color:#9ae3bd}
+.campaign-feedback.correct p{margin:8px 0 14px;color:#d0e7da}
+.campaign-hints{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:24px 0 10px;padding-top:18px;border-top:1px solid #ffffff18;color:#b9b5ca;font-size:11px}
+.campaign-hints>div{display:flex;align-items:center;gap:8px;color:#c7bbff;font-weight:700}
+.campaign-hints>span{color:#85879a}
+.campaign-hint-list{display:grid;gap:8px}
+.campaign-hint-list p{margin:0;padding:11px 13px;background:#28243b;border-radius:8px;color:#c7c1dc;font-size:11px;line-height:1.6}
+.campaign-hint-list small{color:#686b80;font-size:10px}
+.campaign-chapter-finish h2{font-size:25px;margin:12px 0}
+.campaign-chapter-finish>p{color:#b5b4c3;font-size:13px;line-height:1.8}
+.campaign-unlock-note{display:flex;align-items:center;gap:9px;margin:20px 0;padding:12px;background:#28243b;border-radius:8px;color:#c9bfff;font-size:11px}
+.campaign-controls>span{color:#77798d;font-size:10px}
+@media(max-width:600px){.campaign-puzzle-panel{padding:17px}.campaign-story-card{padding:18px}.campaign-answer-options button{font-size:11px;padding:12px}.campaign-step-count{font-size:10px}}
