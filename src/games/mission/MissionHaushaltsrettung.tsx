@@ -1,33 +1,128 @@
-import { useEffect, useState } from 'react';
-import { ArrowLeft, Check, ChevronRight, Clock3, Eye, Flag, Lightbulb, Lock, Plus, RotateCcw, ShieldCheck, Trash2, Users } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, Flag, Lock, RotateCcw, ShieldCheck, Users } from 'lucide-react';
 
-type Station={id:string,title:string,task:string,solution:string,hints:[string,string,string]};
-type Team={id:string,name:string};
-const uid=()=>Math.random().toString(36).slice(2,9);
-const blankStation=(n:number):Station=>({id:uid(),title:'Station '+n,task:'',solution:'',hints:['','','']});
-const format=(s:number)=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-export default function MissionHaushaltsrettung({onExit}:{onExit:()=>void}){
- const [teams,setTeams]=useState<Team[]>([{id:uid(),name:'Team 1'},{id:uid(),name:'Team 2'}]);
- const [stations,setStations]=useState<Station[]>([blankStation(1),blankStation(2),blankStation(3)]);
- const [phase,setPhase]=useState<'setup'|'active'|'review'|'complete'>('setup');
- const [current,setCurrent]=useState(0);const [completed,setCompleted]=useState<string[]>([]);
- const [revealed,setRevealed]=useState<number[]>([]);const [hintCounts,setHintCounts]=useState<Record<string,number>>({});const [elapsed,setElapsed]=useState(0);const [timed,setTimed]=useState(true);
- const [message,setMessage]=useState('');const [showSolution,setShowSolution]=useState(false);
- useEffect(()=>{if(!timed||(phase!=='active'&&phase!=='review'))return;const id=window.setInterval(()=>setElapsed(v=>v+1),1000);return()=>window.clearInterval(id);},[phase,timed]);
- const station=stations[current];const allComplete=completed.length===stations.length;
- const update=(id:string,patch:Partial<Station>)=>setStations(old=>old.map(s=>s.id===id?{...s,...patch}:s));
- const start=()=>{if(teams.length<1||teams.some(t=>!t.name.trim()))return setMessage('Bitte mindestens ein Team benennen.');const missing=stations.findIndex(s=>!s.title.trim()||!s.task.trim());if(missing>=0)return setMessage(`Bitte für Station ${missing+1} einen Titel und eine Aufgabenstellung eintragen.`);setCurrent(0);setCompleted([]);setRevealed([]);setHintCounts({});setElapsed(0);setShowSolution(false);setMessage('');setPhase('active');};
- const revealHint=(index:number)=>{if(revealed.includes(index))return;setRevealed(old=>[...old,index]);setHintCounts(old=>({...old,[station.id]:(old[station.id]||0)+1}));};
- const markSolved=()=>{setCompleted(old=>old.includes(station.id)?old:[...old,station.id]);setPhase('review');};
- const next=()=>{const nextIndex=stations.findIndex((s,i)=>i>current&&!completed.includes(s.id));if(nextIndex<0){setPhase('complete');return;}setCurrent(nextIndex);setRevealed([]);setShowSolution(false);setMessage('');setPhase('active');};
- const reopen=(id:string)=>{const index=stations.findIndex(s=>s.id===id);if(index>=0){setCompleted(old=>old.filter(x=>x!==id));setCurrent(index);setRevealed([]);setShowSolution(false);setPhase('active');}};
- const end=()=>setPhase('complete');
- return <main className="shell mission-shell"><header className="topbar"><button className="back-button" onClick={phase==='setup'?onExit:()=>setPhase('setup')}><ArrowLeft size={17}/>{phase==='setup'?'Zur Spieleübersicht':'Zur Vorbereitung'}</button><a className="brand" href="#" onClick={e=>e.preventDefault()}>webgames</a><span className="top-note"><ShieldCheck size={15}/> Mission Haushaltsrettung</span></header>
- {phase==='setup'&&<section className="mission-layout"><div className="mission-intro"><div className="eyebrow">TEAM-MISSION · KOOPERATIV</div><h1>Den Haushalt<br/><span>gemeinsam retten.</span></h1><p>Alle Teams arbeiten gemeinsam an einer Mission. Die Spielleitung gibt Stationen nacheinander frei, blendet Hinweise ein und bestätigt Lösungen.</p><div className="mission-feature"><ShieldCheck size={18}/> Gemeinsames Ziel statt Konkurrenzwertung – keine erfundenen Punktwerte.</div><div className="mission-feature"><Lock size={18}/> Stationen bleiben gesperrt, bis die vorherige Aufgabe gelöst ist.</div></div><section className="mission-panel"><div className="panel-heading"><div><div className="eyebrow">MISSION EINRICHTEN</div><h2>Teams & Stationen</h2></div><Users size={21}/></div><div className="mission-teams">{teams.map((t,i)=><div className="mission-team" key={t.id}><span>{i+1}</span><input value={t.name} aria-label="Teamname" onChange={e=>setTeams(old=>old.map(x=>x.id===t.id?{...x,name:e.target.value}:x))}/><button className="icon-button" disabled={teams.length<=1} onClick={()=>setTeams(old=>old.filter(x=>x.id!==t.id))} aria-label="Team entfernen">×</button></div>)}</div><button className="subtle-button" onClick={()=>setTeams(old=>[...old,{id:uid(),name:'Team '+(old.length+1)}])}><Plus size={15}/> Team hinzufügen</button><label className="mission-toggle"><input type="checkbox" checked={timed} onChange={e=>setTimed(e.target.checked)}/> Gesamtzeit erfassen</label><div className="mission-stations-editor">{stations.map((s,i)=><article className="mission-station-edit" key={s.id}><div className="mission-station-head"><strong>Station {i+1}</strong><button className="icon-button" disabled={stations.length<=1} onClick={()=>setStations(old=>old.filter(x=>x.id!==s.id))} aria-label="Station entfernen"><Trash2 size={15}/></button></div><label>Titel<input value={s.title} onChange={e=>update(s.id,{title:e.target.value})}/></label><label>Aufgabenstellung<textarea rows={3} value={s.task} onChange={e=>update(s.id,{task:e.target.value})} placeholder="Aufgabe für diese Station …"/></label><label>Optionale Musterlösung / Prüfkriterium<textarea rows={2} value={s.solution} onChange={e=>update(s.id,{solution:e.target.value})} placeholder="Nur für die Spielleitung"/></label><div className="mission-hint-edit"><span>Hinweise (optional)</span>{s.hints.map((h,j)=><input key={j} value={h} onChange={e=>update(s.id,{hints:s.hints.map((v,k)=>k===j?e.target.value:v) as Station['hints']})} placeholder={'Hinweis '+(j+1)}/>)}</div></article>)}</div><button className="subtle-button" onClick={()=>setStations(old=>[...old,blankStation(old.length+1)])}><Plus size={15}/> Station hinzufügen</button>{message&&<p className="editor-error">{message}</p>}<button className="primary-button full" onClick={start}>Mission starten <ChevronRight size={16}/></button></section></section>}
- {phase!=='setup'&&<section className="mission-play"><div className="mission-play-head"><div><div className="eyebrow">MISSION HAUSHALTSRETTUNG · FORTSCHRITT</div><h1>{phase==='complete'?'Mission abgeschlossen':station?.title}</h1></div>{timed&&<div className="mission-clock"><Clock3 size={17}/>{format(elapsed)}</div>}</div><div className="mission-progress"><div className="mission-progress-meta"><span>{completed.length} von {stations.length} Stationen gelöst</span><strong>{Math.round(completed.length/stations.length*100)}%</strong></div><div className="mission-progress-track"><span style={{width:`${completed.length/stations.length*100}%`}}/></div><div className="mission-station-nav">{stations.map((s,i)=><button key={s.id} disabled={!completed.includes(s.id)&&i!==current} className={completed.includes(s.id)?'done':i===current?'current':''} onClick={()=>completed.includes(s.id)&&reopen(s.id)}>{completed.includes(s.id)?<Check size={14}/>:i+1}</button>)}</div></div>
- {phase==='active'&&<><article className="mission-task"><div className="mission-task-meta"><span>STATION {current+1} / {stations.length}</span><span>AUFGABE</span></div><h2>{station.title}</h2><p>{station.task}</p></article><section className="mission-control"><div className="mission-control-head"><h2><Lightbulb size={18}/> Hinweise</h2><span>{revealed.length} / 3 geöffnet</span></div><div className="mission-hints">{station.hints.map((hint,i)=><div key={i}>{hint?<><button disabled={revealed.includes(i)} onClick={()=>revealHint(i)}>{revealed.includes(i)?<Eye size={14}/>:<Lock size={14}/>} Hinweis {i+1} {revealed.includes(i)?'angezeigt':'freigeben'}</button>{revealed.includes(i)&&<p>{hint}</p>}</>:<small>Hinweis {i+1}: nicht hinterlegt</small>}</div>)}</div>{station.solution&&<div className="mission-solution"><button className="subtle-button" onClick={()=>setShowSolution(v=>!v)}>{showSolution?'Musterlösung verbergen':'Musterlösung anzeigen'}</button>{showSolution&&<p>{station.solution}</p>}</div>}<div className="mission-review-actions"><button className="mission-success" onClick={markSolved}><Check size={17}/> Aufgabe gelöst</button><button className="subtle-button" onClick={()=>{setMessage('Noch nicht als gelöst markiert. Du kannst einen Hinweis freigeben oder es erneut versuchen.')}}>Noch nicht gelöst</button></div>{message&&<p className="mission-message">{message}</p>}</section></>}
- {phase==='review'&&<section className="mission-control"><div className="mission-success-banner"><Check size={20}/> {station.title} erfolgreich abgeschlossen</div><p>Die nächste Station ist jetzt freigeschaltet.</p><button className="primary-button full" onClick={next}>{completed.length===stations.length?'Mission abschließen':'Nächste Station'} <ChevronRight size={16}/></button><button className="subtle-button" onClick={end}>Mission jetzt beenden</button></section>}
- {phase==='complete'&&<section className="mission-control"><div className="mission-success-banner"><Flag size={20}/> {allComplete?'Alle Stationen gemeistert!':'Mission vorzeitig beendet'}</div><h2>Missionsergebnis</h2><p>{completed.length} von {stations.length} Stationen abgeschlossen{timed? ` · Gesamtzeit ${format(elapsed)}`:''}</p><div className="mission-final-list">{stations.map((s,i)=><div key={s.id}><span>Station {i+1} · {s.title}</span><strong>{completed.includes(s.id)?`Gelöst · ${hintCounts[s.id]||0} Hinweise`:'Offen'}</strong></div>)}</div><button className="primary-button full" onClick={()=>setPhase('setup')}><RotateCcw size={16}/> Neue Mission vorbereiten</button></section>}
- </section>}
- </main>;
+type Chapter = { id: number; title: string; subtitle: string; goal: string };
+type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number };
+const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
+const chapters: Chapter[] = [
+  { id: 1, title: 'Der Schock im Rathaus', subtitle: 'Eine Stadt vor dem finanziellen Abgrund', goal: 'Die tatsächliche Haushaltslücke erkennen und die Ausgangslage verstehen.' },
+  { id: 2, title: 'Die verschwundene Gewerbesteuer', subtitle: 'Wenn Einnahmen plötzlich wegbrechen', goal: 'Steuerprognosen prüfen und eine unerklärliche Einnahmenabweichung aufklären.' },
+  { id: 3, title: 'Die Baustelle ohne Ende', subtitle: 'Ein Projekt läuft aus dem Ruder', goal: 'Kostensteigerungen nachvollziehen und Handlungsoptionen abwägen.' },
+  { id: 4, title: 'Die Akte Fördermittel', subtitle: 'Geld mit Bedingungen', goal: 'Förderbedingungen, Fristen und kommunale Eigenanteile in Einklang bringen.' },
+  { id: 5, title: 'Der Preis der Pflichtaufgaben', subtitle: 'Was darf die Stadt überhaupt kürzen?', goal: 'Pflichtaufgaben und freiwillige Leistungen unterscheiden und Folgen beurteilen.' },
+  { id: 6, title: 'Die falsche Rechnung', subtitle: 'Ein Fehler mit großen Folgen', goal: 'Unstimmigkeiten in Zahlen, Rückstellungen und Planungsannahmen aufdecken.' },
+  { id: 7, title: 'Der politische Preis', subtitle: 'Sparen ist selten populär', goal: 'Finanzielle Wirkung und Akzeptanz verschiedener Maßnahmen gegeneinander abwägen.' },
+  { id: 8, title: 'Der Rettungsplan', subtitle: 'Aus Einzelmaßnahmen wird eine Strategie', goal: 'Ein tragfähiges Maßnahmenpaket zur Haushaltskonsolidierung zusammenstellen.' },
+  { id: 9, title: 'Die Spur im Archiv', subtitle: 'Wie konnte es so weit kommen?', goal: 'Die Vorgeschichte der Krise rekonstruieren und Zusammenhänge erkennen.' },
+  { id: 10, title: 'Die letzte Sitzung', subtitle: 'Die Zukunft der Stadt steht auf dem Spiel', goal: 'Den Rettungsplan vertreten und die Kampagne zu einem Ende führen.' },
+];
+const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', completed: [], activeChapter: 1 };
+
+function readSavedState(): CampaignState {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return initialState;
+    const saved = JSON.parse(raw) as Partial<CampaignState>;
+    return { ...initialState, ...saved, completed: Array.isArray(saved.completed) ? saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10) : [] };
+  } catch { return initialState; }
+}
+
+export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void }) {
+  const [campaign, setCampaign] = useState<CampaignState>(readSavedState);
+  const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const completedCount = campaign.completed.length;
+  const unlockedThrough = useMemo(() => Math.min(10, Math.max(1, ...campaign.completed.map(n => n + 1))), [campaign.completed]);
+  const selected = chapters.find(chapter => chapter.id === selectedChapter);
+  const isComplete = completedCount === chapters.length;
+
+  useEffect(() => {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(campaign)); } catch { /* Storage may be unavailable; the current session still works. */ }
+  }, [campaign]);
+
+  const startCampaign = () => setCampaign(current => ({ ...current, started: true, activeChapter: 1 }));
+  const openChapter = (chapter: Chapter) => {
+    if (chapter.id > unlockedThrough && !campaign.completed.includes(chapter.id)) return;
+    setCampaign(current => ({ ...current, activeChapter: chapter.id }));
+    setSelectedChapter(chapter.id);
+  };
+  const finishChapter = () => {
+    if (!selected) return;
+    setCampaign(current => ({ ...current, completed: [...new Set([...current.completed, selected.id])], activeChapter: Math.min(10, selected.id + 1) }));
+    setSelectedChapter(null);
+  };
+  const resetCampaign = () => {
+    setCampaign(initialState);
+    setSelectedChapter(null);
+    setConfirmReset(false);
+  };
+
+  return <main className="shell mission-shell">
+    <header className="topbar">
+      <button className="back-button" onClick={selectedChapter === null ? onExit : () => setSelectedChapter(null)}><ArrowLeft size={17}/>{selectedChapter === null ? 'Zur Spieleübersicht' : 'Zur Kampagnenübersicht'}</button>
+      <a className="brand" href="#" onClick={event => event.preventDefault()}>webgames</a>
+      <span className="top-note"><ShieldCheck size={15}/> Mission Haushaltsrettung</span>
+    </header>
+
+    {selectedChapter === null ? <section className="campaign-layout">
+      <div className="campaign-hero">
+        <div className="eyebrow">STORY-KAMPAGNE · 10 KAPITEL</div>
+        <h1>Mission<br/><span>Haushaltsrettung.</span></h1>
+        <p>Eine Stadt steht vor einer schweren Haushaltskrise. Als kleines Krisenteam der Kämmerei müsst ihr Zahlen prüfen, Entscheidungen treffen und herausfinden, wie es so weit kommen konnte.</p>
+        <div className="campaign-facts">
+          <div><Users size={17}/><span>Allein oder gemeinsam</span></div>
+          <div><BookOpen size={17}/><span>Kapitel einzeln abschließbar</span></div>
+          <div><ShieldCheck size={17}/><span>Fortschritt im Browser gespeichert</span></div>
+        </div>
+        <div className="campaign-progress-card">
+          <div className="campaign-progress-label"><span>Kampagnenfortschritt</span><strong>{completedCount} / 10 Kapitel</strong></div>
+          <div className="campaign-progress-track"><span style={{ width: `${completedCount * 10}%` }}/></div>
+          <small>{isComplete ? 'Die Kampagne ist abgeschlossen.' : 'Neue Kapitel werden im Verlauf der Kampagne freigeschaltet.'}</small>
+        </div>
+      </div>
+
+      <section className="campaign-panel">
+        {!campaign.started ? <>
+          <div className="panel-heading"><div><div className="eyebrow">KAMPAGNE VORBEREITEN</div><h2>Wer übernimmt die Rettung?</h2></div><Users size={21}/></div>
+          <div className="campaign-mode-select">
+            <button className={campaign.mode === 'solo' ? 'selected' : ''} onClick={() => setCampaign(current => ({ ...current, mode: 'solo' }))}><CircleDot size={18}/><strong>Allein spielen</strong><small>Eine Person löst die Aufgaben.</small></button>
+            <button className={campaign.mode === 'group' ? 'selected' : ''} onClick={() => setCampaign(current => ({ ...current, mode: 'group' }))}><Users size={18}/><strong>Gemeinsam spielen</strong><small>Eine kleine Gruppe berät und entscheidet zusammen.</small></button>
+          </div>
+          {campaign.mode === 'group' && <label className="campaign-name-field">Name des Krisenteams<input value={campaign.groupName} onChange={event => setCampaign(current => ({ ...current, groupName: event.target.value }))} placeholder="z. B. Team Haushaltsrettung"/></label>}
+          <div className="campaign-note">Die Kampagne wird an einem gemeinsamen Bildschirm gespielt. Aufgaben und Eingaben erfolgen direkt auf der Webseite; für einzelne Rätsel kann zusätzlich Papier und Stift hilfreich sein.</div>
+          <button className="primary-button full" onClick={startCampaign}>Kampagne beginnen <ChevronRight size={16}/></button>
+        </> : <>
+          <div className="panel-heading"><div><div className="eyebrow">DEIN KAMPAGNENVERLAUF</div><h2>{campaign.mode === 'solo' ? 'Einzelmission' : campaign.groupName || 'Krisenteam'}</h2></div><Flag size={21}/></div>
+          <div className="campaign-chapter-list">
+            {chapters.map(chapter => {
+              const done = campaign.completed.includes(chapter.id);
+              const locked = chapter.id > unlockedThrough && !done;
+              return <button key={chapter.id} className={`campaign-chapter-row ${done ? 'done' : ''} ${locked ? 'locked' : ''}`} disabled={locked} onClick={() => openChapter(chapter)}>
+                <span className="campaign-chapter-number">{done ? <Check size={16}/> : locked ? <Lock size={15}/> : String(chapter.id).padStart(2, '0')}</span>
+                <span className="campaign-chapter-copy"><strong>{chapter.title}</strong><small>{chapter.subtitle}</small></span>
+                <span className="campaign-chapter-status">{done ? 'Abgeschlossen' : locked ? 'Gesperrt' : 'Öffnen'}</span>
+                {!locked && <ChevronRight size={16}/>}
+              </button>;
+            })}
+          </div>
+          <div className="campaign-footer-actions">
+            <span>{campaign.mode === 'solo' ? 'Einzelspieler-Modus' : 'Gemeinsames Krisenteam'}</span>
+            <button className="subtle-button" onClick={() => setConfirmReset(true)}><RotateCcw size={14}/> Kampagne zurücksetzen</button>
+          </div>
+          {confirmReset && <div className="campaign-reset-confirm"><p>Den gesamten Kampagnenfortschritt wirklich löschen?</p><button className="subtle-button" onClick={() => setConfirmReset(false)}>Abbrechen</button><button className="campaign-danger-button" onClick={resetCampaign}>Zurücksetzen</button></div>}
+        </>}
+      </section>
+    </section> : selected && <section className="campaign-chapter-view">
+      <div className="eyebrow">KAPITEL {String(selected.id).padStart(2, '0')} / 10 · {campaign.completed.includes(selected.id) ? 'BEREITS ABGESCHLOSSEN' : 'KAMPAGNENABSCHNITT'}</div>
+      <h1>{selected.title}</h1>
+      <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
+      <div className="campaign-story-card"><div className="eyebrow">KAPITELZIEL</div><h2>Worum es geht</h2><p>{selected.goal}</p></div>
+      <div className="campaign-chapter-placeholder"><BookOpen size={27}/><strong>Die Geschichte und Rätsel dieses Kapitels werden ausgearbeitet.</strong><span>Der Kampagnenrahmen steht bereits. Konkrete Szenen, Dokumente, interaktive Rätsel, Lösungen und Auswirkungen auf den weiteren Verlauf folgen in der inhaltlichen Ausarbeitung.</span></div>
+      <div className="campaign-controls">
+        <button className="subtle-button" onClick={() => setSelectedChapter(null)}>Zur Kapitelübersicht</button>
+        {!campaign.completed.includes(selected.id) && <button className="primary-button" onClick={finishChapter}>Kapitel als abgeschlossen markieren <Check size={16}/></button>}
+      </div>
+      {campaign.completed.includes(selected.id) && <p className="campaign-completed-note"><Check size={16}/> Dieses Kapitel ist bereits als abgeschlossen gespeichert.</p>}
+    </section>}
+  </main>;
 }
