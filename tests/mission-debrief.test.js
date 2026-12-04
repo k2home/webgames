@@ -24,7 +24,7 @@ test('Puzzle answers are verified before advancing and explanations are shown', 
 test('Hints are sequential, limited to three and persisted per puzzle', () => {
   assert.match(source, /count >= 3/);
   assert.match(source, /progress\.hints\[puzzle\.id\]/);
-  assert.match(source, /Hinweis \$\{index \+ 1\} anzeigen/);
+  assert.match(source, /puzzle\\.hints\\.map\\(\\(hint, index\\)/);\n  assert.match(source, /index < \\(chapterOneProgress\\.hints\\[puzzle\\.id\\] \\|\\| 0\\)/);
 });
 
 test('Chapter one progress and correct verification survive browser reloads', () => {
