@@ -602,8 +602,8 @@
 .millionaire-play-head h1{font-size:36px;margin:8px 0}
 .millionaire-play-head>span{color:#999bad;font-size:12px}
 .millionaire-board{display:flex;gap:9px;overflow-x:auto;margin-bottom:18px}
-.millionaire-board button{min-width:125px;display:grid;gap:6px;text-align:left;background:#191b28;border:1px solid #ffffff18;border-radius:10px;padding:12px;color:#c6c3d2}
-.millionaire-board button.active{border-color:#e7bd63;background:#342b1e}
+.millionaire-board button,.millionaire-board>div{min-width:125px;display:grid;gap:6px;text-align:left;background:#191b28;border:1px solid #ffffff18;border-radius:10px;padding:12px;color:#c6c3d2}
+.millionaire-board button.active,.millionaire-board>div.active{border-color:#e7bd63;background:#342b1e}
 .millionaire-board button:disabled{opacity:.55}
 .millionaire-board strong{color:#e7bd63;font:700 15px Manrope}
 .millionaire-progress,.millionaire-question{background:#191b28;border:1px solid #ffffff18;border-radius:15px;padding:20px;margin-bottom:16px}
