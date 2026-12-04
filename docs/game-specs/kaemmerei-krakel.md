@@ -15,7 +15,7 @@ Digitales Zeichen- und Ratespiel. Eine Person zeichnet einen geheimen Begriff au
 4. Zeichnung mit Maus oder Touch anfertigen. Stiftfarbe und -breite sind wählbar; ein Radierer ist vorhanden; letzter Strich kann rückgängig gemacht und die Fläche gelöscht werden.
 5. Spielmeister markiert Treffer oder beendet die Runde ohne Treffer.
 6. Begriff und Ergebnis werden im Rundenverlauf festgehalten; nächste Runde mit neuem Begriff starten.
-7. Teams rotieren reihum als zeichnendes Team.
+7. Teams rotieren reihum als zeichnendes Team. Ein neuer Begriff muss eingegeben sein, bevor das nächste Team übernimmt; bei abgelaufenem Timer oder beendetem Durchgang sind keine weiteren Striche mehr möglich.
 
 ## Wertung
 Trefferpunkte und Rundendauer sind konfigurierbar. Standardmäßig sind 60 Sekunden und 10 Punkte für einen Treffer voreingestellt. Ein nicht erratener Begriff bringt keine Punkte. Keine automatische Spracherkennung.
