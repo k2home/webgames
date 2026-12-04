@@ -56,7 +56,7 @@ Spalten: `id,category,word,forbidden1,forbidden2,forbidden3,forbidden4,forbidden
 
 Jede Zeile enthält eine Karte mit eindeutiger ID, Kategorie, gesuchtem Begriff, sechs verbotenen Wörtern, Schwierigkeitsgrad und regionaler Zuordnung. Regionen sind `ALLGEMEIN`, `NRW` und `HAGEN`. Die CSV wird beim Build eingebunden. Neue Karten können jederzeit ergänzt werden; es gibt keine feste Obergrenze.
 
-Die Kartensammlung umfasst aktuell 158 redaktionell zusammengestellte Expertenkarten. Lokale und rechtliche Angaben sollten bei größeren Aktualisierungen anhand der offiziellen Quellen geprüft werden.
+Die Kartensammlung umfasst aktuell 256 eindeutige, redaktionell zusammengestellte Expertenkarten. Jede Karte enthält sechs Tabu-Begriffe. Beim Ergänzen neuer Karten sollten vorhandene Begriffe auf Duplikate geprüft werden. Lokale und rechtliche Angaben sollten bei größeren Aktualisierungen anhand der offiziellen Quellen geprüft werden.
 
 ## Quellenhinweise zur Edition
 - [GO NRW – Landesrecht NRW](https://recht.nrw.de/lrgv/gesetz/01112025-gemeindeordnung-fuer-das-land-nordrhein-westfalen-go-nrw-bekanntmachung-der/)
