@@ -100,9 +100,11 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const completedCount = campaign.completed.length;
   const unlockedThrough = useMemo(() => Math.min(10, Math.max(1, ...campaign.completed.map(n => n + 1))), [campaign.completed]);
   const selected = chapters.find(chapter => chapter.id === selectedChapter);
-  const chapterOneProgress = campaign.chapterProgress[1] || initialChapterProgress();
-  const puzzle = chapterOnePuzzles[chapterOneProgress.step];
-  const chapterOneDone = chapterOneProgress.step >= chapterOnePuzzles.length;
+  const progressKey = selectedChapter || 1;
+  const currentProgress = campaign.chapterProgress[progressKey] || initialChapterProgress();
+  const currentPuzzles = selectedChapter ? chapterPuzzles[selectedChapter] : undefined;
+  const puzzle = currentPuzzles?.[currentProgress.step];
+  const chapterDone = !!currentPuzzles && currentProgress.step >= currentPuzzles.length;
   const isComplete = completedCount === chapters.length;
 
   useEffect(() => {
@@ -115,16 +117,19 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
     setCampaign(current => ({ ...current, activeChapter: chapter.id }));
     setAnswer('');
     setFeedback(null);
+    const puzzleList = chapterPuzzles[chapter.id];
+    const progress = campaign.chapterProgress[chapter.id] || initialChapterProgress();
+    if (puzzleList?.[progress.step] && progress.verified.includes(puzzleList[progress.step].id)) setFeedback('correct');
     setSelectedChapter(chapter.id);
   };
   const submitAnswer = () => {
-    if (!puzzle || !answer.trim()) return;
+    if (!puzzle || selectedChapter === null || !answer.trim()) return;
     if (normalizeAnswer(answer) === normalizeAnswer(puzzle.answer)) {
       setFeedback('correct');
       setCampaign(current => {
-        const progress = current.chapterProgress[1] || initialChapterProgress();
+        const progress = current.chapterProgress[selectedChapter] || initialChapterProgress();
         if (progress.verified.includes(puzzle.id)) return current;
-        return { ...current, chapterProgress: { ...current.chapterProgress, 1: { ...progress, verified: [...progress.verified, puzzle.id] } } };
+        return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, verified: [...progress.verified, puzzle.id] } } };
       });
       setAnswer('');
     } else {
@@ -132,26 +137,27 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
     }
   };
   const advancePuzzle = () => {
-    if (!puzzle) return;
+    if (!puzzle || selectedChapter === null) return;
     setCampaign(current => {
       const progress = current.chapterProgress[1] || initialChapterProgress();
       if (!progress.verified.includes(puzzle.id) || progress.solved.includes(puzzle.id)) return current;
-      return { ...current, chapterProgress: { ...current.chapterProgress, 1: { ...progress, solved: [...progress.solved, puzzle.id], step: Math.min(chapterOnePuzzles.length, progress.step + 1) } } };
+      return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, solved: [...progress.solved, puzzle.id], step: Math.min((chapterPuzzles[selectedChapter] || []).length, progress.step + 1) } } };
     });
     setFeedback(null);
     setAnswer('');
   };
   const revealHint = () => {
-    if (!puzzle) return;
+    if (!puzzle || selectedChapter === null) return;
     setCampaign(current => {
       const progress = current.chapterProgress[1] || initialChapterProgress();
       const count = progress.hints[puzzle.id] || 0;
       if (count >= 3) return current;
-      return { ...current, chapterProgress: { ...current.chapterProgress, 1: { ...progress, hints: { ...progress.hints, [puzzle.id]: count + 1 } } } };
+      return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, hints: { ...progress.hints, [puzzle.id]: count + 1 } } } };
     });
   };
   const finishChapter = () => {
-    setCampaign(current => ({ ...current, completed: [...new Set([...current.completed, 1])], activeChapter: 2 }));
+    if (!selected || !chapterDone) return;
+    setCampaign(current => ({ ...current, completed: [...new Set([...current.completed, selected.id])], activeChapter: Math.min(10, selected.id + 1) }));
     setSelectedChapter(null);
     setFeedback(null);
   };
@@ -217,14 +223,14 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
           {confirmReset && <div className="campaign-reset-confirm"><p>Den gesamten Kampagnenfortschritt wirklich löschen?</p><button className="subtle-button" onClick={() => setConfirmReset(false)}>Abbrechen</button><button className="campaign-danger-button" onClick={resetCampaign}>Zurücksetzen</button></div>}
         </>}
       </section>
-    </section> : selectedChapter === 1 && selected ? <section className="campaign-chapter-view">
-      <div className="campaign-chapter-topline"><span className="eyebrow">KAPITEL 01 / 10 · DER AUFTAKT</span><span className="campaign-step-count">{chapterOneDone ? 'Kapitel abgeschlossen' : `Aufgabe ${Math.min(chapterOneProgress.step + 1, chapterOnePuzzles.length)} von ${chapterOnePuzzles.length}`}</span></div>
+    </section> : selected && currentPuzzles ? <section className="campaign-chapter-view">
+      <div className="campaign-chapter-topline"><span className="eyebrow">KAPITEL 01 / 10 · DER AUFTAKT</span><span className="campaign-step-count">{chapterDone ? 'Kapitel abgeschlossen' : `Aufgabe ${Math.min(currentProgress.step + 1, currentPuzzles.length)} von ${chapterOnePuzzles.length}`}</span></div>
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
       {!chapterOneDone ? <>
         <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p></div>
         <section className="campaign-puzzle-panel">
-          <div className="campaign-puzzle-progress">{chapterOnePuzzles.map((item, index) => <span key={item.id} className={index < chapterOneProgress.step ? 'done' : index === chapterOneProgress.step ? 'current' : ''}>{index < chapterOneProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
+          <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < chapterOneProgress.step ? 'done' : index === chapterOneProgress.step ? 'current' : ''}>{index < chapterOneProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">DEINE ERMITTLUNG</div>
           {puzzle.type === 'choice' ? <div className="campaign-answer-options">{puzzle.options?.map(option => <button key={option} className={answer === option ? 'chosen' : ''} onClick={() => { setAnswer(option); setFeedback(null); }}>{option}</button>)}</div> : <label className="campaign-number-answer">Betrag in Euro<input inputMode="numeric" value={answer} onChange={event => { setAnswer(event.target.value); setFeedback(null); }} onKeyDown={event => { if (event.key === 'Enter') submitAnswer(); }} placeholder={puzzle.placeholder}/></label>}
           <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
@@ -233,7 +239,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
           <div className="campaign-hints"><div><Lightbulb size={16}/> Hinweise</div><span>{chapterOneProgress.hints[puzzle.id] || 0} / 3 geöffnet</span></div>
           <div className="campaign-hint-list">{puzzle.hints.map((hint, index) => <div key={index}>{index < (chapterOneProgress.hints[puzzle.id] || 0) ? <p>{hint}</p> : index === (chapterOneProgress.hints[puzzle.id] || 0) ? <button className="subtle-button" onClick={revealHint}>Hinweis {index + 1} anzeigen</button> : <small>Hinweis {index + 1} noch gesperrt</small>}</div>)}</div>
         </section>
-      </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>Die erste Lage ist geklärt.</h2><p>Das Krisenteam hat die vorläufige Ergebnislücke von 3,5 Mio. € identifiziert und Ergebnisplanung, Investitionsfinanzierung und Liquidität sauber getrennt. Im nächsten Kapitel führt die Spur zu einer auffälligen Abweichung bei der Gewerbesteuer.</p><div className="campaign-unlock-note"><Lock size={16}/> Kapitel 02 wird mit dem Abschluss freigeschaltet.</div><button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
+      </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>Die erste Lage ist geklärt.</h2><p>{chapterSummaries[selected.id]}</p><div className="campaign-unlock-note"><Lock size={16}/> Kapitel 02 wird mit dem Abschluss freigeschaltet.</div><button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
       <div className="campaign-controls"><button className="subtle-button" onClick={() => { setSelectedChapter(null); setFeedback(null); }}>Zur Kapitelübersicht</button><span>Fortschritt wird automatisch im Browser gespeichert.</span></div>
     </section> : selected ? <section className="campaign-chapter-view">
       <div className="eyebrow">KAPITEL {String(selected.id).padStart(2, '0')} / 10 · KAMPAGNENABSCHNITT</div><h1>{selected.title}</h1><p className="campaign-chapter-subtitle">{selected.subtitle}</p>
