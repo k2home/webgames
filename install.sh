@@ -2,12 +2,12 @@
 set -Eeuo pipefail
 
 REPO_URL="https://github.com/k2home/webgames.git"
-INSTALL_DIR="\${WEBGAMES_DIR:-/opt/webgames}"
-WEB_ROOT="\${WEBGAMES_WEB_ROOT:-/var/www/webgames}"
-DOMAIN="\${WEBGAMES_DOMAIN:-_}"
+INSTALL_DIR="${WEBGAMES_DIR:-/opt/webgames}"
+WEB_ROOT="${WEBGAMES_WEB_ROOT:-/var/www/webgames}"
+DOMAIN="${WEBGAMES_DOMAIN:-_}"
 BRANCH="main"
 
-if [[ "\${EUID}" -ne 0 ]]; then
+if [[ "${EUID}" -ne 0 ]]; then
   echo "Bitte mit sudo ausführen."
   exit 1
 fi
@@ -54,7 +54,7 @@ NGINX
 
 ln -sfn /etc/nginx/sites-available/webgames /etc/nginx/sites-enabled/webgames
 rm -f /etc/nginx/sites-enabled/default
-"$INSTALL_DIR/update.sh" --skip-dependencies
+bash "$INSTALL_DIR/update.sh" --skip-dependencies
 nginx -t
 systemctl enable --now nginx
 systemctl reload nginx
@@ -62,5 +62,5 @@ systemctl reload nginx
 SERVER_IP="$(hostname -I 2>/dev/null | awk '{print $1}')"
 echo
 echo "Webgames wurde installiert."
-echo "Aufruf: http://\${DOMAIN/_/$SERVER_IP}"
+echo "Aufruf: http://${DOMAIN/_/$SERVER_IP}"
 echo "Update später mit: sudo $INSTALL_DIR/update.sh"
