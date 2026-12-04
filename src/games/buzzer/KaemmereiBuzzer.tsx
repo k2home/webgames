@@ -47,6 +47,8 @@ export default function KaemmereiBuzzer({ onExit }: { onExit: () => void }) {
     }
     setPrompt(draftPrompt.trim());
     setModeratorNote(draftNote.trim());
+    setDraftPrompt('');
+    setDraftNote('');
     setBuzzedTeamId(null);
     setRounds([]);
     setTeams(items => items.map(team => ({ ...team, score: 0 })));
@@ -80,6 +82,8 @@ export default function KaemmereiBuzzer({ onExit }: { onExit: () => void }) {
     }
     setPrompt(draftPrompt.trim());
     setModeratorNote(draftNote.trim());
+    setDraftPrompt('');
+    setDraftNote('');
     setBuzzedTeamId(null);
     setShowNote(false);
     setMessage('');
