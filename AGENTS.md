@@ -4,7 +4,7 @@
 - Keep the main term visually dominant and the six forbidden terms clearly readable.
 - The card geometry must not depend on the length of the displayed term.
 - Preserve the dedicated tablet (800px), phone (600px), and narrow-phone (360px) responsive rules.
-- Long terms and forbidden words must wrap inside their allocated areas; do not allow content to resize the card.
+- Long terms and forbidden words must wrap inside their allocated areas; do not allow content to resize the card.\n- Show the six forbidden terms in a balanced, borderless 3x2 grid on wider screens and 2x3 grid on phones. Keep the main term and forbidden terms larger while preserving their visual hierarchy.
 
 ## Required checks
 Run these commands before submitting changes:
