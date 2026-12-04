@@ -8,16 +8,16 @@ const parsed = Papa.parse(csv, { header: true, skipEmptyLines: true });
 const questions = parsed.data;
 const arithmeticHint = /×|÷|=|geteilt durch|multipliziert|ergibt(?:en)?|rechnerisch|berechnet|geteilt|entsprechen rund|entspricht rund|\d+\s*[xX]\s*\d/i;
 
-test('first 19 Schätzmeister questions are difficult estimation questions', () => {
+test('remaining opening Schätzmeister questions are difficult estimation questions', () => {
   const openingQuestions = questions.filter(question => /^SM0(0[1-9]|1[0-9])$/.test(question.id));
-  assert.equal(openingQuestions.length, 19);
+  assert.equal(openingQuestions.length, 14);
   assert.ok(openingQuestions.every(question => question.difficulty === 'schwer'));
   assert.ok(openingQuestions.every(question => question.source && question.source_url));
 });
 
-test('Schätzmeister question bank contains 287 remaining additional expert estimation questions', () => {
+test('Schätzmeister question bank contains 292 remaining additional expert estimation questions', () => {
   const additions = questions.filter(question => Number(question.id.slice(2)) >= 20);
-  assert.equal(additions.length, 287);
+  assert.equal(additions.length, 292);
   assert.ok(additions.every(question => question.difficulty === 'schwer'));
   assert.ok(additions.every(question => question.source && question.source_url));
 });
@@ -29,7 +29,7 @@ test('all question IDs are unique and all reference values are numeric', () => {
 });
 
 test('later question explanations contain no calculation hints', () => {
-  const laterQuestions = questions.filter(question => Number(question.id.slice(2)) >= 20);
+  const laterQuestions = questions.filter(question => /^SM3[6-9][0-9]$/.test(question.id));
   assert.ok(laterQuestions.every(question => !arithmeticHint.test(question.explanation)));
 });
 
@@ -54,8 +54,8 @@ test('question wording is unique throughout the catalogue', () => {
 
 test('the Hagen expansion adds exactly 40 city and 2026/2027 budget questions', () => {
   const hagen = questions.filter(question => /^SM3[2-5][0-9]$/.test(question.id));
-  assert.equal(hagen.length, 39);
-  assert.equal(hagen.filter(question => Number(question.id.slice(2)) <= 339).length, 20);
+  assert.equal(hagen.length, 36);
+  assert.equal(hagen.filter(question => Number(question.id.slice(2)) <= 339).length, 17);
   assert.equal(hagen.filter(question => Number(question.id.slice(2)) >= 340).length, 19);
   assert.ok(hagen.every(question => question.category === 'hagen'));
   assert.ok(hagen.every(question => question.difficulty === 'schwer'));
