@@ -36,29 +36,43 @@ Die Kampagne besteht aus zehn zusammenhängenden, einzeln abschließbaren Kapite
 ## Kapitel 1 – Der Schock im Rathaus
 
 ### Dramaturgische Funktion
-Das Auftaktkapitel führt die fiktive Stadt und das Krisenteam ein. Die Spielenden erhalten eine Eilmeldung, müssen den Begriff des Haushaltsproblems richtig einordnen und die vorläufige Ergebnislücke berechnen. Zugleich wird die Grundlage für die folgenden Kapitel gelegt: Ergebnisplanung, Investitionsfinanzierung und Liquidität sind unterschiedliche Perspektiven und dürfen nicht vermischt werden.
+Das Auftaktkapitel führt die fiktive Stadt und das Krisenteam ein. Die Spielenden übernehmen nicht nur eine Rechenaufgabe, sondern prüfen eine unvollständige Verwaltungslage anhand mehrerer Aktenauszüge. Sie müssen belastbare Aussagen von Vermutungen trennen, Kontenpositionen kontrollieren und einen fachlich sauberen Prüfauftrag formulieren.
 
-### Fiktive Ausgangslage
-Alle Zahlen und Vorgänge dieses Kapitels sind ausdrücklich erfunden und dienen ausschließlich dem Spiel. Die Stadt steht vor der Aufstellung ihres nächsten Haushalts. Eine vorläufige Planung weist ordentliche Erträge von 48.600.000 € und ordentliche Aufwendungen von 52.100.000 € aus. Daneben nennt eine interne Aktennotiz einen geplanten Investitionskredit von 6.000.000 € und liquide Mittel von 4.200.000 € zum Stichtag. Diese Beträge haben unterschiedliche Funktionen und dürfen nicht zu einem einzigen Fehlbetrag addiert oder saldiert werden.
+### Fiktive Ausgangslage und Aktenlage
+Alle Zahlen und Vorgänge dieses Kapitels sind ausdrücklich erfunden und dienen ausschließlich dem Spiel. Die Stadt befindet sich in der Aufstellung ihres nächsten Haushalts. Der Arbeitsstand weist ordentliche Erträge von 48.600.000 € und ordentliche Aufwendungen von 52.100.000 € aus. Zusätzlich liegen folgende Informationen vor:
+
+- Ordentliche Erträge: Steuern 18.400.000 €, Zuwendungen 10.200.000 €, Leistungsentgelte 7.800.000 €, sonstige ordentliche Erträge 12.200.000 €.
+- Ordentliche Aufwendungen: Personal 23.400.000 €, Sach- und Dienstleistungen 8.600.000 €, Transferaufwendungen 16.800.000 €, Abschreibungen 3.300.000 €.
+- Außerordentliche Erträge aus einem einmaligen Vorgang: 900.000 €. Sie sind nicht Bestandteil des ordentlichen Ergebnisses.
+- Vorgesehene Investitionskreditaufnahme: 6.000.000 € für konkrete Investitionsmaßnahmen.
+- Liquide Mittel: 4.200.000 € zum letzten Stichtag. Die zwischenzeitlichen Zahlungsströme sind noch nicht vollständig verarbeitet.
+- Die Liquiditätsplanung ist noch nicht aktualisiert; ein kurzfristiger Engpass ist weder belegt noch ausgeschlossen.
 
 ### Szenen und Rätsel
-1. **Die erste Alarmmeldung** – Einordnung einer Eilmeldung. Gesucht ist die Aussage, die durch einen geplanten Fehlbetrag im Ergebnishaushalt tatsächlich gestützt wird. Die Aufgabe grenzt einen planerischen Fehlbetrag von akuter Zahlungsunfähigkeit, Investitionsstopp und bereits festgestelltem Jahresabschluss ab.
-2. **Die Lücke in Zahlen** – Berechnung des Saldos aus ordentlichen Erträgen und ordentlichen Aufwendungen. Erwartete Rechnung: 52.100.000 € − 48.600.000 € = 3.500.000 € Fehlbetrag. Die Eingabe erfolgt als Eurobetrag ohne Tausendertrennzeichen; Punkte und Leerzeichen werden bei der Prüfung toleriert.
-3. **Drei Zahlen, drei Bedeutungen** – Fachliche Zuordnung von ordentlichem Fehlbetrag, Investitionskredit und Bestand liquider Mittel. Die richtige Lösung trennt Ergebnisplanung, Investitionsfinanzierung und Liquiditätsbestand.
-4. **Der Auftrag für den Krisenstab** – Auswahl einer sachgerechten ersten Arbeitsrichtung: wesentliche Ertrags- und Aufwandspositionen und ihre Annahmen prüfen, Risiken quantifizieren und Ergebnis, Investitionen sowie Liquidität getrennt ausweisen. Pauschale Kürzungen oder die Verbuchung eines Kredits als Ertrag sind keine tragfähige Diagnose.
+1. **Die erste Alarmmeldung** – Die Spielenden prüfen E-Mail, Vorbericht und Finanzübersicht. Sie müssen erkennen, dass ein negatives ordentliches Ergebnis im Planungsentwurf belegt ist, eine akute Zahlungsunfähigkeit daraus aber nicht folgt. Auch der noch offene Planungsstand und die Kreditaufnahme sind einzuordnen.
+2. **Die Lücke in Zahlen** – Die vier ordentlichen Ertrags- und vier Aufwandspositionen werden anhand der Kontenübersicht geprüft. Die Kontrollsummen lauten 48.600.000 € und 52.100.000 €. Die außerordentlichen Erträge von 900.000 € sind ausdrücklich auszuschließen. Ergebnis: 3.500.000 € Fehlbetrag.
+3. **Drei Zahlen, drei Bedeutungen** – Die Spielenden bewerten den Vorschlag, Fehlbetrag, Investitionskredit und Stichtagsliquidität zu einer „Netto-Krisenzahl“ zu saldieren. Die korrekte Einordnung trennt Ergebnisgröße, investitionsbezogene Finanzierung und stichtagsbezogenen Liquiditätsbestand.
+4. **Der Auftrag für den Krisenstab** – Aus den offenen Prüffragen wird ein belastbarer Arbeitsauftrag abgeleitet: Ergebnisansätze und Risiken plausibilisieren, Bindungen von disponiblen Ansätzen unterscheiden, parallel eine rollierende Liquiditätsplanung erstellen und die Investitionsfinanzierung separat darstellen.
+
+### Anspruch und Informationsdesign
+Jede Aufgabe enthält einen eigenen Aktenauszug als Prüfgrundlage. Die Antwortoptionen sind bewusst näher an typischen Fehlinterpretationen formuliert: Schluss von Ergebnisdefizit auf Zahlungsunfähigkeit, Verwechslung von Kredit und Ertrag, Saldierung eines Stichtagsbestands sowie Einbeziehung außerordentlicher Erträge in das ordentliche Ergebnis. Die zweite Aufgabe verlangt die Kontrolle der Einzelpositionen und den Ausschluss einer sachlich nicht zugehörigen Position. Es gibt keine bloßen Wissensabfragen ohne Fallbezug.
 
 ### Hilfesystem und Rückmeldung
 - Jedes Rätsel bietet bis zu drei nacheinander freischaltbare Hinweise.
-- Falsche Antworten führen nicht zu Punktabzug oder einem dauerhaften Scheitern. Die Spielenden können erneut überlegen.
+- Hinweise führen von der Einordnung der Unterlagen zur konkreten Prüfmethode; sie nennen nicht sofort die Lösung.
+- Falsche Antworten führen nicht zu Punktabzug oder dauerhaftem Scheitern. Die Spielenden können erneut prüfen.
 - Nach richtiger Antwort folgt eine fachliche Erläuterung, bevor das nächste Rätsel freigegeben wird.
 - Antwortprüfung und Hinweisfortschritt bleiben im lokalen Browser gespeichert.
 
 ### Kapitelabschluss und Übergang
 Nach vier gelösten Rätseln fasst die Abschlussansicht die ermittelte Ergebnislücke von 3,5 Mio. € zusammen. Der Übergang führt zur auffälligen Gewerbesteuerplanung in Kapitel 2.
 
+### Bildentscheidung
+Ein dekoratives Bild wurde bewusst nicht ergänzt. Die Aktenauszüge und Zahlenbelege sind die eigentliche Prüfgrundlage; ein illustratives Rathausmotiv würde keine zusätzliche Information liefern. Die Unterlagen werden deshalb als lesbares, strukturiertes Dossier direkt in der Spieloberfläche dargestellt.
+
 ### Fachliche Abgrenzung
 Das Kapitel verwendet vereinfachte, fiktive Beispieldaten und ist kein Rechtsrat oder Ersatz für die konkrete Haushaltsplanung einer Kommune. Es behauptet insbesondere nicht, dass aus einem geplanten Fehlbetrag unmittelbar Zahlungsunfähigkeit folgt oder dass die genannten Liquiditäts- und Kreditwerte den Fehlbetrag ausgleichen.
-
+ 
 ## Kapitel 2 – Die verschwundene Gewerbesteuer
 
 ### Dramaturgische Funktion
