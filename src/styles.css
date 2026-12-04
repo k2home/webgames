@@ -241,3 +241,5 @@
 .editor-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
 @media(max-width:760px){.editor-list{grid-template-columns:1fr}.editor-heading{flex-direction:column}.editor-toolbar{align-items:stretch}.editor-toolbar .primary-button{width:100%}}
 @media(max-width:480px){.editor-layout{padding-top:28px}.editor-card{padding:14px}.editor-forbidden>div{grid-template-columns:1fr 1fr}.editor-bottom{flex-direction:column}.editor-bottom button{width:100%}}
+
+.editor-error{color:#ffabb2;background:#482a3566;border:1px solid #ffabb244;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.5}
