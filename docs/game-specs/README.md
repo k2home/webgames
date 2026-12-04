@@ -8,7 +8,7 @@ Diese Dokumentation ist die verbindliche fachliche und technische Grundlage für
 - Teilnehmer benötigen grundsätzlich keine eigenen Endgeräte.
 - Zusätzliche Zettel, Stifte und externe Hilfsmittel sind zu vermeiden. Erforderliche Eingaben erfolgen durch den Spielmeister in der Weboberfläche.
 - Desktop, Tablet und Smartphone berücksichtigen; primärer Bedienfall ist ein zentraler Bildschirm.
-- Noch keine Fragen, Karten, Rätsel, Musterantworten oder sonstigen Spielinhalte erfinden oder hinterlegen.
+- Für noch nicht freigegebene Spiele keine Fragen, Karten, Rätsel, Musterantworten oder sonstigen Spielinhalte ergänzen. Schätzmeister ist inzwischen ausdrücklich als erstes weiteres Spiel freigegeben und besitzt einen versionierten CSV-Beispielfragenbestand.
 - Keine Dummy-Inhalte als echte Aufgaben tarnen. Leere Datenbestände klar kennzeichnen.
 - Vorhandene Architektur, Navigation, Gestaltung und Speicherstrategie wiederverwenden.
 - Keine neue Backend-Abhängigkeit ohne vorherige Abstimmung.
