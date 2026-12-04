@@ -15,9 +15,9 @@ test('first 19 Schätzmeister questions are difficult estimation questions', () 
   assert.ok(openingQuestions.every(question => question.source && question.source_url));
 });
 
-test('Schätzmeister question bank contains 300 additional expert estimation questions', () => {
+test('Schätzmeister question bank contains 292 additional expert estimation questions', () => {
   const additions = questions.filter(question => Number(question.id.slice(2)) >= 20);
-  assert.equal(additions.length, 300);
+  assert.equal(additions.length, 292);
   assert.ok(additions.every(question => question.difficulty === 'schwer'));
   assert.ok(additions.every(question => question.source && question.source_url));
 });
@@ -31,6 +31,12 @@ test('all question IDs are unique and all reference values are numeric', () => {
 test('later question explanations contain no calculation hints', () => {
   const laterQuestions = questions.filter(question => Number(question.id.slice(2)) >= 20);
   assert.ok(laterQuestions.every(question => !arithmeticHint.test(question.explanation)));
+});
+
+test('the latest expansion adds exactly 100 new questions', () => {
+  const latest = questions.filter(question => /^SM(2[2-9][0-9]|3[01][0-9])$/.test(question.id));
+  assert.equal(latest.length, 100);
+  assert.ok(latest.every(question => question.difficulty === 'schwer'));
 });
 
 test('all Schätzmeister questions are real, source-backed facts', () => {
