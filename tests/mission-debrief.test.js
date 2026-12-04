@@ -95,3 +95,18 @@ test('Campaign content registry includes chapter four and its funding debrief', 
   assert.match(source, /4: 'Die Förderakte verspricht im fiktiven Szenario höchstens 1,2 Mio/);
   assert.match(source, /current\.chapterProgress\[selectedChapter\]/);
 });
+
+test('Chapter five covers duty classification, binding commitments and recurring savings', () => {
+  assert.match(source, /Was ist wirklich disponibel/);
+  assert.match(source, /Die realistische Einsparung/);
+  assert.match(source, /Einmalig oder dauerhaft/);
+  assert.match(source, /Kein Kahlschlag per Rundschreiben/);
+  assert.match(source, /answer: '480000'/);
+  assert.match(spec, /Kapitel 5 – Der Preis der Pflichtaufgaben/);
+});
+
+test('Chapter five legal caveat limits classifications to the fictional case file', () => {
+  assert.match(source, /ausdrücklich vorgegebenen Annahmen dieser fiktiven Akte/);
+  assert.match(spec, /nicht verallgemeinerbar/);
+  assert.match(source, /5: chapterFivePuzzles/);
+});
