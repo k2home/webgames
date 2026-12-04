@@ -26,7 +26,7 @@ test('Millionär uses ten manually authored questions, four choices and safety c
   assert.match(millionaire, /options: \['','','',''\]/);
   assert.match(millionaire, /r\.level===5\?5/);
   assert.match(millionaire, /r\.level===10\?'won'/);
-  assert.match(millionaire, /Antwort fixieren/);
+  assert.match(millionaire, /Antwort fixieren/);\n  assert.match(millionaire, /50:50-Hilfe einsetzen/);\n  assert.match(millionaire, /usedFiftyFifty.includes/);
   assert.match(millionaire, /r.level===10\?10/);
   assert.match(millionaireRules, /identische Zehner-Leiter/);
 });
