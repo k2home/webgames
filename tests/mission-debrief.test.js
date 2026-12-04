@@ -192,3 +192,15 @@ test('All final choices are accepted and the selected ending is saved and shown 
   assert.match(source, /campaignEnding\?\.summary/);
   assert.match(source, /10: chapterTenPuzzles/);
 });
+
+test('Chapter one presents a detailed evidence dossier and higher-difficulty reasoning tasks', () => {
+  assert.match(source, /AKTENAUSZÜGE · PRÜFGRUNDLAGE/);
+  assert.match(source, /Außerordentliche Erträge aus einem einmaligen Vorgang: 900\.000 €/);
+  assert.match(source, /Liquiditätsplanung ist weder belegt noch ausgeschlossen/);
+  assert.match(source, /rollierende Liquiditätsplanung/);
+  assert.match(source, /evidence\?\: string\[\]/);
+  assert.match(source, /campaign-evidence/);
+  assert.match(spec, /### Anspruch und Informationsdesign/);
+  assert.match(spec, /### Bildentscheidung/);
+});
+
