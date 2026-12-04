@@ -43,13 +43,25 @@ Der statische Produktionsbuild liegt in `dist/`.
 ## Enthalten
 - Dashboard mit modularer Spielebibliothek
 - Tabu für unbegrenzt viele Teams
-- Einstellbarer 60-Sekunden-Timer, Punktevergabe und erlaubte Überspringungen
-- Kategorienfilter und Team-Punktestand
+- Kämmerei-Edition NRW mit Hagen-Schwerpunkt und Expertenkarten
+- Einstellbarer Timer, Punktevergabe und erlaubte Überspringungen
+- Filter nach Themenkategorien und Region
 - Speicherung von Teams und Einstellungen im LocalStorage
 
 ## Tabu-Karten bearbeiten
+
 Die Begriffsliste liegt in **`src/games/tabu/cards.csv`**. Sie kann direkt in GitHub oder mit Excel/LibreOffice bearbeitet werden.
-Spalten: `id,category,word,forbidden1,forbidden2,forbidden3,forbidden4,forbidden5`.
-Jede Zeile enthält eine Karte mit eindeutiger ID, Kategorie, gesuchtem Begriff und bis zu fünf verbotenen Wörtern. Die CSV wird beim Build eingebunden.
+
+Spalten: `id,category,word,forbidden1,forbidden2,forbidden3,forbidden4,forbidden5,forbidden6,difficulty,region`.
+
+Jede Zeile enthält eine Karte mit eindeutiger ID, Kategorie, gesuchtem Begriff, sechs verbotenen Wörtern, Schwierigkeitsgrad und regionaler Zuordnung. Regionen sind `ALLGEMEIN`, `NRW` und `HAGEN`. Die CSV wird beim Build eingebunden. Neue Karten können jederzeit ergänzt werden; es gibt keine feste Obergrenze.
+
+Die Kartensammlung umfasst aktuell 158 redaktionell zusammengestellte Expertenkarten. Lokale und rechtliche Angaben sollten bei größeren Aktualisierungen anhand der offiziellen Quellen geprüft werden.
+
+## Quellenhinweise zur Edition
+- [GO NRW – Landesrecht NRW](https://recht.nrw.de/lrgv/gesetz/01112025-gemeindeordnung-fuer-das-land-nordrhein-westfalen-go-nrw-bekanntmachung-der/)
+- [KomHVO NRW – Landesrecht NRW](https://recht.nrw.de/lrgv/rechtsverordnung/01012026-kommunalhaushaltsverordnung-nordrhein-westfalen-komhvo-nrw/)
+- [Haushalt und Finanzen – Stadt Hagen](https://www.hagen.de/aus-dem-rathaus/haushalt-und-finanzen/)
+- [Aktuelle Haushaltsmeldung – Stadt Hagen](https://www.hagen.de/hagen-aktuell/aktuelle-meldungen/)
 
 Es gibt kein Backend und keine Benutzerkonten. Spielstände werden nur im jeweiligen Browser gespeichert.
