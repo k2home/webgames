@@ -421,3 +421,44 @@
   .framework-card-art { height:190px; }
   .art-orbit { width:108px;height:108px; }
 }
+
+
+.schaetz-info-card {
+  background: #202332;
+  border: 1px solid #8e80d044;
+  border-left: 3px solid #a795ff;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin: 0 0 18px;
+  color: #c4c1d3;
+}
+.schaetz-info-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.schaetz-info-heading strong {
+  color: #c1b4ff;
+  font-size: 13px;
+  letter-spacing: .3px;
+}
+.schaetz-info-heading span {
+  color: #85879a;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+.schaetz-info-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.schaetz-info-card a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #b6a8ff;
+  font-size: 11px;
+  text-decoration: none;
+}
+.schaetz-info-card a:hover { text-decoration: underline; }
