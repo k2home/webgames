@@ -6,8 +6,10 @@ test('relative deviation is calculated correctly', () => {
   assert.equal(calculateDeviation(110, 100), 10);
   assert.equal(calculateDeviation(90, 100), 10);
 });
-test('zero reference uses absolute deviation', () => {
+test('zero reference uses absolute deviation and only exact hits score', () => {
   assert.equal(calculateDeviation(12, 0), 12);
+  assert.equal(scoreEstimates([{ teamId: 'exact', value: 0 }, { teamId: 'near', value: 1 }], 0).find(item => item.teamId === 'exact').points, 100);
+  assert.equal(scoreEstimates([{ teamId: 'near', value: 1 }], 0)[0].points, 0);
 });
 test('distance bands award the configured points', () => {
   assert.deepEqual([0, 1, 5, 10, 20, 35, 50].map(pointsForDeviation), [100, 80, 60, 40, 20, 10, 0]);
