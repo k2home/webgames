@@ -126,3 +126,19 @@ test('Chapter six explicitly distinguishes correction of an error from a saving'
   assert.match(spec, /Doppelzählung/);
   assert.match(source, /6: chapterSixPuzzles/);
 });
+
+test('Chapter seven models recurring savings, acceptance and transparent decisions', () => {
+  assert.match(source, /Was trägt dauerhaft/);
+  assert.match(source, /Das tragfähige Maßnahmenpaket/);
+  assert.match(source, /Die Wirkung beziffern/);
+  assert.match(source, /Mehr als eine Zahl/);
+  assert.match(source, /answer: '500000'/);
+  assert.match(source, /durchschnittliche Akzeptanz von mindestens 7,5/);
+  assert.match(spec, /Kapitel 7 – Der politische Preis/);
+});
+
+test('Chapter seven labels acceptance values as fictional model assumptions', () => {
+  assert.match(source, /keine echte Bürgerbefragung/);
+  assert.match(spec, /keine empirischen Daten/);
+  assert.match(source, /7: chapterSevenPuzzles/);
+});
