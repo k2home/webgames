@@ -6,6 +6,14 @@ import Papa from 'papaparse';
 const csv = await readFile(new URL('../src/games/schaetzmeister/questions.csv', import.meta.url), 'utf8');
 const parsed = Papa.parse(csv, { header: true, skipEmptyLines: true });
 const questions = parsed.data;
+const arithmeticHint = /×|÷|=|geteilt durch|multipliziert|ergibt(?:en)?|rechnerisch|berechnet|geteilt|entsprechen rund|entspricht rund|\d+\s*[xX]\s*\d/i;
+
+test('first 19 Schätzmeister questions are difficult estimation questions', () => {
+  const openingQuestions = questions.filter(question => /^SM0(0[1-9]|1[0-9])$/.test(question.id));
+  assert.equal(openingQuestions.length, 19);
+  assert.ok(openingQuestions.every(question => question.difficulty === 'schwer'));
+  assert.ok(openingQuestions.every(question => question.source && question.source_url));
+});
 
 test('Schätzmeister question bank contains 100 new expert estimation questions', () => {
   const additions = questions.filter(question => /^SM(0[2-9][0-9]|1[01][0-9])$/.test(question.id));
@@ -17,6 +25,11 @@ test('all question IDs are unique and all reference values are numeric', () => {
   const ids = questions.map(question => question.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(questions.every(question => question.id && Number.isFinite(Number(question.reference_value))));
+});
+
+test('later question explanations contain no calculation hints', () => {
+  const laterQuestions = questions.filter(question => Number(question.id.slice(2)) >= 20);
+  assert.ok(laterQuestions.every(question => !arithmeticHint.test(question.explanation)));
 });
 
 test('new factual questions include an identifiable source and fictional questions are marked', () => {
