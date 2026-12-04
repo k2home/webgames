@@ -231,5 +231,5 @@ test('Advanced tax chapter distinguishes one-off effects from uncertain ongoing 
   assert.match(source, /3\.300\.000 € Gesamtabweichung minus 2\.200\.000 € Einmaleffekt/);
   assert.match(source, /1\.100\.000/);
   assert.match(source, /Basisszenario/);
-  assert.match(source, /nicht im Basisszenario enthalten/);
+  assert.match(source, /nicht als sicherer Minderertrag angesetzt/);
 });
