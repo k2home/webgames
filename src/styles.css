@@ -462,3 +462,30 @@
   text-decoration: none;
 }
 .schaetz-info-card a:hover { text-decoration: underline; }
+
+
+/* Minimal, flat cover illustrations: one clear game object, like the Tabu card. */
+.framework-card-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #30245c;
+}
+.framework-card-art::before,
+.framework-card-art::after { display: none; }
+.game-cover {
+  width: min(76%, 320px);
+  height: 190px;
+  overflow: visible;
+  filter: drop-shadow(0 12px 12px #08081638);
+}
+.art-kaemmerei-buzzer { background: #34264b; }
+.art-kaemmerei-millionaer { background: #4a3b27; }
+.art-kaemmerei-krakel { background: #24434b; }
+.art-schaetzmeister { background: #24463e; }
+.art-mission-haushaltsrettung { background: #50382e; }
+.art-100-kaemmereimitarbeiter { background: #4b3044; }
+@media (max-width: 600px) {
+  .framework-card-art { height: 190px; }
+  .game-cover { height: 170px; }
+}
