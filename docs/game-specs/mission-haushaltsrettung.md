@@ -9,7 +9,7 @@ Kooperatives, moderiertes Team-Abenteuer mit aufeinanderfolgenden digitalen Stat
 
 ## Ablauf
 1. Beteiligte Teams und Missionsstationen vorbereiten.
-2. Für jede Station Aufgabenstellung, optionale Musterlösung und bis zu drei Hinweise hinterlegen.
+2. Für jede Station Titel und Aufgabenstellung sowie optional Musterlösung und bis zu drei Hinweise hinterlegen. Fehlende Titel oder Aufgabenstellungen verhindern den Start; die betroffene Stationsnummer wird angezeigt.
 3. Erste Station freischalten; weitere Stationen bleiben bis zum Abschluss der vorherigen gesperrt.
 4. Aufgabe anzeigen, Hinweise bei Bedarf einzeln freigeben und Lösung mündlich entgegennehmen.
 5. Spielmeister markiert die Station als gelöst oder lässt das Team weiter beraten.
@@ -17,7 +17,7 @@ Kooperatives, moderiertes Team-Abenteuer mit aufeinanderfolgenden digitalen Stat
 7. Mission vollständig oder vorzeitig abschließen; optional wird die Gesamtzeit erfasst.
 
 ## Wertung
-Gemeinsames Ziel statt Teamwettbewerb. Keine vorgegebenen Punktwerte, Zeitboni oder Fehlversuchsstrafen. Der Erfolg wird über gelöste Stationen und optional die Gesamtzeit dokumentiert.
+Gemeinsames Ziel statt Teamwettbewerb. Keine vorgegebenen Punktwerte, Zeitboni oder Fehlversuchsstrafen. Der Erfolg wird über gelöste Stationen und optional die Gesamtzeit dokumentiert. Im Abschluss wird zusätzlich je gelöster Station die Zahl der freigegebenen Hinweise ausgewiesen, damit der Lösungsweg nachvollziehbar bleibt.
 
 ## UI und technische Leitplanken
 - Setup mit Teams, optionaler Gesamtzeit und frei pflegbaren Stationen.
