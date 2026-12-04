@@ -338,3 +338,38 @@ Je nach Kapitel kommen Zahlen- und Rechenaufgaben mit Eingabefeldern, Dokumenten
 - Fortschritt, gelöste Rätsel und Hinweise bleiben nach Neuladen im selben Browser erhalten.
 - Richtige Antworten werden bestätigt, fachlich erläutert und erst danach wird das nächste Rätsel freigegeben.
 - Noch nicht ausgearbeitete Kapitelinhalte sind klar als solche gekennzeichnet.
+
+
+## Ergänzende Qualitätsprüfung und Belegakten der Kapitel 3 bis 10
+
+Die Kapitel 3 bis 10 wurden hinsichtlich ihrer Prüfgrundlage überarbeitet. Jedes Rätsel enthält nun strukturierte Aktenauszüge in der Spieloberfläche. Diese Unterlagen dienen als Arbeitsmaterial und nicht als dekorative Illustration.
+
+### Kapitel 3 – Die Baustelle ohne Ende
+Die Aktenauszüge trennen Kostenrahmen, bereits geleistete Zahlungen, vertragliche Bindungen und erwartete Mehrkosten. Eine Ursachenmatrix unterscheidet notwendige bauliche Arbeiten (750.000 €), noch zu prüfende Preis- und Vertragsanpassungen (450.000 €) sowie noch nicht beauftragte zusätzliche Wünsche (600.000 €). Die Abschlussentscheidung verlangt eine differenzierte Behandlung dieser drei Bindungsgrade; ein pauschaler Baustopp oder eine pauschale Streichung ist keine belastbare Lösung.
+
+### Kapitel 4 – Die Akte Fördermittel
+Die Förderakte enthält jetzt zwei aufeinander wirkende Grenzen: 3,4 Mio. € grundsätzlich förderfähige Kostenarten und eine Bemessungsgrenze von 3,0 Mio. €. Die Spielenden müssen die niedrigere Grenze anwenden, danach die Förderquote von 40 % und den Höchstbetrag von 1,2 Mio. € prüfen. Die Finanzierungsrechnung kennzeichnet den Zuschuss ausdrücklich als noch nicht bewilligt. Der letzte Prüfauftrag stellt dem Risiko eines vorzeitigen Maßnahmenbeginns auch mögliche Termin- und Folgekosten einer Verschiebung gegenüber.
+
+### Kapitel 5 – Der Preis der Pflichtaufgaben
+Eine Prüfmatrix stellt gesetzliche Ansprüche, gesetzliche Pflichtaufgaben, laufende Verträge und freiwillige Angebote gegenüber. Auch bei freiwilligen Angeboten werden bereits ausgelöste Einzelverpflichtungen berücksichtigt. Die 480.000 € werden ausdrücklich als noch nicht gebundener Brutto-Spielraum bezeichnet, nicht als sichere Nettoeinsparung. Die Abschlussaufgabe verlangt die Prüfung von Rechtsgrundlagen, Verträgen, Nutzerfolgen, Abwicklungskosten und zeitlicher Wirkung.
+
+### Kapitel 6 – Die falsche Rechnung
+Die Aktenauszüge weisen den ursprünglichen Aufwandsplan, zusätzliche Prognoseveränderungen und eine bereits im Plan enthaltene Bestellposition getrennt aus. Die Spielenden müssen die Datenherkunft abgleichen, die Doppelzählung vermeiden, die korrigierte Prognose berechnen und den bereits versandten Fehler einordnen. Die Korrektur ist ausdrücklich keine Einsparung. Bei der Reaktion geht es zusätzlich um Empfängerkreis und mögliche Folgeauswertungen derselben Datenquelle.
+
+### Kapitel 7 – Der politische Preis
+Die Entscheidungsmatrix enthält vier Maßnahmen mit unterschiedlichen jährlichen beziehungsweise einmaligen Wirkungen und modellierten Akzeptanzwerten. Die Werte sind ausdrücklich keine echte Bürgerbefragung. Die Spielenden müssen die zeitliche Wirkung, die Zielsumme und den Akzeptanzmittelwert gemeinsam berücksichtigen. Die Abschlussaufgabe verlangt eine transparente Vorlage mit Leistungsfolgen, Annahmen, Unsicherheiten, Beteiligung und späterer Wirkungskontrolle.
+
+### Kapitel 8 – Der Rettungsplan
+Die Konsolidierungswerkstatt führt wiederkehrende Maßnahmenpotenziale, eine Gewerbesteuer-Prognoseabweichung, einen möglichen Projektzuschuss und Investitionsmehrkosten zusammen. Die Unterlagen machen deutlich, dass nur die wiederkehrenden Einsparungsansätze als Maßnahmenpaket addiert werden dürfen. Die Restlücke von 2,52 Mio. € wird unter der Annahme voller Maßnahmenwirkung berechnet und darf nicht als bereits geschlossener Fehlbetrag dargestellt werden.
+
+### Kapitel 9 – Die Spur im Archiv
+Die Archivakte enthält drei datierte Vorgänge und ein Betriebskostenblatt. Die Spielenden rekonstruieren nicht nur die zeitliche Reihenfolge, sondern müssen den Unterschied zwischen einer einmaligen Einnahme und dauerhaft wiederkehrenden Folgekosten erklären. Die jährlichen Folgekosten werden aus Personal (350.000 €), Gebäudebetrieb (250.000 €) und Unterhaltung (100.000 €) zusammengesetzt.
+
+### Kapitel 10 – Die letzte Sitzung
+Die Abschlussakte bündelt die zentralen Werte der Kampagne und verlangt, Ergebnisfehlbetrag, Steuerabweichung, Investitionsmehrkosten, Fördermittel und Maßnahmenpotenzial sauber voneinander abzugrenzen. Zusätzlich werden Potenzial, politischer Beschluss, Umsetzungsbeginn und tatsächliche Wirkung unterschieden. Die letzte Wahl bleibt bewusst eine strategische Entscheidung mit drei unterschiedlichen erzählerischen Konsequenzen.
+
+### Bildentscheidung für die Kapitel 2 bis 10
+Es wurden keine dekorativen Bilder ergänzt. Für die Rätsel ist die Beleglage selbst der relevante visuelle Inhalt: Prognoseblätter, Kosten- und Ursachenmatrizen, Förderakten, Prüfvermerke, Entscheidungsmatrizen und Archivunterlagen. Diese Aktenauszüge werden im vorhandenen Dossier-Layout dargestellt und erhöhen den Informationsgehalt unmittelbar. Ein zusätzliches Symbol- oder Stimmungsbild würde die fachliche Prüfung nicht verbessern.
+
+### Allgemeiner Qualitätsmaßstab
+Die Fallzahlen bleiben fiktiv. Die Aktenauszüge sollen eine prüfbare, in sich konsistente Fallwelt schaffen; sie sind keine realen Haushaltsdaten und keine Rechts-, Steuer-, Vergabe- oder Fördermittelberatung. Die Aufgaben unterscheiden ausdrücklich zwischen Planwert, Prognose, Zahlung, Bindung, Potenzial, Beschluss und realisierter Wirkung.
