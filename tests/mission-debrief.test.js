@@ -4,30 +4,42 @@ import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../src/games/mission/MissionHaushaltsrettung.tsx', import.meta.url), 'utf8');
 const spec = await readFile(new URL('../docs/game-specs/mission-haushaltsrettung.md', import.meta.url), 'utf8');
+const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
-test('Mission campaign defines ten distinct story chapters', () => {
-  assert.equal((source.match(/\{ id: \d+, title:/g) || []).length, 10);
-  assert.match(source, /Der Schock im Rathaus/);
-  assert.match(source, /Die letzte Sitzung/);
-  assert.match(spec, /zehn zusammenhängenden, einzeln abschließbaren Kapiteln/);
+test('Chapter one contains four distinct, authored puzzle stages and a coherent calculation', () => {
+  assert.equal((source.match(/id: '(notice|gap|separation|briefing)'/g) || []).length, 4);
+  assert.match(source, /48\.600\.000/);
+  assert.match(source, /52\.100\.000/);
+  assert.match(source, /answer: '3500000'/);
+  assert.match(spec, /3\.500\.000 € Fehlbetrag/);
 });
 
-test('Campaign supports solo and small-group play and persists progress locally', () => {
-  assert.match(source, /mode: 'solo' \| 'group'/);
-  assert.match(source, /Allein spielen/);
-  assert.match(source, /Gemeinsam spielen/);
+test('Puzzle answers are verified before advancing and explanations are shown', () => {
+  assert.match(source, /progress\.verified\.includes\(puzzle\.id\)/);
+  assert.match(source, /const advancePuzzle =/);
+  assert.match(source, /progress\.solved\.includes\(puzzle\.id\)/);
+  assert.match(source, /puzzle\.explanation/);
+});
+
+test('Hints are sequential, limited to three and persisted per puzzle', () => {
+  assert.match(source, /count >= 3/);
+  assert.match(source, /progress\.hints\[puzzle\.id\]/);
+  assert.match(source, /Hinweis \$\{index \+ 1\} anzeigen/);
+});
+
+test('Chapter one progress and correct verification survive browser reloads', () => {
   assert.match(source, /localStorage\.setItem\(STORAGE_KEY/);
   assert.match(source, /localStorage\.getItem\(STORAGE_KEY/);
+  assert.match(source, /chapterProgress: \{ \.\.\.current\.chapterProgress/);
+  assert.match(source, /verified: \[\.\.\.progress\.verified, puzzle\.id\]/);
 });
 
-test('Campaign unlocks chapters in order and allows completed chapters to be reopened', () => {
-  assert.match(source, /chapter\.id > unlockedThrough && !campaign\.completed\.includes\(chapter\.id\)/);
-  assert.match(source, /setSelectedChapter\(chapter\.id\)/);
-  assert.match(source, /completed: \[\.\.\.new Set\(\[\.\.\.current\.completed, selected\.id\]\)\]/);
+test('Chapter one explains the difference between result, investment finance and liquidity', () => {
+  assert.match(source, /Ergebnislage, Liquidität und Investitionsfinanzierung/);
+  assert.match(source, /Ein Kredit ist eine Finanzierung, kein ordentlicher Ertrag/);
+  assert.match(spec, /kein Rechtsrat oder Ersatz für die konkrete Haushaltsplanung/);
 });
 
-test('Unwritten chapter content is clearly marked rather than presented as playable puzzles', () => {
-  assert.match(source, /Geschichte und Rätsel dieses Kapitels werden ausgearbeitet/);
-  assert.match(source, /Konkrete Szenen, Dokumente, interaktive Rätsel, Lösungen/);
-  assert.match(spec, /noch keine ausgearbeiteten Szenen, Aufgaben, Rätsel/);
+test('Campaign chapter gameplay has responsive, distinguishable answer and hint styles', () => {
+  for (const selector of ['.campaign-answer-options','.campaign-feedback','.campaign-hint-list','.campaign-puzzle-progress']) assert.ok(styles.includes(selector));
 });
