@@ -1,31 +1,76 @@
 import { useState } from 'react';
-import { ArrowRight, Gamepad2, Landmark, Pencil, Sparkles, Target, Trophy, Users, Zap } from 'lucide-react';
+import { ArrowRight, Gamepad2, Sparkles, Users } from 'lucide-react';
 import TabuGame from './games/tabu/TabuGame';
 import GameFramework from './games/framework/GameFramework';
 import Schaetzmeister from './games/schaetzmeister/Schaetzmeister';
 import { newGames, type GameDefinition, type GameId } from './games/framework/gameDefinitions';
 
-function GameIcon({ icon }: { icon: string }) {
-  const props = { size: 58, strokeWidth: 1.45 };
-  switch (icon) {
-    case 'zap': return <Zap {...props} />;
-    case 'trophy': return <Trophy {...props} />;
-    case 'pencil': return <Pencil {...props} />;
-    case 'target': return <Target {...props} />;
-    case 'landmark': return <Landmark {...props} />;
-    default: return <Users {...props} />;
+function GameCover({ id }: { id: GameId }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  switch (id) {
+    case 'kaemmerei-buzzer':
+      return <svg viewBox="0 0 320 215" aria-hidden="true" className="game-cover buzzer-cover">
+        <ellipse cx="160" cy="177" rx="76" ry="12" fill="#17172a" opacity=".22"/>
+        <path d="M92 132 Q92 112 112 106 L208 106 Q228 112 228 132 L218 166 Q160 184 102 166Z" fill="#49345d"/>
+        <path d="M103 123 Q103 105 121 101 L199 101 Q217 105 217 123 L210 150 Q160 165 110 150Z" fill="#f3e8d8"/>
+        <ellipse cx="160" cy="103" rx="51" ry="18" fill="#b84c58"/>
+        <ellipse cx="160" cy="96" rx="43" ry="15" fill="#f27c78"/>
+        <path d="M160 82V62 M147 72L160 59L173 72" {...common} stroke="#f8d7a1"/>
+      </svg>;
+    case 'kaemmerei-millionaer':
+      return <svg viewBox="0 0 320 215" aria-hidden="true" className="game-cover millionaire-cover">
+        <rect x="94" y="34" width="132" height="148" rx="13" fill="#f3e8d8" transform="rotate(4 160 108)"/>
+        <rect x="106" y="25" width="132" height="148" rx="13" fill="#fff8e9" stroke="#d7b56e" strokeWidth="3" transform="rotate(-4 172 99)"/>
+        <circle cx="172" cy="79" r="29" fill="#e7bd63"/>
+        <path d="M162 69 Q163 57 175 58 Q190 59 187 72 Q186 80 174 86 L174 91" {...common} stroke="#5b4528" strokeWidth="5"/>
+        <circle cx="174" cy="101" r="3" fill="#5b4528"/>
+        <path d="M132 127H211 M143 141H199" stroke="#c6b99f" strokeWidth="5" strokeLinecap="round"/>
+        <path d="M88 57L98 47 M235 153L246 163" stroke="#e7bd63" strokeWidth="5" strokeLinecap="round"/>
+      </svg>;
+    case 'kaemmerei-krakel':
+      return <svg viewBox="0 0 320 215" aria-hidden="true" className="game-cover krakel-cover">
+        <rect x="66" y="35" width="188" height="145" rx="12" fill="#f5f0e7" transform="rotate(-3 160 107)"/>
+        <path d="M99 130 C112 75 140 159 158 104 S197 73 211 116 S232 135 239 91" fill="none" stroke="#48a9b5" strokeWidth="8" strokeLinecap="round"/>
+        <path d="M104 71L119 57L131 69L116 84Z" fill="#e2a95c"/>
+        <path d="M110 78L88 102L100 111L122 86Z" fill="#d58a48"/>
+        <path d="M88 102L82 119L100 111Z" fill="#493b37"/>
+        <circle cx="225" cy="57" r="7" fill="#e2a95c"/>
+      </svg>;
+    case 'schaetzmeister':
+      return <svg viewBox="0 0 320 215" aria-hidden="true" className="game-cover estimate-cover">
+        <path d="M160 42V165 M113 70H207 M125 70L103 118H147Z M195 70L173 118H217Z" {...common} stroke="#d9e8d7"/>
+        <path d="M160 42L146 55H174Z" fill="#d9e8d7"/>
+        <path d="M90 119Q125 145 160 119Q195 145 230 119" fill="none" stroke="#d9e8d7" strokeWidth="5"/>
+        <path d="M116 166H204" stroke="#d9e8d7" strokeWidth="8" strokeLinecap="round"/>
+        <circle cx="160" cy="41" r="9" fill="#f0c77b"/>
+        <path d="M250 52V150 M242 65H258 M242 87H253 M242 109H258 M242 131H253" stroke="#f0c77b" strokeWidth="4" strokeLinecap="round"/>
+      </svg>;
+    case 'mission-haushaltsrettung':
+      return <svg viewBox="0 0 320 215" aria-hidden="true" className="game-cover mission-cover">
+        <path d="M83 55Q83 43 96 43H151L169 60H224Q237 60 237 73V160Q237 172 224 172H96Q83 172 83 160Z" fill="#f3e8d8"/>
+        <path d="M101 79H219V157H101Z" fill="#f9f4e9"/>
+        <path d="M119 103H184 M119 121H199 M119 139H174" stroke="#c8b9a4" strokeWidth="6" strokeLinecap="round"/>
+        <path d="M208 47L238 77L208 107L178 77Z" fill="#d78a58" stroke="#f5d6b7" strokeWidth="4"/>
+        <path d="M195 77L205 87L222 67" fill="none" stroke="#fff4e5" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>;
+    case '100-kaemmereimitarbeiter':
+      return <svg viewBox="0 0 320 215" aria-hidden="true" className="game-cover survey-cover">
+        <rect x="79" y="37" width="162" height="145" rx="12" fill="#f5f0e7"/>
+        <rect x="95" y="54" width="130" height="28" rx="6" fill="#d9c8d4"/>
+        <rect x="95" y="94" width="58" height="29" rx="5" fill="#e7a5bd"/>
+        <rect x="161" y="94" width="64" height="29" rx="5" fill="#d9c8d4"/>
+        <rect x="95" y="135" width="84" height="29" rx="5" fill="#d9c8d4"/>
+        <path d="M110 68H197 M107 108H139 M173 108H211 M107 149H165" stroke="#72556a" strokeWidth="5" strokeLinecap="round"/>
+        <circle cx="211" cy="149" r="15" fill="#c75e8a"/>
+        <path d="M205 149L210 154L219 143" stroke="#fff5f8" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>;
   }
 }
-
 function NewGameCard({ game, onSelect }: { game: GameDefinition; onSelect: (id: GameId) => void }) {
   const ready = game.id === 'schaetzmeister';
   return <button className="game-card" onClick={() => onSelect(game.id)}>
     <div className={`card-art framework-card-art art-${game.id}`}>
-      <span className="art-orbit"><GameIcon icon={game.icon} /></span>
-      <span className="art-kicker">{game.kicker}</span>
-      <span className="framework-card-label">{ready ? 'SPIELBEREIT' : 'SPIELGERÜST'}</span>
-      <span className="art-spark art-spark-one" />
-      <span className="art-spark art-spark-two" />
+      <GameCover id={game.id} />
     </div>
     <div className="card-body">
       <div className="card-title"><h3>{game.title}</h3><span className={ready ? 'available' : 'soon'}>{ready ? 'SPIELBEREIT' : 'VORBEREITET'}</span></div>
