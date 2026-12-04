@@ -11,7 +11,8 @@ Moderiertes Teamquiz im Stil einer Quizshow mit vier Antwortmöglichkeiten und z
 1. Teams werden eingerichtet; jedes Team spielt die identische Zehner-Leiter vollständig nacheinander.
 2. Für jede der zehn Stufen pflegt die Spielleitung eine Frage, vier Antwortmöglichkeiten, die korrekte Antwort und optional eine Moderationsnotiz.
 3. Das aktive Team berät sich und nennt eine Antwort.
-4. Pro Team steht einmalig eine 50:50-Hilfe zur Verfügung, die zwei falsche Antwortoptionen ausblendet.\n5. Der Spielmeister markiert die Antwort und fixiert sie. Bis zur endgültigen Auflösung kann sie korrigiert werden.
+4. Pro Team steht einmalig eine 50:50-Hilfe zur Verfügung, die zwei falsche Antwortoptionen ausblendet.
+5. Der Spielmeister markiert die Antwort und fixiert sie. Bis zur endgültigen Auflösung kann sie korrigiert werden.
 6. Nach der bewussten Auflösung wird die Lösung angezeigt und der Teamfortschritt aktualisiert.
 7. Bei einer falschen Antwort endet der Durchgang des Teams. Gesichert bleibt ausschließlich die zuletzt erreichte Sicherheitsstufe.
 8. Sicherheitsstufen liegen nach Stufe 5 und Stufe 10. Das Erreichen der zehnten Stufe beendet den Teamdurchgang erfolgreich.
