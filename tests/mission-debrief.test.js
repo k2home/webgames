@@ -44,3 +44,22 @@ test('Chapter one explains the difference between result, investment finance and
 test('Campaign chapter gameplay has responsive, distinguishable answer and hint styles', () => {
   for (const selector of ['.campaign-answer-options','.campaign-feedback','.campaign-hint-list','.campaign-puzzle-progress']) assert.ok(styles.includes(selector));
 });
+
+test('Chapter two adds four authored puzzles about the Gewerbesteuer forecast', () => {
+  assert.match(source, /Die Zahl im Vorbericht/);
+  assert.match(source, /Wie groß ist der Einbruch/);
+  assert.match(source, /Drei Spuren im Zahlenwerk/);
+  assert.match(source, /Die belastbare Prognose/);
+  assert.match(source, /12\.400\.000/);
+  assert.match(source, /9\.100\.000/);
+  assert.match(source, /answer: '3300000'/);
+  assert.match(spec, /Kapitel 2 – Die verschwundene Gewerbesteuer/);
+});
+
+test('Campaign puzzle state, hints and completion are keyed by the active chapter', () => {
+  assert.match(source, /const progressKey = selectedChapter \|\| 1/);
+  assert.match(source, /current\.chapterProgress\[selectedChapter\]/);
+  assert.match(source, /chapterProgress: \{ \.\.\.current\.chapterProgress, \[selectedChapter\]/);
+  assert.match(source, /completed: \[\.\.\.new Set\(\[\.\.\.current\.completed, selected\.id\]\)\]/);
+  assert.match(source, /chapterSummaries\[selected\.id\]/);
+});
