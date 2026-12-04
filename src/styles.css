@@ -489,3 +489,12 @@
   .framework-card-art { height: 190px; }
   .game-cover { height: 170px; }
 }
+
+.schaetz-category-field{border:0;padding:0;margin:20px 0 0;min-width:0}
+.schaetz-category-field legend{padding:0 0 10px;color:#aaaabc;font-size:12px}
+.schaetz-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.schaetz-category-option{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 12px;border:1px solid #ffffff18;border-radius:9px;background:#11131e;color:#d4d2e0;font-size:12px;cursor:pointer}
+.schaetz-category-option:has(input:checked){border-color:#8872ef;background:#29243f}
+.schaetz-category-option input{width:16px;height:16px;margin:0;accent-color:#927bff;flex:0 0 auto}
+.schaetz-category-field>small{display:block;margin-top:9px;color:#85879a;font-size:10px}
+@media(max-width:600px){.schaetz-category-grid{grid-template-columns:1fr}}
