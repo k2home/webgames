@@ -8,7 +8,7 @@ Moderiertes Aufdeckspiel nach dem Prinzip einer Umfrage-Show. Eine Frage und meh
 - Teams: beraten sich und nennen Antworten mündlich.
 
 ## Ablauf
-1. Teams, Fehlversuchsgrenze, Umfragefrage sowie mindestens drei Antworten mit manuell gepflegten Punktwerten vorbereiten.
+1. Teams, Fehlversuchsgrenze, Umfragefrage sowie mindestens drei unterschiedliche Antworten mit manuell gepflegten Punktwerten vorbereiten. Doppelte Antworttexte (auch bei abweichender Groß-/Kleinschreibung oder Leerzeichen) verhindern den Spielstart. Punktwerte werden auf 0 bis 10.000 begrenzt.
 2. Startteam wird angezeigt; Antworttafel startet vollständig verdeckt.
 3. Team nennt eine Antwort. Spielmeister ordnet den Zuruf manuell einem passenden Antwortfeld zu und deckt es auf.
 4. Punktwert wird dem Rundenkonto hinzugefügt; aufgedeckte Felder können nicht erneut gewertet werden.
