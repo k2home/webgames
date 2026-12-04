@@ -34,7 +34,7 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
     if(selected===null)return;
     const correct=selected===currentQuestion.correct;
     setRuns(old=>old.map((r,i)=>i!==activeTeam?r:correct
-      ? {...r,secured:r.level===5?5:r.secured,status:r.level===10?'won':'playing'}
+      ? {...r,secured:r.level===10?10:r.level===5?5:r.secured,status:r.level===10?'won':'playing'}
       : {...r,status:'lost'}));
     setPhase('reveal');
   };
