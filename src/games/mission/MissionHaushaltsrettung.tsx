@@ -103,7 +103,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const progressKey = selectedChapter || 1;
   const currentProgress = campaign.chapterProgress[progressKey] || initialChapterProgress();
   const currentPuzzles = selectedChapter ? chapterPuzzles[selectedChapter] : undefined;
-  const puzzle = currentPuzzles?.[currentProgress.step];
+  const puzzle: Puzzle = currentPuzzles?.[currentProgress.step] || chapterOnePuzzles[0];
   const chapterDone = !!currentPuzzles && currentProgress.step >= currentPuzzles.length;
   const isComplete = completedCount === chapters.length;
 
