@@ -97,10 +97,74 @@ const chapterOnePuzzles: Puzzle[] = [
 ];
 
 const chapterTwoPuzzles: Puzzle[] = [
-  { id: 'tax-forecast', title: 'Die Zahl im Vorbericht', scene: '10:18 Uhr · Fachbereich Steuern und Abgaben', task: 'Im Vorbericht stehen drei Werte: Ansatz im Haushaltsplan 12.400.000 €, aktuelle Jahresprognose 9.100.000 € und Zahlungseingänge bis Ende September 4.700.000 €. Welche Zahl beschreibt die derzeit erwarteten Gewerbesteuererträge des gesamten Jahres?', type: 'choice', options: ['12.400.000 € – der beschlossene Planansatz', '9.100.000 € – die aktuelle Jahresprognose', '4.700.000 € – die Zahlungseingänge bis Ende September', '26.200.000 € – die Summe aller drei Werte'], answer: '9.100.000 € – die aktuelle Jahresprognose', hints: ['Achte auf den Unterschied zwischen Plan, Prognose und bereits eingegangenen Zahlungen.', 'Die Zahlungseingänge beziehen sich nur auf einen Teil des Jahres.', 'Gesucht ist ausdrücklich der aktuell erwartete Jahreswert, nicht der Planansatz und nicht der bisherige Kassenfluss.'], explanation: 'Richtig. Für die aktuelle Erwartung ist die Jahresprognose von 9,1 Mio. € maßgeblich. Der Planansatz bleibt der Vergleichswert; die bis September eingegangenen 4,7 Mio. € sind ein unterjähriger Zahlungsstand und dürfen nicht ohne weitere Prüfung als Jahresergebnis hochgerechnet werden.' },
-  { id: 'tax-gap', title: 'Wie groß ist der Einbruch?', scene: '10:32 Uhr · Abweichungsanalyse', task: 'Der Haushaltsansatz beträgt 12.400.000 €, die aktuelle Jahresprognose 9.100.000 €. Um wie viel Euro liegt die Prognose unter dem Ansatz? Gib den Betrag ohne Tausendertrennzeichen ein.', type: 'number', answer: '3300000', placeholder: 'z. B. 3300000', hints: ['Verglichen werden Planansatz und aktuelle Jahresprognose.', 'Der Ansatz ist der größere Wert.', 'Rechne 12.400.000 € minus 9.100.000 €.'], explanation: 'Genau: 12.400.000 € − 9.100.000 € = 3.300.000 €. Die Gewerbesteuerprognose liegt damit 3,3 Mio. € unter dem Planansatz. Das erklärt einen erheblichen Teil der im ersten Kapitel erkannten Haushaltslücke, ist aber noch keine Ursachenanalyse.' },
-  { id: 'tax-causes', title: 'Drei Spuren im Zahlenwerk', scene: '11:06 Uhr · Interne Abweichungsnotiz', task: 'Die Kämmerei hat die Abweichung vorläufig zerlegt: 2.200.000 € entfallen auf einen Einmaleffekt aus dem Vorjahr, 600.000 € auf eine schwächere wirtschaftliche Entwicklung und 500.000 € auf erwartete Erstattungen und Herabsetzungen. Welcher Gesamtbetrag wird damit erklärt?', type: 'number', answer: '3300000', placeholder: 'Betrag in Euro', hints: ['Die drei Positionen sind als getrennte Ursachen ausgewiesen.', 'Addiere Einmaleffekt, wirtschaftliche Entwicklung und Erstattungen/Herabsetzungen.', '2.200.000 € + 600.000 € + 500.000 €.'], explanation: 'Richtig: Die drei Positionen ergeben zusammen 3.300.000 €. Die Notiz ist eine vorläufige Zerlegung der Planabweichung. Sie ist noch zu plausibilisieren und darf nicht als Beleg dafür verstanden werden, dass jede einzelne Ursache endgültig feststeht.' },
-  { id: 'tax-response', title: 'Die belastbare Prognose', scene: '11:24 Uhr · Rücksprache mit der Kämmereileitung', task: 'Die Bürgermeisterin fragt, ob die Stadt den Planansatz sofort dauerhaft um 3,3 Mio. € senken und zugleich pauschal dieselbe Summe bei den Ausgaben einsparen sollte. Welche Reaktion ist fachlich am besten begründet?', type: 'choice', options: ['Ja. Eine aktuelle Prognose beweist, dass die Gewerbesteuer dauerhaft um genau 3,3 Mio. € sinken wird.', 'Nein. Die Prognose ist mit Vorauszahlungen, Messbetrags-/Veranlagungsinformationen, Erstattungen, Einmaleffekten und weiteren Risiken zu plausibilisieren; anschließend sind realistische Szenarien abzuleiten.', 'Nein. Zahlungseingänge bis September müssen immer mit zwölf Neunteln hochgerechnet werden.', 'Ja. Der Planansatz darf nicht mehr hinterfragt werden, weil er bereits beschlossen wurde.'], answer: 'Nein. Die Prognose ist mit Vorauszahlungen, Messbetrags-/Veranlagungsinformationen, Erstattungen, Einmaleffekten und weiteren Risiken zu plausibilisieren; anschließend sind realistische Szenarien abzuleiten.', hints: ['Eine Prognose ist eine begründete Erwartung, aber kein endgültiger Jahresabschluss.', 'Ein Einmaleffekt ist anders zu bewerten als ein dauerhafter Rückgang.', 'Gesucht ist ein Vorgehen, das Daten prüft und wiederkehrende von einmaligen Effekten trennt.'], explanation: 'Genau. Die Prognose muss anhand der verfügbaren Steuer- und Zahlungsinformationen sowie der bekannten Einmaleffekte überprüft werden. Erst danach lassen sich Basisszenario und Risiken sauber beschreiben. Eine lineare Hochrechnung unterjähriger Zahlungseingänge oder die vorschnelle Fortschreibung eines Einmaleffekts wäre methodisch zu grob.' }
+  {
+    id: 'tax-forecast', title: 'Die Zahl im Vorbericht', scene: '10:18 Uhr · Fachbereich Steuern und Abgaben · Prognoseblatt 04/12',
+    task: 'Die Bürgermeisterin hält die bis September eingegangenen 4,7 Mio. € für den maßgeblichen Jahreswert. Prüfe die Aktenlage: Welche Aussage ist fachlich tragfähig, ohne Plan, Prognose und Zahlungsstand gleichzusetzen?',
+    evidence: [
+      'Haushaltsplan: Gewerbesteuer-Ertragsansatz 12.400.000 € für das gesamte Haushaltsjahr.',
+      'Prognoseblatt der Steuerstelle, Stand 30. September: erwarteter Jahresertrag 9.100.000 €. Die Prognose berücksichtigt bekannte Veranlagungen, Vorauszahlungen, erwartete Erstattungen und die Einschätzung für das vierte Quartal.',
+      'Kassenbericht: Bis einschließlich 30. September sind 4.700.000 € eingegangen. Der Bericht bildet Einzahlungen ab und ist kein vollständiger Nachweis des erwarteten Jahresertrags.',
+      'Aktenvermerk: Die Prognose ist eine Arbeitsannahme. Noch ausstehende Veranlagungen und mögliche Änderungen bei einzelnen großen Steuerfällen bleiben mit Unsicherheit behaftet.'
+    ],
+    type: 'choice',
+    options: [
+      '4.700.000 € sind der Jahresertrag, weil nur bereits eingegangene Zahlungen berücksichtigt werden dürfen.',
+      '9.100.000 € ist die aktuelle Jahresprognose; 12.400.000 € bleibt der Planvergleichswert und 4.700.000 € beschreibt den bisherigen Zahlungseingang.',
+      '12.400.000 € bleibt zwingend die Prognose, weil ein beschlossener Planansatz unterjährig nicht angepasst werden darf.',
+      'Die 9.100.000 € müssen um die 4.700.000 € Zahlungseingänge gekürzt werden, weil diese bereits realisiert sind.'
+    ],
+    answer: '9.100.000 € ist die aktuelle Jahresprognose; 12.400.000 € bleibt der Planvergleichswert und 4.700.000 € beschreibt den bisherigen Zahlungseingang.',
+    hints: ['Prüfe zuerst, welche Größe sich auf das ganze Haushaltsjahr bezieht und welche nur den bisherigen Zahlungsfluss abbildet.', 'Die Prognose berücksichtigt laut Aktenvermerk bereits die bekannten Zahlungs- und Veranlagungsinformationen. Die Zahlungseingänge sind daher nicht nochmals abzuziehen.', 'Der Planansatz ist Soll-/Vergleichsgröße, die Jahresprognose die aktuelle Erwartung und der Kassenbericht ein unterjähriger Ist-Zahlungsstand.'],
+    explanation: 'Richtig. Die drei Werte beantworten unterschiedliche Fragen: 12,4 Mio. € ist der ursprüngliche Planansatz, 9,1 Mio. € die aktuelle Erwartung für das Gesamtjahr und 4,7 Mio. € der bis Ende September realisierte Zahlungseingang. Die Prognose darf weder durch Addition noch durch erneutes Abziehen bereits berücksichtigter Zahlungen verändert werden. Für eine belastbare Bewertung müssen Ertrags- und Zahlungsinformationen aufeinander abgestimmt werden.'
+  },
+  {
+    id: 'tax-gap', title: 'Die Abweichung sauber überleiten', scene: '10:42 Uhr · Abweichungsanalyse · Kontenblatt GewSt',
+    task: 'Ermittle die Abweichung der aktuellen Jahresprognose vom Planansatz. Gib den Fehlbetrag gegenüber dem Ansatz in Euro ohne Tausendertrennzeichen ein. Achte auf das Vorzeichen: Gesucht ist der positive Betrag der Unterschreitung.',
+    evidence: [
+      'Planansatz Gesamtjahr: 12.400.000 €.',
+      'Aktuelle Jahresprognose Gesamtjahr: 9.100.000 €.',
+      'Bisherige Einzahlungen bis 30. September: 4.700.000 € – diese Zahl ist für die Differenz zwischen Plan und Jahresprognose nicht einzusetzen.',
+      'Prüfvermerk: Die Abweichung beschreibt zunächst eine Prognoseabweichung. Sie ist nicht automatisch eine dauerhafte strukturelle Verschlechterung in gleicher Höhe.'
+    ],
+    type: 'number', answer: '3300000', placeholder: 'Unterschreitung in Euro',
+    hints: ['Nimm ausschließlich die beiden Werte mit Bezug auf das gesamte Haushaltsjahr.', 'Der Planansatz ist die höhere Vergleichsgröße; die Prognose ist der erwartete Jahreswert.', '12.400.000 € minus 9.100.000 €. Der Zahlungseingang von 4.700.000 € bleibt außen vor.'],
+    explanation: 'Genau: 12.400.000 € − 9.100.000 € = 3.300.000 €. Die Prognose liegt damit 3,3 Mio. € unter dem Planansatz. Das ist zunächst eine Abweichung gegenüber dem beschlossenen Plan. Ob sie dauerhaft wirkt, muss durch eine Ursachen- und Mehrjahresanalyse geklärt werden.'
+  },
+  {
+    id: 'tax-causes', title: 'Einmaleffekt oder strukturelle Lücke?', scene: '11:06 Uhr · Interne Abweichungsnotiz · Version 2',
+    task: 'Die Abweichungsnotiz zerlegt die Unterschreitung in drei Ursachen. Für die mittelfristige Planung soll die Kämmerei wissen, welcher Betrag nach Herausrechnung des ausdrücklich einmaligen Effekts aus den übrigen Ursachen verbleibt. Ermittle diesen Betrag in Euro.',
+    evidence: [
+      'Überleitung Plan zu Prognose: 12.400.000 € − 9.100.000 € = 3.300.000 € Unterschreitung.',
+      'Ursache A – Einmaleffekt: 2.200.000 €. Im Vorjahr war eine außergewöhnliche Nachzahlung eingegangen; sie ist nicht als jährlich wiederkehrender Ertrag belegt.',
+      'Ursache B – Wirtschaftliche Entwicklung: 600.000 €. Die Steuerstelle bewertet die aktuelle Bemessungsgrundlage und Vorauszahlungen schwächer als bei der Planaufstellung.',
+      'Ursache C – Erstattungen und Herabsetzungen: 500.000 €. Für den Prognosezeitraum werden zusätzliche Minderungen erwartet.',
+      'Kontrollhinweis: Die drei Ursachen sind vorläufige Analysewerte und ergeben zusammen die gesamte Planabweichung. Die Zuordnung ist noch anhand der Einzelfälle zu belegen.'
+    ],
+    type: 'number', answer: '1100000', placeholder: 'Verbleibender Betrag in Euro',
+    hints: ['Prüfe zunächst, ob die drei Ursachen zusammen die zuvor berechnete Abweichung ergeben.', 'Für die Frage nach dem verbleibenden Betrag wird nur Ursache A als ausdrücklich einmalig herausgerechnet.', '3.300.000 € Gesamtabweichung minus 2.200.000 € Einmaleffekt. Kontrollrechnung: 600.000 € + 500.000 €.'],
+    explanation: 'Richtig: 3.300.000 € − 2.200.000 € = 1.100.000 €. Derselbe Betrag ergibt sich aus 600.000 € wirtschaftlicher Entwicklung plus 500.000 € erwarteten Erstattungen und Herabsetzungen. Die 1,1 Mio. € sind damit der nicht durch den benannten Einmaleffekt erklärte Teil der aktuellen Abweichung. Das ist noch kein Beweis, dass dieser Betrag dauerhaft fortbesteht: Auch die beiden übrigen Ursachen müssen zeitlich, sachlich und anhand der Steuerdaten geprüft werden.'
+  },
+  {
+    id: 'tax-response', title: 'Die Prognose belastbar machen', scene: '11:38 Uhr · Risikovermerk für die Kämmereileitung',
+    task: 'Vor der nächsten Haushaltsberatung muss die Kämmerei entscheiden, wie sie mit der Prognose und den offenen Risiken umgeht. Welche Vorlage ist fachlich am belastbarsten und vermeidet sowohl eine Schönrechnung als auch eine vorschnelle Fortschreibung?',
+    evidence: [
+      'Basisszenario der Steuerstelle: 9.100.000 € Jahresertrag; darin sind bekannte Erstattungen und die aktuelle Einschätzung des vierten Quartals bereits berücksichtigt.',
+      'Risikovermerk: Für einen größeren Gewerbesteuerfall ist eine Herabsetzung von bis zu 800.000 € möglich. Der Vorgang ist noch nicht entschieden und im Basisszenario nicht als sicherer Minderertrag angesetzt.',
+      'Chancenvermerk: Bei zwei noch offenen Veranlagungen könnten zusammen bis zu 300.000 € zusätzliche Erträge entstehen. Auch diese Beträge sind nicht gesichert.',
+      'Historischer Hinweis: Die außergewöhnliche Nachzahlung von 2.200.000 € aus dem Vorjahr ist ein Einmaleffekt und darf nicht ohne sachliche Grundlage als jährlich wiederkehrender Ertrag fortgeschrieben werden.',
+      'Auftrag: Die Vorlage soll zwischen belastbarem Basisszenario, bezifferten Chancen und Risiken sowie strukturellen Annahmen für die Folgejahre unterscheiden.'
+    ],
+    type: 'choice',
+    options: [
+      'Den Basisertrag auf 9.400.000 € anheben, weil die möglichen Mehrerträge von 300.000 € bereits als sicher behandelt werden können.',
+      'Den Basisertrag auf 8.300.000 € senken, weil der mögliche Minderertrag von 800.000 € zwingend vollständig eintreten wird.',
+      '9.100.000 € als Basisszenario ausweisen, Chancen und Risiken separat quantifizieren und bewerten sowie den Einmaleffekt von 2.200.000 € nicht als wiederkehrende Grundlage fortschreiben.',
+      'Den Planansatz von 12.400.000 € beibehalten und die Prognoseabweichung erst nach dem Jahresabschluss dokumentieren.'
+    ],
+    answer: '9.100.000 € als Basisszenario ausweisen, Chancen und Risiken separat quantifizieren und bewerten sowie den Einmaleffekt von 2.200.000 € nicht als wiederkehrende Grundlage fortschreiben.',
+    hints: ['Ein möglicher Vorgang ist weder automatisch sicher noch bedeutungslos. Achte darauf, was bereits im Basisszenario enthalten ist.', 'Die 800.000 € und 300.000 € sind ausdrücklich als Risiko beziehungsweise Chance gekennzeichnet, nicht als feststehende Änderungen.', 'Gesucht ist eine transparente Szenariodarstellung: Basisszenario unverändert, Unsicherheiten separat, Einmaleffekt nicht dauerhaft fortschreiben.'],
+    explanation: 'Genau. Die aktuelle Prognose von 9,1 Mio. € bleibt das Basisszenario, solange keine belastbaren neuen Erkenntnisse eine Änderung rechtfertigen. Der mögliche Minderertrag von bis zu 800.000 € und die Chance von bis zu 300.000 € sind getrennt als Risiken und Chancen darzustellen. Der Einmaleffekt aus dem Vorjahr darf nicht ohne belastbare Wiederholungsannahme in die Folgejahre übernommen werden. So bleibt sichtbar, was erwartet, was unsicher und was strukturell ist.'
+  }
 ];
 
 const chapterThreePuzzles: Puzzle[] = [
