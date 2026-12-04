@@ -63,3 +63,19 @@ test('Campaign puzzle state, hints and completion are keyed by the active chapte
   assert.match(source, /completed: \[\.\.\.new Set\(\[\.\.\.current\.completed, selected\.id\]\)\]/);
   assert.match(source, /chapterSummaries\[selected\.id\]/);
 });
+
+test('Chapter three adds four puzzles with consistent construction budget arithmetic', () => {
+  assert.match(source, /Was kostet das Projekt wirklich/);
+  assert.match(source, /Die Überschreitung beziffern/);
+  assert.match(source, /Woher kommen die Mehrkosten/);
+  assert.match(source, /Der nächste Beschluss/);
+  assert.match(source, /answer: '1800000'/);
+  assert.match(source, /10\.200\.000/);
+  assert.match(spec, /Kapitel 3 – Die Baustelle ohne Ende/);
+});
+
+test('Campaign content registry unlocks the third chapter and has its own debrief', () => {
+  assert.match(source, /3: chapterThreePuzzles/);
+  assert.match(source, /3: 'Das Stadtteilzentrum wird voraussichtlich 10,2 Mio\. € kosten/);
+  assert.match(source, /current\.chapterProgress\[selectedChapter\]/);
+});
