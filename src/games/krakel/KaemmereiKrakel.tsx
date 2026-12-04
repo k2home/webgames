@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ArrowLeft, Check, Clock3, Eye, EyeOff, Flag, Pencil, Plus, RotateCcw, Trash2, Trophy, Users, X } from 'lucide-react';
+import { ArrowLeft, Check, Clock3, Eraser, Eye, EyeOff, Flag, Pencil, Plus, RotateCcw, Trash2, Trophy, Users, X } from 'lucide-react';
 
 type Team={id:string,name:string,score:number};
 type Stroke={color:string,width:number,points:{x:number,y:number}[]};
