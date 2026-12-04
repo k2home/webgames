@@ -105,6 +105,29 @@ Der Abschluss fasst die prognostizierten Gesamtkosten von 10,2 Mio. € und die 
 ### Fachliche Abgrenzung
 Die Projekt- und Kostendaten sind fiktive didaktische Vereinfachungen. Die Aufgabe ersetzt weder eine konkrete Kostenberechnung noch eine vergabe-, vertrags- oder zuwendungsrechtliche Prüfung. Insbesondere wird nicht unterstellt, dass sämtliche erwarteten Mehrkosten bereits beauftragt oder gleichermaßen vermeidbar sind.
 
+## Kapitel 4 – Die Akte Fördermittel
+
+### Dramaturgische Funktion
+Das vierte Kapitel untersucht, ob und in welchem Umfang Fördermittel die Mehrkosten des Stadtteilzentrums abfedern können. Die Spielenden müssen förderfähige Kosten von Gesamtkosten unterscheiden, eine Förderquote samt Höchstbetrag berechnen und die verbleibende kommunale Finanzierungslast bestimmen. Zum Schluss erkennen sie das Risiko eines vorzeitigen Maßnahmenbeginns.
+
+### Fiktive Ausgangslage
+Alle Zahlen und Bedingungen sind erfunden. Ein fiktives Förderprogramm erkennt innerhalb des Stadtteilzentrums höchstens 3.000.000 € als förderfähige Bemessungsgrundlage an. Die Förderquote beträgt 40 %, der Zuschuss ist auf 1.200.000 € begrenzt. Die aktuelle Gesamtkostenprognose des Projekts beträgt 10.200.000 €. Im fiktiven Förderbedingungen-Entwurf wird ein vorzeitiger Maßnahmenbeginn grundsätzlich als förderschädlich beschrieben, sofern keine ausdrückliche schriftliche Zustimmung vorliegt. Der Antrag ist eingereicht, ein Bewilligungsbescheid liegt noch nicht vor.
+
+### Szenen und Rätsel
+1. **Was ist überhaupt förderfähig?** – Die Spielenden unterscheiden die gesamten Projektkosten von der begrenzten förderfähigen Bemessungsgrundlage. Im Szenario können höchstens 3,0 Mio. € in die Förderberechnung eingehen.
+2. **Den möglichen Zuschuss berechnen** – 40 % von 3,0 Mio. € ergeben 1,2 Mio. €. Der berechnete Betrag entspricht dem vorgegebenen Höchstbetrag.
+3. **Was bleibt bei der Stadt?** – Von 10,2 Mio. € Gesamtkosten wird ein vollständig bewilligter Zuschuss von 1,2 Mio. € abgezogen. Der verbleibende kommunale Finanzierungsbedarf beträgt 9,0 Mio. €.
+4. **Der riskante nächste Schritt** – Die Spielenden erkennen, dass ein eingereichter Förderantrag noch keine Bewilligung ist. Vor der Vergabe muss der Bewilligungsstand geprüft werden; ein vorzeitiger Maßnahmenbeginn benötigt nach den fiktiven Bedingungen gegebenenfalls eine vorherige ausdrückliche schriftliche Zustimmung.
+
+### Hilfesystem und Rückmeldung
+Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Der Abschluss stellt klar, dass selbst bei vollständiger Bewilligung 9,0 Mio. € kommunal zu finanzieren wären. Die Kampagne führt anschließend zur Frage, welche Leistungen und Aufgaben die Stadt angesichts des Konsolidierungsdrucks überhaupt verändern kann.
+
+### Fachliche Abgrenzung
+Förderquote, Höchstbetrag, Bemessungsgrundlage und Nebenbestimmungen sind vollständig fiktiv. Im echten Fall bestimmen allein der konkrete Förderbescheid, die Richtlinie und die einschlägigen Nebenbestimmungen die Förderfähigkeit und die Regeln zum Maßnahmenbeginn. Das Spiel ersetzt keine zuwendungs- oder vergaberechtliche Prüfung.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
