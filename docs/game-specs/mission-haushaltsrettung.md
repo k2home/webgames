@@ -82,6 +82,29 @@ Nach dem vierten Rätsel wird die Abweichung von 3,3 Mio. € als vorläufig erk
 ### Fachliche Abgrenzung
 Die Angaben sind fiktive didaktische Vereinfachungen. Die Ursachenzerlegung ist eine Spielannahme und keine Aussage über reale Steuerpflichtige oder tatsächliche kommunale Steuerdaten. Eine unterjährige Zahlungssumme ist nicht ohne Weiteres mit einer Jahresprognose gleichzusetzen; die konkrete Prognosebildung hängt von den verfügbaren örtlichen Daten und Umständen ab.
 
+## Kapitel 3 – Die Baustelle ohne Ende
+
+### Dramaturgische Funktion
+Das dritte Kapitel wechselt von der Ertragsseite auf ein kommunales Investitionsprojekt. Die Spielenden rekonstruieren die aktuelle Gesamtkostenprognose, beziffern die Überschreitung und unterscheiden die Ursachen der Mehrkosten. Im Mittelpunkt steht die Frage, welche Entscheidungen noch offen sind und welche Verpflichtungen bereits bestehen.
+
+### Fiktive Ausgangslage
+Alle Zahlen und Vorgänge sind erfunden. Für den Neubau eines Stadtteilzentrums wurde ein ursprünglicher Kostenrahmen von 8.400.000 € zugrunde gelegt. Davon sind 3.100.000 € bereits gezahlt und weitere 5.300.000 € aus dem ursprünglichen Auftrag vertraglich gebunden. Zusätzlich werden 1.800.000 € Mehrkosten erwartet. Die vorläufige Prognose liegt damit bei 10.200.000 €. Die Mehrkosten werden in 750.000 € zusätzliche Arbeiten aufgrund unerwarteter baulicher Befunde, 450.000 € Preissteigerungen und 600.000 € zusätzliche Ausstattungs- und Flächenwünsche zerlegt.
+
+### Szenen und Rätsel
+1. **Was kostet das Projekt wirklich?** – Die bereits gezahlten und noch vertraglich gebundenen Beträge bilden den ursprünglichen Kostenrahmen von 8,4 Mio. € ab. Die erwarteten Mehrkosten kommen hinzu; die aktuelle Gesamtkostenprognose beträgt 10,2 Mio. €.
+2. **Die Überschreitung beziffern** – Differenz zwischen 10,2 Mio. € Prognose und 8,4 Mio. € ursprünglichem Kostenrahmen berechnen: 1,8 Mio. €.
+3. **Woher kommen die Mehrkosten?** – Drei Kostenblöcke addieren und rechnerisch mit der Überschreitung abgleichen: 0,75 Mio. € + 0,45 Mio. € + 0,60 Mio. € = 1,8 Mio. €. Die unterschiedlichen Ursachen müssen anschließend getrennt bewertet werden.
+4. **Der nächste Beschluss** – Eine kontrollierte Vorgehensweise auswählen: optionale Wünsche zunächst zurückstellen, bereits eingegangene Verpflichtungen und notwendige Zusatzarbeiten prüfen und eine aktualisierte Kosten- und Finanzierungsentscheidung vorbereiten.
+
+### Hilfesystem und Rückmeldung
+Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Der Abschluss fasst die prognostizierten Gesamtkosten von 10,2 Mio. € und die Überschreitung von 1,8 Mio. € zusammen. Der Übergang führt zur Förderakte: Im vierten Kapitel wird untersucht, welche Kosten förderfähig sind und welche Bedingungen an Fördermittel geknüpft sind.
+
+### Fachliche Abgrenzung
+Die Projekt- und Kostendaten sind fiktive didaktische Vereinfachungen. Die Aufgabe ersetzt weder eine konkrete Kostenberechnung noch eine vergabe-, vertrags- oder zuwendungsrechtliche Prüfung. Insbesondere wird nicht unterstellt, dass sämtliche erwarteten Mehrkosten bereits beauftragt oder gleichermaßen vermeidbar sind.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
