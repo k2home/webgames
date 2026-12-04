@@ -59,6 +59,29 @@ Nach vier gelösten Rätseln fasst die Abschlussansicht die ermittelte Ergebnisl
 ### Fachliche Abgrenzung
 Das Kapitel verwendet vereinfachte, fiktive Beispieldaten und ist kein Rechtsrat oder Ersatz für die konkrete Haushaltsplanung einer Kommune. Es behauptet insbesondere nicht, dass aus einem geplanten Fehlbetrag unmittelbar Zahlungsunfähigkeit folgt oder dass die genannten Liquiditäts- und Kreditwerte den Fehlbetrag ausgleichen.
 
+## Kapitel 2 – Die verschwundene Gewerbesteuer
+
+### Dramaturgische Funktion
+Das zweite Kapitel greift die im Auftakt erkannte Haushaltslücke auf und untersucht eine wesentliche Ertragsabweichung. Die Spielenden müssen Planansatz, aktuelle Jahresprognose und unterjährige Zahlungseingänge auseinanderhalten. Anschließend zerlegen sie die Abweichung in vorläufige Ursachen und entwickeln eine belastbare Prüfstrategie.
+
+### Fiktive Ausgangslage
+Alle Zahlen sind erfunden. Der Haushaltsplan enthält einen Gewerbesteueransatz von 12.400.000 €. Die aktuelle Jahresprognose beträgt 9.100.000 €, während bis Ende September Zahlungseingänge von 4.700.000 € verbucht wurden. Eine interne, ausdrücklich vorläufige Abweichungsnotiz ordnet 2.200.000 € einem Einmaleffekt aus dem Vorjahr, 600.000 € einer schwächeren wirtschaftlichen Entwicklung und 500.000 € erwarteten Erstattungen und Herabsetzungen zu.
+
+### Szenen und Rätsel
+1. **Die Zahl im Vorbericht** – Planansatz, Jahresprognose und unterjährige Zahlungseingänge unterscheiden. Maßgeblich für die aktuelle Jahreserwartung ist die Prognose von 9,1 Mio. €.
+2. **Wie groß ist der Einbruch?** – Die Abweichung zwischen 12,4 Mio. € Planansatz und 9,1 Mio. € Prognose berechnen: 3,3 Mio. €.
+3. **Drei Spuren im Zahlenwerk** – Die vorläufig genannten Abweichungsursachen addieren: 2,2 Mio. € + 0,6 Mio. € + 0,5 Mio. € = 3,3 Mio. €. Die Aufgabe prüft, ob die Spielenden die Zerlegung rechnerisch nachvollziehen können, ohne die vorläufige Notiz mit einer abschließend gesicherten Ursache zu verwechseln.
+4. **Die belastbare Prognose** – Eine fachlich angemessene nächste Vorgehensweise auswählen: verfügbare Steuer- und Zahlungsinformationen prüfen, Einmaleffekte von wiederkehrenden Entwicklungen trennen und daraus realistische Szenarien ableiten. Eine lineare Hochrechnung des unterjährigen Zahlungsstands oder die vorschnelle Fortschreibung eines Einmaleffekts wird ausdrücklich verworfen.
+
+### Hilfesystem und Rückmeldung
+Alle vier Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Nach dem vierten Rätsel wird die Abweichung von 3,3 Mio. € als vorläufig erklärt zusammengefasst. Die nächste Spur führt zu einem kommunalen Bauprojekt und dessen Kostenentwicklung.
+
+### Fachliche Abgrenzung
+Die Angaben sind fiktive didaktische Vereinfachungen. Die Ursachenzerlegung ist eine Spielannahme und keine Aussage über reale Steuerpflichtige oder tatsächliche kommunale Steuerdaten. Eine unterjährige Zahlungssumme ist nicht ohne Weiteres mit einer Jahresprognose gleichzusetzen; die konkrete Prognosebildung hängt von den verfügbaren örtlichen Daten und Umständen ab.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
