@@ -126,6 +126,6 @@ export default function App() {
       </button>
       {newGames.map(item => <NewGameCard key={item.id} game={item} onSelect={setSelectedGame} />)}
     </section>
-    <footer>webgames <span>•</span> Lokal gespeichert auf diesem Gerät</footer>
+    <footer>webgames <span>•</span> Zentrale Spielleitung · Keine Teilnehmerkonten erforderlich</footer>
   </main>;
 }
