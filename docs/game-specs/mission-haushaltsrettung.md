@@ -76,25 +76,25 @@ Das Kapitel verwendet vereinfachte, fiktive Beispieldaten und ist kein Rechtsrat
 ## Kapitel 2 – Die verschwundene Gewerbesteuer
 
 ### Dramaturgische Funktion
-Das zweite Kapitel greift die im Auftakt erkannte Haushaltslücke auf und untersucht eine wesentliche Ertragsabweichung. Die Spielenden müssen Planansatz, aktuelle Jahresprognose und unterjährige Zahlungseingänge auseinanderhalten. Anschließend zerlegen sie die Abweichung in vorläufige Ursachen und entwickeln eine belastbare Prüfstrategie.
+Das zweite Kapitel prüft eine auffällige Ertragsabweichung anhand mehrerer sich ergänzender Unterlagen. Die Spielenden müssen Planansatz, Jahresprognose und unterjährigen Zahlungseingang auseinanderhalten, die Abweichung rechnerisch überleiten, einmalige von nicht ausdrücklich einmaligen Ursachen trennen und schließlich eine Szenariovorlage für die Kämmereileitung entwickeln. Die Aufgaben verlangen Aktenauswertung und Plausibilisierung statt bloßer Begriffsabfrage.
 
-### Fiktive Ausgangslage
-Alle Zahlen sind erfunden. Der Haushaltsplan enthält einen Gewerbesteueransatz von 12.400.000 €. Die aktuelle Jahresprognose beträgt 9.100.000 €, während bis Ende September Zahlungseingänge von 4.700.000 € verbucht wurden. Eine interne, ausdrücklich vorläufige Abweichungsnotiz ordnet 2.200.000 € einem Einmaleffekt aus dem Vorjahr, 600.000 € einer schwächeren wirtschaftlichen Entwicklung und 500.000 € erwarteten Erstattungen und Herabsetzungen zu.
+### Fiktive Ausgangslage und Beleglage
+Alle Zahlen und Vorgänge sind erfunden. Der Haushaltsplan enthält einen Gewerbesteuer-Ertragsansatz von 12.400.000 €. Die aktuelle Jahresprognose beträgt 9.100.000 €, während bis Ende September Zahlungseingänge von 4.700.000 € verbucht wurden. Die Prognose berücksichtigt laut Steuerstelle bereits bekannte Veranlagungen, Vorauszahlungen, erwartete Erstattungen und die Einschätzung für das vierte Quartal. Eine interne, ausdrücklich vorläufige Abweichungsnotiz ordnet 2.200.000 € einem Einmaleffekt aus dem Vorjahr, 600.000 € einer schwächeren wirtschaftlichen Entwicklung und 500.000 € erwarteten Erstattungen und Herabsetzungen zu. Zusätzlich sind ein möglicher Minderertrag von bis zu 800.000 € bei einem größeren Steuerfall und eine Chance von bis zu 300.000 € aus offenen Veranlagungen dokumentiert; beide Beträge sind ausdrücklich nicht gesichert und nicht im Basisszenario enthalten.
 
 ### Szenen und Rätsel
-1. **Die Zahl im Vorbericht** – Planansatz, Jahresprognose und unterjährige Zahlungseingänge unterscheiden. Maßgeblich für die aktuelle Jahreserwartung ist die Prognose von 9,1 Mio. €.
-2. **Wie groß ist der Einbruch?** – Die Abweichung zwischen 12,4 Mio. € Planansatz und 9,1 Mio. € Prognose berechnen: 3,3 Mio. €.
-3. **Drei Spuren im Zahlenwerk** – Die vorläufig genannten Abweichungsursachen addieren: 2,2 Mio. € + 0,6 Mio. € + 0,5 Mio. € = 3,3 Mio. €. Die Aufgabe prüft, ob die Spielenden die Zerlegung rechnerisch nachvollziehen können, ohne die vorläufige Notiz mit einer abschließend gesicherten Ursache zu verwechseln.
-4. **Die belastbare Prognose** – Eine fachlich angemessene nächste Vorgehensweise auswählen: verfügbare Steuer- und Zahlungsinformationen prüfen, Einmaleffekte von wiederkehrenden Entwicklungen trennen und daraus realistische Szenarien ableiten. Eine lineare Hochrechnung des unterjährigen Zahlungsstands oder die vorschnelle Fortschreibung eines Einmaleffekts wird ausdrücklich verworfen.
+1. **Die Zahl im Vorbericht** – Die Spielenden prüfen Planansatz, Jahresprognose und bisherigen Zahlungseingang. Sie müssen erkennen, dass 9,1 Mio. € die aktuelle Jahreserwartung sind, 12,4 Mio. € der Planvergleichswert und 4,7 Mio. € lediglich den bis September realisierten Zahlungsstand beschreiben. Die Unterlagen warnen vor einer Doppelzählung bereits in der Prognose berücksichtigter Zahlungen.
+2. **Die Abweichung sauber überleiten** – Die Unterschreitung des Planansatzes wird aus 12,4 Mio. € minus 9,1 Mio. € ermittelt: 3,3 Mio. €. Die Aufgabe betont, dass eine Planabweichung nicht automatisch eine dauerhafte strukturelle Verschlechterung gleicher Höhe darstellt.
+3. **Einmaleffekt oder strukturelle Lücke?** – Die Spielenden prüfen die vorläufige Ursachenüberleitung: 2,2 Mio. € Einmaleffekt, 0,6 Mio. € wirtschaftliche Entwicklung und 0,5 Mio. € Erstattungen/Herabsetzungen. Nach Herausrechnung des ausdrücklich einmaligen Anteils verbleiben 1,1 Mio. € als noch zu untersuchender Teil der Abweichung. Auch dieser Restbetrag ist nicht ohne weitere Prüfung als dauerhaft zu klassifizieren.
+4. **Die Prognose belastbar machen** – Die Spielenden wählen eine Szenariodarstellung, die 9,1 Mio. € als Basisszenario belässt, das Risiko von bis zu 0,8 Mio. € und die Chance von bis zu 0,3 Mio. € separat ausweist und den Vorjahres-Einmaleffekt nicht unbesehen fortschreibt.
 
 ### Hilfesystem und Rückmeldung
-Alle vier Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+Alle vier Rätsel verfügen über drei gestufte Hinweise. Die Hinweise führen von der Trennung der Datenarten über die rechnerische Überleitung zur Prüfung der Ursachen und Szenarien. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Nach dem vierten Rätsel wird die Abweichung von 3,3 Mio. € als vorläufig erklärt zusammengefasst. Die nächste Spur führt zu einem kommunalen Bauprojekt und dessen Kostenentwicklung.
+Der Abschluss hält fest: Die aktuelle Gewerbesteuerprognose liegt 3,3 Mio. € unter dem Planansatz; 2,2 Mio. € der vorläufigen Überleitung sind ausdrücklich als Einmaleffekt markiert, während 1,1 Mio. € aus weiteren Ursachen resultieren, deren Dauerhaftigkeit noch zu prüfen ist. Die nächste Spur führt zu einem kommunalen Bauprojekt und dessen Kostenentwicklung.
 
 ### Fachliche Abgrenzung
-Die Angaben sind fiktive didaktische Vereinfachungen. Die Ursachenzerlegung ist eine Spielannahme und keine Aussage über reale Steuerpflichtige oder tatsächliche kommunale Steuerdaten. Eine unterjährige Zahlungssumme ist nicht ohne Weiteres mit einer Jahresprognose gleichzusetzen; die konkrete Prognosebildung hängt von den verfügbaren örtlichen Daten und Umständen ab.
+Die Angaben sind fiktive didaktische Vereinfachungen. Die Ursachenzerlegung ist eine Spielannahme und keine Aussage über reale Steuerpflichtige oder tatsächliche kommunale Steuerdaten. Eine unterjährige Zahlungssumme ist nicht ohne Weiteres mit einer Jahresprognose gleichzusetzen. Der als nicht einmalig klassifizierte Restbetrag ist nicht automatisch strukturell; die konkrete Prognosebildung hängt von den örtlichen Daten, Veranlagungsständen, Rechtsbehelfen, Vorauszahlungen und wirtschaftlichen Umständen ab.
 
 ## Kapitel 3 – Die Baustelle ohne Ende
 
