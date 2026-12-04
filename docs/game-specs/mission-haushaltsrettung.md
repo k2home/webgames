@@ -153,6 +153,29 @@ Der Abschluss stellt die rechnerisch mögliche Entlastung von 480.000 € unter 
 ### Fachliche Abgrenzung
 Die rechtliche Einordnung einzelner Angebote ist nicht verallgemeinerbar. Sie gilt ausschließlich so, wie sie in dieser fiktiven Fallakte vorgegeben ist. In einer realen Kommune hängen Pflichtigkeit, Ausgestaltung und Änderbarkeit von Rechtsgrundlagen, konkreten Anspruchslagen, Verträgen, Satzungen, Förderbedingungen und tatsächlichen Umständen ab. Auch als freiwillig bezeichnete Angebote können rechtliche oder vertragliche Bindungen und erhebliche Folgewirkungen haben. Das Kapitel ersetzt keine rechtliche Einzelfallprüfung.
 
+## Kapitel 6 – Die falsche Rechnung
+
+### Dramaturgische Funktion
+Das sechste Kapitel ist eine kleine interne Zahlenprüfung. Eine bereits weitergegebene Haushaltsübersicht enthält eine Doppelzählung. Die Spielenden müssen den Fehler in einer Datenzeile erkennen, die Prognose neu berechnen, die Fehlerhöhe bestimmen und eine transparente Korrektur veranlassen.
+
+### Fiktive Ausgangslage
+Alle Beträge und Vorgänge sind erfunden. Eine Übersicht startet mit einem ursprünglichen Aufwandsplan von 52.100.000 €. Zusätzlich werden eine Personalprognose von 450.000 €, eine Energieprognose von 300.000 €, erwartete Erstattungen von 150.000 € und offene Bestellungen von 400.000 € addiert. Der Hinweis in der Tabelle hält ausdrücklich fest, dass die offenen Bestellungen bereits im ursprünglichen Planansatz enthalten sind. Die versandte Übersicht weist deshalb 53.400.000 € aus; korrekt wären nach den übrigen Annahmen 53.000.000 €.
+
+### Szenen und Rätsel
+1. **Die verdächtige Zusatzzeile** – Die Spielenden identifizieren die offenen Bestellungen von 400.000 € als doppelt gezählte Position, da diese bereits im ursprünglichen Planansatz enthalten sind.
+2. **Die korrigierte Summe** – Die zusätzlichen Veränderungen von 450.000 €, 300.000 € und 150.000 € ergeben zusammen 900.000 €. Zusammen mit dem ursprünglichen Plan von 52.100.000 € ergibt sich eine korrigierte Aufwandsprognose von 53.000.000 €.
+3. **Wie stark war der Fehler?** – Die Differenz zwischen versandter Summe (53.400.000 €) und korrigierter Summe (53.000.000 €) beträgt 400.000 €.
+4. **Was muss jetzt passieren?** – Die Spielenden wählen eine nachvollziehbare Korrektur: Berechnung und Datenherkunft dokumentieren, betroffene Empfänger aktiv informieren und prüfen, ob die Doppelzählung auch in weiteren Auswertungen enthalten ist.
+
+### Hilfesystem und Rückmeldung
+Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Der Abschluss stellt die korrigierte Prognose von 53,0 Mio. € und die Überhöhung von 400.000 € gegenüber. Der nächste Abschnitt behandelt die Frage, wie finanzielle Maßnahmen gestaltet und gegenüber unterschiedlichen Interessen vertreten werden können.
+
+### Fachliche Abgrenzung
+Die Tabelle ist eine fiktive didaktische Konstruktion. In realen Haushalts- und Finanzberichten müssen Datenherkunft, Buchungsstand, Periodenzuordnung und Abgrenzung anhand der jeweils gültigen Systeme und Unterlagen geprüft werden. Der Fall behauptet nicht, dass offene Bestellungen generell zusätzlich oder generell nicht zusätzlich zu einem Planansatz zu berücksichtigen sind; entscheidend ist hier allein die ausdrückliche Angabe, dass sie in diesem Beispiel bereits enthalten sind.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
