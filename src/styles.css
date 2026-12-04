@@ -804,3 +804,8 @@
 .survey-history strong{color:#dedbea;font-weight:500}.survey-history small{color:#85879a}
 @media(max-width:850px){.survey-layout{grid-template-columns:1fr;gap:22px}.survey-intro{position:static;padding:0}}
 @media(max-width:600px){.survey-panel,.survey-result-panel,.survey-history{padding:17px}.survey-play-head{align-items:flex-start;flex-direction:column}.survey-turn{align-items:flex-start;flex-direction:column}.survey-stats{width:100%;justify-content:space-between}.survey-board{grid-template-columns:1fr}.survey-history>div{grid-template-columns:58px 1fr}.survey-history small{grid-column:2}.survey-answer-edit{grid-template-columns:18px minmax(0,1fr) 65px 24px}}
+
+
+.millionaire-help-button{margin:0 0 12px;color:#8a713b;border-color:#d7c18e;background:#f0e5c9}
+.millionaire-help-button:disabled{opacity:.55}
+.millionaire-answer-grid button.eliminated{background:#e8e2d8;color:#99919a;border-style:dashed}
