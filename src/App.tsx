@@ -3,6 +3,7 @@ import { ArrowRight, Gamepad2, Sparkles, Users } from 'lucide-react';
 import TabuGame from './games/tabu/TabuGame';
 import GameFramework from './games/framework/GameFramework';
 import Schaetzmeister from './games/schaetzmeister/Schaetzmeister';
+import KaemmereiBuzzer from './games/buzzer/KaemmereiBuzzer';
 import { newGames, type GameDefinition, type GameId } from './games/framework/gameDefinitions';
 
 function GameCover({ id }: { id: GameId }) {
@@ -87,6 +88,7 @@ export default function App() {
 
   if (tabu) return <TabuGame onExit={() => setTabu(false)} />;
   if (selectedGame === 'schaetzmeister') return <Schaetzmeister onExit={() => setSelectedGame(null)} />;
+  if (selectedGame === 'kaemmerei-buzzer') return <KaemmereiBuzzer onExit={() => setSelectedGame(null)} />;
   if (game) return <GameFramework game={game} onExit={() => setSelectedGame(null)} />;
 
   return <main className="shell">
