@@ -52,7 +52,9 @@ test('Chapter two adds four authored puzzles about the Gewerbesteuer forecast', 
   assert.match(source, /Die Prognose belastbar machen/);
   assert.match(source, /12\.400\.000/);
   assert.match(source, /9\.100\.000/);
-  assert.match(source, /answer: '3300000'/);\n  assert.match(source, /answer: '1100000'/);\n  assert.match(source, /Basisszenario/);
+  assert.match(source, /answer: '3300000'/);
+  assert.match(source, /answer: '1100000'/);
+  assert.match(source, /Basisszenario/);
   assert.match(spec, /Kapitel 2 – Die verschwundene Gewerbesteuer/);
 });
 
@@ -226,7 +228,7 @@ test('Chapters two through ten provide evidence dossiers for every authored puzz
 });
 
 test('Advanced tax chapter distinguishes one-off effects from uncertain ongoing drivers', () => {
-  assert.match(source, /2\.200\.000 € minus 2\.200\.000/);
+  assert.match(source, /3\.300\.000 € minus 2\.200\.000/);
   assert.match(source, /1\.100\.000/);
   assert.match(source, /Basisszenario/);
   assert.match(source, /nicht im Basisszenario enthalten/);
