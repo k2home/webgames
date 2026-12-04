@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Download, FileUp, Plus, Search, Save, Settings, Shuffle, Trophy, Users, X } from 'lucide-react';
 import Papa from 'papaparse';
 import questionCsv from './questions.csv?raw';
-import { scoreEstimates } from './scoring';
+import { scoreEstimates } from './scoring.js';
 
 type Question = { id: string; category: string; question: string; reference_value: string; unit: string; difficulty: string; explanation: string; source: string; source_url: string; kind: string };
 type Team = { id: string; name: string; total: number };
