@@ -215,3 +215,29 @@
     padding: 6px 7px;
   }
 }
+
+/* Tabu card editor */
+.editor-layout{padding:42px 0 70px}
+.editor-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:28px}
+.editor-heading h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.8px;margin:12px 0}
+.editor-heading h1 span{color:#a795ff}
+.editor-heading p{max-width:660px;color:#a8a9ba;font-size:14px;line-height:1.7;margin:0}
+.editor-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;background:#191b28;border:1px solid #ffffff18;border-radius:14px;margin-bottom:16px}
+.editor-search{display:flex;align-items:center;gap:10px;flex:1;min-width:220px;color:#85879a;background:#11131e;border:1px solid #343647;border-radius:9px;padding:0 12px}
+.editor-search input{width:100%;border:0;outline:0;background:transparent;color:#f2f1f8;padding:11px 0}
+.editor-toolbar .primary-button{white-space:nowrap}
+.editor-success{display:flex;align-items:center;gap:9px;color:#9ae3bd;background:#1e493b66;border:1px solid #6ec69b44;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.5}
+.editor-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.editor-card{min-width:0;background:#191b28;border:1px solid #ffffff18;border-radius:14px;padding:17px}
+.editor-card-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;color:#b9b5ca;font-size:11px}
+.editor-id{font-size:9px;letter-spacing:1px;color:#85879a}
+.editor-main-word{display:grid;gap:7px;color:#a795ff;font-size:11px;font-weight:700}
+.editor-main-word input,.editor-forbidden input{width:100%;min-width:0;background:#11131e;border:1px solid #343647;color:#f2f1f8;border-radius:8px;padding:10px;font-size:13px}
+.editor-forbidden{margin-top:14px}
+.editor-forbidden .eyebrow{display:block;margin-bottom:9px}
+.editor-forbidden>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.editor-forbidden label{display:flex;align-items:center;gap:7px;min-width:0}
+.editor-forbidden label small{color:#85879a;font-size:10px;width:12px;text-align:center}
+.editor-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+@media(max-width:760px){.editor-list{grid-template-columns:1fr}.editor-heading{flex-direction:column}.editor-toolbar{align-items:stretch}.editor-toolbar .primary-button{width:100%}}
+@media(max-width:480px){.editor-layout{padding-top:28px}.editor-card{padding:14px}.editor-forbidden>div{grid-template-columns:1fr 1fr}.editor-bottom{flex-direction:column}.editor-bottom button{width:100%}}
