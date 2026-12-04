@@ -47,12 +47,12 @@ test('Campaign chapter gameplay has responsive, distinguishable answer and hint 
 
 test('Chapter two adds four authored puzzles about the Gewerbesteuer forecast', () => {
   assert.match(source, /Die Zahl im Vorbericht/);
-  assert.match(source, /Wie groß ist der Einbruch/);
-  assert.match(source, /Drei Spuren im Zahlenwerk/);
-  assert.match(source, /Die belastbare Prognose/);
+  assert.match(source, /Die Abweichung sauber überleiten/);
+  assert.match(source, /Einmaleffekt oder strukturelle Lücke/);
+  assert.match(source, /Die Prognose belastbar machen/);
   assert.match(source, /12\.400\.000/);
   assert.match(source, /9\.100\.000/);
-  assert.match(source, /answer: '3300000'/);
+  assert.match(source, /answer: '3300000'/);\n  assert.match(source, /answer: '1100000'/);\n  assert.match(source, /Basisszenario/);
   assert.match(spec, /Kapitel 2 – Die verschwundene Gewerbesteuer/);
 });
 
@@ -204,3 +204,30 @@ test('Chapter one presents a detailed evidence dossier and higher-difficulty rea
   assert.match(spec, /### Bildentscheidung/);
 });
 
+
+test('Chapters two through ten provide evidence dossiers for every authored puzzle', () => {
+  for (const id of [
+    'tax-forecast','tax-gap','tax-causes','tax-response',
+    'build-forecast','build-overrun','build-causes','build-decision',
+    'grant-eligibility','grant-amount','grant-own-share','grant-deadline',
+    'duties-classify','duties-savings','duties-recurring','duties-decision',
+    'audit-duplicate','audit-total','audit-error','audit-response',
+    'politics-oneoff','politics-package','politics-total','politics-presentation',
+    'plan-classify','plan-total','plan-residual','plan-decision',
+    'archive-timeline','archive-cause','archive-cost','archive-remedy',
+    'final-dossier','final-status','final-nextsteps','final-ending'
+  ]) {
+    const start = source.indexOf(`id: '${id}'`);
+    assert.notEqual(start, -1, `missing puzzle ${id}`);
+    const typeAt = source.indexOf('type:', start);
+    const evidenceAt = source.indexOf('evidence:', start);
+    assert.ok(evidenceAt >= start && evidenceAt < typeAt, `missing evidence dossier for ${id}`);
+  }
+});
+
+test('Advanced tax chapter distinguishes one-off effects from uncertain ongoing drivers', () => {
+  assert.match(source, /2\.200\.000 € minus 2\.200\.000/);
+  assert.match(source, /1\.100\.000/);
+  assert.match(source, /Basisszenario/);
+  assert.match(source, /nicht im Basisszenario enthalten/);
+});
