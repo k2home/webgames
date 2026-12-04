@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-INSTALL_DIR="\${WEBGAMES_DIR:-/opt/webgames}"
-WEB_ROOT="\${WEBGAMES_WEB_ROOT:-/var/www/webgames}"
+INSTALL_DIR="${WEBGAMES_DIR:-/opt/webgames}"
+WEB_ROOT="${WEBGAMES_WEB_ROOT:-/var/www/webgames}"
 BRANCH="main"
 SKIP_DEPS="false"
-[[ "\${1:-}" == "--skip-dependencies" ]] && SKIP_DEPS="true"
+[[ "${1:-}" == "--skip-dependencies" ]] && SKIP_DEPS="true"
 
-if [[ "\${EUID}" -ne 0 ]]; then
+if [[ "${EUID}" -ne 0 ]]; then
   echo "Bitte mit sudo ausführen: sudo $INSTALL_DIR/update.sh"
   exit 1
 fi
