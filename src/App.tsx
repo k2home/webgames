@@ -6,7 +6,7 @@ import Schaetzmeister from './games/schaetzmeister/Schaetzmeister';
 import { newGames, type GameDefinition, type GameId } from './games/framework/gameDefinitions';
 
 function GameIcon({ icon }: { icon: string }) {
-  const props = { size: 42, strokeWidth: 1.6 };
+  const props = { size: 58, strokeWidth: 1.45 };
   switch (icon) {
     case 'zap': return <Zap {...props} />;
     case 'trophy': return <Trophy {...props} />;
@@ -20,9 +20,12 @@ function GameIcon({ icon }: { icon: string }) {
 function NewGameCard({ game, onSelect }: { game: GameDefinition; onSelect: (id: GameId) => void }) {
   const ready = game.id === 'schaetzmeister';
   return <button className="game-card" onClick={() => onSelect(game.id)}>
-    <div className="card-art framework-card-art">
-      <GameIcon icon={game.icon} />
+    <div className={`card-art framework-card-art art-${game.id}`}>
+      <span className="art-orbit"><GameIcon icon={game.icon} /></span>
+      <span className="art-kicker">{game.kicker}</span>
       <span className="framework-card-label">{ready ? 'SPIELBEREIT' : 'SPIELGERÜST'}</span>
+      <span className="art-spark art-spark-one" />
+      <span className="art-spark art-spark-two" />
     </div>
     <div className="card-body">
       <div className="card-title"><h3>{game.title}</h3><span className={ready ? 'available' : 'soon'}>{ready ? 'SPIELBEREIT' : 'VORBEREITET'}</span></div>
