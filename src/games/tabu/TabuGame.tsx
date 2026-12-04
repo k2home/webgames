@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowLeft,Check,Clock3,Plus,RotateCcw,SkipForward,Trophy,X} from 'lucide-react';
+import {ArrowLeft,Check,Clock3,Plus,RotateCcw,SkipForward,Trophy,X,Settings2} from 'lucide-react';
 import {cards,categories,regions} from './cards';
+import CardEditor from './CardEditor';
 import {clearGame,loadGame,saveGame} from '../../services/storage';
 import type {GameSettings,Team,TabuCard,CardRegion} from './types';
 const defaults:GameSettings={roundSeconds:60,pointsCorrect:1,pointsSkip:0,pointsViolation:-1,skipsPerTurn:3,categories};
@@ -14,6 +15,7 @@ const[round,setRound]=useState(saved?.round??1);const[active,setActive]=useState
 const[started,setStarted]=useState(false);const[seconds,setSeconds]=useState(60);const[running,setRunning]=useState(false);const[skips,setSkips]=useState(0);
 const[deck,setDeck]=useState<TabuCard[]>([]);const[index,setIndex]=useState(0);const[notice,setNotice]=useState('');
 const[regionFilter,setRegionFilter]=useState<CardRegion|'ALLE'>('ALLE');
+const[editorOpen,setEditorOpen]=useState(false);
 const pool=useMemo(()=>cards.filter(c=>settings.categories.includes(c.category)&&(regionFilter==='ALLE'||c.region===regionFilter||c.region==='ALLGEMEIN')),[settings.categories,regionFilter]);
 const card=deck[index];
 useEffect(()=>{saveGame({teams,settings,round,activeTeam:active})},[teams,settings,round,active]);
@@ -25,7 +27,8 @@ function award(points:number,msg:string){setTeams(ts=>ts.map((t,i)=>i===active?{
 function endTurn(){setRunning(false);setActive(i=>(i+1)%teams.length);if(active===teams.length-1)setRound(r=>r+1);setSeconds(settings.roundSeconds);setSkips(0);setNotice('Zug beendet – nächstes Team ist dran.')}
 function finish(){setStarted(false);setRunning(false);clearGame()}
 function toggleCategory(c:string){setSettings(s=>({...s,categories:s.categories.includes(c)?s.categories.filter(x=>x!==c):[...s.categories,c]}))}
-return <main className="shell game-shell"><header className="topbar"><button className="back-button" onClick={started?()=>setStarted(false):onExit}><ArrowLeft size={17}/> Zur Übersicht</button><a className="brand" href="#">TABU</a><span className="top-note">Spielleitung-Modus</span></header>
+if(editorOpen)return <main className="shell game-shell"><header className="topbar"><button className="back-button" onClick={()=>setEditorOpen(false)}><ArrowLeft size={17}/> Zurück</button><a className="brand" href="#">TABU</a><span className="top-note">Karten-Konfiguration</span></header><CardEditor onBack={()=>setEditorOpen(false)}/></main>;
+return <main className="shell game-shell"><header className="topbar"><button className="back-button" onClick={started?()=>setStarted(false):onExit}><ArrowLeft size={17}/> Zur Übersicht</button><a className="brand" href="#">TABU</a><button className="subtle-button" onClick={()=>setEditorOpen(true)}><Settings2 size={16}/> Karten bearbeiten</button></header>
 {!started?<section className="setup-layout"><div className="setup-intro"><div className="eyebrow">KÄMMEREI-EDITION NRW</div><h1>Fachwissen trifft<br/><span>auf Wortakrobatik.</span></h1><p>Für alle, die Haushaltsreste, Deckungsfähigkeit und den kommunalen Alltag lieben – oder zumindest dienstlich damit zu tun haben.</p><div className="stats-row"><strong>256</strong><span>Expertenkarten mit je sechs Tabu-Begriffen</span></div></div>
 <div className="setup-panel"><div className="panel-heading"><div><div className="eyebrow">01 / TEAMS</div><h2>Wer spielt mit?</h2></div><span className="muted">{teams.length} Teams</span></div><div className="team-editor">{teams.map((team,i)=><div className="team-row" key={team.id}><small>{String(i+1).padStart(2,'0')}</small><input aria-label={`Name von Team ${i+1}`} value={team.name} onChange={e=>updateTeam(team.id,e.target.value)}/><button className="icon-button" disabled={teams.length<=2} onClick={()=>setTeams(ts=>ts.filter(t=>t.id!==team.id))}><X size={16}/></button></div>)}</div><button className="subtle-button" onClick={()=>setTeams(ts=>[...ts,{id:makeId(),name:'Team '+(ts.length+1),score:0}])}><Plus size={16}/> Team hinzufügen</button>
 <div className="panel-divider"/><div className="eyebrow">02 / REGELN</div><h2>Spiel konfigurieren</h2><div className="settings-grid">{([['Rundendauer (Sek.)','roundSeconds'],['Punkte für richtig','pointsCorrect'],['Punkte für Überspringen','pointsSkip'],['Punkte bei Regelverstoß','pointsViolation'],['Überspringen pro Zug','skipsPerTurn']] as const).map(([label,key])=><label key={key}>{label}<input type="number" min="0" value={settings[key]} onChange={e=>setSettings(s=>({...s,[key]:Number(e.target.value)}))}/></label>)}</div>
