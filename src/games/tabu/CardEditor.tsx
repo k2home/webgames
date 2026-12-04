@@ -8,7 +8,6 @@ export default function CardEditor({onBack}:{onBack:()=>void}){
   const [rows,setRows]=useState<CsvRows>(()=>Papa.parse<string[]>(csvText,{header:false,skipEmptyLines:true}).data);
   const [query,setQuery]=useState('');
   const [saved,setSaved]=useState(false);
-  const header=rows[0]??[];
   const cards=rows.slice(1);
   const visible=useMemo(()=>cards.filter(row=>!query.trim()||row.join(' ').toLocaleLowerCase('de').includes(query.trim().toLocaleLowerCase('de'))),[rows,query]);
   function updateCell(id:string,column:number,value:string){
