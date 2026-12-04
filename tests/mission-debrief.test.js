@@ -158,3 +158,18 @@ test('Chapter eight does not confuse grants and forecast variances with recurrin
   assert.match(source, /verbleibenden Fehlbetrag von 2\.520\.000 € offen benennen/);
   assert.match(source, /8: chapterEightPuzzles/);
 });
+
+test('Chapter nine reconstructs the one-off revenue and recurring expenditure mismatch', () => {
+  assert.match(source, /Die Chronologie der Krise/);
+  assert.match(source, /Der Denkfehler im Haushalt/);
+  assert.match(source, /Die Folgekosten beziffern/);
+  assert.match(source, /Die Lehre für die Zukunft/);
+  assert.match(source, /answer: '700000'/);
+  assert.match(source, /2\.200\.000 €/);
+  assert.match(spec, /Kapitel 9 – Die Spur im Archiv/);
+});
+
+test('Chapter nine explains why one-off income cannot support permanent annual commitments', () => {
+  assert.match(source, /Ein einmaliger Ertrag kann eine dauerhaft wiederkehrende Ausgabe nicht verlässlich finanzieren/);
+  assert.match(source, /9: chapterNinePuzzles/);
+});
