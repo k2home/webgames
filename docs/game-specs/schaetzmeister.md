@@ -17,7 +17,7 @@
 
 ## Punktevergabe
 Relative Abweichung in Prozent: abs(Schätzung - Referenzwert) / abs(Referenzwert) * 100.
-Bei Referenzwert 0 wird die absolute Abweichung verwendet.
+Bei Referenzwert 0 wird die absolute Abweichung angezeigt; ein exakter Tipp erhält 100 Punkte, jeder andere Tipp 0 Punkte.
 Punkte:
 - unter 1 %: 100 Punkte
 - unter 5 %: 80 Punkte
