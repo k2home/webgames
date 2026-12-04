@@ -32,8 +32,9 @@ test('later question explanations contain no calculation hints', () => {
   assert.ok(laterQuestions.every(question => !arithmeticHint.test(question.explanation)));
 });
 
-test('new factual questions include an identifiable source and fictional questions are marked', () => {
-  const additions = questions.filter(question => Number(question.id.slice(2)) >= 20);
-  assert.ok(additions.every(question => question.source));
-  assert.ok(additions.filter(question => question.kind === 'fiction').every(question => /Modellrechnung|fiktiv/i.test(question.explanation)));
+test('all Schätzmeister questions are real, source-backed facts', () => {
+  assert.ok(questions.every(question => question.kind === 'fact'));
+  assert.ok(questions.every(question => question.source && question.source_url));
+  assert.ok(questions.every(question => /^https?:\\/\\//.test(question.source_url)));
+  assert.equal(questions.length, 111);
 });
