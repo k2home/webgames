@@ -22,7 +22,7 @@ test('all four remaining games are connected and dashboard marks all seven games
 });
 
 test('Millionär uses ten manually authored questions, four choices and safety checkpoints', () => {
-  assert.match(millionaire, /length:10/);
+  assert.match(millionaire, /length:10/);\n  assert.match(millionaire, /correct: -1/);\n  assert.match(millionaire, /q.correct<0/);
   assert.match(millionaire, /options: \['','','',''\]/);
   assert.match(millionaire, /r\.level===5\?5/);
   assert.match(millionaire, /r\.level===10\?'won'/);
