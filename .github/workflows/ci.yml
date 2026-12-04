@@ -18,6 +18,10 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Check server and deployment scripts
+        run: |
+          node --check server/index.mjs
+          bash -n install.sh update.sh
       - name: Run automated tests
         run: npm test
       - name: Build production bundle
