@@ -9,7 +9,7 @@ function shuffle<T,>(items:T[]):T[]{const a=[...items];for(let i=a.length-1;i>0;
 export default function TabuGame({onExit}:{onExit:()=>void}){
 const saved=loadGame();
 const[teams,setTeams]=useState<Team[]>(saved?.teams??[{id:makeId(),name:'Team 1',score:0},{id:makeId(),name:'Team 2',score:0}]);
-const[settings,setSettings]=useState<GameSettings>(saved?.settings??defaults);
+const[settings,setSettings]=useState<GameSettings>(saved?.settings?{...saved.settings,categories:saved.settings.categories.filter(c=>categories.includes(c)).length?saved.settings.categories.filter(c=>categories.includes(c)):categories}:defaults);
 const[round,setRound]=useState(saved?.round??1);const[active,setActive]=useState(saved?.activeTeam??0);
 const[started,setStarted]=useState(false);const[seconds,setSeconds]=useState(60);const[running,setRunning]=useState(false);const[skips,setSkips]=useState(0);
 const[deck,setDeck]=useState<TabuCard[]>([]);const[index,setIndex]=useState(0);const[notice,setNotice]=useState('');
