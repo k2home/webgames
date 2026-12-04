@@ -236,6 +236,34 @@ Der Rettungsplan weist 980.000 € mögliche jährliche Verbesserungen aus, läs
 ### Fachliche Abgrenzung
 Die Zusammenführung ist eine vereinfachte Spielrechnung. Sie unterstellt, dass die Maßnahmen bei vollständiger Umsetzung tatsächlich in der angegebenen Höhe und im relevanten Zeitraum wirken. Eine echte Haushaltskonsolidierung müsste unter anderem Periodenwirkung, Umsetzungszeitpunkt, Wechselwirkungen, Rechtslage, Beschlüsse und weitere Haushaltspositionen berücksichtigen. Die Kapitelwerte dürfen nicht als fachliche Haushaltsprognose einer realen Kommune verwendet werden.
 
+## Kapitel 9 – Die Spur im Archiv
+
+### Dramaturgische Funktion
+Das neunte Kapitel liefert die zentrale rückblickende Erklärung für die Haushaltskrise. Die Spielenden rekonstruieren eine zeitliche Abfolge aus Ratsentscheidung, einmaligem Steuermehrertrag und späterer Fortschreibung. Sie erkennen den strukturellen Fehler, beziffern die dauerhaft entstandenen Folgekosten und leiten eine bessere Planungsregel ab.
+
+### Fiktive Ausgangslage
+Alle Vorgänge und Beträge sind erfunden. Die Archivakte enthält drei Stationen:
+- **2020:** Ein erweitertes kommunales Leistungsangebot wurde beschlossen. Die laufenden Folgekosten wurden nicht dauerhaft gegenfinanziert.
+- **2021:** Eine einmalige Gewerbesteuernachzahlung von 2.200.000 € ging ein.
+- **2022:** Die einmalige Einnahme wurde in der mittelfristigen Planung weitergeführt, obwohl ein Aktenvermerk sie ausdrücklich als Einmaleffekt bezeichnete.
+
+Ein Betriebskostenblatt weist für das erweiterte Angebot jährliche Personalaufwendungen von 350.000 €, Gebäudebetriebskosten von 250.000 € und laufende Unterhaltung von 100.000 € aus.
+
+### Szenen und Rätsel
+1. **Die Chronologie der Krise** – Die Spielenden ordnen die drei Aktenstationen richtig: laufende Angebotserweiterung 2020, einmalige Nachzahlung 2021, Fortschreibung in der Planung 2022.
+2. **Der Denkfehler im Haushalt** – Die Spielenden erkennen, dass eine einmalige Einnahme zur dauerhaften Finanzierung wiederkehrender Ausgaben verwendet und später als wiederkehrend behandelt wurde.
+3. **Die Folgekosten beziffern** – Die jährlichen Kosten von 350.000 €, 250.000 € und 100.000 € werden zu 700.000 € addiert.
+4. **Die Lehre für die Zukunft** – Die Spielenden wählen eine tragfähige Planungsregel: Einmalige und wiederkehrende Erträge getrennt planen, dauerhafte Ausgaben mit wiederkehrenden Finanzierungsquellen unterlegen und mehrjährige Annahmen regelmäßig aktualisieren.
+
+### Hilfesystem und Rückmeldung
+Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Der Abschluss fasst den strukturellen Fehler und die jährlichen Folgekosten von 700.000 € zusammen. Kapitel 10 bildet die abschließende Sitzung: Das Krisenteam muss die Ursachen erklären, den bisherigen Maßnahmenplan einordnen und einen verantwortbaren Ausblick vertreten.
+
+### Fachliche Abgrenzung
+Die Archivakte ist eine fiktive didaktische Konstruktion. Sie illustriert das Risiko, einmalige Erträge als dauerhafte Finanzierungsgrundlage für wiederkehrende Aufwendungen zu behandeln. Sie behauptet nicht, dass die beschriebenen Entscheidungen oder Beträge in einer realen Kommune vorgekommen seien. Die konkrete Bewertung einer Haushaltsplanung erfordert die vollständigen Unterlagen und die örtlichen Rahmenbedingungen.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
