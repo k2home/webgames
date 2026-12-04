@@ -142,3 +142,19 @@ test('Chapter seven labels acceptance values as fictional model assumptions', ()
   assert.match(spec, /keine empirischen Daten/);
   assert.match(source, /7: chapterSevenPuzzles/);
 });
+
+test('Chapter eight integrates earlier measures and preserves the remaining deficit', () => {
+  assert.match(source, /Was gehört in den Rettungsplan/);
+  assert.match(source, /Die jährliche Wirkung/);
+  assert.match(source, /Die Lücke bleibt sichtbar/);
+  assert.match(source, /Ein ehrlicher Rettungsplan/);
+  assert.match(source, /answer: '980000'/);
+  assert.match(source, /answer: '2520000'/);
+  assert.match(spec, /Kapitel 8 – Der Rettungsplan/);
+});
+
+test('Chapter eight does not confuse grants and forecast variances with recurring savings', () => {
+  assert.match(source, /projektbezogen und die Mehrkosten betreffen das Investitionsprojekt/);
+  assert.match(source, /verbleibenden Fehlbetrag von 2\.520\.000 € offen benennen/);
+  assert.match(source, /8: chapterEightPuzzles/);
+});
