@@ -13,6 +13,7 @@ const CATEGORIES: Record<string,string> = { budget:'Haushalt & Finanzen', munici
 const DIFFICULTIES: Record<string,string> = { leicht:'Leicht', mittel:'Mittel', schwer:'Schwer' };
 const parseQuestions = (csv: string): Question[] => {
   const parsed = Papa.parse<Record<string,string>>(csv, { header: true, skipEmptyLines: true });
+  if (!HEADERS.every(header => parsed.meta.fields?.includes(header))) return [];
   return parsed.data.filter(row => row.id && row.question && row.reference_value !== undefined).map(row => ({
     id: row.id, category: row.category, question: row.question, reference_value: row.reference_value, unit: row.unit,
     difficulty: row.difficulty, explanation: row.explanation, source: row.source, source_url: row.source_url, kind: row.kind || 'fact'
@@ -51,21 +52,21 @@ export default function Schaetzmeister({ onExit }: { onExit: () => void }) {
   function addTeam() { setTeams(items => [...items, {id:'team-'+Date.now()+'-'+items.length,name:'Team '+(items.length+1),total:0}]); }
   function updateTeam(id:string, name:string) { setTeams(items => items.map(team => team.id===id?{...team,name}:team)); }
   function removeTeam(id:string) { if (teams.length <= 1) return; setTeams(items=>items.filter(team=>team.id!==id)); }
-  function chooseQuestion() {
-    const pool = available.filter(q => !usedIds.includes(q.id));
+  function chooseQuestion(previousUsed = usedIds, roundHistory = rounds) {
+    const pool = available.filter(q => !previousUsed.includes(q.id));
     const candidates = pool.length ? pool : available;
     if (!candidates.length) { setMessage('Für diese Auswahl sind keine Fragen vorhanden.'); return; }
-    const categoryCounts = rounds.reduce<Record<string,number>>((acc,round)=>{acc[round.question.category]=(acc[round.question.category]||0)+1;return acc;},{});
-    const difficultyCounts = rounds.reduce<Record<string,number>>((acc,round)=>{acc[round.question.difficulty]=(acc[round.question.difficulty]||0)+1;return acc;},{});
+    const categoryCounts = roundHistory.reduce<Record<string,number>>((acc,round)=>{acc[round.question.category]=(acc[round.question.category]||0)+1;return acc;},{});
+    const difficultyCounts = roundHistory.reduce<Record<string,number>>((acc,round)=>{acc[round.question.difficulty]=(acc[round.question.difficulty]||0)+1;return acc;},{});
     const leastCategory = Math.min(...candidates.map(q=>categoryCounts[q.category]||0));
     const categoryPool = candidates.filter(q=>(categoryCounts[q.category]||0)===leastCategory);
     const leastDifficulty = Math.min(...categoryPool.map(q=>difficultyCounts[q.difficulty]||0));
     const balancedPool = categoryPool.filter(q=>(difficultyCounts[q.difficulty]||0)===leastDifficulty);
     const picked = balancedPool[Math.floor(Math.random()*balancedPool.length)];
-    setCurrent(picked); setUsedIds(ids => pool.length ? [...ids,picked.id] : [picked.id]);
+    setCurrent(picked); setUsedIds(pool.length ? [...previousUsed,picked.id] : [picked.id]);
     setEstimates(teams.map(team=>({teamId:team.id,value:''}))); setRevealed(false); setMessage('');
   }
-  function begin() { if (teams.length < 2) {setMessage('Bitte mindestens zwei Teams anlegen.');return;} if (!available.length) {setMessage('Keine Fragen für die gewählten Themen vorhanden.');return;} setRounds([]);setUsedIds([]);setTeams(items=>items.map(t=>({...t,total:0})));setStage('play');chooseQuestion(); }
+  function begin() { if (teams.length < 2) {setMessage('Bitte mindestens zwei Teams anlegen.');return;} if (!available.length) {setMessage('Keine Fragen für die gewählten Themen vorhanden.');return;} setRounds([]);setUsedIds([]);setTeams(items=>items.map(t=>({...t,total:0})));setStage('play');chooseQuestion([],[]); }
   function setEstimate(teamId:string,value:string) { setEstimates(items=>items.map(item=>item.teamId===teamId?{...item,value}:item)); }
   function reveal() {
     if (!current || !allEntered) return;
@@ -88,7 +89,10 @@ export default function Schaetzmeister({ onExit }: { onExit: () => void }) {
     file.text().then(text=>{const parsed=parseQuestions(text);if(!parsed.length)throw new Error('Die Datei enthält keine gültigen Fragen.');setQuestions(parsed);setMessage(parsed.length+' Fragen importiert. Bitte anschließend speichern.');}).catch(error=>setMessage(error instanceof Error?error.message:'Import fehlgeschlagen.'));
   }
   async function saveCsv() {
+    const ids=questions.map(q=>q.id.trim());
+    const duplicateIds=ids.some((id,index)=>!id||ids.indexOf(id)!==index);
     const invalid=questions.find(q=>!q.id.trim()||!q.question.trim()||!q.unit.trim()||!Number.isFinite(Number(q.reference_value)));
+    if(duplicateIds){setMessage('Jede Frage benötigt eine eindeutige, nicht leere ID.');return;}
     if(invalid){setMessage('Bitte ID, Frage, Einheit und einen gültigen Zahlenwert für alle Fragen eintragen.');return;}
     const password=window.prompt('Bitte das Server-Kennwort für die Fragenverwaltung eingeben:');if(password===null)return;
     setSaving(true);setMessage('');
@@ -123,8 +127,8 @@ export default function Schaetzmeister({ onExit }: { onExit: () => void }) {
       <div className="schaetz-play-heading"><div><div className="eyebrow">SCHÄTZMEISTER · SPIELRUNDE</div><h1>Runde {completed+1}</h1></div><div className="schaetz-round-meta">{completed} Runden abgeschlossen <button className="subtle-button" onClick={()=>setStage('setup')}>Spiel beenden</button></div></div>
       <div className="schaetz-leaderboard">{leaderboard.map((team,index)=><div className="schaetz-score" key={team.id}><span>{index+1}. {team.name}</span><strong>{team.total}</strong><small>Punkte</small></div>)}</div>
       {current&&<><article className="schaetz-question-card"><div className="schaetz-question-meta"><span>{CATEGORIES[current.category]||current.category}</span><span>{DIFFICULTIES[current.difficulty]||current.difficulty}</span></div><h2>{current.question}</h2><p>Deine Schätzung in <strong>{current.unit}</strong></p></article>
-      {!revealed?<section className="schaetz-estimates"><h2>Schätzungen erfassen</h2><div className="schaetz-estimate-grid">{teams.map((team,index)=><label className="schaetz-estimate" key={team.id}><span>{team.name}</span><div><input type="number" step="any" value={estimates.find(item=>item.teamId===team.id)?.value??''} onChange={e=>setEstimate(team.id,e.target.value)} placeholder="Zahl eingeben"/><small>{current.unit}</small></div></label>)}</div><button className="primary-button full" disabled={!allEntered} onClick={reveal}>Alle Tipps abschließen & aufdecken</button></section>
-      :<section className="schaetz-reveal"><div className="eyebrow">DIE AUFLÖSUNG</div><strong className="schaetz-reference">{Number(current.reference_value).toLocaleString('de-DE',{maximumFractionDigits:4})} <small>{current.unit}</small></strong><p>{current.explanation}</p><div className="schaetz-results">{[...rounds[rounds.length-1].estimates].sort((a,b)=>a.rank-b.rank).map(item=><div className="schaetz-result-row" key={item.teamId}><span>{teams.find(t=>t.id===item.teamId)?.name}</span><span>{item.value.toLocaleString('de-DE')} {current.unit}</span><strong>{item.deviation.toLocaleString('de-DE',{maximumFractionDigits:2})}% Abweichung</strong><b>+{item.points}</b></div>)}</div><div className="schaetz-source"><strong>{current.kind==='fiction'?'Fiktive Schätzfrage':'Quelle'}:</strong> {current.source} {current.source_url&&<a href={current.source_url} target="_blank" rel="noreferrer">Quelle öffnen ↗</a>}</div><button className="primary-button full" onClick={nextRound}>Nächste Schätzfrage <ArrowLeft size={16}/></button></section>}</>}
+      {!revealed?<section className="schaetz-estimates"><h2>Schätzungen erfassen</h2><div className="schaetz-estimate-grid">{teams.map(team=><label className="schaetz-estimate" key={team.id}><span>{team.name}</span><div><input type="number" step="any" value={estimates.find(item=>item.teamId===team.id)?.value??''} onChange={e=>setEstimate(team.id,e.target.value)} placeholder="Zahl eingeben"/><small>{current.unit}</small></div></label>)}</div><button className="primary-button full" disabled={!allEntered} onClick={reveal}>Alle Tipps abschließen & aufdecken</button></section>
+      :<section className="schaetz-reveal"><div className="eyebrow">DIE AUFLÖSUNG</div><strong className="schaetz-reference">{Number(current.reference_value).toLocaleString('de-DE',{maximumFractionDigits:4})} <small>{current.unit}</small></strong><p>{current.explanation}</p><div className="schaetz-results">{[...rounds[rounds.length-1].estimates].sort((a,b)=>a.rank-b.rank).map(item=><div className="schaetz-result-row" key={item.teamId}><span>{teams.find(t=>t.id===item.teamId)?.name}</span><span>{item.value.toLocaleString('de-DE')} {current.unit}</span><strong>{item.deviation.toLocaleString('de-DE',{maximumFractionDigits:2})}{Number(current.reference_value)===0?' absolute Abweichung':'% Abweichung'}</strong><b>+{item.points}</b></div>)}</div><div className="schaetz-source"><strong>{current.kind==='fiction'?'Fiktive Schätzfrage':'Quelle'}:</strong> {current.source} {current.source_url&&<a href={current.source_url} target="_blank" rel="noreferrer">Quelle öffnen ↗</a>}</div><button className="primary-button full" onClick={nextRound}>Nächste Schätzfrage <ArrowLeft size={16}/></button></section>}</>}
       <div className="schaetz-history"><h2>Bisherige Runden</h2>{rounds.map((round,index)=><div key={round.question.id}><span>Runde {index+1}</span><strong>{round.question.question}</strong><small>{round.question.reference_value} {round.question.unit}</small></div>)}</div>
     </section>}
     {stage==='editor' && <section className="schaetz-editor">
