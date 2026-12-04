@@ -682,3 +682,65 @@
 .krakel-history strong{color:#ddd9e8}.krakel-history small{color:#8f91a4}
 @media(max-width:850px){.krakel-layout{grid-template-columns:1fr;gap:22px}.krakel-intro{position:static;padding:0}}
 @media(max-width:600px){.krakel-panel,.krakel-actions,.krakel-history{padding:17px}.krakel-settings{grid-template-columns:1fr}.krakel-play-head{align-items:flex-start}.krakel-canvas-toolbar{align-items:flex-start}.krakel-history>div{grid-template-columns:1fr 1fr}.krakel-history small{grid-column:2}}
+
+
+/* Mission Haushaltsrettung */
+.mission-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;padding:48px 0 78px;align-items:start}
+.mission-intro{position:sticky;top:28px;padding-top:20px}
+.mission-intro h1{font-size:clamp(42px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:16px 0}
+.mission-intro h1 span{color:#e59b67}
+.mission-intro p{color:#a8a9ba;line-height:1.8;font-size:14px}
+.mission-feature{display:flex;gap:10px;margin-top:18px;color:#e5b18d;font-size:12px;line-height:1.6}
+.mission-feature svg{flex:none}
+.mission-panel,.mission-control,.mission-progress{background:#191b28;border:1px solid #ffffff18;border-radius:17px;padding:23px;min-width:0}
+.mission-teams{display:grid;gap:8px;margin:15px 0 12px}
+.mission-team{display:flex;align-items:center;gap:9px}
+.mission-team>span{width:24px;color:#8f91a4;text-align:center;font-size:11px}
+.mission-team input,.mission-station-edit input,.mission-station-edit textarea{width:100%;min-width:0;background:#11131e;border:1px solid #343647;color:#f2f1f8;border-radius:8px;padding:10px;font:inherit}
+.mission-toggle{display:flex;align-items:center;gap:8px;color:#bdb9cc;font-size:11px;margin:20px 0}
+.mission-toggle input{accent-color:#e59b67}
+.mission-stations-editor{display:grid;gap:12px;margin:16px 0}
+.mission-station-edit{display:grid;gap:10px;padding:14px;background:#11131e;border:1px solid #ffffff16;border-radius:11px}
+.mission-station-head{display:flex;align-items:center;justify-content:space-between;color:#e5b18d;font-size:12px}
+.mission-station-edit>label{display:grid;gap:6px;color:#a8a9ba;font-size:10px}
+.mission-station-edit textarea{resize:vertical}
+.mission-hint-edit{display:grid;gap:7px}
+.mission-hint-edit span{color:#bdb9cc;font-size:10px}
+.mission-play{padding:38px 0 75px;max-width:900px;margin:auto}
+.mission-play-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.mission-play-head h1{font-size:36px;margin:8px 0}
+.mission-clock{display:flex;align-items:center;gap:8px;color:#f0b78c;font:800 21px Manrope}
+.mission-progress{margin-bottom:17px}
+.mission-progress-meta{display:flex;justify-content:space-between;color:#a8a9ba;font-size:11px}
+.mission-progress-meta strong{color:#e5b18d}
+.mission-progress-track{height:8px;border-radius:9px;background:#11131e;margin:12px 0 17px;overflow:hidden}
+.mission-progress-track span{display:block;height:100%;background:#df925d;border-radius:9px;transition:width .2s}
+.mission-station-nav{display:flex;gap:8px;flex-wrap:wrap}
+.mission-station-nav button{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff25;background:#11131e;color:#999bad;display:grid;place-items:center}
+.mission-station-nav button.current{background:#543a2c;border-color:#e59b67;color:#ffd2ae}
+.mission-station-nav button.done{background:#244a3a;border-color:#6bc696;color:#a8f0c9}
+.mission-task{background:#f5f0e7;color:#292536;border-radius:15px;padding:26px;margin-bottom:16px}
+.mission-task-meta{display:flex;justify-content:space-between;color:#8b805f;font-size:10px;font-weight:800;letter-spacing:1px}
+.mission-task h2{font-size:28px;margin:22px 0 10px}
+.mission-task p{font-size:16px;line-height:1.75;white-space:pre-wrap;color:#4f4a58}
+.mission-control{display:grid;gap:15px}
+.mission-control-head{display:flex;align-items:center;justify-content:space-between;color:#e5b18d}
+.mission-control-head h2{display:flex;align-items:center;gap:8px;margin:0;font-size:17px}
+.mission-control-head span{font-size:10px;color:#a8a9ba}
+.mission-hints{display:grid;gap:10px}
+.mission-hints>div{background:#11131e;border-radius:9px;padding:12px}
+.mission-hints button{display:flex;align-items:center;gap:8px;background:none;border:0;color:#e5b18d;font-size:11px;padding:0}
+.mission-hints button:disabled{color:#9ba0a9}
+.mission-hints p,.mission-solution p{color:#c6c3d2;font-size:12px;line-height:1.7;margin:10px 0 0;white-space:pre-wrap}
+.mission-hints small{color:#77798d;font-size:10px}
+.mission-solution{border-top:1px solid #ffffff18;padding-top:13px}
+.mission-review-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mission-success{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:9px;border:1px solid #58bd8a55;background:#1d493a;color:#a8f0c9;font-weight:750}
+.mission-message{color:#e8c98c;font-size:11px}
+.mission-success-banner{display:flex;align-items:center;gap:10px;color:#a8f0c9;font:750 19px Manrope}
+.mission-control>p{color:#a8a9ba;font-size:12px;line-height:1.7}
+.mission-final-list{display:grid;gap:8px}
+.mission-final-list>div{display:flex;justify-content:space-between;gap:12px;padding:12px;background:#11131e;border-radius:8px;color:#c6c3d2;font-size:11px}
+.mission-final-list strong{color:#a8f0c9}
+@media(max-width:850px){.mission-layout{grid-template-columns:1fr;gap:22px}.mission-intro{position:static;padding:0}}
+@media(max-width:600px){.mission-panel,.mission-control,.mission-progress{padding:17px}.mission-play-head{align-items:flex-start;flex-direction:column}.mission-task{padding:20px}.mission-task h2{font-size:23px}.mission-review-actions>*{width:100%}}
