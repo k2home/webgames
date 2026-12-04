@@ -110,3 +110,19 @@ test('Chapter five legal caveat limits classifications to the fictional case fil
   assert.match(spec, /nicht verallgemeinerbar/);
   assert.match(source, /5: chapterFivePuzzles/);
 });
+
+test('Chapter six catches a duplicated commitment and recalculates the forecast', () => {
+  assert.match(source, /Die verdächtige Zusatzzeile/);
+  assert.match(source, /Die korrigierte Summe/);
+  assert.match(source, /Wie stark war der Fehler/);
+  assert.match(source, /Was muss jetzt passieren/);
+  assert.match(source, /answer: '53000000'/);
+  assert.match(source, /answer: '400000'/);
+  assert.match(spec, /Kapitel 6 – Die falsche Rechnung/);
+});
+
+test('Chapter six explicitly distinguishes correction of an error from a saving', () => {
+  assert.match(source, /Ein Rechenfehler ist keine Einsparung/);
+  assert.match(spec, /Doppelzählung/);
+  assert.match(source, /6: chapterSixPuzzles/);
+});
