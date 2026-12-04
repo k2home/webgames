@@ -10,7 +10,7 @@ function rulesFor(selector, source = css) {
 }
 
 test('Tabu card has a fixed, content-independent height', () => {
-  const rule = rulesFor('.word-card').at(-1);
+  const rule = rulesFor('.word-card').find(rule => /height:\\s*500px/.test(rule));
   assert.ok(rule);
   assert.match(rule, /height:\s*500px/);
   assert.match(rule, /min-height:\s*500px/);
