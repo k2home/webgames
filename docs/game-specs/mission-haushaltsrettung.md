@@ -264,6 +264,40 @@ Der Abschluss fasst den strukturellen Fehler und die jährlichen Folgekosten von
 ### Fachliche Abgrenzung
 Die Archivakte ist eine fiktive didaktische Konstruktion. Sie illustriert das Risiko, einmalige Erträge als dauerhafte Finanzierungsgrundlage für wiederkehrende Aufwendungen zu behandeln. Sie behauptet nicht, dass die beschriebenen Entscheidungen oder Beträge in einer realen Kommune vorgekommen seien. Die konkrete Bewertung einer Haushaltsplanung erfordert die vollständigen Unterlagen und die örtlichen Rahmenbedingungen.
 
+## Kapitel 10 – Die letzte Sitzung
+
+### Dramaturgische Funktion
+Das Abschlusskapitel führt die Erkenntnisse aus allen vorherigen Kapiteln in einer öffentlichen Ratssitzung zusammen. Das Krisenteam muss die Ausgangslage erklären, mögliche Maßnahmen von bereits realisierten Wirkungen unterscheiden, einen verantwortbaren nächsten Schritt vorschlagen und schließlich eine strategische Linie wählen. Die letzte Wahl führt zu drei unterschiedlichen Kampagnenausgängen.
+
+### Fiktive Ausgangslage
+Die Abschlussvorlage fasst die fiktiven Ergebnisse zusammen:
+- Ausgangsfehlbetrag im ordentlichen Ergebnis: 3.500.000 €.
+- Gewerbesteuerprognose unter dem Planansatz: 3.300.000 €; diese Abweichung ist Teil der Ertragslage und nicht zusätzlich zum ursprünglichen Fehlbetrag zu addieren.
+- Prognostizierte Mehrkosten des Investitionsprojekts: 1.800.000 €.
+- Möglicher projektbezogener Förderzuschuss: 1.200.000 €, noch unter den fiktiven Förderbedingungen.
+- Identifiziertes Maßnahmenpotenzial: 980.000 € jährlich, noch nicht vollständig beschlossen oder realisiert.
+- Rechnerisch verbleibender Fehlbetrag nach vollständiger Wirkung der beiden Maßnahmenpakete: 2.520.000 €.
+
+### Szenen und Rätsel
+1. **Die vollständige Lage** – Die Spielenden wählen die fachlich korrekte Zusammenfassung: Der Ausgangsfehlbetrag bleibt die zentrale Ergebnisgröße; die Gewerbesteuerabweichung erklärt einen Teil der Ertragslage, während Bauprojektmehrkosten und Fördermittel in einer getrennten Projekt- und Finanzierungsbetrachtung stehen.
+2. **Potenzial ist noch kein Ergebnis** – Die Spielenden unterscheiden identifizierte Maßnahmenpotenziale von politischen Beschlüssen, Umsetzungsbeginn und tatsächlich erreichten Wirkungen.
+3. **Der Beschlussvorschlag** – Die verbleibende Lücke von 2.520.000 € wird offen ausgewiesen. Weitere strukturelle Optionen werden mit den Fachbereichen geprüft, ihre rechtlichen, finanziellen und sozialen Folgen bewertet und mit Zeitplan sowie Kontrollpunkten vorgelegt.
+4. **Die letzte Entscheidung** – Die Spielenden wählen zwischen drei strategischen Ausgängen:
+   - **Der ehrliche Neustart:** Die Lücke wird transparent benannt. Maßnahmen werden stufenweise umgesetzt, weitere strukturelle Optionen geprüft und Wirkungen regelmäßig kontrolliert. Die Stadt erreicht keinen sofortigen Triumph, gewinnt aber eine belastbare Grundlage für Vertrauen.
+   - **Der schnelle Kompromiss:** Einmalige Entlastungen und Verschiebungen verschaffen kurzfristig Zeit. Die strukturelle Lücke bleibt jedoch bestehen und muss später erneut bearbeitet werden.
+   - **Der Schönwetterhaushalt:** Unterschiedliche Finanzgrößen und noch nicht realisierte Potenziale werden schöngerechnet. Die Darstellung hält einer späteren Prüfung nicht stand und beschädigt das Vertrauen.
+
+Alle drei Entscheidungen schließen die Kampagne ab; sie unterscheiden sich in ihren erzählerischen Konsequenzen. Es gibt keine Punktestrafe und keinen Zwang, nur das „richtige“ Ende zu wählen.
+
+### Hilfesystem und Rückmeldung
+Die ersten drei Rätsel verfügen über je drei gestufte Hinweise. Bei der letzten Entscheidung erläutern die Hinweise die unterschiedlichen Konsequenzen, ohne eine Wahl vorzugeben. Die gewählte Schlusslinie und der Kapitelabschluss werden lokal im Browser gespeichert.
+
+### Kapitelabschluss und Kampagnenende
+Nach der letzten Wahl zeigt die Abschlussansicht den gewählten Ausgang mit einer eigenen Zusammenfassung. Die Kampagne ist nach Abschluss von Kapitel 10 vollständig beendet. Bereits abgeschlossene Kapitel bleiben über die Kampagnenübersicht erneut aufrufbar.
+
+### Fachliche Abgrenzung
+Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 2.520.000 € ist eine vereinfachte Rechengröße unter der Annahme, dass beide Maßnahmenpakete vollständig und dauerhaft wirken. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
