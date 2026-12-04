@@ -1,39 +1,95 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, Flag, Lock, RotateCcw, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, FileText, Flag, Lightbulb, Lock, RotateCcw, ShieldCheck, Users } from 'lucide-react';
 
 type Chapter = { id: number; title: string; subtitle: string; goal: string };
-type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number };
+type Puzzle = { id: string; title: string; scene: string; task: string; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; };
+type ChapterProgress = { step: number; solved: string[]; hints: Record<string, number>; };
+type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress> };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
 const chapters: Chapter[] = [
   { id: 1, title: 'Der Schock im Rathaus', subtitle: 'Eine Stadt vor dem finanziellen Abgrund', goal: 'Die tatsächliche Haushaltslücke erkennen und die Ausgangslage verstehen.' },
   { id: 2, title: 'Die verschwundene Gewerbesteuer', subtitle: 'Wenn Einnahmen plötzlich wegbrechen', goal: 'Steuerprognosen prüfen und eine unerklärliche Einnahmenabweichung aufklären.' },
-  { id: 3, title: 'Die Baustelle ohne Ende', subtitle: 'Ein Projekt läuft aus dem Ruder', goal: 'Kostensteigerungen nachvollziehen und Handlungsoptionen abwägen.' },
-  { id: 4, title: 'Die Akte Fördermittel', subtitle: 'Geld mit Bedingungen', goal: 'Förderbedingungen, Fristen und kommunale Eigenanteile in Einklang bringen.' },
-  { id: 5, title: 'Der Preis der Pflichtaufgaben', subtitle: 'Was darf die Stadt überhaupt kürzen?', goal: 'Pflichtaufgaben und freiwillige Leistungen unterscheiden und Folgen beurteilen.' },
+  { id: 3, title: 'Die Baustelle ohne Ende', subtitle: 'Ein Projekt läuft aus dem Ruder', goal: 'Kostensteigerungen eines kommunalen Bauprojekts nachvollziehen.' },
+  { id: 4, title: 'Die Akte Fördermittel', subtitle: 'Geld mit Bedingungen', goal: 'Förderbedingungen, Fristen und Eigenanteile prüfen.' },
+  { id: 5, title: 'Der Preis der Pflichtaufgaben', subtitle: 'Was darf die Stadt überhaupt kürzen?', goal: 'Pflichtaufgaben und freiwillige Leistungen unterscheiden.' },
   { id: 6, title: 'Die falsche Rechnung', subtitle: 'Ein Fehler mit großen Folgen', goal: 'Unstimmigkeiten in Zahlen, Rückstellungen und Planungsannahmen aufdecken.' },
-  { id: 7, title: 'Der politische Preis', subtitle: 'Sparen ist selten populär', goal: 'Finanzielle Wirkung und Akzeptanz verschiedener Maßnahmen gegeneinander abwägen.' },
-  { id: 8, title: 'Der Rettungsplan', subtitle: 'Aus Einzelmaßnahmen wird eine Strategie', goal: 'Ein tragfähiges Maßnahmenpaket zur Haushaltskonsolidierung zusammenstellen.' },
-  { id: 9, title: 'Die Spur im Archiv', subtitle: 'Wie konnte es so weit kommen?', goal: 'Die Vorgeschichte der Krise rekonstruieren und Zusammenhänge erkennen.' },
-  { id: 10, title: 'Die letzte Sitzung', subtitle: 'Die Zukunft der Stadt steht auf dem Spiel', goal: 'Den Rettungsplan vertreten und die Kampagne zu einem Ende führen.' },
+  { id: 7, title: 'Der politische Preis', subtitle: 'Sparen ist selten populär', goal: 'Finanzielle Wirkung und Akzeptanz von Maßnahmen abwägen.' },
+  { id: 8, title: 'Der Rettungsplan', subtitle: 'Aus Einzelmaßnahmen wird eine Strategie', goal: 'Ein tragfähiges Konsolidierungspaket zusammenstellen.' },
+  { id: 9, title: 'Die Spur im Archiv', subtitle: 'Wie konnte es so weit kommen?', goal: 'Vorgeschichte und Ursachen der Krise rekonstruieren.' },
+  { id: 10, title: 'Die letzte Sitzung', subtitle: 'Die Zukunft der Stadt steht auf dem Spiel', goal: 'Den Rettungsplan vertreten und die Kampagne abschließen.' },
 ];
-const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', completed: [], activeChapter: 1 };
 
+const chapterOnePuzzles: Puzzle[] = [
+  {
+    id: 'notice', title: 'Die erste Alarmmeldung', scene: '08:12 Uhr · Büro der Kämmereileitung',
+    task: 'Im Postfach liegt eine Eilmeldung. Welche Aussage beschreibt den Kern des Problems, das die Kämmerei jetzt zuerst untersuchen muss?',
+    type: 'choice',
+    options: ['Der Ergebnishaushalt weist nach aktuellem Planungsstand einen Fehlbetrag aus.', 'Die Stadt ist zahlungsunfähig und kann heute keine Rechnungen mehr bezahlen.', 'Die Stadt darf keine Investitionen mehr tätigen.', 'Der Jahresabschluss ist bereits festgestellt und kann nicht mehr geändert werden.'],
+    answer: 'Der Ergebnishaushalt weist nach aktuellem Planungsstand einen Fehlbetrag aus.',
+    hints: ['Lies genau: Es geht um eine Prognose für das kommende Haushaltsjahr.', 'Ein geplanter Fehlbetrag ist nicht dasselbe wie eine akute Zahlungsunfähigkeit.', 'Gesucht ist die Aussage, die sich unmittelbar aus einem negativen geplanten Jahresergebnis ergibt.'],
+    explanation: 'Richtig. Die Meldung beschreibt zunächst eine planerische Schieflage im Ergebnishaushalt. Daraus folgt nicht automatisch, dass die Stadt heute ihre Rechnungen nicht bezahlen kann. Ergebnislage, Liquidität und Investitionsfinanzierung müssen getrennt betrachtet werden.'
+  },
+  {
+    id: 'gap', title: 'Die Lücke in Zahlen', scene: '08:26 Uhr · Vorläufige Eckdaten des Haushalts',
+    task: 'Die vorläufige Planung nennt ordentliche Erträge von 48.600.000 € und ordentliche Aufwendungen von 52.100.000 €. Wie hoch ist der Fehlbetrag aus dem Saldo der ordentlichen Erträge und Aufwendungen? Gib den Betrag in Euro ohne Tausendertrennzeichen ein.',
+    type: 'number', answer: '3500000', placeholder: 'z. B. 3500000',
+    hints: ['Der Saldo ergibt sich aus Erträgen minus Aufwendungen.', '52.100.000 € liegen über 48.600.000 €.', 'Ziehe 48.600.000 € von 52.100.000 € ab.'],
+    explanation: 'Genau: 52.100.000 € − 48.600.000 € = 3.500.000 €. Der ordentliche Fehlbetrag beträgt damit 3,5 Mio. €. Das ist die zentrale Ausgangszahl der Krise – noch keine Aussage über den Kassenbestand.'
+  },
+  {
+    id: 'separation', title: 'Drei Zahlen, drei Bedeutungen', scene: '08:41 Uhr · Aktennotiz aus dem Finanzdezernat',
+    task: 'In einer Aktennotiz stehen drei Werte: ordentlicher Fehlbetrag 3,5 Mio. €, geplanter Investitionskredit 6,0 Mio. € und liquide Mittel zum Stichtag 4,2 Mio. €. Welche Einordnung ist fachlich am saubersten?',
+    type: 'choice',
+    options: [
+      'Alle drei Beträge sind Teile desselben Jahresfehlbetrags und müssen addiert werden.',
+      'Der Fehlbetrag betrifft das geplante ordentliche Ergebnis; Investitionskredit und liquide Mittel beschreiben andere finanzwirtschaftliche Sachverhalte.',
+      'Die liquiden Mittel gleichen den Fehlbetrag automatisch aus und stellen den Haushalt damit ausgeglichen dar.',
+      'Der Investitionskredit ist ein Ertrag und verringert deshalb den Fehlbetrag.'
+    ],
+    answer: 'Der Fehlbetrag betrifft das geplante ordentliche Ergebnis; Investitionskredit und liquide Mittel beschreiben andere finanzwirtschaftliche Sachverhalte.',
+    hints: ['Nicht jede Zahl im Finanzbericht gehört in die Ergebnisrechnung.', 'Ein Kredit ist eine Finanzierung, kein ordentlicher Ertrag.', 'Unterscheide Ergebnisplanung, Investitionsfinanzierung und Liquiditätsbestand.'],
+    explanation: 'Richtig. Der ordentliche Fehlbetrag, die Finanzierung von Investitionen und der Bestand liquider Mittel dürfen nicht zu einer einzigen Defizitzahl vermischt werden. Für die weitere Analyse braucht das Krisenteam getrennte Sichtweisen auf Ergebnis, Finanzierung und Liquidität.'
+  },
+  {
+    id: 'briefing', title: 'Der Auftrag für den Krisenstab', scene: '09:05 Uhr · Besprechungsraum 2.14',
+    task: 'Die Bürgermeisterin bittet um eine belastbare erste Arbeitsrichtung. Welche Vorgehensweise ist angesichts der vorliegenden Informationen am sinnvollsten?',
+    type: 'choice',
+    options: [
+      'Sofort alle freiwilligen Leistungen pauschal um zehn Prozent kürzen.',
+      'Den Investitionskredit streichen und den Betrag als Einsparung im Ergebnishaushalt verbuchen.',
+      'Die größten Ertrags- und Aufwandspositionen auf Planungsannahmen und Abweichungsrisiken prüfen; Ergebnis, Investitionen und Liquidität getrennt ausweisen.',
+      'Die liquiden Mittel vollständig einsetzen und die Ursachenanalyse beenden.'
+    ],
+    answer: 'Die größten Ertrags- und Aufwandspositionen auf Planungsannahmen und Abweichungsrisiken prüfen; Ergebnis, Investitionen und Liquidität getrennt ausweisen.',
+    hints: ['Eine belastbare Diagnose kommt vor pauschalen Sparbeschlüssen.', 'Eine Kreditaufnahme zu ändern ist nicht automatisch eine Ergebnisverbesserung.', 'Suche die Option, die Ursachen prüft und die drei finanzwirtschaftlichen Ebenen auseinanderhält.'],
+    explanation: 'Genau. Erst müssen Ursachen, Größenordnungen und Risiken belastbar sein. Pauschale Kürzungen oder die Verwechslung von Kreditfinanzierung und Ergebnisverbesserung würden die Diagnose verzerren. Der nächste Hinweis führt deshalb zur Gewerbesteuerplanung.'
+  }
+];
+
+const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', completed: [], activeChapter: 1, chapterProgress: {} };
+const initialChapterProgress = (): ChapterProgress => ({ step: 0, solved: [], hints: {} });
 function readSavedState(): CampaignState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialState;
     const saved = JSON.parse(raw) as Partial<CampaignState>;
-    return { ...initialState, ...saved, completed: Array.isArray(saved.completed) ? saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10) : [] };
+    return { ...initialState, ...saved, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
   } catch { return initialState; }
 }
+function normalizeAnswer(value: string) { return value.trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.').toLowerCase(); }
 
 export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void }) {
   const [campaign, setCampaign] = useState<CampaignState>(readSavedState);
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [answer, setAnswer] = useState('');
+  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const completedCount = campaign.completed.length;
   const unlockedThrough = useMemo(() => Math.min(10, Math.max(1, ...campaign.completed.map(n => n + 1))), [campaign.completed]);
   const selected = chapters.find(chapter => chapter.id === selectedChapter);
+  const chapterOneProgress = campaign.chapterProgress[1] || initialChapterProgress();
+  const puzzle = chapterOnePuzzles[chapterOneProgress.step];
+  const chapterOneDone = chapterOneProgress.solved.length === chapterOnePuzzles.length;
   const isComplete = completedCount === chapters.length;
 
   useEffect(() => {
@@ -44,22 +100,50 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const openChapter = (chapter: Chapter) => {
     if (chapter.id > unlockedThrough && !campaign.completed.includes(chapter.id)) return;
     setCampaign(current => ({ ...current, activeChapter: chapter.id }));
+    setAnswer('');
+    setFeedback(null);
     setSelectedChapter(chapter.id);
   };
+  const submitAnswer = () => {
+    if (!puzzle || !answer.trim()) return;
+    if (normalizeAnswer(answer) === normalizeAnswer(puzzle.answer)) {
+      setFeedback('correct');
+      setCampaign(current => {
+        const progress = current.chapterProgress[1] || initialChapterProgress();
+        if (progress.solved.includes(puzzle.id)) return current;
+        const solved = [...progress.solved, puzzle.id];
+        return { ...current, chapterProgress: { ...current.chapterProgress, 1: { ...progress, solved, step: Math.min(chapterOnePuzzles.length, progress.step + 1) } } };
+      });
+      setAnswer('');
+    } else {
+      setFeedback('incorrect');
+    }
+  };
+  const revealHint = () => {
+    if (!puzzle) return;
+    setCampaign(current => {
+      const progress = current.chapterProgress[1] || initialChapterProgress();
+      const count = progress.hints[puzzle.id] || 0;
+      if (count >= 3) return current;
+      return { ...current, chapterProgress: { ...current.chapterProgress, 1: { ...progress, hints: { ...progress.hints, [puzzle.id]: count + 1 } } } };
+    });
+  };
   const finishChapter = () => {
-    if (!selected) return;
-    setCampaign(current => ({ ...current, completed: [...new Set([...current.completed, selected.id])], activeChapter: Math.min(10, selected.id + 1) }));
+    setCampaign(current => ({ ...current, completed: [...new Set([...current.completed, 1])], activeChapter: 2 }));
     setSelectedChapter(null);
+    setFeedback(null);
   };
   const resetCampaign = () => {
     setCampaign(initialState);
     setSelectedChapter(null);
     setConfirmReset(false);
+    setAnswer('');
+    setFeedback(null);
   };
 
   return <main className="shell mission-shell">
     <header className="topbar">
-      <button className="back-button" onClick={selectedChapter === null ? onExit : () => setSelectedChapter(null)}><ArrowLeft size={17}/>{selectedChapter === null ? 'Zur Spieleübersicht' : 'Zur Kampagnenübersicht'}</button>
+      <button className="back-button" onClick={selectedChapter === null ? onExit : () => { setSelectedChapter(null); setFeedback(null); }}><ArrowLeft size={17}/>{selectedChapter === null ? 'Zur Spieleübersicht' : 'Zur Kampagnenübersicht'}</button>
       <a className="brand" href="#" onClick={event => event.preventDefault()}>webgames</a>
       <span className="top-note"><ShieldCheck size={15}/> Mission Haushaltsrettung</span>
     </header>
@@ -80,7 +164,6 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
           <small>{isComplete ? 'Die Kampagne ist abgeschlossen.' : 'Neue Kapitel werden im Verlauf der Kampagne freigeschaltet.'}</small>
         </div>
       </div>
-
       <section className="campaign-panel">
         {!campaign.started ? <>
           <div className="panel-heading"><div><div className="eyebrow">KAMPAGNE VORBEREITEN</div><h2>Wer übernimmt die Rettung?</h2></div><Users size={21}/></div>
@@ -112,17 +195,29 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
           {confirmReset && <div className="campaign-reset-confirm"><p>Den gesamten Kampagnenfortschritt wirklich löschen?</p><button className="subtle-button" onClick={() => setConfirmReset(false)}>Abbrechen</button><button className="campaign-danger-button" onClick={resetCampaign}>Zurücksetzen</button></div>}
         </>}
       </section>
-    </section> : selected && <section className="campaign-chapter-view">
-      <div className="eyebrow">KAPITEL {String(selected.id).padStart(2, '0')} / 10 · {campaign.completed.includes(selected.id) ? 'BEREITS ABGESCHLOSSEN' : 'KAMPAGNENABSCHNITT'}</div>
+    </section> : selectedChapter === 1 && selected ? <section className="campaign-chapter-view">
+      <div className="campaign-chapter-topline"><span className="eyebrow">KAPITEL 01 / 10 · DER AUFTAKT</span><span className="campaign-step-count">{chapterOneDone ? 'Kapitel abgeschlossen' : `Aufgabe ${Math.min(chapterOneProgress.step + 1, chapterOnePuzzles.length)} von ${chapterOnePuzzles.length}`}</span></div>
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
+      {!chapterOneDone ? <>
+        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p></div>
+        <section className="campaign-puzzle-panel">
+          <div className="campaign-puzzle-progress">{chapterOnePuzzles.map((item, index) => <span key={item.id} className={index < chapterOneProgress.step ? 'done' : index === chapterOneProgress.step ? 'current' : ''}>{index < chapterOneProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
+          <div className="eyebrow">DEINE ERMITTLUNG</div>
+          {puzzle.type === 'choice' ? <div className="campaign-answer-options">{puzzle.options?.map(option => <button key={option} className={answer === option ? 'chosen' : ''} onClick={() => { setAnswer(option); setFeedback(null); }}>{option}</button>)}</div> : <label className="campaign-number-answer">Betrag in Euro<input inputMode="numeric" value={answer} onChange={event => { setAnswer(event.target.value); setFeedback(null); }} onKeyDown={event => { if (event.key === 'Enter') submitAnswer(); }} placeholder={puzzle.placeholder}/></label>}
+          <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
+          {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
+          {feedback === 'correct' && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.explanation}</p><button className="primary-button" onClick={() => { setFeedback(null); setAnswer(''); }}>{chapterOneProgress.step >= chapterOnePuzzles.length ? 'Ergebnis ansehen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
+          <div className="campaign-hints"><div><Lightbulb size={16}/> Hinweise</div><span>{chapterOneProgress.hints[puzzle.id] || 0} / 3 geöffnet</span></div>
+          <div className="campaign-hint-list">{puzzle.hints.map((hint, index) => <div key={index}>{index < (chapterOneProgress.hints[puzzle.id] || 0) ? <p>{hint}</p> : index === (chapterOneProgress.hints[puzzle.id] || 0) ? <button className="subtle-button" onClick={revealHint}>Hinweis {index + 1} anzeigen</button> : <small>Hinweis {index + 1} noch gesperrt</small>}</div>)}</div>
+        </section>
+      </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>Die erste Lage ist geklärt.</h2><p>Das Krisenteam hat die vorläufige Ergebnislücke von 3,5 Mio. € identifiziert und Ergebnisplanung, Investitionsfinanzierung und Liquidität sauber getrennt. Im nächsten Kapitel führt die Spur zu einer auffälligen Abweichung bei der Gewerbesteuer.</p><div className="campaign-unlock-note"><Lock size={16}/> Kapitel 02 wird mit dem Abschluss freigeschaltet.</div><button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
+      <div className="campaign-controls"><button className="subtle-button" onClick={() => { setSelectedChapter(null); setFeedback(null); }}>Zur Kapitelübersicht</button><span>Fortschritt wird automatisch im Browser gespeichert.</span></div>
+    </section> : selected ? <section className="campaign-chapter-view">
+      <div className="eyebrow">KAPITEL {String(selected.id).padStart(2, '0')} / 10 · KAMPAGNENABSCHNITT</div><h1>{selected.title}</h1><p className="campaign-chapter-subtitle">{selected.subtitle}</p>
       <div className="campaign-story-card"><div className="eyebrow">KAPITELZIEL</div><h2>Worum es geht</h2><p>{selected.goal}</p></div>
-      <div className="campaign-chapter-placeholder"><BookOpen size={27}/><strong>Die Geschichte und Rätsel dieses Kapitels werden ausgearbeitet.</strong><span>Der Kampagnenrahmen steht bereits. Konkrete Szenen, Dokumente, interaktive Rätsel, Lösungen und Auswirkungen auf den weiteren Verlauf folgen in der inhaltlichen Ausarbeitung.</span></div>
-      <div className="campaign-controls">
-        <button className="subtle-button" onClick={() => setSelectedChapter(null)}>Zur Kapitelübersicht</button>
-        {!campaign.completed.includes(selected.id) && <button className="primary-button" onClick={finishChapter}>Kapitel als abgeschlossen markieren <Check size={16}/></button>}
-      </div>
-      {campaign.completed.includes(selected.id) && <p className="campaign-completed-note"><Check size={16}/> Dieses Kapitel ist bereits als abgeschlossen gespeichert.</p>}
-    </section>}
+      <div className="campaign-chapter-placeholder"><BookOpen size={27}/><strong>Dieses Kapitel wird noch ausgearbeitet.</strong><span>Die inhaltliche und spielmechanische Ausarbeitung folgt kapitelweise. Es werden keine unfertigen Aufgaben als spielbar ausgegeben.</span></div>
+      <div className="campaign-controls"><button className="subtle-button" onClick={() => setSelectedChapter(null)}>Zur Kapitelübersicht</button></div>
+    </section> : null}
   </main>;
 }
