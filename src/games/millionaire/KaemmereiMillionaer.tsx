@@ -14,6 +14,8 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const [activeTeam,setActiveTeam] = useState(0);
   const [phase,setPhase] = useState<'setup'|'question'|'locked'|'reveal'|'team-result'|'finished'>('setup');
   const [selected,setSelected] = useState<number|null>(null);
+  const [hiddenOptions,setHiddenOptions] = useState<number[]>([]);
+  const [usedFiftyFifty,setUsedFiftyFifty] = useState<string[]>([]);
   const [showNote,setShowNote] = useState(false);
   const [message,setMessage] = useState('');
   const currentRun = runs[activeTeam];
@@ -26,9 +28,10 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
     const missing=questions.findIndex(q=>!q.text.trim()||q.options.some(o=>!o.trim()));
     if(missing>=0) return setMessage('Bitte alle zehn Fragen und jeweils vier Antwortmöglichkeiten vollständig eintragen.');
     setRuns(teams.map(t=>({teamId:t.id,level:1,secured:0,status:'waiting'})));
-    setActiveTeam(0);setSelected(null);setMessage('');setPhase('question');
+    setActiveTeam(0);setSelected(null);setHiddenOptions([]);setUsedFiftyFifty([]);setMessage('');setPhase('question');
   };
-  const chooseTeam = (index:number) => { setActiveTeam(index);setSelected(null);setShowNote(false);setPhase('question'); };
+  const chooseTeam = (index:number) => { setActiveTeam(index);setSelected(null);setHiddenOptions([]);setShowNote(false);setPhase('question'); };
+  const useFiftyFifty = () => { if(!currentRun||selected!==null||usedFiftyFifty.includes(currentRun.teamId))return;const wrong=currentQuestion.options.map((_,i)=>i).filter(i=>i!==currentQuestion.correct).slice(0,2);setHiddenOptions(wrong);setUsedFiftyFifty(old=>[...old,currentRun.teamId]); };
   const lockAnswer = () => { if(selected!==null)setPhase('locked'); };
   const reveal = () => {
     if(selected===null)return;
@@ -43,7 +46,7 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
     if(run.status==='won'||run.status==='lost') { 
       const next=runs.findIndex((r,i)=>i>activeTeam&&r.status==='waiting');
       if(next>=0)chooseTeam(next); else setPhase('finished');
-    } else { setRuns(old=>old.map((r,i)=>i===activeTeam?{...r,level:r.level+1}:r));setSelected(null);setShowNote(false);setPhase('question'); }
+    } else { setRuns(old=>old.map((r,i)=>i===activeTeam?{...r,level:r.level+1}:r));setSelected(null);setHiddenOptions([]);setShowNote(false);setPhase('question'); }
   };
   const currentStatus=runs[activeTeam]?.status;
   return <main className="shell millionaire-shell">
@@ -62,7 +65,7 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
       <div className="millionaire-play-head"><div><div className="eyebrow">KÄMMEREI-MILLIONÄR · TEAMTURNIER</div><h1>{phase==='finished'?'Endergebnis':teams.find(t=>t.id===currentRun?.teamId)?.name}</h1></div><span>Team {activeTeam+1} von {teams.length}</span></div>
       <div className="millionaire-board">{teams.map((t,i)=>{const r=runs[i];return <button key={t.id} className={i===activeTeam?'active':''} onClick={()=>r.status==='waiting'&&chooseTeam(i)} disabled={r.status!=='waiting'&&i!==activeTeam}><span>{t.name}</span><strong>{r?.status==='waiting'?'Noch offen':r?.status==='won'?'10/10':r?.status==='lost'?r.secured+'/10':r?.level-1+'/10'}</strong></button>})}</div>
       {phase!=='finished'&&<><div className="millionaire-progress"><div className="millionaire-question-meta"><span>STUFE {Math.min(currentRun.level,10)} VON 10</span><span>{currentRun.secured} gesicherte Stufen</span></div><div className="millionaire-rungs">{Array.from({length:10},(_,i)=>10-i).map(n=><div key={n} className={(n===currentRun.level?'current ':'')+(n===5||n===10?'safe ':'')+(n<currentRun.level?'passed':'')}>{n===5||n===10?<Shield size={12}/>:null}{n}</div>)}</div></div>
-      {phase!=='team-result'&&<article className="millionaire-question"><div className="millionaire-question-kicker">FRAGE {currentRun.level}</div><h2>{currentQuestion.text}</h2><div className="millionaire-answer-grid">{currentQuestion.options.map((option,i)=><button key={i} className={(selected===i?'selected ':'')+(phase==='reveal'&&i===currentQuestion.correct?'correct ':'')+(phase==='reveal'&&selected===i&&selected!==currentQuestion.correct?'wrong':'')} disabled={phase!=='question'} onClick={()=>setSelected(i)}><b>{String.fromCharCode(65+i)}</b>{option}{phase==='reveal'&&i===currentQuestion.correct?<Check size={17}/>:null}</button>)}</div>{currentQuestion.note&&<div className="millionaire-note"><button className="subtle-button" onClick={()=>setShowNote(v=>!v)}>{showNote?'Notiz verbergen':'Moderationsnotiz anzeigen'}</button>{showNote&&<p>{currentQuestion.note}</p>}</div>}</article>}
+      {phase!=='team-result'&&<article className="millionaire-question"><div className="millionaire-question-kicker">FRAGE {currentRun.level}</div><h2>{currentQuestion.text}</h2>{phase==='question'&&<button className="subtle-button millionaire-help-button" disabled={selected!==null||usedFiftyFifty.includes(currentRun.teamId)} onClick={useFiftyFifty}>50:50-Hilfe einsetzen</button>}<div className="millionaire-answer-grid">{currentQuestion.options.map((option,i)=><button key={i} className={(selected===i?'selected ':'')+(hiddenOptions.includes(i)?'eliminated ':'')+(phase==='reveal'&&i===currentQuestion.correct?'correct ':'')+(phase==='reveal'&&selected===i&&selected!==currentQuestion.correct?'wrong':'')} disabled={phase!=='question'||hiddenOptions.includes(i)} onClick={()=>setSelected(i)}><b>{String.fromCharCode(65+i)}</b>{hiddenOptions.includes(i)?'Ausgeblendet':option}{phase==='reveal'&&i===currentQuestion.correct?<Check size={17}/>:null}</button>)}</div>{currentQuestion.note&&<div className="millionaire-note"><button className="subtle-button" onClick={()=>setShowNote(v=>!v)}>{showNote?'Notiz verbergen':'Moderationsnotiz anzeigen'}</button>{showNote&&<p>{currentQuestion.note}</p>}</div>}</article>}
       {phase==='question'&&<section className="millionaire-actions"><p>Antwort des Teams markieren. Erst mit „Antwort fixieren“ wird die Auswahl verbindlich.</p><button className="primary-button full" disabled={selected===null} onClick={lockAnswer}><Lock size={16}/> Antwort fixieren</button></section>}
       {phase==='locked'&&<section className="millionaire-actions"><p>Finale Auswahl: <strong>{String.fromCharCode(65+selected!)} – {currentQuestion.options[selected!]}</strong>. Die Antwort kann noch korrigiert werden.</p><div className="millionaire-action-row"><button className="subtle-button" onClick={()=>setPhase('question')}>Antwort korrigieren</button><button className="primary-button" onClick={reveal}>Endgültig auflösen</button></div></section>}
       {phase==='reveal'&&<section className="millionaire-actions"><div className="millionaire-verdict">{selected===currentQuestion.correct?<><Check size={19}/> Richtig! {currentRun.level===5||currentRun.level===10?'Sicherheitsstufe erreicht.':'Nächste Stufe freigeschaltet.'}</>:<><X size={19}/> Leider falsch. Gesichert bleiben {currentRun.secured} Stufen.</>}</div><button className="primary-button full" onClick={continueTeam}>{currentStatus==='won'||currentStatus==='lost'?'Nächstes Team / Ergebnis':'Nächste Frage' } <ChevronRight size={16}/></button></section>}
