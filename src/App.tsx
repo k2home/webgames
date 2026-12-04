@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Brain, Gamepad2, Landmark, Pencil, Sparkles, Target, Trophy, Users, Zap } from 'lucide-react';
+import { ArrowRight, Gamepad2, Landmark, Pencil, Sparkles, Target, Trophy, Users, Zap } from 'lucide-react';
 import TabuGame from './games/tabu/TabuGame';
 import GameFramework from './games/framework/GameFramework';
 import { newGames, type GameDefinition, type GameId } from './games/framework/gameDefinitions';
