@@ -5,7 +5,7 @@ type Team = { id: string; name: string };
 type Question = { id: string; text: string; options: [string,string,string,string]; correct: number; note: string };
 type Run = { teamId: string; level: number; secured: number; status: 'waiting'|'playing'|'won'|'lost' };
 const uid = () => Math.random().toString(36).slice(2,10);
-const blankQuestion = (): Question => ({ id: uid(), text: '', options: ['','','',''], correct: 0, note: '' });
+const blankQuestion = (): Question => ({ id: uid(), text: '', options: ['','','',''], correct: -1, note: '' });
 
 export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const [teams,setTeams] = useState<Team[]>([{id:uid(),name:'Team 1'},{id:uid(),name:'Team 2'}]);
@@ -25,8 +25,8 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const patchOption = (index:number, option:number, value:string) => setQuestions(old=>old.map((q,i)=>i===index?{...q,options:q.options.map((o,j)=>j===option?value:o) as Question['options']} : q));
   const start = () => {
     if(teams.length<2 || teams.some(t=>!t.name.trim())) return setMessage('Bitte mindestens zwei Teams mit Namen eintragen.');
-    const missing=questions.findIndex(q=>!q.text.trim()||q.options.some(o=>!o.trim()));
-    if(missing>=0) return setMessage('Bitte alle zehn Fragen und jeweils vier Antwortmöglichkeiten vollständig eintragen.');
+    const missing=questions.findIndex(q=>!q.text.trim()||q.options.some(o=>!o.trim())||q.correct<0);
+    if(missing>=0) return setMessage('Bitte alle zehn Fragen, vier Antwortmöglichkeiten und die jeweils richtige Antwort markieren.');
     setRuns(teams.map(t=>({teamId:t.id,level:1,secured:0,status:'waiting'})));
     setActiveTeam(0);setSelected(null);setHiddenOptions([]);setUsedFiftyFifty([]);setMessage('');setPhase('question');
   };
