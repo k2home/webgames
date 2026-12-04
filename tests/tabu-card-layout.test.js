@@ -4,18 +4,19 @@ import { readFile } from 'node:fs/promises';
 
 const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
-function rulesFor(selector, source = css) {
-  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return [...source.matchAll(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`, 'g'))].map(match => match[1]);
+function rulesFor(selector) {
+  const escaped = selector.replace(/\./g, '\\.');
+  const pattern = new RegExp(escaped + '\\s*\\{([^}]*)\\}', 'g');
+  return [...css.matchAll(pattern)].map(match => match[1]);
 }
 
 test('Tabu card has a fixed, content-independent height', () => {
-  const rule = rulesFor('.word-card').find(rule => /height:\\s*500px/.test(rule));
-  assert.ok(rule);
-  assert.match(rule, /height:\s*500px/);
+  const rule = rulesFor('.word-card').find(rule => rule.includes('height: 500px'));
+  assert.ok(rule, 'desktop card must have a fixed 500px height');
   assert.match(rule, /min-height:\s*500px/);
   assert.match(rule, /max-height:\s*500px/);
   assert.match(rule, /grid-template-rows:\s*auto minmax\(0, 1fr\) auto/);
+  assert.match(rule, /overflow:\s*hidden/);
 });
 
 test('long search terms wrap inside the card instead of resizing it', () => {
@@ -37,7 +38,6 @@ test('tablet and phone breakpoints explicitly adapt the fixed card geometry', ()
 });
 
 test('forbidden words can wrap and the card handles overflow without changing its size', () => {
-  assert.ok(rulesFor('.word-card').some(rule => /overflow:\s*hidden/.test(rule)));
   assert.ok(rulesFor('.forbidden').some(rule => /overflow:\s*auto/.test(rule)));
   assert.ok(rulesFor('.forbidden span').some(rule => /overflow-wrap:\s*anywhere/.test(rule)));
 });
