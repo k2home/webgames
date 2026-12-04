@@ -316,3 +316,108 @@
 .schaetz-edit-grid textarea{min-height:64px;resize:vertical}
 @media(max-width:800px){.schaetz-layout{grid-template-columns:1fr;gap:22px}.schaetz-intro{position:static;padding:0}.schaetz-intro h1{font-size:43px}.schaetz-play-heading{align-items:flex-start;flex-direction:column}.schaetz-round-meta{width:100%;justify-content:space-between}}
 @media(max-width:600px){.schaetz-panel{padding:18px}.schaetz-estimate-grid{grid-template-columns:1fr}.schaetz-question-card{padding:22px}.schaetz-results{overflow-x:auto}.schaetz-result-row{min-width:570px}.schaetz-history>div{grid-template-columns:60px 1fr}.schaetz-history>div small{grid-column:2}.schaetz-edit-grid{grid-template-columns:1fr}.schaetz-edit-grid .wide{grid-column:auto}.schaetz-editor .editor-toolbar{align-items:stretch}.schaetz-editor .editor-toolbar>*{width:100%}}
+
+
+/* Distinct illustrated cover art for each dashboard game tile. */
+.framework-card-art {
+  isolation: isolate;
+  overflow: hidden;
+  gap: 0;
+  color: #f4efff;
+}
+.framework-card-art::before,
+.framework-card-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: -1;
+}
+.framework-card-art::before {
+  width: 270px;
+  height: 270px;
+  border: 1px solid #ffffff25;
+  transform: rotate(-24deg);
+}
+.framework-card-art::after {
+  width: 190px;
+  height: 190px;
+  border: 1px solid #ffffff1b;
+  transform: rotate(28deg);
+}
+.art-orbit {
+  width: 124px;
+  height: 124px;
+  display: grid;
+  place-items: center;
+  border-radius: 34px;
+  border: 1px solid #ffffff45;
+  background: linear-gradient(145deg,#ffffff30,#ffffff08);
+  box-shadow: 0 18px 50px #09091455, inset 0 1px #ffffff38;
+  transform: rotate(-7deg);
+  backdrop-filter: blur(5px);
+}
+.art-orbit svg { filter: drop-shadow(0 5px 12px #08081666); }
+.art-kicker {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffffbd;
+}
+.framework-card-art .framework-card-label {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  color: #ffffffc9;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+.art-spark {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #ffffffa6;
+  box-shadow: 0 0 22px #ffffffaa;
+  transform: rotate(45deg);
+}
+.art-spark-one { top: 64px; right: 24%; }
+.art-spark-two { bottom: 58px; left: 24%; width: 6px; height: 6px; opacity: .7; }
+.art-kaemmerei-buzzer {
+  background: radial-gradient(ellipse at 50% 50%,#9b69ff99,transparent 42%),linear-gradient(135deg,#40216f,#171c3a 75%,#243d64);
+}
+.art-kaemmerei-buzzer::before { border-color:#c5a5ff55; box-shadow:0 0 70px #9a5cff55; }
+.art-kaemmerei-buzzer .art-orbit { color:#ffe7a4; border-radius:50%; background:linear-gradient(145deg,#a77aff55,#2d1d54aa); }
+.art-kaemmerei-millionaer {
+  background: radial-gradient(ellipse at 50% 55%,#e9b94c55,transparent 42%),linear-gradient(135deg,#5b421b,#25203a 70%,#151c30);
+}
+.art-kaemmerei-millionaer::before { border:2px solid #e8c77a55; width:230px;height:230px; }
+.art-kaemmerei-millionaer .art-orbit { color:#ffe39a; border-radius:50%; border-color:#f5d98a88; background:linear-gradient(145deg,#e8b94c44,#4a321d99); }
+.art-kaemmerei-krakel {
+  background: radial-gradient(ellipse at 50% 50%,#54c8db66,transparent 44%),linear-gradient(135deg,#174a61,#202449 70%,#39245a);
+}
+.art-kaemmerei-krakel::before { width:310px;height:190px;border-radius:28px;border:2px dashed #9eeaff66;transform:rotate(-18deg); }
+.art-kaemmerei-krakel .art-orbit { color:#a5f2ff; border-radius:28px 48px 28px 48px; transform:rotate(8deg); }
+.art-schaetzmeister {
+  background: radial-gradient(ellipse at 50% 50%,#73d6b055,transparent 45%),linear-gradient(135deg,#174f45,#1a2940 70%,#29234d);
+}
+.art-schaetzmeister::before { width:230px;height:230px;border:2px dashed #a3f2cf66; }
+.art-schaetzmeister .art-orbit { color:#a9f4d0; border-radius:50%; background:linear-gradient(145deg,#4bc69a44,#153d3aaa); }
+.art-mission-haushaltsrettung {
+  background: radial-gradient(ellipse at 50% 50%,#f29a5855,transparent 44%),linear-gradient(135deg,#633b2d,#29223d 70%,#4a2d54);
+}
+.art-mission-haushaltsrettung::before { width:260px;height:190px;border-radius:28px;border:2px solid #ffbd8b55;transform:rotate(25deg); }
+.art-mission-haushaltsrettung .art-orbit { color:#ffc18d; border-radius:24px; background:linear-gradient(145deg,#e68b5544,#472a35aa); }
+.art-100-kaemmereimitarbeiter {
+  background: radial-gradient(ellipse at 50% 50%,#e37aa855,transparent 44%),linear-gradient(135deg,#612b53,#29203e 70%,#293c5b);
+}
+.art-100-kaemmereimitarbeiter::before { width:280px;height:210px;border-radius:44%;border:2px dotted #ffc0e266;transform:rotate(-15deg); }
+.art-100-kaemmereimitarbeiter .art-orbit { color:#ffc0e2; border-radius:30px 30px 48px 48px; background:linear-gradient(145deg,#e879b144,#4b2548aa); }
+@media(max-width:600px) {
+  .framework-card-art { height:190px; }
+  .art-orbit { width:108px;height:108px; }
+}
