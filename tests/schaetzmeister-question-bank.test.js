@@ -71,5 +71,5 @@ test('the latest expansion adds 40 questions from exactly 20 distinct sources', 
   for (const question of latest) sourceCounts.set(question.source, (sourceCounts.get(question.source) || 0) + 1);
   assert.ok([...sourceCounts.values()].every(count => count === 2));
   assert.ok(latest.every(question => question.kind === 'fact' && question.difficulty === 'schwer'));
-  assert.ok(latest.every(question => question.source && /^https:\\/\\//.test(question.source_url)));
+  assert.ok(latest.every(question => question.source && /^https:\/\//.test(question.source_url)));
 });
