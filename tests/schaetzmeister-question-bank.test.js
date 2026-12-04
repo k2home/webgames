@@ -15,10 +15,11 @@ test('first 19 Schätzmeister questions are difficult estimation questions', () 
   assert.ok(openingQuestions.every(question => question.source && question.source_url));
 });
 
-test('Schätzmeister question bank contains 100 new expert estimation questions', () => {
-  const additions = questions.filter(question => /^SM(0[2-9][0-9]|1[01][0-9])$/.test(question.id));
-  assert.equal(additions.length, 100);
+test('Schätzmeister question bank contains 200 additional expert estimation questions', () => {
+  const additions = questions.filter(question => Number(question.id.slice(2)) >= 20);
+  assert.equal(additions.length, 200);
   assert.ok(additions.every(question => question.difficulty === 'schwer'));
+  assert.ok(additions.every(question => question.source && question.source_url));
 });
 
 test('all question IDs are unique and all reference values are numeric', () => {
@@ -35,6 +36,11 @@ test('later question explanations contain no calculation hints', () => {
 test('all Schätzmeister questions are real, source-backed facts', () => {
   assert.ok(questions.every(question => question.kind === 'fact'));
   assert.ok(questions.every(question => question.source && question.source_url));
-  assert.ok(questions.every(question => /^https?:\\/\\//.test(question.source_url)));
-  assert.equal(questions.length, 111);
+  assert.ok(questions.every(question => /^https?:\/\//.test(question.source_url)));
+  assert.equal(questions.length, 211);
+});
+
+test('question wording is unique throughout the catalogue', () => {
+  const wording = questions.map(question => question.question.trim().toLowerCase());
+  assert.equal(new Set(wording).size, wording.length);
 });
