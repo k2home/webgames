@@ -12,7 +12,7 @@ Digitales Zeichen- und Ratespiel. Eine Person zeichnet einen geheimen Begriff au
 1. Teams, Rundendauer und Trefferpunkte vorbereiten.
 2. Begriff für die Runde manuell eingeben und der zeichnenden Person kurz geschützt anzeigen.
 3. Zeichenrunde starten; der Begriff wird verborgen und der Timer läuft.
-4. Zeichnung mit Maus oder Touch anfertigen. Stiftfarbe und -breite sind wählbar; letzter Strich kann rückgängig gemacht und die Fläche gelöscht werden.
+4. Zeichnung mit Maus oder Touch anfertigen. Stiftfarbe und -breite sind wählbar; ein Radierer ist vorhanden; letzter Strich kann rückgängig gemacht und die Fläche gelöscht werden.
 5. Spielmeister markiert Treffer oder beendet die Runde ohne Treffer.
 6. Begriff und Ergebnis werden im Rundenverlauf festgehalten; nächste Runde mit neuem Begriff starten.
 7. Teams rotieren reihum als zeichnendes Team.
@@ -27,4 +27,4 @@ Zeichenfläche unterstützt Maus und Touch über Pointer Events. Striche sind l�
 setup, secret-word, drawing, round-ended, finished.
 
 ## Abnahme
-Zeichenfläche funktioniert mit Maus/Touch; Werkzeugwahl, Undo und Löschen funktionieren; Timer endet automatisch; Trefferstatus und Punkte werden zentral verwaltet; Begriff ist vor Ratenden verborgen.
+Zeichenfläche funktioniert mit Maus/Touch; Werkzeugwahl, Radierer, Undo und Löschen funktionieren; Timer endet automatisch; Trefferstatus und Punkte werden zentral verwaltet; Begriff ist vor Ratenden verborgen.
