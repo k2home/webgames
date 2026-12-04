@@ -205,6 +205,37 @@ Der Abschluss dokumentiert das ausgewählte Modellpaket mit 500.000 € jährlic
 ### Fachliche Abgrenzung
 Die Akzeptanzwerte sind reine Spielannahmen und keine empirischen Daten. Die Entscheidungsmatrix ist ein didaktisches Werkzeug, keine objektive politische Rangliste. In der Realität müssen finanzielle Wirkung, rechtliche Umsetzbarkeit, Verteilungswirkungen, Qualität der Leistungen, Beteiligung und politische Verantwortung im konkreten Zusammenhang bewertet werden.
 
+## Kapitel 8 – Der Rettungsplan
+
+### Dramaturgische Funktion
+Das achte Kapitel führt die Ergebnisse der bisherigen Kapitel zusammen. Die Spielenden müssen wiederkehrende Verbesserungen von Prognoseabweichungen, projektbezogenen Fördermitteln und Investitionsmehrkosten unterscheiden. Anschließend berechnen sie die Wirkung des bisher entwickelten Maßnahmenpakets und weisen die verbleibende Haushaltslücke ehrlich aus.
+
+### Fiktive Ausgangslage
+Alle Beträge stammen aus den vorherigen fiktiven Kapiteln:
+- 3.500.000 € vorläufiger ordentlicher Fehlbetrag aus Kapitel 1.
+- 3.300.000 € Gewerbesteuerabweichung gegenüber dem Planansatz aus Kapitel 2.
+- 1.800.000 € prognostizierte Mehrkosten des Bauprojekts aus Kapitel 3.
+- 1.200.000 € möglicher projektbezogener Förderzuschuss aus Kapitel 4.
+- 480.000 € mögliche jährliche Einsparung aus noch nicht gebundenen freiwilligen Angeboten aus Kapitel 5.
+- 500.000 € mögliche jährliche Einsparung aus dem Maßnahmenpaket A + C aus Kapitel 7.
+
+Die Werte beschreiben unterschiedliche Sachverhalte. Insbesondere sind eine bereits in der Ausgangslage enthaltene Ertragsabweichung, projektbezogene Finanzierung und Investitionsmehrkosten keine zusätzlichen jährlichen Einsparungen des laufenden Ergebnisses.
+
+### Szenen und Rätsel
+1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden wiederkehrenden Verbesserungsansätze aus Kapitel 5 und 7: 480.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
+2. **Die jährliche Wirkung** – Die beiden Maßnahmenpakete ergeben zusammen 980.000 € mögliche wiederkehrende jährliche Entlastung.
+3. **Die Lücke bleibt sichtbar** – Vom Ausgangsfehlbetrag von 3.500.000 € werden 980.000 € abgezogen. Es verbleibt ein rechnerischer Fehlbetrag von 2.520.000 €.
+4. **Ein ehrlicher Rettungsplan** – Die Spielenden wählen eine Darstellung, die Potenziale, Beschlüsse und realisierte Wirkungen unterscheidet, Umsetzungsbedingungen und Risiken offenlegt und die verbleibende Lücke ausdrücklich benennt.
+
+### Hilfesystem und Rückmeldung
+Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Der Rettungsplan weist 980.000 € mögliche jährliche Verbesserungen aus, lässt aber einen rechnerischen Fehlbetrag von 2.520.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
+
+### Fachliche Abgrenzung
+Die Zusammenführung ist eine vereinfachte Spielrechnung. Sie unterstellt, dass die Maßnahmen bei vollständiger Umsetzung tatsächlich in der angegebenen Höhe und im relevanten Zeitraum wirken. Eine echte Haushaltskonsolidierung müsste unter anderem Periodenwirkung, Umsetzungszeitpunkt, Wechselwirkungen, Rechtslage, Beschlüsse und weitere Haushaltspositionen berücksichtigen. Die Kapitelwerte dürfen nicht als fachliche Haushaltsprognose einer realen Kommune verwendet werden.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
