@@ -68,7 +68,7 @@ function GameCover({ id }: { id: GameId }) {
   }
 }
 function NewGameCard({ game, onSelect }: { game: GameDefinition; onSelect: (id: GameId) => void }) {
-  const ready = game.id === 'schaetzmeister';
+  const ready = game.id === 'schaetzmeister' || game.id === 'kaemmerei-buzzer';
   return <button className="game-card" onClick={() => onSelect(game.id)}>
     <div className={`card-art framework-card-art art-${game.id}`}>
       <GameCover id={game.id} />
@@ -103,7 +103,7 @@ export default function App() {
     </section>
     <div className="section-heading">
       <div><div className="eyebrow">SPIELEBIBLIOTHEK</div><h2>Was spielen wir heute?</h2></div>
-      <span className="muted">7 Spiele · 2 spielbereit</span>
+      <span className="muted">7 Spiele · 3 spielbereit</span>
     </div>
     <section className="game-grid">
       <button className="game-card" onClick={() => setTabu(true)}>
