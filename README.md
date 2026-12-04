@@ -11,9 +11,11 @@ Den folgenden Block vollständig kopieren. **Für die Erstinstallation** den ers
 ```bash
 # ERSTINSTALLATION (einmalig):
 curl -fsSL https://raw.githubusercontent.com/k2home/webgames/main/install.sh | sudo bash
+```
 
+```bash
 # UPDATE (bei späteren Aktualisierungen):
-# sudo bash /opt/webgames/update.sh
+sudo bash /opt/webgames/update.sh
 ```
 
 Nach der Installation ist die Anwendung über die IP-Adresse des Servers erreichbar: `http://SERVER-IP/`. Für eine eigene Domain kann sie bei der Installation angegeben werden:
