@@ -243,3 +243,23 @@
 @media(max-width:480px){.editor-layout{padding-top:28px}.editor-card{padding:14px}.editor-forbidden>div{grid-template-columns:1fr 1fr}.editor-bottom{flex-direction:column}.editor-bottom button{width:100%}}
 
 .editor-error{color:#ffabb2;background:#482a3566;border:1px solid #ffabb244;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.5}
+
+
+/* Shared shell for the six future games */
+.framework-card-art{flex-direction:column;gap:14px;color:#c9c0ff;background:linear-gradient(135deg,#30245c,#171c3a 70%,#1e2a43)}
+.framework-card-label{font-size:9px;font-weight:700;letter-spacing:2px;color:#d4ccff}
+.framework-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;padding:65px 0 85px;align-items:start}
+.framework-heading{position:sticky;top:35px;padding-top:30px}
+.framework-heading h1{font-size:clamp(36px,5vw,52px);line-height:1.1;letter-spacing:-1.8px;margin:15px 0}
+.framework-heading p{max-width:560px;color:#a8a9ba;font-size:15px;line-height:1.8}
+.framework-status{display:inline-flex;margin-top:12px;padding:8px 11px;border:1px solid #8e7ae455;border-radius:8px;background:#5d4e9a22;color:#c9bfff;font-size:10px;font-weight:700;letter-spacing:.5px}
+.framework-panel{min-width:0;background:#191b28;border:1px solid #ffffff18;border-radius:18px;padding:26px}
+.framework-panel>.panel-heading{margin-bottom:20px}
+.framework-panel .panel-heading h2{margin-top:7px}
+.framework-placeholder{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;padding:30px 22px;margin:18px 0 22px;border:1px dashed #ffffff2b;border-radius:13px;background:#11131e;color:#a99bfa}
+.framework-placeholder strong{font:700 16px Manrope;color:#f1eff9}
+.framework-placeholder span{max-width:430px;color:#9698aa;font-size:12px;line-height:1.7}
+.framework-play-placeholder{min-height:340px}
+.framework-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:800px){.framework-layout{grid-template-columns:1fr;gap:25px}.framework-heading{position:static;padding-top:0}.framework-heading h1{font-size:40px}}
+@media(max-width:600px){.framework-panel{padding:18px}.framework-heading h1{font-size:34px}.framework-placeholder{min-height:220px;padding:22px 15px}.framework-play-placeholder{min-height:260px}}
