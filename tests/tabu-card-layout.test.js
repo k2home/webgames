@@ -6,7 +6,7 @@ const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8'
 
 function ruleFor(selector, source = css) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = source.match(new RegExp(`\\${escaped}\\s*\\{([^}]*)\\}`));
+  const match = source.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`));
   assert.ok(match, `Missing CSS rule: ${selector}`);
   return match[1];
 }
