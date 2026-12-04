@@ -744,3 +744,63 @@
 .mission-final-list strong{color:#a8f0c9}
 @media(max-width:850px){.mission-layout{grid-template-columns:1fr;gap:22px}.mission-intro{position:static;padding:0}}
 @media(max-width:600px){.mission-panel,.mission-control,.mission-progress{padding:17px}.mission-play-head{align-items:flex-start;flex-direction:column}.mission-task{padding:20px}.mission-task h2{font-size:23px}.mission-review-actions>*{width:100%}}
+
+
+/* 100 Kämmereimitarbeiter gefragt */
+.survey-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;padding:48px 0 78px;align-items:start}
+.survey-intro{position:sticky;top:28px;padding-top:20px}
+.survey-intro h1{font-size:clamp(42px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:16px 0}
+.survey-intro h1 span{color:#e58db6}
+.survey-intro p{color:#a8a9ba;line-height:1.8;font-size:14px}
+.survey-feature{display:flex;gap:10px;margin-top:18px;color:#e8b3cf;font-size:12px;line-height:1.6}
+.survey-feature svg{flex:none}
+.survey-panel,.survey-result-panel,.survey-history{background:#191b28;border:1px solid #ffffff18;border-radius:17px;padding:23px;min-width:0}
+.survey-teams{display:grid;gap:8px;margin:15px 0 12px}
+.survey-team{display:flex;align-items:center;gap:9px}
+.survey-team>span{width:24px;color:#8f91a4;text-align:center;font-size:11px}
+.survey-team input,.survey-settings select,.survey-question-label input,.survey-answer-edit input:not([type=number]){width:100%;min-width:0;background:#11131e;border:1px solid #343647;color:#f2f1f8;border-radius:8px;padding:10px;font:inherit}
+.survey-settings{margin:19px 0}
+.survey-settings label,.survey-question-label{display:grid;gap:7px;color:#bdb9cc;font-size:11px}
+.survey-question-label{margin:18px 0}
+.survey-answer-editor{display:grid;gap:8px;margin:20px 0 12px}
+.survey-answer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e8b3cf;font-size:11px}
+.survey-answer-head small{color:#85879a;font-size:9px}
+.survey-answer-edit{display:grid;grid-template-columns:24px minmax(0,1fr) 80px 28px;gap:7px;align-items:center}
+.survey-answer-edit>span{color:#8f91a4;text-align:center;font-size:10px}
+.survey-answer-edit input[type=number]{width:100%;min-width:0;background:#11131e;border:1px solid #343647;color:#f2f1f8;border-radius:8px;padding:10px;font:inherit}
+.survey-play{padding:38px 0 75px}
+.survey-play-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}
+.survey-play-head h1{font-size:clamp(24px,3vw,34px);margin:8px 0}
+.survey-play-head>span{color:#999bad;font-size:11px;white-space:nowrap}
+.survey-scoreboard{display:flex;gap:9px;overflow-x:auto;margin-bottom:17px}
+.survey-scoreboard>div{min-width:130px;flex:1;display:grid;gap:5px;background:#191b28;border:1px solid #ffffff18;border-radius:10px;padding:12px;color:#aaaabc;font-size:11px}
+.survey-scoreboard strong{font:800 23px Manrope;color:#e8b3cf}
+.survey-turn{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#28213a;border:1px solid #e58db655;border-radius:12px;padding:15px;margin-bottom:15px}
+.survey-turn>div:first-child{display:grid;gap:5px}
+.survey-turn small{font-size:9px;letter-spacing:1.3px;color:#e8b3cf;font-weight:800}
+.survey-turn strong{font:800 19px Manrope;color:#fff}
+.survey-stats{display:flex;gap:15px;flex-wrap:wrap}
+.survey-stats span{display:grid;gap:4px;color:#9fa0b0;font-size:9px}
+.survey-stats b{color:#f0d7e4;font-size:13px}
+.survey-board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.survey-board button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px;padding:14px;border:1px solid #ffffff1b;border-radius:10px;background:#28213a;color:#f3e8ef;text-align:left}
+.survey-board button:not(:disabled):hover{border-color:#e58db6;background:#392943}
+.survey-board button span{font-size:13px;font-weight:650}
+.survey-board button strong{display:grid;place-items:center;min-width:36px;height:32px;border-radius:7px;background:#171421;color:#e8b3cf}
+.survey-board button.revealed{background:#f5eaf0;color:#332637;border-color:#e58db6}
+.survey-board button.revealed strong{background:#e8b3cf;color:#442b3b}
+.survey-actions{display:grid;gap:10px;margin-top:15px}
+.survey-actions>p{color:#e8b3cf;font-size:11px;line-height:1.6}
+.survey-strike{display:flex;justify-content:center;align-items:center;gap:9px;background:#492b37;color:#ffb8c2;border:1px solid #d56d8055;border-radius:9px;padding:13px;font-weight:750}
+.survey-result-panel{display:grid;gap:13px;margin:18px 0}
+.survey-result-banner{display:flex;align-items:center;gap:10px;color:#e8b3cf;font:750 19px Manrope}
+.survey-result-panel>p{color:#c6c3d2;font-size:13px}
+.survey-revealed-list{display:grid;gap:7px}
+.survey-revealed-list>div,.survey-final-row{display:flex;justify-content:space-between;gap:10px;padding:11px;background:#11131e;border-radius:8px;color:#c6c3d2;font-size:11px}
+.survey-revealed-list strong,.survey-final-row b{color:#e8b3cf}
+.survey-history{margin-top:16px}
+.survey-history h2{font-size:17px;margin:0 0 12px}
+.survey-history>div{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;border-top:1px solid #ffffff12;padding:11px 0;color:#9294a7;font-size:10px}
+.survey-history strong{color:#dedbea;font-weight:500}.survey-history small{color:#85879a}
+@media(max-width:850px){.survey-layout{grid-template-columns:1fr;gap:22px}.survey-intro{position:static;padding:0}}
+@media(max-width:600px){.survey-panel,.survey-result-panel,.survey-history{padding:17px}.survey-play-head{align-items:flex-start;flex-direction:column}.survey-turn{align-items:flex-start;flex-direction:column}.survey-stats{width:100%;justify-content:space-between}.survey-board{grid-template-columns:1fr}.survey-history>div{grid-template-columns:58px 1fr}.survey-history small{grid-column:2}.survey-answer-edit{grid-template-columns:18px minmax(0,1fr) 65px 24px}}
