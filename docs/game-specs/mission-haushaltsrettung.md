@@ -1,35 +1,34 @@
 # Spielregelwerk: Mission Haushaltsrettung
 
 ## Zweck
-Moderiertes Team-Abenteuer mit aufeinanderfolgenden digitalen Stationen. Der Spielmeister steuert Freigabe, Hinweise, Bewertung und Fortschritt.
+Kooperatives, moderiertes Team-Abenteuer mit aufeinanderfolgenden digitalen Stationen. Alle Teams arbeiten gemeinsam auf ein Ziel hin; es gibt keine Konkurrenzwertung zwischen Teams.
 
 ## Rollen
-- Spielmeister: startet Mission, schaltet Stationen frei, zeigt Aufgaben/Hinweise, bewertet Lösungen und verwaltet Fortschritt.
-- Teams: beraten sich und geben Lösungen mündlich ab; direkte Teilnehmer-Eingabe ist nicht erforderlich.
+- Spielmeister: erstellt Mission und Stationen, gibt Aufgaben frei, zeigt Hinweise, bewertet Lösungen und verwaltet Fortschritt.
+- Teams: beraten sich gemeinsam und geben Lösungen mündlich ab; direkte Teilnehmer-Eingabe ist nicht erforderlich.
 
 ## Ablauf
-1. Mission und Teams vorbereiten.
-2. Erste Station freischalten.
-3. Aufgabenstellung anzeigen und Teamlösung entgegennehmen.
-4. Antwort als gelöst/nicht gelöst bewerten; optional Hinweis anzeigen.
-5. Bei Erfolg nächste Station freischalten.
-6. Fortschritt und optionale Gesamtzeit anzeigen.
-7. Mission abschließen und Ergebnis präsentieren.
-
-## UI-Rahmen
-Setup mit Teams, Missionsmodus und optionaler Gesamtzeit; Stationsübersicht mit Status; aktive Station mit Aufgabenbereich, Hinweisen und Bewertungsaktionen; Abschlussansicht.
-
-## Zustände
-setup, mission-ready, station-active, answer-review, station-complete, mission-complete, finished.
+1. Beteiligte Teams und Missionsstationen vorbereiten.
+2. Für jede Station Aufgabenstellung, optionale Musterlösung und bis zu drei Hinweise hinterlegen.
+3. Erste Station freischalten; weitere Stationen bleiben bis zum Abschluss der vorherigen gesperrt.
+4. Aufgabe anzeigen, Hinweise bei Bedarf einzeln freigeben und Lösung mündlich entgegennehmen.
+5. Spielmeister markiert die Station als gelöst oder lässt das Team weiter beraten.
+6. Nach Erfolg nächste Station freischalten. Bereits gelöste Stationen bleiben in der Fortschrittsübersicht sichtbar und können durch die Spielleitung zur Korrektur erneut geöffnet werden.
+7. Mission vollständig oder vorzeitig abschließen; optional wird die Gesamtzeit erfasst.
 
 ## Wertung
-Vor Implementierung festlegen, ob kooperatives gemeinsames Ziel oder Teamwettbewerb. Punkte, Zeitbonus, Hinweise und Fehlversuche konfigurierbar halten.
+Gemeinsames Ziel statt Teamwettbewerb. Keine vorgegebenen Punktwerte, Zeitboni oder Fehlversuchsstrafen. Der Erfolg wird über gelöste Stationen und optional die Gesamtzeit dokumentiert.
 
-## Datenmodell – später
-Mission-ID, Stationen, Aufgabenbeschreibung, optionale Lösung, Hinweise, Freischaltbedingung und Abschlusskriterium. Noch keine Rätsel oder Lösungen anlegen.
+## UI und technische Leitplanken
+- Setup mit Teams, optionaler Gesamtzeit und frei pflegbaren Stationen.
+- Stationen besitzen Titel, Aufgabenbeschreibung, optionale Musterlösung und bis zu drei Hinweise.
+- Fortschritt und Sperrstatus aller Stationen jederzeit sichtbar.
+- Hinweise werden einzeln und nur auf Aktion des Spielmeisters freigegeben.
+- Stationen können nicht versehentlich übersprungen werden; manuelle Korrektur durch erneutes Öffnen gelöster Stationen ist möglich.
+- Keine Rätsel, Musterlösungen oder Dummy-Aufgaben vorbefüllen.
 
-## Technische Leitplanken
-Fortschritt sichtbar und navigationsfest speichern; Stationen nicht versehentlich überspringen; manuelle Korrektur durch Spielmeister ermöglichen; Hinweise kontrolliert freischalten; Inhalte und Missionslogik trennen.
+## Zustände
+setup, active, review, complete.
 
 ## Abnahme
 Stationen einzeln freigebbar/abschließbar, Hinweise separat anzeigbar, Fortschritt jederzeit sichtbar, Mission kontrolliert abschließbar und zurücksetzbar.
