@@ -6,6 +6,7 @@ import Schaetzmeister from './games/schaetzmeister/Schaetzmeister';
 import KaemmereiBuzzer from './games/buzzer/KaemmereiBuzzer';
 import KaemmereiMillionaer from './games/millionaire/KaemmereiMillionaer';
 import KaemmereiKrakel from './games/krakel/KaemmereiKrakel';
+import MissionHaushaltsrettung from './games/mission/MissionHaushaltsrettung';
 import { newGames, type GameDefinition, type GameId } from './games/framework/gameDefinitions';
 
 function GameCover({ id }: { id: GameId }) {
@@ -70,7 +71,7 @@ function GameCover({ id }: { id: GameId }) {
   }
 }
 function NewGameCard({ game, onSelect }: { game: GameDefinition; onSelect: (id: GameId) => void }) {
-  const ready = game.id === 'schaetzmeister' || game.id === 'kaemmerei-buzzer' || game.id === 'kaemmerei-millionaer' || game.id === 'kaemmerei-krakel';
+  const ready = game.id === 'schaetzmeister' || game.id === 'kaemmerei-buzzer' || game.id === 'kaemmerei-millionaer' || game.id === 'kaemmerei-krakel' || game.id === 'mission-haushaltsrettung';
   return <button className="game-card" onClick={() => onSelect(game.id)}>
     <div className={`card-art framework-card-art art-${game.id}`}>
       <GameCover id={game.id} />
@@ -93,6 +94,7 @@ export default function App() {
   if (selectedGame === 'kaemmerei-buzzer') return <KaemmereiBuzzer onExit={() => setSelectedGame(null)} />;
   if (selectedGame === 'kaemmerei-millionaer') return <KaemmereiMillionaer onExit={() => setSelectedGame(null)} />;
   if (selectedGame === 'kaemmerei-krakel') return <KaemmereiKrakel onExit={() => setSelectedGame(null)} />;
+  if (selectedGame === 'mission-haushaltsrettung') return <MissionHaushaltsrettung onExit={() => setSelectedGame(null)} />;
   if (game) return <GameFramework game={game} onExit={() => setSelectedGame(null)} />;
 
   return <main className="shell">
@@ -107,7 +109,7 @@ export default function App() {
     </section>
     <div className="section-heading">
       <div><div className="eyebrow">SPIELEBIBLIOTHEK</div><h2>Was spielen wir heute?</h2></div>
-      <span className="muted">7 Spiele · 5 spielbereit</span>
+      <span className="muted">7 Spiele · 6 spielbereit</span>
     </div>
     <section className="game-grid">
       <button className="game-card" onClick={() => setTabu(true)}>
