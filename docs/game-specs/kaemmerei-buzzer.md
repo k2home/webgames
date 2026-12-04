@@ -14,7 +14,7 @@ Moderiertes Quiz für mehrere Teams. Der Spielmeister präsentiert Aufgaben, öf
 4. Aufgabe für alle sichtbar anzeigen und Buzzer-Phase öffnen.
 5. Sobald das zuerst meldende Team feststeht, dieses Team in der Oberfläche auswählen. Die Auswahl wird unmittelbar gesperrt; weitere Teams können nicht mehr registriert werden.
 6. Antwort mündlich entgegennehmen und als richtig oder falsch bewerten.
-7. Punkte unmittelbar aktualisieren und die Runde im Verlauf protokollieren.
+7. Punkte unmittelbar aktualisieren und die Runde im Verlauf protokollieren. Bei einer versehentlichen Fehlbewertung kann der Spielmeister die letzte Wertung zurücknehmen; Punkte und Verlauf werden dabei zurückgesetzt und die Antwort kann erneut bewertet werden.
 8. Nächsten Aufgabentext eingeben und nächste Runde starten oder Spiel beenden.
 9. Endstand als Rangliste anzeigen; bei Punktgleichheit bleibt der Gleichstand sichtbar.
 
