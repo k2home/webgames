@@ -28,6 +28,14 @@ Anpassbare Pfade: `WEBGAMES_DIR` (Quellcode, Standard `/opt/webgames`) und `WEBG
 
 Das Update lädt den neuesten Stand von `main`, baut die Anwendung neu und veröffentlicht den Build. Dabei werden lokale Änderungen im Installationsverzeichnis verworfen. Spielstände liegen im Browser-LocalStorage und bleiben bei Updates normalerweise erhalten.
 
+### Tabu-Karten direkt auf dem Server speichern
+
+Der Karteneditor schreibt die geänderte CSV über eine geschützte API direkt nach `src/games/tabu/cards.csv` auf dem Server. Danach werden Build und Veröffentlichung automatisch ausgeführt. Beim ersten `install.sh`- oder `update.sh`-Lauf wird ein zufälliges Server-Kennwort in `/etc/webgames.env` erzeugt und einmalig ausgegeben. Dieses Kennwort im Karteneditor beim Speichern eingeben. Bei Bedarf kann es auf dem Server mit `sudo grep WEBGAMES_ADMIN_TOKEN /etc/webgames.env` erneut angezeigt werden.
+
+**Wichtig:** `update.sh` setzt den Quellcode mit `git reset --hard origin/main` zurück. Damit wird auch `src/games/tabu/cards.csv` absichtlich durch die Version aus GitHub ersetzt. Änderungen, die nur über den Karteneditor auf dem Server gespeichert wurden, gehen beim nächsten Update verloren, sofern sie nicht vorher auch nach GitHub übernommen wurden.
+
+Die API lauscht nur lokal auf dem Server und wird über Nginx weitergeleitet. Die Standardinstallation nutzt HTTP. Für den Zugriff über ein öffentliches Netzwerk sollte vor der Eingabe des Kennworts HTTPS (TLS) für die Domain eingerichtet werden.
+
 ## Lokal entwickeln
 
 Voraussetzung: Node.js 20 oder neuer.
