@@ -173,3 +173,22 @@ test('Chapter nine explains why one-off income cannot support permanent annual c
   assert.match(source, /Ein einmaliger Ertrag kann eine dauerhaft wiederkehrende Ausgabe nicht verlässlich finanzieren/);
   assert.match(source, /9: chapterNinePuzzles/);
 });
+
+test('Chapter ten includes the final synthesis and three distinct campaign endings', () => {
+  assert.match(source, /Die vollständige Lage/);
+  assert.match(source, /Potenzial ist noch kein Ergebnis/);
+  assert.match(source, /Der Beschlussvorschlag/);
+  assert.match(source, /Die letzte Entscheidung/);
+  assert.match(source, /honest-reset/);
+  assert.match(source, /short-term/);
+  assert.match(source, /paper-balance/);
+  assert.match(spec, /Kapitel 10 – Die letzte Sitzung/);
+});
+
+test('All final choices are accepted and the selected ending is saved and shown in the debrief', () => {
+  assert.match(source, /endingOptions\?\.find/);
+  assert.match(source, /endingId: endingChoice\.id/);
+  assert.match(source, /chapterTenEndings\.find\(ending => ending\.id === campaign\.endingId\)/);
+  assert.match(source, /campaignEnding\?\.summary/);
+  assert.match(source, /10: chapterTenPuzzles/);
+});
