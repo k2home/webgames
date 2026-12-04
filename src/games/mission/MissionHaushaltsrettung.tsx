@@ -183,6 +183,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const puzzle: Puzzle = currentPuzzles?.[currentProgress.step] || chapterOnePuzzles[0];
   const chapterDone = !!currentPuzzles && currentProgress.step >= currentPuzzles.length;
   const isComplete = completedCount === chapters.length;
+  const campaignEnding = chapterTenEndings.find(ending => ending.id === campaign.endingId);
 
   useEffect(() => {
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(campaign)); } catch { /* Storage may be unavailable; the current session still works. */ }
@@ -201,12 +202,13 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   };
   const submitAnswer = () => {
     if (!puzzle || selectedChapter === null || !answer.trim()) return;
-    if (normalizeAnswer(answer) === normalizeAnswer(puzzle.answer)) {
+    const endingChoice = puzzle.endingOptions?.find(ending => normalizeAnswer(ending.label) === normalizeAnswer(answer));
+    if (endingChoice || normalizeAnswer(answer) === normalizeAnswer(puzzle.answer)) {
       setFeedback('correct');
       setCampaign(current => {
         const progress = current.chapterProgress[selectedChapter] || initialChapterProgress();
         if (progress.verified.includes(puzzle.id)) return current;
-        return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, verified: [...progress.verified, puzzle.id] } } };
+        return { ...current, ...(endingChoice ? { endingId: endingChoice.id } : {}), chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, verified: [...progress.verified, puzzle.id] } } };
       });
       setAnswer('');
     } else {
@@ -312,11 +314,11 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
           {puzzle.type === 'choice' ? <div className="campaign-answer-options">{puzzle.options?.map(option => <button key={option} className={answer === option ? 'chosen' : ''} onClick={() => { setAnswer(option); setFeedback(null); }}>{option}</button>)}</div> : <label className="campaign-number-answer">Betrag in Euro<input inputMode="numeric" value={answer} onChange={event => { setAnswer(event.target.value); setFeedback(null); }} onKeyDown={event => { if (event.key === 'Enter') submitAnswer(); }} placeholder={puzzle.placeholder}/></label>}
           <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
           {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
-          {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
+          {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.endingOptions?.find(ending => ending.id === campaign.endingId)?.explanation || puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
           <div className="campaign-hints"><div><Lightbulb size={16}/> Hinweise</div><span>{currentProgress.hints[puzzle.id] || 0} / 3 geöffnet</span></div>
           <div className="campaign-hint-list">{puzzle.hints.map((hint, index) => <div key={index}>{index < (currentProgress.hints[puzzle.id] || 0) ? <p>{hint}</p> : index === (currentProgress.hints[puzzle.id] || 0) ? <button className="subtle-button" onClick={revealHint}>Hinweis {index + 1} anzeigen</button> : <small>Hinweis {index + 1} noch gesperrt</small>}</div>)}</div>
         </section>
-      </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>{selected.id === 1 ? 'Die erste Lage ist geklärt.' : 'Die Ermittlung ist abgeschlossen.'}</h2><p>{chapterSummaries[selected.id]}</p>{selected.id < 10 && <div className="campaign-unlock-note"><Lock size={16}/> Kapitel {String(selected.id + 1).padStart(2, '0')} wird mit dem Abschluss freigeschaltet.</div>}<button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
+      </> : <div className="campaign-story-card campaign-chapter-finish"><div className="eyebrow">KAPITEL ERFOLGREICH ABGESCHLOSSEN</div><h2>{selected.id === 10 ? campaignEnding?.title || 'Die letzte Sitzung ist beendet.' : selected.id === 1 ? 'Die erste Lage ist geklärt.' : 'Die Ermittlung ist abgeschlossen.'}</h2><p>{selected.id === 10 ? campaignEnding?.summary || chapterSummaries[10] : chapterSummaries[selected.id]}</p>{selected.id < 10 && <div className="campaign-unlock-note"><Lock size={16}/> Kapitel {String(selected.id + 1).padStart(2, '0')} wird mit dem Abschluss freigeschaltet.</div>}<button className="primary-button full" onClick={finishChapter}>Kapitel abschließen und zurück zur Übersicht <Check size={16}/></button></div>}
       <div className="campaign-controls"><button className="subtle-button" onClick={() => { setSelectedChapter(null); setFeedback(null); }}>Zur Kapitelübersicht</button><span>Fortschritt wird automatisch im Browser gespeichert.</span></div>
     </section> : selected ? <section className="campaign-chapter-view">
       <div className="eyebrow">KAPITEL {String(selected.id).padStart(2, '0')} / 10 · KAMPAGNENABSCHNITT</div><h1>{selected.title}</h1><p className="campaign-chapter-subtitle">{selected.subtitle}</p>
