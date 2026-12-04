@@ -176,6 +176,35 @@ Der Abschluss stellt die korrigierte Prognose von 53,0 Mio. € und die Überhö
 ### Fachliche Abgrenzung
 Die Tabelle ist eine fiktive didaktische Konstruktion. In realen Haushalts- und Finanzberichten müssen Datenherkunft, Buchungsstand, Periodenzuordnung und Abgrenzung anhand der jeweils gültigen Systeme und Unterlagen geprüft werden. Der Fall behauptet nicht, dass offene Bestellungen generell zusätzlich oder generell nicht zusätzlich zu einem Planansatz zu berücksichtigen sind; entscheidend ist hier allein die ausdrückliche Angabe, dass sie in diesem Beispiel bereits enthalten sind.
 
+## Kapitel 7 – Der politische Preis
+
+### Dramaturgische Funktion
+Das siebte Kapitel führt finanzielle Zielwerte und gesellschaftlich-politische Akzeptanz zusammen. Die Spielenden arbeiten mit einer ausdrücklich modellhaften Entscheidungsmatrix. Sie müssen einmalige und wiederkehrende Effekte unterscheiden, ein Maßnahmenpaket anhand vorgegebener Mindestbedingungen auswählen und die Grenzen der Modellwerte erkennen.
+
+### Fiktive Ausgangslage
+Alle Zahlen und Akzeptanzwerte sind erfunden. Vier Maßnahmen stehen zur Diskussion:
+- **A – Prozessoptimierung:** 280.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 8/10.
+- **B – Kürzung eines Bibliothekstages:** 420.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 4/10.
+- **C – Neupriorisierung eines Förderbudgets:** 220.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 7/10.
+- **D – Verschiebung einer einmaligen Gerätebeschaffung:** 150.000 € einmalige Entlastung, modellierte Akzeptanz 9/10.
+
+Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € wiederkehrende jährliche Entlastung und eine durchschnittliche Akzeptanz von mindestens 7,5/10.
+
+### Szenen und Rätsel
+1. **Was trägt dauerhaft?** – Die Spielenden erkennen, dass die verschobene Gerätebeschaffung D nur einmalig entlastet und daher nicht als wiederkehrende jährliche Einsparung angesetzt werden darf.
+2. **Das tragfähige Maßnahmenpaket** – Die Kombination A + C erfüllt beide Vorgaben: 280.000 € + 220.000 € = 500.000 € jährlich; die durchschnittliche modellierte Akzeptanz beträgt (8 + 7) ÷ 2 = 7,5/10.
+3. **Die Wirkung beziffern** – Die jährliche Entlastung des ausgewählten Pakets wird nochmals mit 500.000 € berechnet.
+4. **Mehr als eine Zahl** – Die Spielenden wählen eine transparente Darstellung, die finanzielle Wirkung, betroffene Leistungen, Annahmen und Unsicherheiten offenlegt, Betroffene einbezieht und eine spätere Wirkungskontrolle vorsieht.
+
+### Hilfesystem und Rückmeldung
+Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Der Abschluss dokumentiert das ausgewählte Modellpaket mit 500.000 € jährlicher Entlastung und einem Akzeptanzmittelwert von 7,5/10. Die Spielenden erfahren ausdrücklich, dass Modellwerte keine echte Bürgerbefragung oder politische Entscheidung ersetzen. Kapitel 8 führt die zuvor erarbeiteten Bausteine zu einem umfassenden Rettungsplan zusammen.
+
+### Fachliche Abgrenzung
+Die Akzeptanzwerte sind reine Spielannahmen und keine empirischen Daten. Die Entscheidungsmatrix ist ein didaktisches Werkzeug, keine objektive politische Rangliste. In der Realität müssen finanzielle Wirkung, rechtliche Umsetzbarkeit, Verteilungswirkungen, Qualität der Leistungen, Beteiligung und politische Verantwortung im konkreten Zusammenhang bewertet werden.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
