@@ -32,6 +32,7 @@ Moderiertes Teamquiz im Stil einer Quizshow mit vier Antwortmöglichkeiten und z
 - Moderationsnotizen sind nur separat durch die Spielleitung einblendbar.
 - Keine Teilnehmergeräte, kein vorbefüllter Fragenbestand und keine Dummy-Fragen.
 - Spielinhalte werden vor Spielbeginn vollständig durch den Spielmeister gepflegt.
+- Die vier Antwortoptionen jeder Frage müssen eindeutig sein; doppelte Optionen (auch bei abweichender Groß-/Kleinschreibung oder Leerzeichen) verhindern den Spielstart. Fehlende Angaben werden mit der betroffenen Stufe gemeldet.
 
 ## Zustände
 setup, question, locked, reveal, team-result, finished.
