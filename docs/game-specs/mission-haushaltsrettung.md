@@ -128,6 +128,31 @@ Der Abschluss stellt klar, dass selbst bei vollständiger Bewilligung 9,0 Mio. �
 ### Fachliche Abgrenzung
 Förderquote, Höchstbetrag, Bemessungsgrundlage und Nebenbestimmungen sind vollständig fiktiv. Im echten Fall bestimmen allein der konkrete Förderbescheid, die Richtlinie und die einschlägigen Nebenbestimmungen die Förderfähigkeit und die Regeln zum Maßnahmenbeginn. Das Spiel ersetzt keine zuwendungs- oder vergaberechtliche Prüfung.
 
+## Kapitel 5 – Der Preis der Pflichtaufgaben
+
+### Dramaturgische Funktion
+Das fünfte Kapitel stellt den Krisenstab vor die Frage, welche Ausgaben kurzfristig veränderbar sind. Die Spielenden unterscheiden anhand einer konkreten fiktiven Akte gesetzliche Ansprüche, bestehende vertragliche Bindungen und freiwillige Angebote. Sie berechnen realistische Einsparungsspielräume und trennen Einmaleffekte von wiederkehrenden Entlastungen.
+
+### Fiktive Ausgangslage
+Alle Angebote, Beträge und Einordnungen sind erfunden und ausdrücklich Teil der Fallakte. Die Akte markiert die Bearbeitung gesetzlich geregelter Leistungsansprüche und eine konkret benannte gesetzliche Verkehrssicherungspflicht als gebundene Aufgaben. Eine vertragliche Verpflichtung ist bereits eingegangen. Das jährliche Stadtteil-Sommerfest ist im Fall ausdrücklich als freiwilliges Angebot ohne individuellen gesetzlichen Leistungsanspruch und ohne längerfristigen Vertrag gekennzeichnet. Eine freiwillige Erweiterung des Jugendangebots ist ebenfalls beschrieben, allerdings bestehen hierfür bereits teilweise vertragliche Bindungen.
+
+Für das nächste Haushaltsjahr sind 260.000 € für das Sommerfest vorgesehen, davon 80.000 € vertraglich gebunden. Für die Erweiterung des Jugendangebots sind 420.000 € vorgesehen, davon 120.000 € gebunden. Zusätzlich könnte eine einmalige Möblierungsbeschaffung von 70.000 € entfallen.
+
+### Szenen und Rätsel
+1. **Was ist wirklich disponibel?** – Die Spielenden erkennen anhand der ausdrücklich vorgegebenen Aktenlage das freiwillige Sommerfest als die Position ohne individuellen gesetzlichen Leistungsanspruch und ohne längerfristige vertragliche Bindung.
+2. **Die realistische Einsparung** – Die noch nicht gebundenen Beträge werden ermittelt: 260.000 € − 80.000 € = 180.000 € sowie 420.000 € − 120.000 € = 300.000 €. Zusammen ergibt das einen rechnerischen Spielraum von 480.000 €.
+3. **Einmalig oder dauerhaft?** – Die einmalige Möblierungsbeschaffung von 70.000 € wird von der möglichen jährlichen Entlastung durch eine dauerhaft reduzierte Leistung von 480.000 € unterschieden.
+4. **Kein Kahlschlag per Rundschreiben** – Die Spielenden wählen eine sachgerechte Vorgehensweise: Rechtsgrundlagen, Anspruchslagen, Verträge, Bindungsfristen und Auswirkungen prüfen und anschließend priorisierte Maßnahmen mit getrennten Einmal- und Dauereffekten vorlegen.
+
+### Hilfesystem und Rückmeldung
+Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
+
+### Kapitelabschluss und Übergang
+Der Abschluss stellt die rechnerisch mögliche Entlastung von 480.000 € unter den konkreten Fallannahmen dar und unterscheidet sie von der einmaligen Möblierungsersparnis. Kapitel 6 führt anschließend zu einer fehlerhaften Rechnung, die den tatsächlichen Konsolidierungsbedarf verzerrt.
+
+### Fachliche Abgrenzung
+Die rechtliche Einordnung einzelner Angebote ist nicht verallgemeinerbar. Sie gilt ausschließlich so, wie sie in dieser fiktiven Fallakte vorgegeben ist. In einer realen Kommune hängen Pflichtigkeit, Ausgestaltung und Änderbarkeit von Rechtsgrundlagen, konkreten Anspruchslagen, Verträgen, Satzungen, Förderbedingungen und tatsächlichen Umständen ab. Auch als freiwillig bezeichnete Angebote können rechtliche oder vertragliche Bindungen und erhebliche Folgewirkungen haben. Das Kapitel ersetzt keine rechtliche Einzelfallprüfung.
+
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
 1. erzählerischer Einstieg und Einordnung der Situation,
