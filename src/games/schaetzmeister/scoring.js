@@ -15,7 +15,7 @@ export function pointsForDeviation(deviation) {
 export function scoreEstimates(estimates, reference) {
   const sorted = estimates.map(item => {
     const deviation = calculateDeviation(item.value, reference);
-    return { teamId: item.teamId, deviation, points: pointsForDeviation(deviation) };
+    return { teamId: item.teamId, deviation, points: reference === 0 ? (item.value === 0 ? 100 : 0) : pointsForDeviation(deviation) };
   }).sort((a,b) => a.deviation-b.deviation);
   let rank=0;let previous;
   return sorted.map((item,index)=>{
