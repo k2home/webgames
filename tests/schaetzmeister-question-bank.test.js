@@ -17,7 +17,7 @@ test('first 19 Schätzmeister questions are difficult estimation questions', () 
 
 test('Schätzmeister question bank contains 292 additional expert estimation questions', () => {
   const additions = questions.filter(question => Number(question.id.slice(2)) >= 20);
-  assert.equal(additions.length, 292);
+  assert.equal(additions.length, 332);
   assert.ok(additions.every(question => question.difficulty === 'schwer'));
   assert.ok(additions.every(question => question.source && question.source_url));
 });
@@ -43,10 +43,21 @@ test('all Schätzmeister questions are real, source-backed facts', () => {
   assert.ok(questions.every(question => question.kind === 'fact'));
   assert.ok(questions.every(question => question.source && question.source_url));
   assert.ok(questions.every(question => /^https?:\/\//.test(question.source_url)));
-  assert.equal(questions.length, 311);
+  assert.equal(questions.length, 351);
 });
 
 test('question wording is unique throughout the catalogue', () => {
   const wording = questions.map(question => question.question.trim().toLowerCase());
   assert.equal(new Set(wording).size, wording.length);
+});
+
+
+test('the Hagen expansion adds exactly 40 city and 2026/2027 budget questions', () => {
+  const hagen = questions.filter(question => /^SM3[2-5][0-9]$/.test(question.id));
+  assert.equal(hagen.length, 40);
+  assert.equal(hagen.filter(question => Number(question.id.slice(2)) <= 339).length, 20);
+  assert.equal(hagen.filter(question => Number(question.id.slice(2)) >= 340).length, 20);
+  assert.ok(hagen.every(question => question.category === 'hagen'));
+  assert.ok(hagen.every(question => question.difficulty === 'schwer'));
+  assert.ok(hagen.every(question => question.kind === 'fact' && question.source && question.source_url));
 });
