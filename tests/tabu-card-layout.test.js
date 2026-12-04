@@ -41,3 +41,14 @@ test('forbidden words can wrap and the card handles overflow without changing it
   assert.ok(rulesFor('.forbidden').some(rule => /overflow:\s*auto/.test(rule)));
   assert.ok(rulesFor('.forbidden span').some(rule => /overflow-wrap:\s*anywhere/.test(rule)));
 });
+
+
+test('six forbidden words use an even, borderless 3x2 desktop grid and 2x3 phone grid', () => {
+  assert.ok(rulesFor('.forbidden div').some(rule =>
+    /display:\\s*grid/.test(rule) &&
+    /grid-template-columns:\\s*repeat\\(3,\\s*minmax\\(0, 1fr\\)\\)/.test(rule) &&
+    /grid-template-rows:\\s*repeat\\(2,\\s*minmax\\(0, 1fr\\)\\)/.test(rule)
+  ));
+  assert.match(css, /@media\\s*\\(max-width:\\s*600px\\)[\\s\\S]*?\.forbidden div\\s*\\{[^}]*grid-template-columns:\\s*repeat\\(2,\\s*minmax\\(0, 1fr\\)\\)/);
+  assert.match(css, /@media\\s*\\(max-width:\\s*600px\\)[\\s\\S]*?\.forbidden div\\s*\\{[^}]*grid-template-rows:\\s*repeat\\(3,\\s*minmax\\(0, 1fr\\)\\)/);
+});
