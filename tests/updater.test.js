@@ -10,34 +10,34 @@ const [server, updater, app, docs] = await Promise.all([
 ]);
 
 test('GitHub updater exposes only authenticated status and update endpoints', () => {
-  assert.match(server, /req\.url==\='/api\/update\/status'/);
-  assert.match(server, /req\.url==\='/api\/update'/);
-  assert.match(server, /if\(!authorized\(req\)\)return send\(res,401/);
-  assert.match(server, /git.*ls-remote.*origin.*refs\/heads\/main/);
-  assert.match(server, /updateAvailable:Boolean\(remoteCommit&&remoteCommit!==localCommit\)/);
+  assert.ok(server.includes("req.url==='/api/update/status'"));
+  assert.ok(server.includes("req.url==='/api/update'"));
+  assert.ok(server.includes("if(!authorized(req))return send(res,401"));
+  assert.ok(server.includes("capture('git',['ls-remote','origin','refs/heads/main'])"));
+  assert.ok(server.includes("updateAvailable:Boolean(remoteCommit&&remoteCommit!==localCommit)"));
 });
 
 test('web-triggered update is locked, detached, and restricted to the main update script', () => {
-  assert.match(server, /await mkdir\(updateLock\)/);
-  assert.match(server, /detached:true/);
-  assert.match(server, /'--skip-dependencies','--from-web'/);
-  assert.match(updater, /FROM_WEB="true"/);
-  assert.match(updater, /git -C "\$INSTALL_DIR" reset --hard "origin\/\$BRANCH"/);
-  assert.match(updater, /systemctl restart webgames-api/);
-  assert.match(updater, /rmdir \/run\/webgames-update\.lock/);
+  assert.ok(server.includes('await mkdir(updateLock)'));
+  assert.ok(server.includes('detached:true'));
+  assert.ok(server.includes("'--skip-dependencies','--from-web'"));
+  assert.ok(updater.includes('FROM_WEB="true"'));
+  assert.ok(updater.includes('git -C "$INSTALL_DIR" reset --hard "origin/$BRANCH"'));
+  assert.ok(updater.includes('systemctl restart webgames-api'));
+  assert.ok(updater.includes('rmdir /run/webgames-update.lock'));
 });
 
 test('dashboard updater asks for the server password and explicit confirmation', () => {
-  assert.match(app, /Webgames aktualisieren/);
-  assert.match(app, /type="password"/);
-  assert.match(app, /window\.confirm/);
-  assert.match(app, /\/api\/update\/status/);
-  assert.match(app, /\/api\/update'/);
-  assert.match(app, /Kennwort wird nur für diese Sitzung verwendet/);
+  assert.ok(app.includes('Webgames aktualisieren'));
+  assert.ok(app.includes('type="password"'));
+  assert.ok(app.includes('window.confirm'));
+  assert.ok(app.includes('/api/update/status'));
+  assert.ok(app.includes("fetch('/api/update'"));
+  assert.ok(app.includes('Kennwort wird nicht gespeichert'));
 });
 
 test('README explains the one-time activation and normal in-app update process', () => {
-  assert.match(docs, /Updates direkt in der Weboberfläche/);
-  assert.match(docs, /Einmalige Aktivierung/);
-  assert.match(docs, /sudo bash \/opt\/webgames\/update\.sh/);
+  assert.ok(docs.includes('Updates direkt in der Weboberfläche'));
+  assert.ok(docs.includes('Einmalige Aktivierung'));
+  assert.ok(docs.includes('sudo bash /opt/webgames/update.sh'));
 });
