@@ -4,7 +4,15 @@ INSTALL_DIR="${WEBGAMES_DIR:-/opt/webgames}"
 WEB_ROOT="${WEBGAMES_WEB_ROOT:-/var/www/webgames}"
 BRANCH="main"
 SKIP_DEPS="false"
-[[ "${1:-}" == "--skip-dependencies" ]] && SKIP_DEPS="true"
+FROM_WEB="false"
+for arg in "$@"; do
+  [[ "$arg" == "--skip-dependencies" ]] && SKIP_DEPS="true"
+  [[ "$arg" == "--from-web" ]] && FROM_WEB="true"
+done
+if [[ "$FROM_WEB" == "true" ]]; then
+  if [[ ! -d /run/webgames-update.lock ]]; then echo "Update muss über die authentifizierte Weboberfläche gestartet werden."; exit 1; fi
+  trap 'rmdir /run/webgames-update.lock 2>/dev/null || true' EXIT
+fi
 if [[ "${EUID}" -ne 0 ]]; then echo "Bitte mit sudo ausführen: sudo $INSTALL_DIR/update.sh";exit 1;fi
 if [[ ! -d "$INSTALL_DIR/.git" ]]; then echo "Webgames wurde nicht gefunden. Bitte zuerst install.sh ausführen.";exit 1;fi
 export DEBIAN_FRONTEND=noninteractive
@@ -55,5 +63,8 @@ if [[ -f "$NGINX_SITE" ]] && ! grep -q 'location /api/' "$NGINX_SITE"; then
 fi
 
 if command -v nginx >/dev/null 2>&1; then nginx -t;systemctl reload nginx;fi
+if [[ "$FROM_WEB" == "true" ]]; then
+  systemctl restart webgames-api
+fi
 echo "Webgames wurde erfolgreich aktualisiert."
 echo "src/games/tabu/cards.csv entspricht jetzt exakt dem Stand aus GitHub ($BRANCH)."
