@@ -45,7 +45,7 @@ const server=createServer(async(req,res)=>{
    const logHandle=await open(updateLog,'a',0o600);
    await logHandle.writeFile('\n\n===== Web-Update gestartet: '+new Date().toISOString()+' =====\n');
    const child=spawn('bash',[resolve(root,'update.sh'),'--skip-dependencies','--from-web'],{cwd:root,detached:true,stdio:['ignore',logHandle.fd,logHandle.fd]});
-   child.once('error',async error=>{console.error(error);try{await rmdir(updateLock);}catch{};});
+   child.once('error',async error=>{console.error(error);try{await logHandle.close();}catch{};try{await rmdir(updateLock);}catch{};if(!res.headersSent)send(res,500,{error:'Update-Prozess konnte nicht gestartet werden.'});});
    child.once('spawn',async()=>{await logHandle.close();send(res,202,{ok:true,accepted:true,message:'Update wurde gestartet. Die Seite wird nach erfolgreichem Build automatisch aktualisiert.'});child.unref();});
    return;
   }catch(error){try{await rmdir(updateLock);}catch{};console.error(error);return send(res,500,{error:'Update konnte nicht gestartet werden.'});}
