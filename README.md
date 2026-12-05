@@ -28,6 +28,26 @@ Anpassbare Pfade: `WEBGAMES_DIR` (Quellcode, Standard `/opt/webgames`) und `WEBG
 
 Das Update lädt den neuesten Stand von `main`, baut die Anwendung neu und veröffentlicht den Build. Dabei werden lokale Änderungen im Installationsverzeichnis verworfen. Spielstände liegen im Browser-LocalStorage und bleiben bei Updates normalerweise erhalten.
 
+### Updates direkt in der Weboberfläche
+
+Nach der einmaligen Aktivierung kann die Anwendung selbst prüfen, ob auf GitHub im Branch `main` eine neuere Version liegt, und diese auf dem Server installieren:
+
+1. Im Dashboard oben rechts **Update** öffnen.
+2. Das Server-Kennwort aus `/etc/webgames.env` eingeben. Es ist dasselbe Kennwort wie für den geschützten Tabu-Karteneditor.
+3. **Version prüfen** wählen. Installierter und verfügbarer Commit werden angezeigt.
+4. Bei einer neueren Version **Update installieren** wählen und die Sicherheitsabfrage bestätigen.
+5. Webgames lädt den aktuellen Stand, baut die Anwendung und veröffentlicht sie. Der Fortschritt wird im Dialog angezeigt; anschließend kann die Seite neu geladen werden.
+
+Der Update-Endpunkt ist ausschließlich mit dem Server-Kennwort erreichbar. Das Kennwort wird nicht dauerhaft im Browser gespeichert. Der Server aktualisiert ausschließlich den fest vorgegebenen Branch `main`; es werden keine beliebigen Befehle oder Branches aus dem Browser angenommen. Das Update-Protokoll kann im Dialog eingesehen werden.
+
+**Einmalige Aktivierung auf einer bereits installierten Instanz:** Die bestehende Server-Installation kennt diese Funktion noch nicht. Deshalb muss sie einmalig per SSH aktualisiert werden:
+
+```bash
+sudo bash /opt/webgames/update.sh
+```
+
+Danach steht der Update-Knopf in der Weboberfläche für alle folgenden Aktualisierungen zur Verfügung. Die übliche Aktualisierung per SSH bleibt weiterhin möglich.
+
 ### Tabu-Karten direkt auf dem Server speichern
 
 Der Karteneditor schreibt die geänderte CSV über eine geschützte API direkt nach `src/games/tabu/cards.csv` auf dem Server. Danach werden Build und Veröffentlichung automatisch ausgeführt. Beim ersten `install.sh`- oder `update.sh`-Lauf wird ein zufälliges Server-Kennwort in `/etc/webgames.env` erzeugt und einmalig ausgegeben. Dieses Kennwort im Karteneditor beim Speichern eingeben. Bei Bedarf kann es auf dem Server mit `sudo grep WEBGAMES_ADMIN_TOKEN /etc/webgames.env` erneut angezeigt werden.
