@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, Gamepad2, Sparkles, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertCircle, ArrowRight, CheckCircle2, Gamepad2, RefreshCw, Sparkles, UploadCloud, Users, X } from 'lucide-react';
 import TabuGame from './games/tabu/TabuGame';
 import GameFramework from './games/framework/GameFramework';
 import Schaetzmeister from './games/schaetzmeister/Schaetzmeister';
@@ -85,9 +85,94 @@ function NewGameCard({ game, onSelect }: { game: GameDefinition; onSelect: (id: 
   </button>;
 }
 
+
+type UpdateStatus = {
+  branch: string;
+  localCommit: string;
+  remoteCommit: string;
+  updateAvailable: boolean;
+  updating: boolean;
+  lastLog: string;
+};
+
+function UpdateManager({ onClose }: { onClose: () => void }) {
+  const [token, setToken] = useState('');
+  const [status, setStatus] = useState<UpdateStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  async function checkStatus() {
+    if (!token.trim()) { setError('Bitte das Server-Kennwort eingeben.'); return; }
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const response = await fetch('/api/update/status', { headers: { Authorization: `Bearer ${token.trim()}` }, cache: 'no-store' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Versionsprüfung fehlgeschlagen.');
+      setStatus(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Server nicht erreichbar.');
+    } finally { setBusy(false); }
+  }
+
+  async function startUpdate() {
+    if (!status?.updateAvailable || status.updating || !window.confirm('Das Update aus GitHub (main) jetzt installieren? Die Webseite wird dabei kurz neu veröffentlicht.')) return;
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const response = await fetch('/api/update', { method: 'POST', headers: { Authorization: `Bearer ${token.trim()}` } });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Update konnte nicht gestartet werden.');
+      setMessage(data.message || 'Update wurde gestartet.');
+      await checkStatus();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Update konnte nicht gestartet werden.');
+    } finally { setBusy(false); }
+  }
+
+  useEffect(() => {
+    if (!status?.updating || !token) return;
+    const timer = window.setInterval(async () => {
+      try {
+        const response = await fetch('/api/update/status', { headers: { Authorization: `Bearer ${token.trim()}` }, cache: 'no-store' });
+        if (response.ok) setStatus(await response.json());
+      } catch { /* Verbindung kann während des API-Neustarts kurz ausfallen. */ }
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [status?.updating, token]);
+
+  return <div className="update-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <section className="update-dialog" role="dialog" aria-modal="true" aria-labelledby="update-title">
+      <div className="update-dialog-head">
+        <div><div className="eyebrow">SERVERVERWALTUNG</div><h2 id="update-title">Webgames aktualisieren</h2></div>
+        <button className="icon-button" onClick={onClose} aria-label="Schließen"><X size={19}/></button>
+      </div>
+      <p className="update-description">Prüft GitHub auf eine neue Version und veröffentlicht sie nach deiner Bestätigung auf diesem Server.</p>
+      <label className="update-token-label">Server-Kennwort
+        <input type="password" autoComplete="current-password" value={token} onChange={event => setToken(event.target.value)} placeholder="Kennwort aus /etc/webgames.env" />
+      </label>
+      <div className="update-actions">
+        <button className="subtle-button" onClick={checkStatus} disabled={busy || !token.trim()}><RefreshCw size={15} className={busy ? 'update-spin' : ''}/> Version prüfen</button>
+        {status?.updateAvailable && !status.updating && <button className="primary-button" onClick={startUpdate} disabled={busy}><UploadCloud size={16}/> Update installieren</button>}
+        {status?.updating && <span className="update-running"><RefreshCw size={14} className="update-spin"/> Update läuft …</span>}
+        {status && !status.updateAvailable && !status.updating && <button className="subtle-button" onClick={() => window.location.reload()}><RefreshCw size={15}/> Seite neu laden</button>}
+      </div>
+      {status && <div className="update-version-card">
+        <div><span>Installiert</span><strong>{status.localCommit.slice(0, 10)}</strong></div>
+        <div><span>GitHub · {status.branch}</span><strong>{status.remoteCommit.slice(0, 10)}</strong></div>
+        <p>{status.updating ? 'Die neue Version wird gerade gebaut und veröffentlicht.' : status.updateAvailable ? 'Eine neuere Version ist verfügbar.' : 'Der Server ist auf dem aktuellen GitHub-Stand.'}</p>
+      </div>}
+      {message && <div className="update-message"><CheckCircle2 size={16}/>{message}</div>}
+      {error && <div className="update-error"><AlertCircle size={16}/>{error}</div>}
+      {status?.lastLog && <details className="update-log"><summary>Letztes Update-Protokoll</summary><pre>{status.lastLog}</pre></details>}
+      <p className="update-security-note">Geschützter Serverzugriff. Das Kennwort wird nur für diese Sitzung verwendet und nicht im Browser gespeichert.</p>
+    </section>
+  </div>;
+}
+
 export default function App() {
   const [tabu, setTabu] = useState(false);
   const [selectedGame, setSelectedGame] = useState<GameId | null>(null);
+  const [showUpdater, setShowUpdater] = useState(false);
   const game = newGames.find(item => item.id === selectedGame);
 
   if (tabu) return <TabuGame onExit={() => setTabu(false)} />;
@@ -102,7 +187,7 @@ export default function App() {
   return <main className="shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-mark"><Gamepad2 /></span>webgames</a>
-      <span className="top-note"><Sparkles size={15}/> Gemeinsam spielen</span>
+      <div className="topbar-actions"><button className="update-open-button" onClick={() => setShowUpdater(true)}><RefreshCw size={14}/> Update</button><span className="top-note"><Sparkles size={15}/> Gemeinsam spielen</span></div>
     </header>
     <section className="hero">
       <div className="eyebrow">DEINE SPIELEZENTRALE</div>
@@ -127,5 +212,6 @@ export default function App() {
       {newGames.map(item => <NewGameCard key={item.id} game={item} onSelect={setSelectedGame} />)}
     </section>
     <footer>webgames <span>•</span> Zentrale Spielleitung · Keine Teilnehmerkonten erforderlich</footer>
+    {showUpdater && <UpdateManager onClose={() => setShowUpdater(false)} />}
   </main>;
 }
