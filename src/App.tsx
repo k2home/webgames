@@ -116,7 +116,7 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
   }
 
   async function startUpdate() {
-    if (!status?.updateAvailable || status.updating || !window.confirm('Das Update aus GitHub (main) jetzt installieren? Die Webseite wird dabei kurz neu veröffentlicht.')) return;
+    if (!status?.updateAvailable || status.updating || !window.confirm('Das Update aus GitHub (main) jetzt installieren? Lokale Serveränderungen werden überschrieben. Die Webseite wird kurz neu veröffentlicht.')) return;
     setBusy(true); setError(''); setMessage('');
     try {
       const response = await fetch('/api/update', { method: 'POST', headers: { Authorization: `Bearer ${token.trim()}` } });
@@ -146,7 +146,7 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
         <div><div className="eyebrow">SERVERVERWALTUNG</div><h2 id="update-title">Webgames aktualisieren</h2></div>
         <button className="icon-button" onClick={onClose} aria-label="Schließen"><X size={19}/></button>
       </div>
-      <p className="update-description">Prüft GitHub auf eine neue Version und veröffentlicht sie nach deiner Bestätigung auf diesem Server.</p>
+      <p className="update-description">Prüft GitHub auf eine neue Version und veröffentlicht sie nach deiner Bestätigung. Lokale Serveränderungen werden dabei durch den Stand aus GitHub ersetzt.</p>
       <label className="update-token-label">Server-Kennwort
         <input type="password" autoComplete="current-password" value={token} onChange={event => setToken(event.target.value)} placeholder="Kennwort aus /etc/webgames.env" />
       </label>
@@ -164,7 +164,7 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
       {message && <div className="update-message"><CheckCircle2 size={16}/>{message}</div>}
       {error && <div className="update-error"><AlertCircle size={16}/>{error}</div>}
       {status?.lastLog && <details className="update-log"><summary>Letztes Update-Protokoll</summary><pre>{status.lastLog}</pre></details>}
-      <p className="update-security-note">Geschützter Serverzugriff. Das Kennwort wird nur für diese Sitzung verwendet und nicht im Browser gespeichert.</p>
+      <p className="update-security-note">Geschützter Serverzugriff. Kennwort wird nicht gespeichert. Bei Zugriff über öffentliche Netze ausschließlich HTTPS verwenden.</p>
     </section>
   </div>;
 }
