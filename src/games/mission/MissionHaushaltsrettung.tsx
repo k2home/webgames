@@ -669,7 +669,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [answer, setAnswer] = useState('');
-  const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
+  const [, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [openDocument, setOpenDocument] = useState<CaseDocument | null>(null);
   const completedCount = campaign.completed.length;
   const unlockedThrough = useMemo(() => Math.min(10, Math.max(1, ...campaign.completed.map(n => n + 1))), [campaign.completed]);
