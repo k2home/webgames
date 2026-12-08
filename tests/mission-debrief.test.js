@@ -397,6 +397,10 @@ test('Every mission question uses a complete send-once reply email before reveal
   assert.match(source, /Gesendete E-Mail/);
   assert.match(source, /E-Mail-Vorschau/);
   assert.match(source, />Senden <ChevronRight/);
+  assert.match(source, /Antwort ändern <RotateCcw size=\{15\}\/\>/);
+  assert.match(source, /onClick=\{\(\) => setAnswer\(''\)\}/);
+  assert.match(source, /campaign-reply-actions/);
+  assert.match(styles, /\.campaign-reply-actions/);
   assert.match(source, /Eine Korrektur ist nicht möglich/);
   assert.match(source, /progress\.solved\.includes\(puzzle\.id\)/);
   assert.match(source, /responses: \{ \.\.\.\(currentProgress\.responses \|\| \{\}\), \[puzzle\.id\]: answer \}/);
