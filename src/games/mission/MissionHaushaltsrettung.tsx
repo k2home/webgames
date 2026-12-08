@@ -526,7 +526,7 @@ puzzleDocumentContext['tax-forecast'].supplementaryDocuments.push({
   id: 'extra-tax-cash-reconciliation',
   title: 'Abstimmungsliste Gewerbesteuer · Zahlung und Veranlagung',
   kind: 'Steuerkontoauszug · Abstimmhilfe',
-  presentationType: 'table',
+  presentationType: 'report',
   from: 'Steuerstelle · Erhebung und Vollstreckung',
   subject: 'Zusammensetzung der bis September eingegangenen Zahlungen',
   content: 'Die bis zum 30. September eingegangenen 4.700.000 € verteilen sich auf Vorauszahlungen für 2026, Nachzahlungen aus früheren Veranlagungszeiträumen und einzelne Abschlusszahlungen. Zahlungseingang und Ertragszuordnung fallen deshalb nicht zwingend in denselben Zeitraum. Vor einer Prognosefortschreibung sind die Steuerkonten mit den Veranlagungsfällen und den offenen Erstattungen abzugleichen. Die Liste ist eine Abstimmhilfe und ersetzt keine steuerliche Einzelfallprüfung.',
@@ -548,7 +548,7 @@ puzzleDocumentContext['tax-response'].supplementaryDocuments.push({
   id: 'extra-tax-case-impact',
   title: 'Fallbezogene Risikomatrix · Gewerbesteuer',
   kind: 'Risikomatrix',
-  presentationType: 'table',
+  presentationType: 'report',
   from: 'Steuerstelle · Veranlagung',
   subject: 'Zuordnung der möglichen Prognoseänderungen',
   content: 'Fall 26-184: möglicher Minderertrag bis zu 500.000 €; Änderungsantrag in Prüfung. Fall 26-207: möglicher Minderertrag bis zu 300.000 €; Einspruchsverfahren offen. Zusammen bilden diese Fälle das im Risikovermerk genannte maximale Risiko von 800.000 €. Zwei weitere offene Veranlagungen können zusammen bis zu 300.000 € zusätzliche Erträge auslösen. Alle Beträge sind Höchstwerte möglicher Abweichungen, keine feststehenden Bescheide. Vor einer Änderung des Basisszenarios sind Eintrittswahrscheinlichkeit, Verfahrensstand und mögliche Überschneidungen zu prüfen.',
@@ -571,7 +571,7 @@ puzzleDocumentContext['build-overrun'].supplementaryDocuments.push({
   id: 'extra-build-change-register',
   title: 'Nachtragsstatus · Technische und kaufmännische Prüfung',
   kind: 'Prüfregister',
-  presentationType: 'table',
+  presentationType: 'report',
   from: 'Projektsteuerung · Vertragsmanagement',
   subject: 'Status der drei wesentlichen Mehrkostenblöcke',
   content: 'Bauliche Befunde: technische Notwendigkeit durch Tragwerksplanung beschrieben; Mengenansätze aufzumessen und kaufmännisch zu prüfen. Preis- und Vertragsentwicklung: Nachtragsforderungen eingegangen; Vertragsgrundlage, Anspruchsberechtigung und Preisbildung noch nicht abschließend geprüft. Zusätzliche Ausstattung und Flächenwünsche: Nutzerwünsche dokumentiert, aber nicht beauftragt und nicht Voraussetzung für die Eröffnung. Die Aufnahme in eine Prognose begründet noch keine Anerkennung eines Anspruchs und keine Beauftragung.',
@@ -710,7 +710,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
       content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${emailBodyFromEvidence(item)}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
     });
   });
-  if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'table', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Die Tabelle enthält die für den Vorgang zusammengestellten Konten- und Mengenangaben.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
+  if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'report', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Die Tabelle enthält die für den Vorgang zusammengestellten Konten- und Mengenangaben.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
   context.supplementaryDocuments.forEach((item, index) => {
     docs.push({
       id: item.id, title: item.title, kind: item.kind, presentationType: item.presentationType, date,
