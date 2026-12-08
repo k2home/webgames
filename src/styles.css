@@ -1123,3 +1123,86 @@
   color: #85879a;
   font-size: 10px;
 }
+
+
+/* Mission documents: keep the close control visible and reachable on touch screens. */
+.campaign-document-modal-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  padding: 8px 0;
+  background: #171925;
+}
+.campaign-document-modal-toolbar > button.campaign-document-close {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  visibility: visible;
+  opacity: 1;
+  touch-action: manipulation;
+}
+.campaign-reply-selected-body {
+  padding: 14px 15px;
+  margin: 15px 0;
+  border-left: 3px solid #a795ff;
+  border-radius: 0 8px 8px 0;
+  background: #202334;
+  color: #f0eefb !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .campaign-document-overlay {
+    align-items: flex-start;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  }
+  .campaign-document-modal {
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    max-height: calc(100vh - 16px);
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .campaign-document-modal-toolbar {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .campaign-document-modal-toolbar > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .campaign-document-close {
+    position: relative;
+    z-index: 9;
+    flex-shrink: 0;
+  }
+  .campaign-paper {
+    padding: 20px 16px;
+  }
+  .campaign-paper-letterhead {
+    gap: 10px;
+  }
+  .campaign-paper-city {
+    font-size: 18px;
+  }
+  .campaign-paper-address {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .campaign-reply-mail {
+    padding: 15px 13px;
+  }
+  .campaign-reply-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .campaign-answer-options button {
+    min-height: 48px;
+    padding: 14px;
+    font-size: 13px;
+  }
+}
