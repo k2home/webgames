@@ -407,7 +407,7 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
 });
 
 test('Chapter eight classifies both identified savings as recurring annual improvements', () => {
-  assert.match(source, /answer:\s*['"]Die Beträge von 480\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende Nettoverbesserungen bei ganzjähriger Wirkung\.['"]/);
+  assert.match(source, /answer:\s*['"]Die Beträge von 480\.000 € und 500\.000 € sind die beiden rechnerischen wiederkehrenden Volljahrespotenziale; sie sind noch keine nachgewiesenen Netto-Ist-Einsparungen\.['"]/);
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
 });
 
