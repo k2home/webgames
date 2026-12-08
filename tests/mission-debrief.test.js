@@ -72,7 +72,8 @@ test('Chapter three adds four puzzles with consistent construction budget arithm
   assert.match(source, /Die Überschreitung beziffern/);
   assert.match(source, /Woher kommen die Mehrkosten/);
   assert.match(source, /Der nächste Beschluss/);
-  assert.match(source, /answer: '21\.4'/);\n  assert.match(source, /answer: '1050000'/);
+  assert.match(source, /answer: '21\.4'/);
+  assert.match(source, /answer: '1200000'/);
   assert.match(source, /10\.200\.000/);
   assert.match(spec, /Kapitel 3 – Die Baustelle ohne Ende/);
 });
@@ -145,7 +146,7 @@ test('Chapter seven qualitative scores have an explicit weighted methodology', (
   assert.match(source, /Teilwerte A: 8\/7\/9, B: 3\/2\/8, C: 7\/6\/8, D: 9\/9\/8/);
   assert.match(source, /gewichtete Wert wird auf eine ganze Zahl gerundet/);
   assert.match(source, /ausgewiesenen gerundeten Gesamtwerte verwendet/);
-  assert.match(source, /durchschnittlichen qualitativen Bewertungsindikator von mindestens 7,5/);
+  assert.match(source, /gewichteten Bewertungsindikator von mindestens 7,5/);
 });
 
 test('Chapter seven documents the internal scoring method and distinguishes it from a public survey', () => {
