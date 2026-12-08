@@ -369,23 +369,23 @@ test('Correct numeric reply positions vary across the mission instead of always 
 
 
 test('The campaign start allows free full-name entry and keeps two suggestions', () => {
-  assert.match(source, /const playerNameSuggestions = \\['Alex Berger', 'Robin Weber'\\]/);
-  assert.match(source, /Name der Sachbearbeitung<input type="text" list="mission-player-name-suggestions"/);
-  assert.match(source, /playerName: playerNameSuggestions\\[0\\]/);
-  assert.match(source, /playerName: typeof saved\\.playerName === 'string' && saved\\.playerName\\.trim\\(\\)/);
-  assert.match(source, /Funktion: Sachbearbeitung Haushalt/);
+  assert.ok(source.includes("const playerNameSuggestions = ['Alex Berger', 'Robin Weber']"));
+  assert.ok(source.includes('Name der Sachbearbeitung<input type="text" list="mission-player-name-suggestions"'));
+  assert.ok(source.includes('playerName: playerNameSuggestions[0]'));
+  assert.ok(source.includes("saved.playerName.trim() ? saved.playerName.trim()"));
+  assert.ok(source.includes('Funktion: Sachbearbeitung Haushalt'));
   assert.ok(source.includes('Bearbeitung</small><strong>{campaign.playerName}<br/>Sachbearbeitung Haushalt'));
-  assert.match(source, /disabled=\\{!campaign\\.playerName\\.trim\\(\\)\\}/);
+  assert.ok(source.includes('disabled={!campaign.playerName.trim()}'));
 });
 
 test('Assignment and supporting emails address the selected player with first-name salutations', () => {
-  assert.match(source, /from: sender, to: `\\$\\{playerName\\} · Sachbearbeitung Haushalt`/);
-  assert.match(source, /content: `Hallo \\$\\{firstNameOf\\(playerName\\)\\},/);
-  assert.match(source, /content: isEmail \\? `Hallo \\$\\{firstNameOf\\(playerName\\)\\},/);
-  assert.match(source, /function firstNameOf\\(value: string\\)/);
-  assert.match(source, /Hallo \\{firstNameOf\\(departmentByChapter/);
-  assert.match(source, /Viele Grüße<br\\/>\\{campaign\\.playerName\\}<br\\/>Sachbearbeitung Haushalt/);
-  assert.match(source, /campaign-document-link-primary/);
+  assert.ok(source.includes('from: sender, to: `${playerName} · Sachbearbeitung Haushalt`'));
+  assert.ok(source.includes('content: `Hallo ${firstNameOf(playerName)},'));
+  assert.ok(source.includes('content: isEmail ? `Hallo ${firstNameOf(playerName)},'));
+  assert.ok(source.includes('function firstNameOf(value: string)'));
+  assert.ok(source.includes('Hallo {firstNameOf(departmentByChapter'));
+  assert.ok(source.includes('Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt'));
+  assert.ok(source.includes('campaign-document-link-primary'));
   assert.ok(styles.includes('.campaign-document-link-primary') && styles.includes('margin-bottom: 8px'));
 });
 
