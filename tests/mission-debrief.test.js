@@ -458,7 +458,7 @@ test('All forty mission puzzles have an explicit document-presentation review pr
     'archive-timeline','archive-cause','archive-cost','archive-remedy','final-dossier','final-status','final-nextsteps','final-ending'
   ];
   for (const id of ids) assert.ok(profiles.includes("'" + id + "':"), 'missing document profile for ' + id);
-  assert.equal(profiles.split('\\n').filter(line => line.includes(':[')).length, 40);
+  assert.equal(profiles.split(String.fromCharCode(10)).filter(line => line.includes(':[')).length, 40);
   assert.match(source, /presentationType === 'report'/);
   assert.match(source, /presentationType === 'memo'/);
   assert.match(source, /presentationType === 'archive'/);
