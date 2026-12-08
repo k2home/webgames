@@ -296,6 +296,18 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
   assert.match(spec, /Mehrspaltige Zahlen- und Kontenübersichten/);
 });
 
+test('The content audit records an individual result for each of the forty puzzle stages', () => {
+  const ids = [
+    'notice','gap','separation','briefing','tax-forecast','tax-gap','tax-causes','tax-response',
+    'build-forecast','build-overrun','build-causes','build-decision','grant-eligibility','grant-amount','grant-own-share','grant-deadline',
+    'duties-classify','duties-savings','duties-recurring','duties-decision','audit-duplicate','audit-total','audit-error','audit-response',
+    'politics-oneoff','politics-package','politics-total','politics-presentation','plan-classify','plan-total','plan-residual','plan-decision',
+    'archive-timeline','archive-cause','archive-cost','archive-remedy','final-dossier','final-status','final-nextsteps','final-ending'
+  ];
+  for (const id of ids) assert.ok(spec.includes('· ' + id + ' |'), 'missing individual content audit for ' + id);
+  assert.match(spec, /Prüfliste: Einzelprüfung aller 40 Rätsel/);
+});
+
 test('Every puzzle has individually authored correspondence, a substantive memo and a case-specific meeting record', () => {
   assert.ok(source.includes("title: 'E-Mail · ' + context.emailSubject"));
   assert.ok(source.includes('context.email'));
