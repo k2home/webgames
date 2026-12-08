@@ -480,6 +480,7 @@ const puzzleDocumentContext: Record<string, PuzzleDocumentContext> = {
   'final-nextsteps': {"emailSubject":"Weitere Schritte nach der Ratssitzung","email":"Die rechnerische Restlücke bleibt bestehen. Für die nächste Beratungsrunde sollen konkrete Prüfaufträge mit Verantwortlichen, Fristen und messbaren Ergebnissen vorgeschlagen werden.","request":"Bitte formuliere einen gestuften Arbeitsplan und benenne die noch offenen Risiken.","supplementaryDocuments":[{"id":"extra-final-nextsteps","title":"Risikoregister Haushaltskonsolidierung","kind":"Risikoregister","presentationType":"report","from":"Kämmerei · Konsolidierungssteuerung","subject":"Offene Risiken und Gegenmaßnahmen","content":"Steuererträge: mögliche Änderungen aus offenen Veranlagungen; monatliche Prognoseprüfung.\nStadtteilzentrum: Kosten- und Terminrisiken aus Nachträgen; monatlicher Projektbericht.\nFreiwillige Leistungen: Bindungen und soziale Folgen; Prüfung vor jeder Entscheidung.\nMaßnahmenpaket: Nettoeffekte und Umsetzungszeitpunkt; quartalsweise Wirkungskontrolle.\n\nJedes Risiko erhält eine verantwortliche Stelle und einen Wiedervorlagetermin.","origin":"Konsolidierungsakte · Risikosteuerung"}]},
   'final-ending': {"emailSubject":"Unterlagen für die Schlussberatung","email":"Für die letzte Sitzung liegen drei politische Handlungswege vor. Die Entscheidung soll auf einer ehrlichen Darstellung der finanziellen Lage beruhen und die Folgen der jeweiligen Strategie benennen.","request":"Bitte stelle die drei Optionen samt Konsequenzen für die Schlussberatung gegenüber.","supplementaryDocuments":[{"id":"extra-final-ending","title":"Auszug aus der Bürgerfragestunde","kind":"Sitzungsprotokoll","presentationType":"report","from":"Büro des Rates · Protokollführung","subject":"Fragen zur Haushaltslage und zu den Folgen der Maßnahmen","content":"Mehrere Einwohnerinnen und Einwohner fragten nach den Auswirkungen möglicher Kürzungen auf das Stadtteilangebot und die Bibliothek. Der Kämmerer sagte zu, finanzielle Annahmen und soziale Folgen in der Beschlussvorlage getrennt darzustellen.\n\nDie Wortmeldungen zeigen unterschiedliche Erwartungen. Sie sind nicht als repräsentative Meinungsumfrage zu verstehen.","origin":"Ratsbüro · öffentliche Sitzung"}]}
 
+};
 
 puzzleDocumentContext['grant-eligibility'].supplementaryDocuments.push({
   id: 'extra-grant-cost-checklist',
@@ -570,7 +571,6 @@ puzzleDocumentContext['final-nextsteps'].supplementaryDocuments.push({
   origin: 'Konsolidierungsakte · Controlling',
   sourceDate: '08.12.2026'
 });
-};
 
 puzzleDocumentContext.notice.supplementaryDocuments.push({
   id: 'extra-notice-cashflow',
