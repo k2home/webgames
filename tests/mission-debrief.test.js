@@ -36,7 +36,13 @@ test('Every numeric puzzle has a selectable reply matching its correct answer', 
     ['plan-residual', '3740000'], ['archive-cost', '2100000']
   ];
   for (const [id, answer] of numericAnswers) {
-    assert.ok(source.includes(`'${id}': [{value:'${answer}'`) || source.includes(`${id}: [{value:'${answer}'`), `Missing selectable correct answer for ${id}`);
+    const quotedKey = source.indexOf(`'${id}': [`);
+    const plainKey = source.indexOf(`  ${id}: [`);
+    const start = quotedKey >= 0 ? quotedKey : plainKey;
+    assert.notEqual(start, -1, `Missing numeric reply mapping for ${id}`);
+    const end = source.indexOf('\\n  ', start + 1);
+    const options = source.slice(start, end >= 0 ? end : source.length);
+    assert.ok(options.includes(`value:'${answer}'`), `Missing selectable correct answer for ${id}`);
   }
 });
 
