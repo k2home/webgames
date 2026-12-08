@@ -989,3 +989,51 @@
   .campaign-evidence-table { font-size:.76rem; }
   .campaign-evidence-table th,.campaign-evidence-table td { padding:.45rem .38rem; }
 }
+
+
+/* Mission Haushaltsrettung: authentic, independently openable municipal case documents. */
+.campaign-document-register{margin-top:18px;padding:18px;background:#11131e;border:1px solid #ffffff20;border-radius:13px}
+.campaign-document-register-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.campaign-document-register-head h3{margin:5px 0 4px;color:#f2f0fa;font-size:17px}
+.campaign-document-register-head p{margin:0;color:#a6a6b8;font-size:11px;line-height:1.6}
+.campaign-document-register-head>span{flex:none;padding:6px 9px;border:1px solid #ffffff20;border-radius:20px;color:#c9c1ef;font-size:10px}
+.campaign-document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.campaign-document-link{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;text-align:left;background:#1a1c2a;border:1px solid #ffffff1b;border-radius:9px;color:#e9e7f2;cursor:pointer}
+.campaign-document-link:hover{border-color:#9b87ff;background:#222337}
+.campaign-document-link.ancillary{background:#171923;border-style:dashed}
+.campaign-document-icon{width:34px;height:38px;display:grid;place-items:center;flex:none;border:1px solid #ffffff20;border-radius:6px;color:#b9aaff;background:#25243a}
+.campaign-document-link-copy{display:grid;gap:5px;min-width:0;flex:1}
+.campaign-document-link-copy strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.campaign-document-link-copy small{color:#9696aa;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+.campaign-document-link>svg:last-child{flex:none;color:#9696aa}
+.campaign-document-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:#070811df;backdrop-filter:blur(7px)}
+.campaign-document-modal{width:min(100%,850px);max-height:94vh;overflow:auto;padding:17px;background:#171925;border:1px solid #ffffff28;border-radius:16px;box-shadow:0 24px 90px #000b}
+.campaign-document-modal-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:13px}
+.campaign-document-modal-toolbar>div{display:grid;gap:5px}
+.campaign-document-reference{color:#a7a5b8;font:10px ui-monospace,monospace}
+.campaign-document-close{width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff25;border-radius:9px;background:#252738;color:#f2f0fa;cursor:pointer}
+.campaign-paper{position:relative;max-width:760px;margin:0 auto;padding:clamp(22px,4vw,48px);background:#f8f7f2;color:#252936;box-shadow:0 4px 20px #0004;font-family:Arial,sans-serif}
+.campaign-paper-letterhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:16px;border-bottom:3px solid #39475c}
+.campaign-paper-city{color:#24344a;font:800 22px Georgia,serif;letter-spacing:1.3px}
+.campaign-paper-department{text-align:right;color:#515b6a;font-size:10px;line-height:1.55}
+.campaign-paper-meta{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:15px 0 24px;color:#626b78;font-size:9px}
+.campaign-paper-type{color:#58677c;font-size:9px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+.campaign-paper h2{margin:7px 0 20px;color:#1f2c40;font:700 23px Georgia,serif;line-height:1.25}
+.campaign-paper-address{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 18px}
+.campaign-paper-address>div,.campaign-paper-subject{display:grid;gap:5px}
+.campaign-paper-address small,.campaign-paper-subject small{color:#707887;font-size:9px;text-transform:uppercase;letter-spacing:.7px}
+.campaign-paper-address strong,.campaign-paper-subject strong{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.campaign-paper-subject{padding:11px 13px;background:#eceef1;border-left:3px solid #71829a}
+.campaign-document-ancillary-note{margin-top:13px;padding:9px 11px;background:#edf0f3;color:#526174;font-size:9px;line-height:1.5}
+.campaign-paper-content{margin-top:21px;color:#303746;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.campaign-paper-content p{margin:0 0 10px;white-space:pre-wrap}
+.campaign-paper-spacer{height:8px}
+.campaign-paper-table-wrap{margin:18px 0;overflow-x:auto}
+.campaign-paper .campaign-evidence-table{width:100%;border-collapse:collapse;font-size:10px}
+.campaign-paper .campaign-evidence-table th,.campaign-paper .campaign-evidence-table td{padding:8px 9px;border:1px solid #cbd0d7;text-align:left;vertical-align:top}
+.campaign-paper .campaign-evidence-table th{background:#e8ebef;color:#26344a}
+.campaign-paper-signature{position:relative;display:grid;gap:5px;margin-top:30px;padding-top:13px;border-top:1px solid #d5d8dd;color:#596272;font-size:9px}
+.campaign-paper-signature strong{color:#26344a;font-size:11px}
+.campaign-paper-seal{position:absolute;right:5px;bottom:0;width:54px;height:54px;display:grid;place-content:center;border:2px double #68778b;border-radius:50%;color:#52647d;text-align:center;font:700 8px Georgia,serif;letter-spacing:.7px;transform:rotate(-12deg)}
+.campaign-paper-footer{margin-top:25px;padding-top:9px;border-top:1px solid #d5d8dd;color:#7a8290;font-size:8px;text-align:center}
+@media(max-width:650px){.campaign-document-grid{grid-template-columns:1fr}.campaign-document-overlay{padding:7px}.campaign-document-modal{max-height:98vh;padding:9px;border-radius:11px}.campaign-paper{padding:20px 16px}.campaign-paper-letterhead{gap:10px}.campaign-paper-city{font-size:17px}.campaign-paper-department{font-size:8px}.campaign-paper h2{font-size:19px}.campaign-paper-address{grid-template-columns:1fr;gap:10px}.campaign-document-register-head{gap:8px}.campaign-document-register-head>span{font-size:8px}}
