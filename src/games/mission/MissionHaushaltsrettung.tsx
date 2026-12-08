@@ -686,13 +686,13 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   docs.push({
     id: 'memo-context', title: 'Aktenvermerk · ' + context.memoSubject, kind: 'Aktenvermerk', presentationType: 'memo', date, reference: `${ref}-O1`, origin: department.name,
     from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: context.memoSubject,
-    content: `Bearbeitung: ${playerName} · Sachbearbeitung Haushalt.\n\n${context.memoContent}`
+    content: context.memoContent
   });
   docs.push({
     id: 'agenda-context', title: 'Sitzungsunterlage · ' + context.meetingName, kind: 'Sitzungsunterlage', presentationType: 'meeting', date, reference: `${ref}-S1`, origin: department.name,
     meeting: { name: `Verwaltungsvorstand · ${chapters[chapterId - 1]?.title || 'Haushaltsberatung'}`, topNumber: `TOP ${String(puzzleIndex + 1).padStart(2, '0')}`, responsible: department.lead, attachments: docs.filter(document => document.id !== 'request-email').map(document => ({ title: document.title, reference: document.reference })) },
     from: schluchzOfficials.treasurer, to: 'Verwaltungsvorstand · Stadt Schluchz', subject: context.meetingName,
-    content: `${context.agenda.join('\n')}\n\nSachstand: ${context.meetingNotes}\n\nDie Sitzung dient der verwaltungsinternen Abstimmung. Fachliche Bewertungen und Beschlüsse werden nur auf Grundlage der zugehörigen Nachweise dokumentiert.\n\nBearbeitung: ${playerName} · Sachbearbeitung Haushalt\n\nMartin Reuter\nKämmerer · Stadt Schluchz`
+    content: `${context.agenda.join('\n')}\n\nSachstand: ${context.meetingNotes}`
   });
   return docs;
 }
