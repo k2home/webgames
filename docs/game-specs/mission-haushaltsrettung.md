@@ -564,9 +564,28 @@ Die Dokumentenerzeugung wird für alle zehn Kapitel und jeweils vier Rätsel ver
 Diese Festlegung präzisiert und ersetzt die im vorherigen Aktualisierungsabschnitt beschriebene feste Namensauswahl und vollständige Namensanrede:
 
 - Der Name der Sachbearbeitung wird beim Spielstart frei als Text eingegeben; es gibt keine Beschränkung auf eine feste Namensliste.
-- Als Orientierung bleiben genau zwei Vorschläge erhalten: **Alex Berger** und **Robin Weber**. Beide Vorschläge können überschrieben werden.
+- Als Orientierung bleiben genau zwei Vorschläge erhalten: **Mara Berger** und **Robin Weber**. Beide Vorschläge können überschrieben werden.
 - Die Eingabe wird nach Entfernung äußerer Leerzeichen gespeichert. Ein leerer Name kann die Kampagne nicht starten.
 - In der Empfängerzeile, in der Bearbeitungszuordnung und in der Signatur steht weiterhin der vollständige eingegebene Name.
 - Die persönliche Anrede in der Fragemail und in weiteren eingehenden E-Mails nennt nur den Vornamen: „Hallo Alex,“.
 - Auch die Anrede der Antwortmail verwendet nur den Vornamen des jeweiligen Absenders. Akademische Titel und Funktionsbezeichnungen werden dabei nicht als Vorname ausgegeben.
 - Die Funktion bleibt unverändert **Sachbearbeitung Haushalt**.
+
+
+## Aktualisierung: verbindlicher E-Mail-Versand und mobile Dokumentansicht (8. Dezember 2026)
+
+Diese Interaktionsregel gilt einheitlich für sämtliche 40 Rätsel in allen zehn Kapiteln:
+
+- Die Spielenden wählen zunächst genau einen Antworttext als Mittelteil der Antwortmail aus.
+- Direkt nach der Auswahl wird die vollständige E-Mail als Vorschau dargestellt: Empfänger, Betreff, persönliche Anrede, ausgewählter Antworttext sowie Grußformel und Signatur.
+- Die Antwort wird erst durch Betätigung des Buttons **„Senden“** endgültig abgegeben. Bis dahin wird keine fachliche Bewertung angezeigt.
+- Mit dem Senden wird die Auswahl dauerhaft für das jeweilige Rätsel gespeichert und kann nicht mehr geändert oder erneut abgegeben werden. Ein Korrektur- oder Wiederholungsversuch ist ausgeschlossen.
+- Im Anschluss wird unmittelbar angezeigt, ob die Antwort richtig oder falsch war. Die fachliche Erläuterung wird in beiden Fällen eingeblendet. Über **„Weiter zur nächsten Frage“** wird das nächste Rätsel geöffnet; nach der letzten Frage folgt wie bisher die Kapitelzusammenfassung.
+- Auch eine falsche Antwort gilt als abgegeben und schließt die Frage ab. Dadurch bleibt die Reihenfolge der 40 Aufgaben verbindlich und ein erneutes Öffnen des Kapitels ermöglicht keine nachträgliche Änderung.
+- Auswahl, gesendeter Antworttext und Ergebnis bleiben im Browser gespeichert, damit ein Neuladen die abgegebene Mail und Rückmeldung nicht verliert.
+
+### Mobile Dokumentansicht
+
+- Die Schließen-Schaltfläche bleibt im Dokumentfenster sichtbar und wird beim Scrollen der Unterlagen am oberen Rand gehalten.
+- Auf schmalen Bildschirmen erhält die Schaltfläche eine ausreichend große Touch-Fläche. Das Dokumentfenster berücksichtigt die verfügbare Bildschirmhöhe und die Safe-Area-Abstände.
+- Die Dokumentdarstellung bleibt unabhängig davon scrollbar; das Schließen ist jederzeit erreichbar.
