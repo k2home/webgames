@@ -776,7 +776,7 @@ Die bisherige Regel, pro Rätsel automatisch einen Aktenvermerk und eine Sitzung
 - Archivunterlagen zeigen Originaldatum und digitale Erfassung getrennt. Nicht vorhandene Originaldaten und Seitenangaben werden nicht erfunden.
 - Tabellen bleiben eigenständige Anlagen und werden nur ergänzt, wenn strukturierte Werte tatsächlich vorliegen.
 
-Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualitätsprüfung wurden acht weitere, fallbezogene Zusatzdokumente ergänzt. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
+Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualitätsprüfungen der Kapitel 1 bis 10 wurden insgesamt 19 weitere, fallbezogene Zusatzdokumente ergänzt. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
 
 
 ## Fachliche Überarbeitung aller 40 Rätsel (8. Dezember 2026)
@@ -862,6 +862,23 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 | 9 · archive-cause | Aktennotiz · Jährliche Plausibilitätskontrolle | Ergänzt die historische Fehlerkette um die fehlende Abstimmung der Planfortschreibung |
 | 10 · final-dossier | Kennzahlenregister · Stand vor der Ratssitzung | Unterstützt die abschließende Abgrenzung unterschiedlicher Finanzkennzahlen |
 | 10 · final-nextsteps | Kontrollkalender · Haushaltskonsolidierung 2027 | Konkretisiert vorgeschlagene Prüf-, Berichts- und Wiedervorlagefristen |
+
+
+### Weitere Ergänzungen aus den Prüfungen der Kapitel 1 bis 3
+
+| Kapitel / Rätsel | Ergänztes Dokument | Prüfzweck |
+|---|---|---|
+| 1 · notice | Zahlungsvorschau Januar 2027 · Einzelpositionen | Ergänzt die monatliche Liquiditätssicht und zeigt die Grenzen einer reinen Monatssumme |
+| 1 · gap | Buchungsbeleg · Einmaliger Grundstücksvorgang | Belegt die außerordentliche Einmalzahlung von 900.000 € und ihre getrennte Kontierung |
+| 1 · separation | Investitionskredit · Abruf- und Bindungsübersicht | Trennt Kreditermächtigung, bereits erfolgten Abruf und noch nicht aufgenommene Mittel |
+| 1 · briefing | Rückmeldebogen · Ergebnisansätze und Bindungen | Vereinheitlicht die Rückmeldungen der Fachbereiche zu Planwerten, Bindungen und Risiken |
+| 2 · tax-forecast | Abstimmungsliste Gewerbesteuer · Zahlung und Veranlagung | Verdeutlicht die unterschiedliche zeitliche Zuordnung von Zahlungseingängen und Erträgen |
+| 2 · tax-causes | Steuerkonto 2021 · Abschlussvermerk zur Sondernachzahlung | Belegt den einmaligen Charakter der historischen Nachzahlung |
+| 2 · tax-response | Fallbezogene Risikomatrix · Gewerbesteuer | Ordnet die möglichen Mindererträge und Chancen konkreten offenen Veranlagungsfällen zu |
+| 3 · build-forecast | Kostenüberleitung · Beschlussrahmen bis Endkostenprognose | Stimmt Zahlungen, Restbindungen und Endkostenprognose ab und grenzt optionale Wünsche ab |
+| 3 · build-overrun | Nachtragsstatus · Technische und kaufmännische Prüfung | Trennt technische Notwendigkeit, offene Preisprüfung und nicht beauftragte Nutzerwünsche |
+| 3 · build-causes | Prüfvermerk zu Preis- und Vertragsanpassungen | Konkretisiert die noch fehlenden Nachweise für den Preis- und Vertragsblock |
+| 3 · build-decision | Variantenprüfung · Fortführen, reduzieren oder unterbrechen | Vergleicht Kosten-, Termin-, Vertrags- und Wiederanlaufrisiken der Handlungsoptionen |
 
 ### Ergebnis der Prüfung
 
