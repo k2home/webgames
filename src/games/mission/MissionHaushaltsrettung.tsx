@@ -26,7 +26,7 @@ const chapterOnePuzzles: Puzzle[] = [
     task: 'Die Bürgermeisterin verlangt eine erste Lageeinschätzung, bevor sie den Verwaltungsvorstand informiert. Prüfe die Aktenauszüge: Welche Schlussfolgerung ist durch die vorliegenden Informationen tatsächlich gedeckt – und welche wäre voreilig?',
     evidence: [
       'E-Mail der Kämmereileitung, 07:58 Uhr: „Der Entwurf des Haushaltsplans weist im kommenden Jahr ein negatives ordentliches Ergebnis aus. Die Aufstellung ist noch nicht abgeschlossen.“',
-      'Vorbericht, Arbeitsstand 30. November: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €.',
+      'Vorbericht, Arbeitsstand 30. November: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €. Die Ertragszahl enthält bereits die aktualisierte Gewerbesteuer-Jahresprognose von 9,1 Mio. €.',
       'Liquiditätsübersicht: Für den nächsten Monat sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
       'Investitionsübersicht: Für bereits beschlossene Investitionen sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
     ],
@@ -47,7 +47,7 @@ const chapterOnePuzzles: Puzzle[] = [
     evidence: [
       'Kontenblatt – Arbeitsstand: Die folgenden Einzelpositionen sind dem ordentlichen Ergebnis zugeordnet.',
       'Zusatzvermerk: Außerordentliche Erträge aus einem einmaligen Vorgang: 900.000 €. Diese Position gehört nicht zum ordentlichen Ergebnis.',
-      'Kontrollsummen des Vorberichts: Ordentliche Erträge 48.600.000 €; ordentliche Aufwendungen 52.100.000 €.'
+      'Abstimmhinweis: Die Summenzeilen stimmen mit dem Vorbericht überein. Die Gewerbesteuer-Jahresprognose von 9.100.000 € ist in den 18.400.000 € Steuern und ähnlichen Abgaben bereits enthalten.'
     ],
     evidenceTable: {
       title: 'Kontenübersicht zum ordentlichen Ergebnis',
@@ -57,10 +57,12 @@ const chapterOnePuzzles: Puzzle[] = [
         ['Ordentliche Erträge', 'Zuwendungen und allgemeine Umlagen', '10.200.000 €'],
         ['Ordentliche Erträge', 'Leistungsentgelte', '7.800.000 €'],
         ['Ordentliche Erträge', 'Sonstige ordentliche Erträge', '12.200.000 €'],
+        ['Summe', 'Ordentliche Erträge', '48.600.000 €'],
         ['Ordentliche Aufwendungen', 'Personalaufwendungen', '23.400.000 €'],
         ['Ordentliche Aufwendungen', 'Sach- und Dienstleistungen', '8.600.000 €'],
         ['Ordentliche Aufwendungen', 'Transferaufwendungen', '16.800.000 €'],
-        ['Ordentliche Aufwendungen', 'Bilanzielle Abschreibungen', '3.300.000 €']
+        ['Ordentliche Aufwendungen', 'Bilanzielle Abschreibungen', '3.300.000 €'],
+        ['Summe', 'Ordentliche Aufwendungen', '52.100.000 €']
       ]
     },
     type: 'number', answer: '3500000', placeholder: 'Fehlbetrag in Euro',
@@ -114,7 +116,7 @@ const chapterTwoPuzzles: Puzzle[] = [
     id: 'tax-forecast', title: 'Die Zahl im Vorbericht', scene: '10:18 Uhr · Fachbereich Steuern und Abgaben · Prognoseblatt 04/12',
     task: 'Die Bürgermeisterin hält die bis September eingegangenen 4,7 Mio. € für den maßgeblichen Jahreswert. Prüfe die Aktenlage: Welche Aussage ist fachlich tragfähig, ohne Plan, Prognose und Zahlungsstand gleichzusetzen?',
     evidence: [
-      'Haushaltsplan: Gewerbesteuer-Ertragsansatz 12.400.000 € für das gesamte Haushaltsjahr.',
+      'Ursprünglicher Haushaltsplan: Gewerbesteuer-Ertragsansatz 12.400.000 € für das gesamte Haushaltsjahr. Die Absenkung auf die aktuelle Prognose wurde bereits im Vorbericht aus Kapitel 1 verarbeitet.',
       'Prognoseblatt der Steuerstelle, Stand 30. September: erwarteter Jahresertrag 9.100.000 €. Die Prognose berücksichtigt bekannte Veranlagungen, Vorauszahlungen, erwartete Erstattungen und die Einschätzung für das vierte Quartal.',
       'Kassenbericht: Bis einschließlich 30. September sind 4.700.000 € eingegangen. Der Bericht bildet Einzahlungen ab und ist kein vollständiger Nachweis des erwarteten Jahresertrags.',
       'Aktenvermerk: Die Prognose ist eine Arbeitsannahme. Noch ausstehende Veranlagungen und mögliche Änderungen bei einzelnen großen Steuerfällen bleiben mit Unsicherheit behaftet.'
@@ -128,7 +130,7 @@ const chapterTwoPuzzles: Puzzle[] = [
     ],
     answer: '9.100.000 € ist die aktuelle Jahresprognose; 12.400.000 € bleibt der Planvergleichswert und 4.700.000 € beschreibt den bisherigen Zahlungseingang.',
     hints: ['Prüfe zuerst, welche Größe sich auf das ganze Haushaltsjahr bezieht und welche nur den bisherigen Zahlungsfluss abbildet.', 'Die Prognose berücksichtigt laut Aktenvermerk bereits die bekannten Zahlungs- und Veranlagungsinformationen. Die Zahlungseingänge sind daher nicht nochmals abzuziehen.', 'Der Planansatz ist Soll-/Vergleichsgröße, die Jahresprognose die aktuelle Erwartung und der Kassenbericht ein unterjähriger Ist-Zahlungsstand.'],
-    explanation: 'Richtig. Die drei Werte beantworten unterschiedliche Fragen: 12,4 Mio. € ist der ursprüngliche Planansatz, 9,1 Mio. € die aktuelle Erwartung für das Gesamtjahr und 4,7 Mio. € der bis Ende September realisierte Zahlungseingang. Die Prognose darf weder durch Addition noch durch erneutes Abziehen bereits berücksichtigter Zahlungen verändert werden. Für eine belastbare Bewertung müssen Ertrags- und Zahlungsinformationen aufeinander abgestimmt werden.'
+    explanation: 'Richtig. Die drei Werte beantworten unterschiedliche Fragen: 12,4 Mio. € ist der ursprüngliche Planansatz, 9,1 Mio. € die aktuelle Erwartung für das Gesamtjahr und 4,7 Mio. € der bis Ende September realisierte Zahlungseingang. Wichtig für die durchgehende Fallrechnung: Die 9,1 Mio. € sind bereits in den 48,6 Mio. € ordentlichen Erträgen aus Kapitel 1 enthalten. Die Planabweichung von 3,3 Mio. € wird deshalb nicht ein zweites Mal vom Ausgangsfehlbetrag abgezogen. Die Prognose darf weder durch Addition noch durch erneutes Abziehen bereits berücksichtigter Zahlungen verändert werden. Für eine belastbare Bewertung müssen Ertrags- und Zahlungsinformationen aufeinander abgestimmt werden.'
   },
   {
     id: 'tax-gap', title: 'Die Abweichung sauber überleiten', scene: '10:42 Uhr · Abweichungsanalyse · Kontenblatt GewSt',
@@ -385,7 +387,7 @@ const chapterTenEndings: EndingOption[] = [
 const chapterTenPuzzles: Puzzle[] = [
   { id: 'final-dossier', title: 'Die vollständige Lage', scene: '08:30 Uhr · Sitzungsvorlage für den Rat', task: 'Die Abschlussvorlage fasst die bisherigen Erkenntnisse zusammen. Welche Aussage ist fachlich korrekt?', evidence: [
       "Ausgangsfehlbetrag ordentliches Ergebnis: 3.500.000 €.",
-      "Gewerbesteuerprognoseabweichung: 3.300.000 €; sie erklärt einen Teil der Ertragslage und ist nicht zusätzlich zum Ausgangsfehlbetrag zu addieren.",
+      "Gewerbesteuerprognoseabweichung: 3.300.000 € gegenüber dem ursprünglichen Plan; die aktualisierte Prognose ist bereits in den 48.600.000 € ordentlichen Erträgen aus Kapitel 1 enthalten und darf nicht erneut abgezogen werden.",
       "Bauprojektmehrkosten: 1.800.000 €; möglicher Zuschuss: 1.200.000 €; Maßnahmenpotenzial: 980.000 € jährlich, noch nicht vollständig umgesetzt."
     ],
     type: 'choice', options: ['Die 3,3 Mio. € Gewerbesteuerabweichung, die 1,8 Mio. € Bauprojektmehrkosten und der 1,2 Mio. € Förderzuschuss sind drei zusätzliche jährliche Einsparungen.', 'Der ursprüngliche Fehlbetrag beträgt 3,5 Mio. €; die Gewerbesteuerabweichung ist ein Teil der Ertragslage, die Bauprojektmehrkosten und der Förderzuschuss betreffen andere finanzwirtschaftliche Sachverhalte.', 'Die 980.000 € Maßnahmenpotenzial sind bereits realisiert und gleichen den Fehlbetrag vollständig aus.', 'Die 4,2 Mio. € liquiden Mittel aus Kapitel 1 beweisen, dass kein Haushaltsproblem besteht.'], answer: 'Der ursprüngliche Fehlbetrag beträgt 3,5 Mio. €; die Gewerbesteuerabweichung ist ein Teil der Ertragslage, die Bauprojektmehrkosten und der Förderzuschuss betreffen andere finanzwirtschaftliche Sachverhalte.', hints: ['Rufe die Unterscheidung zwischen Ergebnis, Liquidität und Investitionsfinanzierung aus Kapitel 1 ab.', 'Die Gewerbesteuerabweichung erklärt einen Teil der Ertragslage; sie ist nicht zusätzlich zum ursprünglichen Fehlbetrag zu addieren.', 'Die Bauprojektmehrkosten und der mögliche Zuschuss sind keine wiederkehrenden jährlichen Einsparungen des laufenden Ergebnisses.'], explanation: 'Richtig. Der Ausgangsfehlbetrag bleibt die zentrale Ergebnisgröße. Die Gewerbesteuerabweichung ist ein Teil der Erklärung für die Ertragsentwicklung; Investitionsmehrkosten und ein möglicher Förderzuschuss gehören in eine getrennte Projekt- und Finanzierungsbetrachtung. Die 980.000 € sind ein mögliches Maßnahmenvolumen, keine bereits realisierte Wirkung.' },
