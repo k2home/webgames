@@ -27,7 +27,7 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
-if [[ "$SET_PASSWORD" == "true" ]] && [[ "$NEW_PASSWORD" == *$'\\n'* || "$NEW_PASSWORD" == *$'\\r'* ]]; then
+if [[ "$SET_PASSWORD" == "true" ]] && [[ "$NEW_PASSWORD" == *$'\n'* || "$NEW_PASSWORD" == *$'\r'* ]]; then
   echo "Fehler: Das Kennwort darf keine Zeilenumbrüche enthalten."
   exit 2
 fi
@@ -95,7 +95,7 @@ if [[ -f "$NGINX_SITE" ]] && ! grep -q 'location /api/' "$NGINX_SITE"; then
 fi
 
 if command -v nginx >/dev/null 2>&1; then nginx -t;systemctl reload nginx;fi
-if [[ "$FROM_WEB" == "true" ]]; then
+if [[ "$FROM_WEB" == "true" || "$SET_PASSWORD" == "true" ]]; then
   systemctl restart webgames-api
 fi
 echo "Webgames wurde erfolgreich aktualisiert."
