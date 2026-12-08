@@ -1,14 +1,25 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Gamepad2, RefreshCw, Sparkles, UploadCloud, Users, X } from 'lucide-react';
-import TabuGame from './games/tabu/TabuGame';
 import GameFramework from './games/framework/GameFramework';
-import Schaetzmeister from './games/schaetzmeister/Schaetzmeister';
-import KaemmereiBuzzer from './games/buzzer/KaemmereiBuzzer';
-import KaemmereiMillionaer from './games/millionaire/KaemmereiMillionaer';
-import KaemmereiKrakel from './games/krakel/KaemmereiKrakel';
-import MissionHaushaltsrettung from './games/mission/MissionHaushaltsrettung';
-import HundertKaemmereimitarbeiter from './games/survey/HundertKaemmereimitarbeiter';
 import { newGames, type GameDefinition, type GameId } from './games/framework/gameDefinitions';
+
+const TabuGame = lazy(() => import('./games/tabu/TabuGame'));
+const Schaetzmeister = lazy(() => import('./games/schaetzmeister/Schaetzmeister'));
+const KaemmereiBuzzer = lazy(() => import('./games/buzzer/KaemmereiBuzzer'));
+const KaemmereiMillionaer = lazy(() => import('./games/millionaire/KaemmereiMillionaer'));
+const KaemmereiKrakel = lazy(() => import('./games/krakel/KaemmereiKrakel'));
+const MissionHaushaltsrettung = lazy(() => import('./games/mission/MissionHaushaltsrettung'));
+const HundertKaemmereimitarbeiter = lazy(() => import('./games/survey/HundertKaemmereimitarbeiter'));
+
+function GameLoading() {
+  return <main className="shell game-shell" role="status" aria-live="polite">
+    <div className="framework-placeholder">
+      <RefreshCw size={24} className="update-spin" />
+      <strong>Spiel wird geladen …</strong>
+      <span>Die Spieloberfläche wird vorbereitet.</span>
+    </div>
+  </main>;
+}
 
 function GameCover({ id }: { id: GameId }) {
   const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
@@ -176,13 +187,13 @@ export default function App() {
   const [showUpdater, setShowUpdater] = useState(false);
   const game = newGames.find(item => item.id === selectedGame);
 
-  if (tabu) return <TabuGame onExit={() => setTabu(false)} />;
-  if (selectedGame === 'schaetzmeister') return <Schaetzmeister onExit={() => setSelectedGame(null)} />;
-  if (selectedGame === 'kaemmerei-buzzer') return <KaemmereiBuzzer onExit={() => setSelectedGame(null)} />;
-  if (selectedGame === 'kaemmerei-millionaer') return <KaemmereiMillionaer onExit={() => setSelectedGame(null)} />;
-  if (selectedGame === 'kaemmerei-krakel') return <KaemmereiKrakel onExit={() => setSelectedGame(null)} />;
-  if (selectedGame === 'mission-haushaltsrettung') return <MissionHaushaltsrettung onExit={() => setSelectedGame(null)} />;
-  if (selectedGame === '100-kaemmereimitarbeiter') return <HundertKaemmereimitarbeiter onExit={() => setSelectedGame(null)} />;
+  if (tabu) return <Suspense fallback={<GameLoading />}><TabuGame onExit={() => setTabu(false)} /></Suspense>;
+  if (selectedGame === 'schaetzmeister') return <Suspense fallback={<GameLoading />}><Schaetzmeister onExit={() => setSelectedGame(null)} /></Suspense>;
+  if (selectedGame === 'kaemmerei-buzzer') return <Suspense fallback={<GameLoading />}><KaemmereiBuzzer onExit={() => setSelectedGame(null)} /></Suspense>;
+  if (selectedGame === 'kaemmerei-millionaer') return <Suspense fallback={<GameLoading />}><KaemmereiMillionaer onExit={() => setSelectedGame(null)} /></Suspense>;
+  if (selectedGame === 'kaemmerei-krakel') return <Suspense fallback={<GameLoading />}><KaemmereiKrakel onExit={() => setSelectedGame(null)} /></Suspense>;
+  if (selectedGame === 'mission-haushaltsrettung') return <Suspense fallback={<GameLoading />}><MissionHaushaltsrettung onExit={() => setSelectedGame(null)} /></Suspense>;
+  if (selectedGame === '100-kaemmereimitarbeiter') return <Suspense fallback={<GameLoading />}><HundertKaemmereimitarbeiter onExit={() => setSelectedGame(null)} /></Suspense>;
   if (game) return <GameFramework game={game} onExit={() => setSelectedGame(null)} />;
 
   return <main className="shell">
