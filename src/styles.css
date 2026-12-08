@@ -951,3 +951,41 @@
 .update-log pre{max-height:180px;overflow:auto;white-space:pre-wrap;padding:10px;background:#10121b;border-radius:7px;color:#9da0b3;font-size:9px}
 .update-security-note{margin:16px 0 0;color:#77798d;font-size:10px;line-height:1.6}
 @media(max-width:600px){.topbar-actions{gap:9px}.top-note{font-size:0}.top-note svg{width:16px;height:16px}.update-open-button{padding:8px 9px}.update-dialog{padding:19px}.update-actions{align-items:stretch}.update-actions>*{flex:1;justify-content:center}.update-version-card{gap:9px}.update-version-card strong{font-size:12px}}
+
+
+/* Structured campaign source documents and readable line-item evidence. */
+.campaign-evidence-document {
+  margin-top: .55rem;
+  padding: .7rem .8rem;
+  border-top: 1px solid var(--border, #d8dee8);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.campaign-evidence-document:first-of-type { border-top: 0; }
+.campaign-evidence-email {
+  position: relative;
+  margin: .55rem 0;
+  padding: .9rem 1rem .9rem 1.15rem;
+  border: 1px solid var(--border, #d8dee8);
+  border-left: 3px solid var(--accent, #8b7cf6);
+  border-radius: 8px;
+  background: var(--surface, rgba(255,255,255,.55));
+  white-space: pre-line;
+}
+.campaign-evidence-table-wrap { margin: .5rem 0 .85rem; }
+.campaign-evidence-table-wrap > strong { display:block; margin-bottom:.55rem; font-size:.92rem; }
+.campaign-evidence-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+.campaign-evidence-table th,.campaign-evidence-table td {
+  padding:.58rem .62rem;
+  border:1px solid var(--border, #d8dee8);
+  text-align:left;
+  vertical-align:top;
+}
+.campaign-evidence-table th { background:var(--surface, rgba(120,130,150,.12)); font-weight:700; }
+.campaign-evidence-table td:last-child,.campaign-evidence-table th:last-child { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.campaign-evidence-table tbody tr:nth-child(4) td,
+.campaign-evidence-table tbody tr:nth-child(8) td { border-bottom-width:2px; }
+@media(max-width:600px) {
+  .campaign-evidence-table { font-size:.76rem; }
+  .campaign-evidence-table th,.campaign-evidence-table td { padding:.45rem .38rem; }
+}
