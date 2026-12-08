@@ -585,7 +585,7 @@ puzzleDocumentContext['final-nextsteps'].supplementaryDocuments.push({
   presentationType: 'report',
   from: 'Kämmerei · Konsolidierungssteuerung',
   subject: 'Vorgeschlagene Fristen und Berichtspunkte',
-  content: 'Innerhalb von vier Wochen: Fachbereiche legen Varianten mit Nettoeffekt, Rechts- und Sozialfolgen sowie Umsetzungsbeginn vor. Monatlich: Steuerstelle aktualisiert die Gewerbesteuerprognose und dokumentiert wesentliche Veranlagungsrisiken. Monatlich: Projektsteuerung berichtet zu Endkostenprognose, Nachträgen, Förderstatus und Terminrisiken des Stadtteilzentrums. Quartalsweise: Kämmerei gleicht Beschlüsse, Umsetzungsstand und nachgewiesene Ist-Wirkung mit der Konsolidierungsplanung ab. Abweichungen erhalten eine verantwortliche Stelle und einen Wiedervorlagetermin. Der Kalender ist ein Vorschlag und wird erst durch Freigabe verbindlich.',
+  content: 'Innerhalb von vier Wochen: Fachbereiche legen Varianten mit Nettoeffekt, Rechts- und Sozialfolgen sowie Umsetzungsbeginn vor. Monatlich: Steuerstelle aktualisiert die Gewerbesteuerprognose und dokumentiert wesentliche Veranlagungsrisiken. Monatlich: Projektsteuerung berichtet zu Endkostenprognose, Nachträgen, Förderstatus und Terminrisiken des Stadtteilzentrums. Quartalsweise: Kämmerei gleicht Beschlüsse, Umsetzungsstand und nachgewiesene Ist-Wirkung mit der Konsolidierungsplanung ab. Abweichungen erhalten eine verantwortliche Stelle und einen Wiedervorlagetermin. Vor jeder Haushaltsfortschreibung prüft die Kämmerei gemeinsam mit der Steuerstelle, ob einmalige Sondereffekte in wiederkehrende Planansätze übernommen wurden. Der Kalender ist ein Vorschlag und wird erst durch Freigabe verbindlich.',
   origin: 'Konsolidierungsakte · Controlling',
   sourceDate: '08.12.2026'
 });
