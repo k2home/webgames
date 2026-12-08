@@ -692,9 +692,9 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 9 · archive-cause | Der Einmaleffekt von 2,2 Mio. € wird der dauerhaft eingerichteten Leistung mit laufenden Kosten gegenübergestellt. |
 | 9 · archive-cost | Personal 350.000 €, Gebäudebetrieb 250.000 € und Unterhaltung 100.000 € ergeben 700.000 € jährlich bzw. 2,1 Mio. € über drei volle Betriebsjahre. |
 | 9 · archive-remedy | Die Folgerung verlangt mehrjährige Vollkosten und eine wiederkehrende Finanzierungsgrundlage für dauerhafte Verpflichtungen. |
-| 10 · final-dossier | Der Fehlbetrag 2027, die Steuerabweichung 2026, Investitionsmehrkosten, möglicher Zuschuss und jährliche Potenziale bleiben getrennte Finanzgrößen. |
+| 10 · final-dossier | Der ursprüngliche Fehlbetrag, die aktualisierte Lücke, die Steuerabweichung, der historische Einmaleffekt, Investitionsmehrkosten, möglicher Zuschuss und jährliche Potenziale bleiben getrennte Finanzgrößen. |
 | 10 · final-status | Identifiziertes Potenzial, politischer Beschluss, Umsetzungsbeginn und nachgewiesene Netto-Wirkung sind getrennte Statusstufen. |
-| 10 · final-nextsteps | Die verbleibende Lücke von 3,74 Mio. € für 2027 wird ausgewiesen; weitere Maßnahmen benötigen fachliche, rechtliche, finanzielle und soziale Prüfung sowie Kontrollpunkte. |
+| 10 · final-nextsteps | Die verbleibende Lücke von 3,74 Mio. € für 2027 wird ausgewiesen; zusätzlich wird eine wiederkehrende Prüfung historischer Einmaleffekte in der Ertragsplanung verankert. |
 | 10 · final-ending | Die drei politischen Enden verändern den erzählerischen Ausgang, nicht die geprüften Rechenergebnisse oder die fachlichen Grundlagen. |
 
 
@@ -848,7 +848,7 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 - **Kapitel 7 · Zielbeschreibung:** Die Formulierung wurde präzisiert. Die Bewertungsmatrix liefert qualitative interne Modellwerte, keine gemessene Akzeptanz und keine repräsentative Bürgerbefragung.
 - **Kapitel 8 · plan-residual:** Die doppelte Beschreibung der Gewerbesteuerbasis wurde entfernt. Der aktualisierte Wert von 9,1 Mio. € ist bereits im Haushaltsentwurf 2027 enthalten und darf nicht erneut auf den Fehlbetrag aufgeschlagen werden.
 - **Kapitel 10 · final-nextsteps:** Die Erläuterung berücksichtigt jetzt die Aufwandskorrektur aus Kapitel 6: Der aktualisierte Restfehlbetrag beträgt 3,74 Mio. € für 2027; bei späterer voller Jahreswirkung verblieben rechnerisch 3,22 Mio. €.
-- **Kapitel 10 · final-dossier:** Ein ergänzendes Kennzahlenregister stellt Ergebnisfehlbetrag, Gewerbesteuerprognose, Projektkosten, Förderstatus und Konsolidierungswirkung nebeneinander, ohne sie unzulässig zu addieren.
+- **Kapitel 10 · final-dossier:** Ein ergänzendes Kennzahlenregister stellt Ergebnisfehlbetrag, Gewerbesteuerprognose, den historischen Einmaleffekt aus 2021, Projektkosten, Förderstatus und Konsolidierungswirkung nebeneinander, ohne sie unzulässig zu addieren.
 
 ### Ergänzte Aktenstücke
 
@@ -862,7 +862,7 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 | 8 · plan-residual | Ertragsabgleich · unveränderte Planbasis | Belegt, dass die Aufwandskorrektur aus Kapitel 6 die Ertragsbasis nicht verändert und die Gewerbesteuerprognose nicht doppelt berücksichtigt wird |
 | 9 · archive-cause | Aktennotiz · Jährliche Plausibilitätskontrolle | Ergänzt die historische Fehlerkette um die fehlende Abstimmung der Planfortschreibung |
 | 10 · final-dossier | Kennzahlenregister · Stand vor der Ratssitzung | Unterstützt die abschließende Abgrenzung unterschiedlicher Finanzkennzahlen |
-| 10 · final-nextsteps | Kontrollkalender · Haushaltskonsolidierung 2027 | Konkretisiert vorgeschlagene Prüf-, Berichts- und Wiedervorlagefristen |
+| 10 · final-nextsteps | Kontrollkalender · Haushaltskonsolidierung 2027 | Konkretisiert Prüf-, Berichts- und Wiedervorlagefristen und verankert die jährliche Kontrolle übernommener Einmaleffekte |
 
 
 ### Weitere Ergänzungen aus den Prüfungen der Kapitel 1 bis 3
