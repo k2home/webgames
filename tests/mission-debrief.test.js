@@ -351,3 +351,17 @@ test('Chapter eight classifies both identified savings as recurring annual impro
   assert.match(source, /answer: 'Die Beträge von 480\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen\.'/);
   assert.match(source, /Erstattungsaufwendungen \\+150\\.000 €/);
 });
+
+test('Correct numeric reply positions vary across the mission instead of always appearing first', () => {
+  const answers = { gap:'3500000','tax-gap':'3300000','tax-causes':'1100000','build-overrun':'1800000','build-causes':'1800000','grant-amount':'1200000','grant-own-share':'9000000','duties-savings':'480000','audit-total':'53000000','audit-error':'400000','politics-total':'500000','plan-total':'980000','plan-residual':'2520000','archive-cost':'700000' };
+  const positions = Object.entries(answers).map(([id, answer]) => {
+    const key = id.includes('-') ? "  '" + id + "': [" : '  ' + id + ': [';
+    const line = source.split('\\n').find(item => item.startsWith(key));
+    assert.ok(line, 'missing numeric options for ' + id);
+    const values = [...line.matchAll(/\\{value:'([^']+)'/g)].map(match => match[1]);
+    return values.indexOf(answer);
+  });
+  assert.ok(positions.every(position => position >= 0));
+  assert.ok(new Set(positions).size >= 4);
+  assert.ok(positions.some(position => position !== 0));
+});
