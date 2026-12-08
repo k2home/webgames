@@ -362,8 +362,8 @@ test('All 40 puzzle records have distinct assignment emails and tailored support
   const contexts = source.slice(start, end);
   const entries = [...contexts.matchAll(/^  [a-z][a-z0-9-]*:\s*\{/gm)].length;
   assert.equal(entries, 40);
-  assert.equal(new Set([...contexts.matchAll(/PLACEHOLDER]+)"/g)].map(match => match[1])).size, 40);
-  assert.equal([...contexts.matchAll(/"supplementaryDocuments": \[/g)].length, 40);
+  assert.equal(new Set([...contexts.matchAll(/"emailSubject"\\s*:\\s*"([^"]+)"/g)].map(match => match[1])).size, 40);
+  assert.equal([...contexts.matchAll(/"supplementaryDocuments"\\s*:\\s*\[/g)].length, 40);
   assert.match(contexts, /Presseanfrage zur Haushaltslage/);
   assert.match(contexts, /Bautagebuch/);
   assert.match(contexts, /Risikoregister Haushaltskonsolidierung/);
