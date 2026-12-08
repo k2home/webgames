@@ -116,14 +116,15 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
   }
 
   async function startUpdate() {
-    if (!status?.updateAvailable || status.updating || !window.confirm('Das Update aus GitHub (main) jetzt installieren? Lokale Serveränderungen werden überschrieben. Die Webseite wird kurz neu veröffentlicht.')) return;
+    if (busy || status?.updating || !token.trim()) return;
+    if (!window.confirm('Den aktuellen Stand aus GitHub (main) jetzt laden, bauen und veröffentlichen? Lokale Serveränderungen werden überschrieben. Die Webseite ist währenddessen kurz nicht erreichbar.')) return;
     setBusy(true); setError(''); setMessage('');
     try {
       const response = await fetch('/api/update', { method: 'POST', headers: { Authorization: `Bearer ${token.trim()}` } });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Update konnte nicht gestartet werden.');
-      setMessage(data.message || 'Update wurde gestartet.');
-      await checkStatus();
+      setMessage(data.message || 'Update aus GitHub wurde gestartet.');
+      setStatus({ branch: 'main', localCommit: status?.localCommit || 'wird ermittelt', remoteCommit: status?.remoteCommit || 'wird ermittelt', updateAvailable: false, updating: true, lastLog: status?.lastLog || '' });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Update konnte nicht gestartet werden.');
     } finally { setBusy(false); }
@@ -146,15 +147,15 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
         <div><div className="eyebrow">SERVERVERWALTUNG</div><h2 id="update-title">Webgames aktualisieren</h2></div>
         <button className="icon-button" onClick={onClose} aria-label="Schließen"><X size={19}/></button>
       </div>
-      <p className="update-description">Prüft GitHub auf eine neue Version und veröffentlicht sie nach deiner Bestätigung. Lokale Serveränderungen werden dabei durch den Stand aus GitHub ersetzt.</p>
+      <p className="update-description">Der Button lädt immer den neuesten Stand des Branches main aus dem verbundenen GitHub-Repository, baut die Anwendung und veröffentlicht sie auf diesem Server. Dafür ist das Server-Kennwort erforderlich.</p>
       <label className="update-token-label">Server-Kennwort
         <input type="password" autoComplete="current-password" value={token} onChange={event => setToken(event.target.value)} placeholder="Kennwort aus /etc/webgames.env" />
       </label>
       <div className="update-actions">
         <button className="subtle-button" onClick={checkStatus} disabled={busy || !token.trim()}><RefreshCw size={15} className={busy ? 'update-spin' : ''}/> Version prüfen</button>
-        {status?.updateAvailable && !status.updating && <button className="primary-button" onClick={startUpdate} disabled={busy}><UploadCloud size={16}/> Update installieren</button>}
+        {!status?.updating && <button className="primary-button" onClick={startUpdate} disabled={busy || !token.trim()}><UploadCloud size={16}/> Aktuelles GitHub-Update laden</button>}
         {status?.updating && <span className="update-running"><RefreshCw size={14} className="update-spin"/> Update läuft …</span>}
-        {status && !status.updateAvailable && !status.updating && <button className="subtle-button" onClick={() => window.location.reload()}><RefreshCw size={15}/> Seite neu laden</button>}
+        {status && !status.updating && <button className="subtle-button" onClick={() => window.location.reload()}><RefreshCw size={15}/> Seite neu laden</button>}
       </div>
       {status && <div className="update-version-card">
         <div><span>Installiert</span><strong>{status.localCommit.slice(0, 10)}</strong></div>
