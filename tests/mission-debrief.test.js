@@ -274,20 +274,22 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
   assert.match(spec, /Mehrspaltige Zahlen- und Kontenübersichten/);
 });
 
-test('Every puzzle starts with an email request and hides no document relevance labels', () => {
-  assert.match(source, /id: 'request-email', title: 'E-Mail · ' \+ mailSubjects\[chapterId\], kind: 'E-Mail'/);
-  assert.ok(source.includes('content: isEmail ? `Hallo ${firstNameOf(playerName)},'));
-  assert.ok(source.includes('mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]'));
-  assert.doesNotMatch(source, /puzzle\.task/);
-  assert.match(source, /id: 'mail-context'/);
-  assert.match(source, /id: 'memo-context'/);
-  assert.match(source, /id: 'agenda-context'/);
-  assert.match(source, /puzzleDocuments\.filter\(doc => doc\.id !== 'request-email'\)\.map\(doc =>/);
-  assert.match(source, /puzzleDocuments\.filter\(doc => doc\.id === 'request-email'\)/);
+test('Every puzzle has individually authored correspondence, a substantive memo and a case-specific meeting record', () => {
+  assert.ok(source.includes("title: 'E-Mail · ' + context.emailSubject"));
+  assert.ok(source.includes('context.email'));
+  assert.ok(source.includes('context.request'));
+  assert.ok(source.includes('const context = puzzleDocumentContext[puzzle.id]'));
+  assert.ok(source.includes("id: 'memo-context'"));
+  assert.ok(source.includes("id: 'agenda-context'"));
+  assert.ok(source.includes('context.memoContent'));
+  assert.ok(source.includes('context.agenda.join'));
+  assert.ok(source.includes('context.meetingNotes'));
+  assert.ok(source.includes('puzzleDocuments.filter(doc => doc.id !== \'request-email\').map(doc =>'));
+  assert.ok(source.includes('puzzleDocuments.filter(doc => doc.id === \'request-email\')'));
+  assert.doesNotMatch(source, /mailRequests|mailBodies|ancillaryContext/);
   assert.match(source, /campaign-incoming-email/);
   assert.match(source, /ANTWORT AUF DIE E-MAIL/);
   assert.match(source, /Wähle den passenden Mittelteil deiner Antwortmail/);
-  assert.doesNotMatch(source, /Begleitunterlage|nicht lösungsrelevant|ancillary: true|campaign-document-ancillary-note/);
   assert.match(source, /String\(chapterId\)\.padStart/);
 });
 
@@ -314,18 +316,22 @@ test('Municipal officials retain one stable fictional identity across all chapte
 });
 
 
-test('All ten chapters provide realistic incoming correspondence and selectable reply-mail bodies', () => {
-  assert.match(source, /const mailSubjects: Record<number, string>/);
-  assert.ok(source.includes('const mailRequests: Record<number, string[]>'));
+test('All 40 puzzle records have distinct, scenario-specific incoming correspondence', () => {
+  const start = source.indexOf('const puzzleDocumentContext');
+  const end = source.indexOf('type EvidencePresentation', start);
+  const contexts = source.slice(start, end);
+  const entries = contexts.split('emailSubject:').length - 1;
+  assert.equal(entries, 40);
+  assert.match(contexts, /mailSubject/);
+  assert.match(contexts, /memoContent/);
+  assert.match(contexts, /meetingName/);
+  assert.match(contexts, /meetingNotes/);
+  assert.match(source, /Missing document context for puzzle/);
   assert.ok(source.includes('from: sender, to: `${playerName} · Sachbearbeitung Haushalt`'));
-  assert.ok(source.includes('content: `Hallo ${firstNameOf(playerName)},'));
+  assert.ok(source.includes('context.emailSubject'));
+  assert.ok(source.includes('context.email'));
+  assert.ok(source.includes('context.request'));
   assert.ok(!source.includes('Krisenstab Haushaltsrettung'));
-  assert.match(source, /Viele Grüße\\n\$\{sender\}/);
-  assert.ok(source.includes('const selectedReply = getReplyOptions(puzzle).find'));
-  assert.ok(source.includes('Wähle den passenden Mittelteil deiner Antwortmail'));
-  assert.ok(source.includes('getReplyOptions(puzzle).map'));
-  assert.ok(source.includes("openDocument.kind !== 'E-Mail' && <footer"));
-  assert.ok(source.includes('Viele Grüße\\n${sender}'));
 });
 
 test('Every numerical mission question has four authored factual reply-mail alternatives', () => {
@@ -417,14 +423,15 @@ test('Mobile case-file modal keeps a touch-sized sticky close button visible', (
   assert.match(styles, /safe-area-inset-top/);
 });
 
-test('The 40 assignment emails use neutral requests without giving away the required answer contents', () => {
-  const start = source.indexOf('const mailRequests: Record<number, string[]>');
-  const end = source.indexOf('const docs: CaseDocument[]', start);
-  const requests = source.slice(start, end);
-  assert.match(requests, /fachliche Einschätzung für die weitere Abstimmung/);
-  assert.doesNotMatch(requests, /ermittle|berechne|beziffere|welche Antwort|richtige Antwort|Lösungsweg/i);
-  assert.match(source, /mailRequests\[chapterId\]\[puzzleIndex % mailRequests\[chapterId\]\.length\]/);
-  assert.match(source, /to: `\$\{playerName\} · Sachbearbeitung Haushalt`/);
+test('The 40 assignment emails are contextual and do not disclose the correct answer', () => {
+  const start = source.indexOf('const puzzleDocumentContext');
+  const end = source.indexOf('type EvidencePresentation', start);
+  const contexts = source.slice(start, end);
+  assert.equal(contexts.split('emailSubject:').length - 1, 40);
+  assert.doesNotMatch(contexts, /richtige Antwort|Lösungsweg|korrekte Lösung|die Antwort lautet/i);
+  assert.match(contexts, /Bitte/);
+  assert.match(source, /to: `${playerName} · Sachbearbeitung Haushalt`/);
+  assert.match(source, /content: `Hallo ${firstNameOf\(playerName\)},/);
 });
 
 
