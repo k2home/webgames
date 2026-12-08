@@ -369,28 +369,28 @@ test('Correct numeric reply positions vary across the mission instead of always 
 
 
 test('The campaign start selects a full player name and assigns the role Sachbearbeitung Haushalt', () => {
-  assert.match(source, /const playerNames = \[/);
-  assert.match(source, /Name der Sachbearbeitung<select value=\{campaign\.playerName\}/);
+  assert.match(source, /const playerNameSuggestions = \['Alex Berger', 'Robin Weber'\]/);
+  assert.match(source, /Name der Sachbearbeitung<input type="text" list="mission-player-name-suggestions"/);
   assert.match(source, /playerName: playerNames\[0\]/);
-  assert.match(source, /playerName: typeof saved\.playerName === 'string'/);
+  assert.match(source, /playerName: typeof saved\.playerName === 'string' && saved\.playerName\.trim\(\)/);
   assert.match(source, /Funktion: Sachbearbeitung Haushalt/);
   assert.ok(source.includes('Bearbeitung</small><strong>{campaign.playerName}<br/>Sachbearbeitung Haushalt'));
 });
 
 test('The assignment email is addressed to the selected player with full-name salutation', () => {
   assert.match(source, /from: sender, to: `\$\{playerName\} · Sachbearbeitung Haushalt`/);
-  assert.match(source, /content: `Hallo \$\{playerName\},/);
-  assert.match(source, /content: isEmail \? `Hallo \$\{playerName\},/);
+  assert.match(source, /content: `Hallo \$\{firstNameOf\(playerName\)\},/);
+  assert.match(source, /content: isEmail \? `Hallo \$\{firstNameOf\(playerName\)\},/);
   assert.match(source, /campaign-document-link-primary/);
   assert.ok(styles.includes('.campaign-document-link-primary') && styles.includes('margin-bottom: 8px'));
 });
 
 test('Reply mails address the original sender by full name and are signed by the selected household clerk', () => {
-  assert.match(source, /Hallo \{fullNameOf\(departmentByChapter/);
+  assert.match(source, /Hallo \{firstNameOf\(departmentByChapter/);
   assert.match(source, /Viele Grüße<br\/>\{campaign\.playerName\}<br\/>Sachbearbeitung Haushalt/);
-  assert.match(source, /function fullNameOf\(value: string\)/);
-  assert.doesNotMatch(source, /firstNameOf/);
-});
+  assert.match(source, /function firstNameOf\(value: string\)/);
+  assert.match(source, /firstNameOf\(playerName\)/);
+  assert.match(source, /firstNameOf\(departmentByChapter/);
 
 test('The 40 assignment emails use neutral requests without giving away the required answer contents', () => {
   const start = source.indexOf('const mailRequests: Record<number, string[]>');
