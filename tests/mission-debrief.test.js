@@ -53,7 +53,7 @@ test('Chapter two adds four authored puzzles about the Gewerbesteuer forecast', 
   assert.match(source, /Die Prognose belastbar machen/);
   assert.match(source, /12\.400\.000/);
   assert.match(source, /9\.100\.000/);
-  assert.match(source, /answer: '26\.6'/);
+  assert.match(source, /answer:\s*['"]26\.6['"]/);
   assert.match(source, /answer:\s*['"]1100000['"]/);
   assert.match(source, /Basisszenario/);
   assert.match(spec, /Kapitel 2 – Die verschwundene Gewerbesteuer/);
@@ -72,7 +72,7 @@ test('Chapter three adds four puzzles with consistent construction budget arithm
   assert.match(source, /Die Überschreitung beziffern/);
   assert.match(source, /Woher kommen die Mehrkosten/);
   assert.match(source, /Der nächste Beschluss/);
-  assert.match(source, /answer: '21\.4'/);
+  assert.match(source, /answer:\s*['"]21\.4['"]/);
   assert.match(source, /answer:\s*['"]1200000['"]/);
   assert.match(source, /10\.200\.000/);
   assert.match(spec, /Kapitel 3 – Die Baustelle ohne Ende/);
@@ -407,7 +407,7 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
 });
 
 test('Chapter eight classifies both identified savings as recurring annual improvements', () => {
-  assert.match(source, /answer: 'Die Beträge von 480\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen\.'/);
+  assert.match(source, /answer:\s*['"]Die Beträge von 480\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen\.['"]/);
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
 });
 
