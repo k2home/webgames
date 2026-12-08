@@ -517,7 +517,7 @@ Die Grußformel und die Signatur gehören jeweils zum tatsächlichen Absender. D
 ### Eingehende E-Mails
 
 - Die erste Unterlage bleibt in jedem Rätsel eine E-Mail und steht an erster Stelle.
-- Betreff und Nachrichtentext orientieren sich am konkreten Verwaltungsvorgang. Die Nachrichten enthalten einen plausiblen Anlass und eine realistische Bitte um Rückmeldung.
+- Betreff und Nachrichtentext orientieren sich am konkreten Verwaltungsvorgang. Für jedes der 40 Rätsel ist eine eigene, inhaltlich passende Bitte formuliert; sie entspricht dem tatsächlichen Arbeitsauftrag, ohne die fachliche Antwort oder deren mögliche Bestandteile vorwegzunehmen.
 - Die bisherige spielmechanische Aufgabenfrage wird nicht unverändert in die E-Mail kopiert. Insbesondere enthalten die Nachrichten keine Formulierungen wie „Welche Antwort ist richtig?“, keine Aufzählung der abzudeckenden Antwortinhalte und keine Hinweise auf den Lösungsweg.
 - Die E-Mails nennen weder „Mission Haushaltsrettung“ noch einen „Krisenstab Haushaltsrettung“. Die übrigen Dokumente bleiben eigenständige Verwaltungsunterlagen; ihre Relevanz wird nicht markiert.
 
@@ -525,7 +525,7 @@ Die Grußformel und die Signatur gehören jeweils zum tatsächlichen Absender. D
 
 - Der Antwortbereich bildet eine Antwortmail mit Empfänger, persönlicher Anrede und Grußformel ab.
 - Ausschließlich der Mittelteil der Antwortmail ist auswählbar. Die Auswahloptionen sind vollständige, sachliche Tatsachenbehauptungen in einer plausiblen Verwaltungsantwort.
-- Die 14 bisherigen Zahleneingaben wurden in jeweils vier ausformulierte Antwortmöglichkeiten überführt. Die richtigen Zahlenwerte bleiben unverändert; die Alternativen bilden typische Verwechslungen oder Rechenfehler des jeweiligen Falls ab.
+- Die 14 bisherigen Zahleneingaben wurden in jeweils vier ausformulierte Antwortmöglichkeiten überführt. Die richtigen Zahlenwerte bleiben unverändert; die Alternativen bilden typische Verwechslungen oder Rechenfehler des jeweiligen Falls ab. Die Position der richtigen Antwort wechselt, damit kein Antwortmuster entsteht.
 - Die übrigen 26 Aufgaben behalten ihre fachlichen Antwortaussagen, werden aber ebenfalls als auswählbare Mittelteile einer Antwortmail dargestellt.
 - Die fachliche Erklärung erscheint weiterhin erst nach erfolgreicher Auswahl. Hinweise bleiben separat und werden nicht in die eingehende E-Mail eingebaut.
 
