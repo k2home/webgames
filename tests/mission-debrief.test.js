@@ -260,7 +260,7 @@ test('Document metadata preserves original archive dates, provenance and documen
   assert.match(source, /function archiveSourceAuthor/);
   assert.match(source, /Rat der Stadt Schluchz · Beschlussauszug/);
   assert.match(source, /Stadtkasse \/ Steuerstelle · Kassenjournal/);
-  assert.match(source, /item\.match\(\/\\\\b\\\\d\{2\}\\\\.\\\\d\{2\}\\\\.20\\\\d\{2\}\\\\b\//);
+  assert.ok(source.includes("sourceDate: item.match(/\\b\\d{2}\\.\\d{2}\\.20\\d{2}\\b/)"));
   assert.match(source, /Digital erfasst am/);
   assert.match(source, /Blattnummer im digitalen Auszug/);
   assert.match(source, /presentationType === 'memo' && <footer/);
