@@ -18,7 +18,7 @@ Die Kampagne besteht aus zehn zusammenhängenden, einzeln abschließbaren Kapite
 3. **Die Baustelle ohne Ende** – Kostensteigerungen eines kommunalen Bauprojekts nachvollziehen.
 4. **Die Akte Fördermittel** – Förderbedingungen, Fristen und Eigenanteile prüfen.
 5. **Der Preis der Pflichtaufgaben** – Pflichtaufgaben und freiwillige Leistungen unterscheiden.
-6. **Die falsche Rechnung** – Fehler in Zahlen, Rückstellungen und Planungsannahmen aufdecken.
+6. **Die falsche Rechnung** – Fehler in Zahlen, Datenquellen, Doppelzählungen und fehlerhafte Planungsannahmen erkennen und eine nachvollziehbare Korrektur veranlassen.
 7. **Der politische Preis** – finanzielle Wirkung und Akzeptanz von Maßnahmen abwägen.
 8. **Der Rettungsplan** – ein tragfähiges Konsolidierungspaket zusammenstellen.
 9. **Die Spur im Archiv** – Vorgeschichte und Ursachen der Krise rekonstruieren.
@@ -196,11 +196,11 @@ Die Tabelle ist eine fiktive didaktische Konstruktion. In realen Haushalts- und 
 Das siebte Kapitel führt finanzielle Zielwerte und gesellschaftlich-politische Akzeptanz zusammen. Die Spielenden arbeiten mit einer ausdrücklich modellhaften Entscheidungsmatrix. Sie müssen einmalige und wiederkehrende Effekte unterscheiden, ein Maßnahmenpaket anhand vorgegebener Mindestbedingungen auswählen und die Grenzen der Modellwerte erkennen.
 
 ### Fiktive Ausgangslage
-Alle Zahlen und Akzeptanzwerte sind erfunden. Vier Maßnahmen stehen zur Diskussion:
-- **A – Prozessoptimierung:** 280.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 8/10.
-- **B – Kürzung eines Bibliothekstages:** 420.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 4/10.
-- **C – Neupriorisierung eines Förderbudgets:** 220.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 7/10.
-- **D – Verschiebung einer einmaligen Gerätebeschaffung:** 150.000 € einmalige Entlastung, modellierte Akzeptanz 9/10.
+Alle Zahlen und qualitativen Bewertungswerte sind erfunden. Vier Maßnahmen stehen zur Diskussion:
+- **A – Prozessoptimierung:** 280.000 € wiederkehrende jährliche Entlastung, gewichteter qualitativer Modellwert 8/10.
+- **B – Kürzung eines Bibliothekstages:** 420.000 € wiederkehrende jährliche Entlastung, gewichteter qualitativer Modellwert 4/10.
+- **C – Neupriorisierung eines Förderbudgets:** 220.000 € wiederkehrende jährliche Entlastung, gewichteter qualitativer Modellwert 7/10.
+- **D – Verschiebung einer einmaligen Gerätebeschaffung:** 150.000 € einmalige Entlastung, gewichteter qualitativer Modellwert 9/10.
 
 Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € wiederkehrende jährliche Entlastung und einen gewichteten qualitativen Bewertungsindikator von mindestens 7,5/10. Die drei Kriterien sind Leistungszugang (40 %), soziale Betroffenheit (35 %) und Umsetzbarkeit (25 %); der gewichtete Wert wird auf eine ganze Zahl gerundet. Eine gleich hohe Vergleichsvariante E erreicht mit Teilwerten 6/5/7 einen gewichteten, gerundeten Wert von 6; A + E erreicht damit nur 7,0 und verfehlt die qualitative Schwelle.
 
@@ -835,3 +835,36 @@ Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttype
 - **Maßnahmenpaket A + C:** 500.000 € ist der volle Jahreswert. Die zeitanteilige Wirkung nach Einführungskosten beträgt 260.000 € im Jahr 2027.
 - **Konsolidierung:** Für 2027 werden 460.000 € Nettoentlastung und ein Restfehlbetrag von 3,04 Mio. € ausgewiesen. Der spätere volle Jahreslaufzeiteffekt von 940.000 € ist separat zu führen.
 - **Prüfkorrektur:** Die geänderte Aufwandsprognose von 52,8 Mio. € ist die maßgebliche Zahl; die vorherige 53,0-Mio.-€-Rechnung ist durch die ergänzten Minderaufwendungen überholt.
+
+
+## Ergänzende Qualitätsprüfung der Kapitel 4 bis 10 (8. Dezember 2026)
+
+Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Absender- und Datumsplausibilität, Dokumentenvielfalt und Anschluss an die Gesamthandlung geprüft. Die nachfolgenden Ergänzungen verändern keine bereits festgelegten Rechenbasen, sondern machen die Herleitung und den Status der Informationen besser nachvollziehbar.
+
+### Festgestellte Korrekturen
+
+- **Kapitel 5 · duties-recurring:** Die Mehrjahresaufgabe ist als Auswahlaufgabe mit einer vollständigen, rechnerisch richtigen Antwort formuliert. Die richtige kumulierte Entlastung beträgt 1.150.000 € (200.000 € + 440.000 € + 440.000 € + einmalig 70.000 €). Die Möblierungsverschiebung wird ausdrücklich als einmalige zeitliche Entlastung und nicht als dauerhafte Einsparung eingeordnet.
+- **Kapitel 6 · Zielbeschreibung:** Die Kapitelzielsetzung wurde an den tatsächlichen Inhalt angepasst. Das Kapitel behandelt Datenquellen, Doppelzählungen, Prognosekorrekturen und die nachvollziehbare Berichtigung; Rückstellungen sind kein eigener Prüfgegenstand der vier Rätsel.
+- **Kapitel 7 · Zielbeschreibung:** Die Formulierung wurde präzisiert. Die Bewertungsmatrix liefert qualitative interne Modellwerte, keine gemessene Akzeptanz und keine repräsentative Bürgerbefragung.
+- **Kapitel 8 · plan-residual:** Die doppelte Beschreibung der Gewerbesteuerbasis wurde entfernt. Der aktualisierte Wert von 9,1 Mio. € ist bereits im Haushaltsentwurf 2027 enthalten und darf nicht erneut auf den Fehlbetrag aufgeschlagen werden.
+- **Kapitel 10 · final-nextsteps:** Die Erläuterung nennt jetzt durchgehend den rechnerischen Restfehlbetrag von 3,04 Mio. € für 2027; die zuvor abweichende Angabe von 2,52 Mio. € war inkonsistent.
+- **Kapitel 10 · final-dossier:** Ein ergänzendes Kennzahlenregister stellt Ergebnisfehlbetrag, Gewerbesteuerprognose, Projektkosten, Förderstatus und Konsolidierungswirkung nebeneinander, ohne sie unzulässig zu addieren.
+
+### Ergänzte Aktenstücke
+
+| Kapitel / Rätsel | Ergänztes Dokument | Prüfzweck |
+|---|---|---|
+| 4 · grant-eligibility | Kostenbelegprüfung · Förderfähige Bauleistungen | Belegt die erforderlichen Nachweise und die Begrenzung auf 3,0 Mio. € Bemessungsgrundlage |
+| 5 · duties-recurring | Bedarfsvermerk · Ersatzmöblierung Mehrzweckraum | Belegt den einmaligen Beschaffungsbedarf und grenzt eine Verschiebung von einer dauerhaften Einsparung ab |
+| 6 · audit-error | Abgleich Dezernatsfolie · Datenübernahme | Zeigt, dass die fehlerhafte Zahl auch in einer Folgeunterlage verwendet wurde |
+| 7 · politics-package | Bewertungsblatt · Gewichtete Maßnahmenwerte | Legt Formel, Einzelwerte und Rundung der qualitativen Modellbewertung offen |
+| 8 · plan-residual | Überleitungsblatt · Restfehlbetrag 2027 | Stimmt die zeitanteilige Entlastung 2027 und den späteren Volljahreswert getrennt ab |
+| 9 · archive-cause | Aktennotiz · Jährliche Plausibilitätskontrolle | Ergänzt die historische Fehlerkette um die fehlende Abstimmung der Planfortschreibung |
+| 10 · final-dossier | Kennzahlenregister · Stand vor der Ratssitzung | Unterstützt die abschließende Abgrenzung unterschiedlicher Finanzkennzahlen |
+| 10 · final-nextsteps | Kontrollkalender · Haushaltskonsolidierung 2027 | Konkretisiert vorgeschlagene Prüf-, Berichts- und Wiedervorlagefristen |
+
+### Ergebnis der Prüfung
+
+Die Aufgabenstruktur der Kapitel 4 bis 10 bleibt mit jeweils vier Rätseln erhalten. Die Rechenwerte sind konsistent: Förderzuschuss 1,05 Mio. €, Finanzierungsbedarf ab heute 6,05 Mio. €, Mehrjahresentlastung Kapitel 5 1,15 Mio. €, korrigierte Aufwandsprognose Kapitel 6 52,8 Mio. €, zeitanteilige Entlastung Kapitel 7 260.000 €, gemeinsame Nettoentlastung 2027 460.000 € und Restfehlbetrag 2027 3,04 Mio. €. Der spätere Volljahreslaufzeiteffekt von 940.000 € bleibt als bedingtes Potenzial getrennt.
+
+Die Prüfung der technischen Umsetzung wurde über die Repository-Tests und den Produktionsbuild abgesichert. Die jüngste erfolgreiche CI-Ausführung ist im Commit-Verlauf verlinkt; ältere fehlgeschlagene Läufe bezogen sich auf Zwischenstände vor der abschließenden Korrektur der Einfügeposition der Dokumente.
