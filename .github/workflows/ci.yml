@@ -18,6 +18,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --include=optional --no-audit --no-fund
+      - name: Ensure Rollup Linux native dependency
+        run: npm install --no-save @rollup/rollup-linux-x64-gnu
       - name: Check server and deployment scripts
         run: |
           node --check server/index.mjs
