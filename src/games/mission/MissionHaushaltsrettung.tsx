@@ -305,7 +305,7 @@ const chapterFivePuzzles: Puzzle[] = [
 
 
 const chapterSixPuzzles: Puzzle[] = [
-  { id: 'audit-duplicate', title: 'Die verdächtige Zusatzzeile', scene: '08:22 Uhr · Prüfvermerk zur Haushaltsübersicht', task: 'Eine Tabelle weist den ursprünglichen Aufwandsplan von 52.100.000 € aus und addiert folgende Veränderungen: Personalprognose +450.000 €, Energieprognose +300.000 €, erwartete Erstattungen +150.000 € sowie offene Bestellungen +400.000 €. Im Hinweis zur letzten Zeile steht: „Die offenen Bestellungen sind bereits im ursprünglichen Planansatz enthalten.“ Welche Zeile darf deshalb nicht nochmals als zusätzliche Veränderung addiert werden?', evidence: [
+  { id: 'audit-duplicate', title: 'Die verdächtige Zusatzzeile', scene: '08:22 Uhr · Prüfvermerk zur Haushaltsübersicht', task: 'Eine Tabelle weist den ursprünglichen Aufwandsplan von 52.100.000 € aus und addiert folgende Veränderungen: Personalprognose +450.000 €, Energieprognose +300.000 €, zusätzliche Erstattungsaufwendungen +150.000 € sowie offene Bestellungen +400.000 €. Im Hinweis zur letzten Zeile steht: „Die offenen Bestellungen sind bereits im ursprünglichen Planansatz enthalten.“ Welche Zeile darf deshalb nicht nochmals als zusätzliche Veränderung addiert werden?', evidence: [
       "Ursprünglicher Aufwandsplan: 52.100.000 €.",
       "Zusätzliche Prognoseänderungen: Personal +450.000 €, Energie +300.000 €, Erstattungen +150.000 €.",
       "Offene Bestellungen +400.000 € sind laut Kontenabgleich bereits im ursprünglichen Plan enthalten und dürfen nicht erneut addiert werden."
@@ -313,7 +313,7 @@ const chapterSixPuzzles: Puzzle[] = [
     type: 'choice', options: [
       'Die Personalprognose weist eine zusätzliche Belastung von 450.000 € aus.',
       'Die Energieprognose weist eine zusätzliche Belastung von 300.000 € aus.',
-      'Erwartete Erstattungen führen zu einer zusätzlichen Entlastung von 150.000 €.',
+      'Zusätzliche Erstattungsaufwendungen erhöhen die Aufwandsprognose um 150.000 €.',
       'Offene Bestellungen verursachen eine zusätzliche Belastung von 400.000 €.'
     ], answer: 'Offene Bestellungen verursachen eine zusätzliche Belastung von 400.000 €.', hints: ['Prüfe, ob die Position bereits im ursprünglichen Planansatz steckt.', 'Eine bereits enthaltene Verpflichtung darf nicht ein zweites Mal hinzugerechnet werden.', 'Der Hinweis benennt ausdrücklich die offenen Bestellungen als Bestandteil des Planansatzes.'], explanation: 'Richtig. Die offenen Bestellungen von 400.000 € sind laut Aktenhinweis bereits im ursprünglichen Planansatz enthalten. Werden sie erneut addiert, entsteht eine Doppelzählung. Die übrigen drei Positionen sind in diesem fiktiven Beispiel zusätzliche Prognoseveränderungen.' },
   { id: 'audit-total', title: 'Die korrigierte Summe', scene: '08:47 Uhr · Gegenrechnung der Kämmerei', task: 'Berechne die korrigierte Aufwandsprognose: ursprünglicher Plan 52.100.000 € zuzüglich Personal +450.000 €, Energie +300.000 € und Erstattungen +150.000 €. Die bereits im Plan enthaltenen offenen Bestellungen von 400.000 € werden nicht erneut addiert. Wie hoch ist die korrigierte Summe?', evidence: [
@@ -392,7 +392,7 @@ const chapterEightPuzzles: Puzzle[] = [
       "3.300.000 €: Gewerbesteuer-Prognoseabweichung; 1.200.000 €: möglicher projektbezogener Zuschuss; 1.800.000 €: Bauprojektmehrkosten."
     ],
     type: 'choice', options: [
-      'Die Beträge von 480.000 € und 500.000 € beschreiben das jährliche Maßnahmenpotenzial und den einmaligen Effekt.',
+      'Die Beträge von 480.000 € und 500.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen.',
       'Die Beträge von 3.300.000 € und 1.200.000 € beschreiben das jährliche Maßnahmenpotenzial und den einmaligen Effekt.',
       'Die Beträge von 1.200.000 € und 1.800.000 € beschreiben das jährliche Maßnahmenpotenzial und den einmaligen Effekt.',
       'Alle fünf Beträge sind jährliche Einsparungen, weil sie im Zusammenhang mit dem Haushalt stehen.'
