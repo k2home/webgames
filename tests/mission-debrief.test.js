@@ -108,7 +108,7 @@ test('Chapter five covers duty classification, binding commitments and recurring
   assert.match(spec, /Kapitel 5 – Der Preis der Pflichtaufgaben/);
 });
 
-test('Chapter five legal caveat limits classifications to the fictional case file', () => {
+test('Chapter five ties legal classifications to documented case-file review', () => {
   assert.match(source, /Rechtsstelle hat Anspruchsgrundlage und Voraussetzungen in der Einzelfallakte geprüft/);
   assert.match(spec, /nicht verallgemeinerbar/);
   assert.match(source, /5: chapterFivePuzzles/);
@@ -140,8 +140,9 @@ test('Chapter seven models recurring savings, acceptance and transparent decisio
   assert.match(spec, /Kapitel 7 – Der politische Preis/);
 });
 
-test('Chapter seven labels acceptance values as fictional model assumptions', () => {
-  assert.match(source, /keine echte Bürgerbefragung/);
+test('Chapter seven documents the internal scoring method and distinguishes it from a public survey', () => {
+  assert.match(source, /interne qualitative Bewertungsindikatoren/);
+  assert.match(source, /keine Ergebnisse einer Bürgerbefragung/);
   assert.match(spec, /keine empirischen Daten/);
   assert.match(source, /7: chapterSevenPuzzles/);
 });
@@ -320,7 +321,7 @@ test('All 40 puzzle records have distinct, scenario-specific incoming correspond
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  const entries = contexts.split('emailSubject:').length - 1;
+  const entries = [...contexts.matchAll(/^  (?:'[^']+'|[a-z][a-z0-9-]*):\\{/gm)].length;
   assert.equal(entries, 40);
   assert.match(contexts, /mailSubject/);
   assert.match(contexts, /memoContent/);
