@@ -830,7 +830,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     const presentationType = isEmail ? 'email' : evidencePresentation(puzzle.id, index, item);
     const title = evidenceDocumentTitle(item, presentationType);
     const kind = presentationType === 'email' ? 'E-Mail' : presentationType === 'report' ? 'Bericht / Auswertung' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug';
-    const originalDate = item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0];
+    const originalDate = item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0] || item.match(/\b\d{1,2}\.\s*(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+20\d{2}\b/i)?.[0];
     const originalTime = item.match(/\b(\d{1,2}:\d{2}) Uhr\b/)?.[1];
     docs.push({
       id: `source-${index}`, title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: originalDate, time: originalTime,
