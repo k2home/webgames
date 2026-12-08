@@ -9,7 +9,7 @@ type CaseDocument = { id: string; title: string; kind: string; date: string; ref
 type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
 type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; playerName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
-const playerNames = ['Alex Berger', 'Robin Weber', 'Kim Schneider', 'Sam Fischer', 'Mika Hoffmann', 'Jules Wagner', 'Noah Becker', 'Luca Neumann'];
+const playerNameSuggestions = ['Alex Berger', 'Robin Weber'];
 const chapters: Chapter[] = [
   { id: 1, title: 'Der Schock im Rathaus', subtitle: 'Eine Stadt vor dem finanziellen Abgrund', goal: 'Die tatsächliche Haushaltslücke erkennen und die Ausgangslage verstehen.' },
   { id: 2, title: 'Die verschwundene Gewerbesteuer', subtitle: 'Wenn Einnahmen plötzlich wegbrechen', goal: 'Steuerprognosen prüfen und eine unerklärliche Einnahmenabweichung aufklären.' },
@@ -581,7 +581,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   const docs: CaseDocument[] = [{
     id: 'request-email', title: 'E-Mail · ' + mailSubjects[chapterId], kind: 'E-Mail', date, reference: ref + '-E1',
     from: sender, to: `${playerName} · Sachbearbeitung Haushalt`, subject: mailSubjects[chapterId],
-    content: `Hallo ${playerName},\n\n${mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length]}\n\n${mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]}\n\nViele Grüße\n${sender}\n${department.name} · Stadt Schluchz`
+    content: `Hallo ${firstNameOf(playerName)},\n\n${mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length]}\n\n${mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]}\n\nViele Grüße\n${sender}\n${department.name} · Stadt Schluchz`
   }];
   (puzzle.evidence || []).forEach((item, index) => {
     const title = item.split(/[,:–—]/)[0].trim();
@@ -634,7 +634,7 @@ function readSavedState(): CampaignState {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialState;
     const saved = JSON.parse(raw) as Partial<CampaignState>;
-    return { ...initialState, ...saved, started: typeof saved.playerName === 'string' ? !!saved.started : false, playerName: typeof saved.playerName === 'string' && playerNames.includes(saved.playerName) ? saved.playerName : initialState.playerName, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
+    return { ...initialState, ...saved, started: typeof saved.playerName === 'string' ? !!saved.started : false, playerName: typeof saved.playerName === 'string' && saved.playerName.trim() ? saved.playerName.trim() : initialState.playerName, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
   } catch { return initialState; }
 }
 function fullNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmerer|Kämmereileiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin|Stadtarchivarin)\s+/, ''); }
@@ -686,7 +686,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(campaign)); } catch { /* Storage may be unavailable; the current session still works. */ }
   }, [campaign]);
 
-  const startCampaign = () => setCampaign(current => ({ ...current, started: true, activeChapter: 1 }));
+  const startCampaign = () => setCampaign(current => ({ ...current, playerName: current.playerName.trim(), started: !!current.playerName.trim(), activeChapter: 1 }));
   const openChapter = (chapter: Chapter) => {
     if (chapter.id > unlockedThrough && !campaign.completed.includes(chapter.id)) return;
     setCampaign(current => ({ ...current, activeChapter: chapter.id }));
@@ -776,10 +776,10 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
             <button className={campaign.mode === 'solo' ? 'selected' : ''} onClick={() => setCampaign(current => ({ ...current, mode: 'solo' }))}><CircleDot size={18}/><strong>Allein spielen</strong><small>Eine Person löst die Aufgaben.</small></button>
             <button className={campaign.mode === 'group' ? 'selected' : ''} onClick={() => setCampaign(current => ({ ...current, mode: 'group' }))}><Users size={18}/><strong>Gemeinsam spielen</strong><small>Eine kleine Gruppe berät und entscheidet zusammen.</small></button>
           </div>
-          {<label className="campaign-name-field">Name der Sachbearbeitung<select value={campaign.playerName} onChange={event => setCampaign(current => ({ ...current, playerName: event.target.value }))}>{playerNames.map(name => <option key={name} value={name}>{name}</option>)}</select><small>Funktion: Sachbearbeitung Haushalt</small></label>}
+          {<label className="campaign-name-field">Name der Sachbearbeitung<input type="text" list="mission-player-name-suggestions" value={campaign.playerName} onChange={event => setCampaign(current => ({ ...current, playerName: event.target.value }))} placeholder="Vollständigen Namen eingeben"/><datalist id="mission-player-name-suggestions">{playerNameSuggestions.map(name => <option key={name} value={name}/>)}</datalist><small>Zwei Namensvorschläge · Funktion: Sachbearbeitung Haushalt</small></label>}
           {campaign.mode === 'group' && <label className="campaign-name-field">Name des Teams<input value={campaign.groupName} onChange={event => setCampaign(current => ({ ...current, groupName: event.target.value }))} placeholder="z. B. Team Haushalt"/></label>}
           <div className="campaign-note">Die Kampagne wird an einem gemeinsamen Bildschirm gespielt. Aufgaben und Eingaben erfolgen direkt auf der Webseite; für einzelne Rätsel kann zusätzlich Papier und Stift hilfreich sein.</div>
-          <button className="primary-button full" onClick={startCampaign}>Kampagne beginnen <ChevronRight size={16}/></button>
+          <button className="primary-button full" onClick={startCampaign} disabled={!campaign.playerName.trim()}>Kampagne beginnen <ChevronRight size={16}/></button>
         </> : <>
           <div className="panel-heading"><div><div className="eyebrow">DEIN KAMPAGNENVERLAUF</div><h2>{campaign.mode === 'solo' ? 'Einzelmission' : campaign.groupName || 'Krisenteam'}</h2></div><Flag size={21}/></div>
           <div className="campaign-chapter-list">
@@ -810,7 +810,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">ANTWORT AUF DIE E-MAIL</div>
-          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {fullNameOf(departmentByChapter[selectedChapter || 1]?.lead || '')},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt</p></div>
+          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {firstNameOf(departmentByChapter[selectedChapter || 1]?.lead || '')},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt</p></div>
           <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
           {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
           {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.endingOptions?.find(ending => ending.id === campaign.endingId)?.explanation || puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
