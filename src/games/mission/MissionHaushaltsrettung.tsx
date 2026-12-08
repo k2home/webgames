@@ -550,7 +550,7 @@ const ancillaryContext: Record<number, { mail: string; memo: string; agenda: str
 
 type EvidencePresentation = 'report' | 'memo' | 'archive';
 const evidencePresentationByPuzzle: Record<string, EvidencePresentation[]> = {
-  notice:['archive','report','report','report'], gap:['report','memo','memo'], separation:['report','report','report','memo'], briefing:['memo','report','report','memo'],
+  'notice':['archive','report','report','report'], gap:['report','memo','memo'], separation:['report','report','report','memo'], briefing:['memo','report','report','memo'],
   'tax-forecast':['report','report','report','memo'], 'tax-gap':['report','report','report','memo'], 'tax-causes':['report','report','report','report','memo'], 'tax-response':['report','memo','memo','archive','memo'],
   'build-forecast':['report','memo','report'], 'build-overrun':['report','report','memo'], 'build-causes':['report','report','report'], 'build-decision':['report','memo','memo'],
   'grant-eligibility':['report','report','memo'], 'grant-amount':['report','report','memo'], 'grant-own-share':['report','report','memo'], 'grant-deadline':['memo','memo','archive'],
