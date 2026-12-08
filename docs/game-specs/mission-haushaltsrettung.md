@@ -484,11 +484,11 @@ Die Modal-Dokumente verwenden ein einheitliches, an kommunale Verwaltungsvorgän
 
 ### Fester Personenkreis
 
-Die fiktiven Funktionsträger werden einmalig im Quelltext festgelegt und in allen Kapiteln wiederverwendet. Dazu gehören insbesondere Bürgermeisterin Dr. Johanna Feld, Kämmerer Martin Reuter, Kämmereileiterin Sabine Vogt, Steueramtsleiter Daniel Krüger, Hochbauamtsleiterin Petra Seidel, Fördermittelkoordinatorin Nina Hartmann, Fachbereichsleiterin Miriam Albrecht, Rechnungsprüfer Erik Brandt und Büroleiterin Lena Winter. Die Zuordnung zu den Fachbereichen bleibt kapitelübergreifend stabil; Namen werden nicht bei jedem Rendern neu ausgelost.
+Die fiktiven Funktionsträger werden einmalig im Quelltext festgelegt und in allen Kapiteln wiederverwendet. Dazu gehören insbesondere Bürgermeisterin Dr. Johanna Feld, Kämmerer Martin Reuter, Kämmereileiterin Sabine Vogt, Steueramtsleiter Daniel Krüger, Hochbauamtsleiterin Petra Seidel, Fördermittelkoordinatorin Nina Hartmann, Fachbereichsleiterin Miriam Albrecht, Rechnungsprüfer Erik Brandt, Büroleiterin Lena Winter und Stadtarchivarin Claudia Neumann. Die Zuordnung zu den Fachbereichen bleibt kapitelübergreifend stabil; Namen werden nicht bei jedem Rendern neu ausgelost.
 
 ### Qualitätssicherung
 
-Der Prüfauftrag wird als erste E-Mail dargestellt. Die Spielenden erschließen selbst, welche Informationen aus E-Mails, Berichten, Aktenvermerken und Anlagen für die jeweilige Antwort maßgeblich sind. Die Zahlen, Hinweise und Erläuterungen bleiben erhalten. Die Antwortoptionen wurden sprachlich als vollständige, überprüfbare Tatsachenbehauptungen formuliert. Die Dokumente sind fiktive Spielunterlagen; Adresse, Telefonnummer und Webadresse im Briefkopf sind ebenfalls fiktiv.
+Die erste E-Mail steht an erster Stelle und enthält einen realistischen, auf das jeweilige Rätsel abgestimmten Arbeitsauftrag. Die Spielenden erschließen selbst, welche Informationen aus E-Mails, Berichten, Aktenvermerken und Anlagen für ihre Rückmeldung maßgeblich sind. Die Zahlen, Hinweise und Erläuterungen bleiben erhalten. Die Antwortoptionen sind vollständige, überprüfbare Tatsachenbehauptungen. Die Dokumente sind fiktive Spielunterlagen; Adresse, Telefonnummer und Webadresse im Briefkopf sind ebenfalls fiktiv.
 
 
 ## Überarbeitung der E-Mail-Korrespondenz und Antwortmails (Dezember 2026)
