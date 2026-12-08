@@ -153,14 +153,14 @@ const chapterTwoPuzzles: Puzzle[] = [
     task: 'Die Abweichungsnotiz zerlegt die Unterschreitung in drei Ursachen. Für die mittelfristige Planung soll die Kämmerei wissen, welcher Betrag nach Herausrechnung des ausdrücklich einmaligen Effekts aus den übrigen Ursachen verbleibt. Ermittle diesen Betrag in Euro.',
     evidence: [
       'Überleitung Plan zu Prognose: 12.400.000 € − 9.100.000 € = 3.300.000 € Unterschreitung.',
-      'Ursache A – Einmaleffekt: 2.200.000 €. Im Vorjahr war eine außergewöhnliche Nachzahlung eingegangen; sie ist nicht als jährlich wiederkehrender Ertrag belegt.',
+      'Ursache A – Einmaleffekt: 2.200.000 €. Der ursprüngliche Planansatz für 2026 übernahm eine erhöhte Basis aus früheren Planungsrunden. Diese enthielt noch 2.200.000 € aus der einmaligen Nachzahlung 2021; ein wiederkehrender Steuerfall ist dafür nicht nachgewiesen.',
       'Ursache B – Wirtschaftliche Entwicklung: 600.000 €. Die Steuerstelle bewertet die aktuelle Bemessungsgrundlage und Vorauszahlungen schwächer als bei der Planaufstellung.',
       'Ursache C – Erstattungen und Herabsetzungen: 500.000 €. Für den Prognosezeitraum werden zusätzliche Minderungen erwartet.',
       'Kontrollhinweis: Die drei Ursachen sind vorläufige Analysewerte und ergeben zusammen die gesamte Planabweichung. Die Zuordnung ist noch anhand der Einzelfälle zu belegen.'
     ],
     type: 'number', answer: '1100000', placeholder: 'Verbleibender Betrag in Euro',
     hints: ['Prüfe zunächst, ob die drei Ursachen zusammen die zuvor berechnete Abweichung ergeben.', 'Für die Frage nach dem verbleibenden Betrag wird nur Ursache A als ausdrücklich einmalig herausgerechnet.', '3.300.000 € Gesamtabweichung minus 2.200.000 € Einmaleffekt. Kontrollrechnung: 600.000 € + 500.000 €.'],
-    explanation: 'Richtig: 3.300.000 € − 2.200.000 € = 1.100.000 €. Derselbe Betrag ergibt sich aus 600.000 € wirtschaftlicher Entwicklung plus 500.000 € erwarteten Erstattungen und Herabsetzungen. Die 1,1 Mio. € sind damit der nicht durch den benannten Einmaleffekt erklärte Teil der aktuellen Abweichung. Das ist noch kein Beweis, dass dieser Betrag dauerhaft fortbesteht: Auch die beiden übrigen Ursachen müssen zeitlich, sachlich und anhand der Steuerdaten geprüft werden.'
+    explanation: 'Richtig: 3.300.000 € − 2.200.000 € = 1.100.000 €. Derselbe Betrag ergibt sich aus 600.000 € wirtschaftlicher Entwicklung plus 500.000 € erwarteten Erstattungen und Herabsetzungen. Die 2,2 Mio. € erklären den aus einer früheren Planungsrunde fortgeschriebenen Einmaleffekt; der Rest von 1,1 Mio. € ist damit noch nicht automatisch dauerhaft. Auch die beiden übrigen Ursachen müssen anhand aktueller Steuerdaten und Einzelfallnachweise geprüft werden.'
   },
   {
     id: 'tax-response', title: 'Die Prognose belastbar machen', scene: '11:38 Uhr · Risikovermerk für die Kämmereileitung',
@@ -224,7 +224,7 @@ const chapterThreePuzzles: Puzzle[] = [
 
 
 const chapterFourPuzzles: Puzzle[] = [
-  { id: 'grant-eligibility', title: 'Was ist überhaupt förderfähig?', scene: '09:14 Uhr · Fördermittelakte Stadtteilzentrum', task: 'Der fiktive Förderbescheid-Entwurf nennt förderfähige Kosten von höchstens 3.000.000 € innerhalb des Gesamtprojekts. Die aktuelle Projektprognose beträgt 10.200.000 €. Welche Aussage ist richtig?', evidence: [
+  { id: 'grant-eligibility', title: 'Was ist überhaupt förderfähig?', scene: '09:14 Uhr · Fördermittelakte Stadtteilzentrum', task: 'Der Entwurf des Förderbescheids zum Programm STZ-26 nennt eine Bemessungsgrenze von 3.000.000 €. Die aktuelle Projektprognose beträgt 10.200.000 €. Welche Kostenbasis darf nach den vorliegenden Programmunterlagen höchstens angesetzt werden?', evidence: [
       "Gesamte Endkostenprognose: 10.200.000 €.",
       "Kostenblatt Förderprogramm STZ-26, geprüfter Stand 02. Dezember 2026: Rohbau und Tragwerk 2.200.000 €, technische Gebäudeausrüstung 800.000 €, barrierefreie Erschließung 400.000 €; zusammen 3.400.000 €. Grundstückserwerb, bewegliche Ausstattung und zusätzliche Nutzerwünsche sind nach dem Programmentwurf nicht förderfähig.",
       "Programmobergrenze der Bemessungsgrundlage: 3.000.000 €. Die Obergrenze gilt unabhängig davon, dass die nach Kostenarten grundsätzlich förderfähigen Ausgaben 3.400.000 € betragen."
@@ -234,7 +234,7 @@ const chapterFourPuzzles: Puzzle[] = [
       'Für die Förderberechnung sind nur die anerkannten Kostenarten bis zur Bemessungsgrenze von 3.000.000 € maßgeblich.',
       'Die Bemessungsgrenze von 3.000.000 € entspricht automatisch dem bewilligten Zuschussbetrag.',
       'Bereits bezahlte Rechnungen sind unabhängig vom Förderbescheid vollständig förderfähig.'
-    ], answer: 'Für die Förderberechnung sind nur die anerkannten Kostenarten bis zur Bemessungsgrenze von 3.000.000 € maßgeblich.', hints: ['Gesamtkosten eines Projekts und förderfähige Ausgaben sind nicht dasselbe.', 'Die Akte nennt ausdrücklich eine begrenzte förderfähige Bemessungsgrundlage.', 'Die 3 Mio. € sind die Basis für die Berechnung, nicht bereits die Höhe des Zuschusses.'], explanation: 'Richtig. Die Förderfähigkeit richtet sich nach den Bedingungen des konkreten Programms. Im fiktiven Fall können höchstens 3,0 Mio. € als Bemessungsgrundlage angesetzt werden. Die übrigen Projektkosten werden dadurch nicht automatisch förderfähig.' },
+    ], answer: 'Für die Förderberechnung sind nur die anerkannten Kostenarten bis zur Bemessungsgrenze von 3.000.000 € maßgeblich.', hints: ['Gesamtkosten eines Projekts und förderfähige Ausgaben sind nicht dasselbe.', 'Die Akte nennt ausdrücklich eine begrenzte förderfähige Bemessungsgrundlage.', 'Die 3 Mio. € sind die Basis für die Berechnung, nicht bereits die Höhe des Zuschusses.'], explanation: 'Richtig. Die Förderfähigkeit richtet sich nach den Bedingungen des konkreten Programms. Nach dem vorliegenden Programmentwurf können höchstens 3,0 Mio. € als Bemessungsgrundlage angesetzt werden. Die übrigen Projektkosten werden dadurch nicht automatisch förderfähig.' },
   { id: 'grant-amount', title: 'Den möglichen Zuschuss berechnen', scene: '09:36 Uhr · Förderquoten und Höchstbetrag', task: 'Das Programm sieht einen Zuschuss von 40 % der anerkannten förderfähigen Kosten vor, höchstens jedoch 1.200.000 €. Bei einer Bemessungsgrundlage von 3.000.000 €: Wie hoch wäre der Zuschuss nach dieser Regel?', evidence: [
       "Anerkannte Bemessungsgrundlage: höchstens 3.000.000 €.",
       "Förderquote: 40 %; absoluter Höchstbetrag: 1.200.000 €.",
@@ -246,10 +246,10 @@ const chapterFourPuzzles: Puzzle[] = [
       "Rechnerisch möglicher Zuschuss: 1.200.000 €; der Antrag ist noch nicht bewilligt.",
       "Weitere Eigen- oder Drittmittel sind in dieser vereinfachten Rechnung nicht ausgewiesen; Projektfinanzierungsbedarf ist nicht gleich jährlicher Ergebnisfehlbetrag."
     ],
-    type: 'number', answer: '9000000', placeholder: 'Betrag in Euro', hints: ['Der Zuschuss deckt nicht die gesamten Projektkosten.', 'Ziehe den möglichen Zuschuss von den Gesamtkosten ab.', '10.200.000 € − 1.200.000 €.'], explanation: 'Richtig: 10.200.000 € − 1.200.000 € = 9.000.000 €. Selbst bei vollständiger Bewilligung bliebe ein kommunaler Finanzierungsbedarf von 9,0 Mio. €. Die Förderung löst die Kostenüberschreitung also nicht allein.' },
+    type: 'number', answer: '9000000', placeholder: 'Betrag in Euro', hints: ['Der Zuschuss deckt nicht die gesamten Projektkosten.', 'Ziehe den möglichen Zuschuss von den Gesamtkosten ab.', '10.200.000 € − 1.200.000 €.'], explanation: 'Richtig: 10.200.000 € − 1.200.000 € = 9.000.000 €. Selbst bei vollständiger Bewilligung müsste die Stadt kumuliert 9,0 Mio. € der Gesamtkosten aus eigenen oder weiteren Drittmitteln decken. Das ist der kommunale Finanzierungsanteil über die gesamte Projektlaufzeit, nicht der noch offene Zahlungsbedarf ab heute. Die Förderung löst die Kostenüberschreitung also nicht allein.' },
   { id: 'grant-deadline', title: 'Der riskante nächste Schritt', scene: '10:27 Uhr · Vergabevermerk und Förderbedingungen', task: 'Der Fachbereich möchte den nächsten Bauauftrag sofort vergeben. In den fiktiven Förderbedingungen steht: Ein vorzeitiger Maßnahmenbeginn ist grundsätzlich förderschädlich, sofern keine ausdrückliche schriftliche Zustimmung vorliegt. Der Förderantrag ist eingereicht, ein Bewilligungsbescheid liegt aber noch nicht vor. Was sollte die Kämmerei empfehlen?', evidence: [
       "Förderstatus: Antrag eingereicht; noch keine Bewilligung und keine schriftliche Zustimmung zum vorzeitigen Maßnahmenbeginn dokumentiert.",
-      "Fiktive Nebenbestimmung: Vorzeitiger Beginn kann ohne vorherige schriftliche Zustimmung zum Förderausschluss führen.",
+      "Nebenbestimmung im Programmentwurf: Ein vorzeitiger Beginn kann ohne vorherige schriftliche Zustimmung zum Förderausschluss führen.",
       "Ein Auftrag ist noch nicht vergeben; eine Verschiebung kann aber Termin- und Folgekosten auslösen."
     ],
     type: 'choice', options: [
@@ -428,7 +428,7 @@ const chapterNinePuzzles: Puzzle[] = [
   { id: 'archive-timeline', title: 'Die Chronologie der Krise', scene: '08:40 Uhr · Stadtarchiv, Akte „Haushalt 2020–2024“', task: 'Drei Aktenvermerke liegen vor: (1) 2020 wurde ein erweitertes Leistungsangebot mit laufenden Folgekosten beschlossen, ohne dauerhafte Gegenfinanzierung zu benennen. (2) 2021 ging eine einmalige Gewerbesteuernachzahlung von 2.200.000 € ein. (3) 2022 wurde diese Einnahme in der mittelfristigen Planung weitergeführt, obwohl ein Vermerk sie als Einmaleffekt kennzeichnete. Welche Reihenfolge bildet den Ablauf richtig ab?', evidence: [
       "17.12.2020, Ratsbeschluss 20/143: Erweiterung des kommunalen Stadtteilangebots ab 01.01.2021. Die Beschlussvorlage enthält eine jährliche Folgekostenschätzung, benennt aber keine dauerhafte Gegenfinanzierung.",
       "2021, Gewerbesteuer-Kassenjournal vom 18.11.2021: einmalige Nachzahlung eines Großbetriebs in Höhe von 2.200.000 €. Der Steuervermerk vom 22.11.2021 kennzeichnet den Vorgang ausdrücklich als nicht wiederkehrend.",
-      "Haushaltsplanentwurf 2022, Arbeitsblatt mittelfristige Ergebnisplanung vom 14.09.2021: Der erhöhte Gewerbesteuerwert wurde in die Folgejahre übertragen. Ein Prüfhinweis zum Einmaleffekt war in der Steuerakte vorhanden, wurde in der Planüberleitung aber nicht berücksichtigt."
+      "Haushaltsplanentwurf 2022, Arbeitsblatt mittelfristige Ergebnisplanung vom 14.09.2022: Der erhöhte Gewerbesteuerwert wurde in die Folgejahre übertragen und in den folgenden Planungsrunden ohne erneute Prüfung fortgeschrieben. Ein Prüfhinweis zum Einmaleffekt war in der Steuerakte vorhanden, wurde in der Planüberleitung aber nicht berücksichtigt."
     ],
     type: 'choice', options: [
       'Die zeitliche Reihenfolge lautet: Einmaleffekt 2021, Angebotserweiterung 2020, Fortschreibung 2022.',
@@ -436,13 +436,13 @@ const chapterNinePuzzles: Puzzle[] = [
       'Die zeitliche Reihenfolge lautet: Fortschreibung 2022, Einmaleffekt 2021, Angebotserweiterung 2020.',
       'Die zeitliche Reihenfolge lautet: Angebotserweiterung 2020, Fortschreibung 2022, Einmaleffekt 2021.'
     ], answer: 'Die zeitliche Reihenfolge lautet: Angebotserweiterung 2020, Einmaleffekt 2021, Fortschreibung 2022.', hints: ['Achte auf die Jahreszahlen in den drei Vermerken.', 'Der laufende Aufwand entstand vor der einmaligen Einnahme.', 'Die Fortschreibung in der Planung erfolgte erst nach dem Eingang der Nachzahlung.'], explanation: 'Richtig. Zuerst wurden 2020 laufende Folgekosten ausgelöst. 2021 kam eine einmalige Gewerbesteuernachzahlung hinzu. 2022 wurde diese Einnahme trotz des Hinweises auf ihren Einmalcharakter weitergeführt. Die zeitliche Abfolge macht den strukturellen Fehler sichtbar.' },
-  { id: 'archive-cause', title: 'Der Denkfehler im Haushalt', scene: '09:06 Uhr · Randnotiz aus der Kämmerei', task: 'Die Akte zeigt: Eine einmalige Gewerbesteuernachzahlung wurde zur Finanzierung eines dauerhaft erweiterten Leistungsangebots herangezogen und später in der Planung wie eine wiederkehrende Einnahme behandelt. Welcher strukturelle Fehler liegt darin?', evidence: [
+  { id: 'archive-cause', title: 'Der Denkfehler im Haushalt', scene: '09:06 Uhr · Randnotiz aus der Kämmerei', task: 'Die Akte zeigt: Eine einmalige Gewerbesteuernachzahlung wurde zur Finanzierung eines dauerhaft erweiterten Leistungsangebots herangezogen. Der erhöhte Ertragswert wurde anschließend über mehrere Planungsrunden fortgeschrieben, obwohl der Einmalcharakter dokumentiert war. Welcher strukturelle Fehler liegt darin?', evidence: [
       "Die Leistungserweiterung wurde zum 01.01.2021 dauerhaft eingerichtet und erzeugt jährlich wiederkehrende Personal-, Betriebs- und Unterhaltungskosten. Eine Befristung oder automatische Beendigung war im Ratsbeschluss nicht vorgesehen.",
       "Die Gewerbesteuernachzahlung von 2.200.000 € ging einmalig im November 2021 ein. Ein gleichartiger Folgeanspruch oder eine Wiederholung war in der Steuerakte nicht prognostiziert.",
       "Der Steuervermerk vom 22.11.2021 kennzeichnete die Zahlung ausdrücklich als Einmaleffekt; in der mittelfristigen Planüberleitung für 2022 wurde der erhöhte Wert dennoch ohne Bereinigung fortgeschrieben."
     ],
     type: 'choice', options: [
-      'Eine einmalige Einnahme wurde zur dauerhaften Finanzierung laufender Ausgaben verwendet.',
+      'Eine einmalige Einnahme wurde als dauerhafte Deckung für laufende Ausgaben behandelt.',
       'Die einmalige Einnahme durfte grundsätzlich nicht im Haushalt gebucht werden.',
       'Jede Gewerbesteuernachzahlung ist zwingend ausschließlich für Investitionen zu verwenden.',
       'Ein dauerhaftes Leistungsangebot darf grundsätzlich nicht aus Steuereinnahmen finanziert werden.'
