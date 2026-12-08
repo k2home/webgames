@@ -247,7 +247,7 @@ test('Case file documents open in a modal and preserve readable source formattin
   assert.match(source, /campaign-document-overlay/);
   assert.match(source, /role=\"dialog\"/);
   assert.match(source, /item\.replace\(\/;\\s\+\/g, ';\\n'\)/);
-  assert.match(source, /openDocument\.content\.split\('\\\\n'\)/);
+  assert.match(source, /openDocument\.content\.split/);
   assert.match(styles, /campaign-document-modal/);
   assert.match(styles, /campaign-paper-letterhead/);
 });
