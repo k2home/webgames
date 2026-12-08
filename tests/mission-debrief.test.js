@@ -318,6 +318,9 @@ test('Document metadata preserves original archive dates, provenance and documen
 test('Original email evidence keeps its full time, subject and message body', () => {
   assert.match(source, /function emailSubjectFromEvidence/);
   assert.match(source, /function emailBodyFromEvidence/);
+  assert.match(source, /const originalTime = item\.match/);
+  assert.match(source, /openDocument\.presentationType === 'email' && openDocument\.time/);
+  assert.match(source, /07:58 Uhr, Betreff/);
   assert.match(source, /07:58 Uhr, Betreff „Arbeitsstand Haushaltsentwurf 2027“/);
   assert.match(source, /emailSubjectFromEvidence\(item, context\.emailSubject\)/);
   assert.match(source, /emailBodyFromEvidence\(item\)/);
