@@ -300,7 +300,7 @@ test('All multiple-choice replies are complete factual statements', () => {
 test('Municipal officials retain one stable fictional identity across all chapters', () => {
   assert.match(source, /mayor: 'Bürgermeisterin Dr\. Johanna Feld'/);
   assert.match(source, /treasurer: 'Kämmerer Martin Reuter'/);
-  assert.match(source, /treasury: 'Leiterin Kämmerei Sabine Vogt'/);
+  assert.match(source, /treasury: 'Kämmereileiterin Sabine Vogt'/);
   assert.match(source, /tax: 'Amtsleiter Daniel Krüger'/);
   assert.match(source, /building: 'Amtsleiterin Petra Seidel'/);
   assert.match(source, /departmentByChapter: Record<number/);
