@@ -28,7 +28,7 @@ const chapterOnePuzzles: Puzzle[] = [
     id: 'notice', title: 'Die erste Alarmmeldung', scene: '08:12 Uhr · Büro der Kämmereileitung · E-Mail und Vorbericht',
     task: 'Die Bürgermeisterin verlangt eine erste Lageeinschätzung, bevor sie den Verwaltungsvorstand informiert. Prüfe die Aktenauszüge: Welche Schlussfolgerung ist durch die vorliegenden Informationen tatsächlich gedeckt – und welche wäre voreilig?',
     evidence: [
-      'E-Mail der Kämmereileitung, 07:58 Uhr: „Der Entwurf des Haushaltsplans weist im kommenden Jahr ein negatives ordentliches Ergebnis aus. Die Aufstellung ist noch nicht abgeschlossen.“',
+      'E-Mail der Kämmereileitung (07:58 Uhr, Betreff „Arbeitsstand Haushaltsentwurf 2027“): „Der Entwurf des Haushaltsplans weist im kommenden Jahr ein negatives ordentliches Ergebnis aus. Die Aufstellung ist noch nicht abgeschlossen.“',
       'Vorbericht zum Haushaltsentwurf 2027, Arbeitsstand 30. November 2026: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €. Die Ertragszahl enthält bereits den für 2027 angesetzten Gewerbesteuerwert von 9,1 Mio. €, der auf der zuletzt validierten Prognose für 2026 beruht.',
       'Liquiditätsübersicht: Für den nächsten Monat sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
       'Investitionsübersicht: Für bereits beschlossene Investitionen sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
@@ -650,6 +650,15 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
   return <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>;
 }
 
+function emailSubjectFromEvidence(item: string, fallback: string): string {
+  return item.match(/Betreff „([^”]+)“/)?.[1] || `${fallback} · ergänzende Nachricht`;
+}
+function emailBodyFromEvidence(item: string): string {
+  const closing = item.indexOf('):');
+  const body = closing >= 0 ? item.slice(closing + 2).trim() : item.replace(/^E-Mail[^:]*:\\s*/i, '');
+  return body.replace(/^„|“$/g, '');
+}
+
 function archiveSourceAuthor(item: string): string {
   if (/Ratsbeschluss/i.test(item)) return 'Rat der Stadt Schluchz · Beschlussauszug';
   if (/Gewerbesteuer-Kassenjournal/i.test(item)) return 'Stadtkasse / Steuerstelle · Kassenjournal';
@@ -678,8 +687,8 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
       id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0] || item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
       from: chapterId === 9 && presentationType === 'archive' ? archiveSourceAuthor(item) : department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : chapterId === 9 && presentationType === 'archive' ? 'Stadtarchiv · Bestand Haushalt 2020–2024' : 'Elektronische Vorgangsakte · Stadt Schluchz',
-      subject: isEmail ? context.emailSubject : `${context.emailSubject} – ${kind.toLowerCase()}`,
-      content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '')}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
+      subject: isEmail ? emailSubjectFromEvidence(item, context.emailSubject) : `${context.emailSubject} – ${kind.toLowerCase()}`,
+      content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${emailBodyFromEvidence(item)}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
     });
   });
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'table', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
