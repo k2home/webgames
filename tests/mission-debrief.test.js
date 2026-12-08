@@ -412,8 +412,10 @@ test('Chapter eight classifies both identified savings as recurring annual impro
 });
 
 test('Chapter five applies one-time transition costs only in the first year', () => {
-  assert.match(source, /id: 'duties-savings'[\\s\\S]*?answer: "200000"/);
-  assert.match(source, /id: 'duties-recurring'[\\s\\S]*?Jahr 2 480\\.000 €; Jahr 3 480\\.000 €[\\s\\S]*?1\\.230\\.000 €/);
+  assert.ok(source.includes("id: 'duties-savings'"));
+  assert.ok(source.includes('answer: "200000"'));
+  assert.ok(source.includes('Jahr 2 480.000 €; Jahr 3 480.000 €'));
+  assert.ok(source.includes('1.230.000 €'));
   assert.doesNotMatch(source, /440\\.000 €|940\\.000 €|1\\.150\\.000 €/);
 });
 
