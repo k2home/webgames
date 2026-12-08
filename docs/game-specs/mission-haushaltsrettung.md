@@ -649,7 +649,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 - Die E-Mail aus der Kämmerei behält ihre ursprüngliche Uhrzeit, ihren eigenen Betreff und den vollständigen Nachrichtentext. Die Zeitangabe wird beim Entfernen des E-Mail-Kopfes nicht versehentlich abgeschnitten.
 - Berichte kennzeichnen das Datum als Dokumentdatum und nicht als Datenstand. Die Tabellenanlage zeigt ebenfalls das Erstellungsdatum und erhält keine künstliche Briefsignatur.
 - Aktenvermerke, Berichte, Sitzungsunterlagen, Tabellen und Archivblätter verwenden unterschiedliche Abschlusszeilen. Ein allgemeiner Gruß- und Unterschriftsblock wird nicht mehr an Dokumentarten angehängt, bei denen er unpassend wäre.
-- Die vier Tagesordnungspunkte je Kapitel werden unter einem gemeinsamen Sitzungsrahmen mit den TOP-Nummern 01 bis 04 geführt. Betreff, Tagesordnung, Sachstand, Zuständigkeit und Anlagenverzeichnis bleiben je Rätsel konkret.
+- Sitzungsunterlagen werden nicht mehr automatisch für jede Frage erzeugt. Wenn eine Sitzung für den konkreten Vorgang sinnvoll ist, erhält sie eine eigene Tagesordnung oder ein Protokoll; andernfalls wird ein passenderer Dokumenttyp verwendet.
 
 
 ### Prüfliste: Einzelprüfung aller 40 Rätsel
