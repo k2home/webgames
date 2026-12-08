@@ -606,38 +606,28 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
   const paragraphs = document.content.split('\n').filter(Boolean);
   if (document.presentationType === 'report') {
     const metrics = reportMetrics(document.content);
-    return <div className="campaign-paper-report"><div className="campaign-report-heading"><span>FACHBEREICHLICHE AUSWERTUNG</span><strong>{document.subject}</strong><small>Dokumentdatum: {document.date} · Quelle: {document.origin || document.from}</small></div>
+    return <div className="campaign-paper-report"><div className="campaign-report-heading"><span>{document.kind.toUpperCase()}</span><strong>{document.subject}</strong><small>Dokumentdatum: {document.date} · Quelle: {document.origin || document.from}</small></div>
       {metrics.length > 0 && <div className="campaign-report-metrics">{metrics.map((metric,index)=><div key={index}><small>{metric.label}</small><strong>{metric.value}</strong></div>)}</div>}
-      <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-report-footnote">Arbeitsstand · Werte und Einordnungen gemäß vorliegendem Vorgang</div></div>;
+      <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div></div>;
   }
   if (document.presentationType === 'memo') {
-    const sections = [
-      { label: 'Anlass', test: /^(Anlass)\s*:/i },
-      { label: 'Prüfung / Bewertung', test: /^(Prüfung|Bewertung|Prüfhinweis|Prüfvermerk|Kontrollhinweis)\b/i },
-      { label: 'Ergebnis', test: /^(Ergebnis|Feststellung)\s*:/i },
-      { label: 'Verfügung / weiteres Vorgehen', test: /^(Verfügung|Weiteres Vorgehen|Empfehlung)\s*:/i }
-    ];
-    const buckets = sections.map(section => ({ ...section, items: [] as string[] }));
-    const sachstand: string[] = [];
-    paragraphs.forEach(paragraph => {
-      const section = buckets.find(item => item.test.test(paragraph));
-      if (section) section.items.push(paragraph);
-      else sachstand.push(paragraph);
+    const labeled = paragraphs.map(paragraph => {
+      const match = paragraph.match(/^([^:]{2,42}):\s*(.*)$/);
+      return match ? { label: match[1].trim(), value: match[2].trim() } : null;
     });
-    return <div className="campaign-paper-memo"><div className="campaign-memo-form-heading">AKTENVERMERK <span>Interner Geschäftsgang</span></div>
+    const hasLabels = labeled.some(Boolean);
+    return <div className="campaign-paper-memo"><div className="campaign-memo-form-heading">AKTENVERMERK <span>{document.origin || document.from}</span></div>
       <div className="campaign-memo-field"><strong>Betreff</strong><p>{document.subject}</p></div>
-      <div className="campaign-memo-field"><strong>Anlass</strong><p>{buckets[0].items.length ? buckets[0].items.join(' ') : 'Im vorliegenden Schriftstück nicht gesondert ausgewiesen'}</p></div>
-      <div className="campaign-memo-field"><strong>Sachstand</strong><p>{sachstand.length ? sachstand.join(' ') : 'Im vorliegenden Schriftstück nicht gesondert ausgewiesen'}</p></div>
-      {buckets.slice(1).map(section => <div className="campaign-memo-field" key={section.label}><strong>{section.label}</strong><p>{section.items.length ? section.items.join(' ') : 'Im vorliegenden Schriftstück nicht gesondert ausgewiesen'}</p></div>)}
+      {hasLabels ? labeled.map((field,index) => field ? <div className="campaign-memo-field" key={index}><strong>{field.label}</strong><p>{field.value}</p></div> : <p key={index}>{paragraphs[index]}</p>) : <div className="campaign-paper-content">{paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div>}
     </div>;
   }
   if (document.presentationType === 'archive') return <div className="campaign-paper-archive"><div className="campaign-archive-top"><span>STADT SCHLUCHZ · AKTENABLAGE</span><strong>AKTENBLATT</strong></div>
-    <div className="campaign-archive-fields"><div><small>Aktenzeichen</small><strong>{document.reference}</strong></div><div><small>Blattnummer im digitalen Auszug</small><strong>{String(document.pageNumber||1).padStart(2,'0')}</strong></div><div><small>Herkunft / Bestand</small><strong>{document.origin||document.from}</strong></div><div><small>Datum / Zeitraum laut Beleg</small><strong>{document.sourceDate || 'Im Belegtext nicht ausgewiesen'}</strong></div></div>
+    <div className="campaign-archive-fields"><div><small>Aktenzeichen</small><strong>{document.reference}</strong></div>{document.pageNumber !== undefined && <div><small>Blattnummer im digitalen Auszug</small><strong>{String(document.pageNumber).padStart(2,'0')}</strong></div>}<div><small>Herkunft / Bestand</small><strong>{document.origin||document.from}</strong></div>{document.sourceDate && <div><small>Datum laut Original</small><strong>{document.sourceDate}</strong></div>}</div>
     <div className="campaign-archive-source">Übernommener Schriftstückinhalt</div><div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-archive-stamp">ABLAGE<br/>VORGANG</div></div>;
   if (document.presentationType === 'meeting') {
     const agendaItems = paragraphs.slice(0, 4);
     const meetingNotes = paragraphs.slice(4);
-    return <div className="campaign-paper-meeting"><div className="campaign-meeting-header"><span>SITZUNGSVORLAGE · VERWALTUNGSINTERNE ABSTIMMUNG</span><strong>{document.meeting?.name||'Interne Abstimmungsrunde'}</strong></div>
+    return <div className="campaign-paper-meeting"><div className="campaign-meeting-header"><span>SITZUNGSVORLAGE · VERWALTUNGSINTERNE ABSTIMMUNG</span><strong>{document.meeting?.name||document.title}</strong></div>
       <div className="campaign-meeting-meta"><div><small>Sitzungsdatum</small><strong>{document.date}</strong></div><div><small>TOP-Nummer</small><strong>{document.meeting?.topNumber||'–'}</strong></div><div><small>Zuständigkeit</small><strong>{document.meeting?.responsible||document.from}</strong></div></div>
       <h3>Tagesordnungspunkt</h3><div className="campaign-meeting-topic">{document.subject}</div><h3>Tagesordnung</h3><ol className="campaign-meeting-agenda">{agendaItems.map((item,index)=><li key={index}>{item}</li>)}</ol>
       <h3>Sachstand und Beratungsgrundlage</h3><div className="campaign-paper-content">{meetingNotes.map((line,index)=><p key={index}>{line}</p>)}</div>
@@ -645,7 +635,6 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
   }
   return <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>;
 }
-
 function emailSubjectFromEvidence(item: string, fallback: string): string {
   return item.match(/Betreff „([^”]+)“/)?.[1] || `${fallback} · ergänzende Nachricht`;
 }
@@ -690,29 +679,26 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     const presentationType = isEmail ? 'email' : evidencePresentation(puzzle.id, index, item);
     const title = evidenceDocumentTitle(item, presentationType);
     const kind = presentationType === 'email' ? 'E-Mail' : presentationType === 'report' ? 'Bericht / Auswertung' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug';
+    const originalDate = item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0];
     docs.push({
-      id: `source-${index}`, title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0] || item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
+      id: `source-${index}`, title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: originalDate,
       from: chapterId === 9 && presentationType === 'archive' ? archiveSourceAuthor(item) : department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : chapterId === 9 && presentationType === 'archive' ? 'Stadtarchiv · Bestand Haushalt 2020–2024' : 'Elektronische Vorgangsakte · Stadt Schluchz',
       subject: isEmail ? emailSubjectFromEvidence(item, context.emailSubject) : presentationType === 'archive' ? title : `${context.emailSubject} – ${kind.toLowerCase()}`,
       content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${emailBodyFromEvidence(item)}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
     });
   });
-  if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'table', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
-  docs.push({
-    id: 'memo-context', title: 'Aktenvermerk · ' + context.memoSubject, kind: 'Aktenvermerk', presentationType: 'memo', date, reference: `${ref}-O1`, origin: department.name,
-    from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: context.memoSubject,
-    content: context.memoContent
-  });
-  docs.push({
-    id: 'agenda-context', title: 'Sitzungsunterlage · ' + context.meetingName, kind: 'Sitzungsunterlage', presentationType: 'meeting', date, reference: `${ref}-S1`, origin: department.name,
-    meeting: { name: `Verwaltungsvorstand · ${chapters[chapterId - 1]?.title || 'Haushaltsberatung'}`, topNumber: `TOP ${String(puzzleIndex + 1).padStart(2, '0')}`, responsible: department.lead, attachments: docs.filter(document => document.id !== 'request-email').map(document => ({ title: document.title, reference: document.reference })) },
-    from: schluchzOfficials.treasurer, to: 'Verwaltungsvorstand · Stadt Schluchz', subject: context.meetingName,
-    content: `${context.agenda.join('\n')}\n\nSachstand: ${context.meetingNotes}`
+  if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'table', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Die Tabelle enthält die für den Vorgang zusammengestellten Konten- und Mengenangaben.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
+  context.supplementaryDocuments.forEach((item, index) => {
+    docs.push({
+      id: item.id, title: item.title, kind: item.kind, presentationType: item.presentationType, date: item.sourceDate || date,
+      reference: `${ref}-X${index + 1}`, origin: item.origin || department.name, sourceDate: item.sourceDate,
+      from: item.from, to: item.presentationType === 'email' ? 'Sachbearbeitung Haushalt · Stadt Schluchz' : 'Elektronische Vorgangsakte · Stadt Schluchz',
+      subject: item.subject, content: item.content
+    });
   });
   return docs;
 }
-
 const chapterSummaries: Record<number, string> = {
   1: 'Das Krisenteam hat die vorläufige Ergebnislücke von 3,5 Mio. € identifiziert und Ergebnisplanung, Investitionsfinanzierung und Liquidität sauber getrennt. Im nächsten Kapitel führt die Spur zu einer auffälligen Abweichung bei der Gewerbesteuer.',
   2: 'Die Gewerbesteuerprognose liegt 3,3 Mio. € unter dem Ansatz. Das Team hat Plan, Prognose und unterjährige Zahlungseingänge unterschieden und die Abweichung in vorläufige Ursachen zerlegt. Der nächste Prüfpunkt ist ein kommunales Bauprojekt, dessen Kostenentwicklung ebenfalls aus dem Ruder zu laufen scheint.',
