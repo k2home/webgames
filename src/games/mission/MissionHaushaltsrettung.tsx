@@ -581,7 +581,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   const docs: CaseDocument[] = [{
     id: 'request-email', title: 'E-Mail · ' + mailSubjects[chapterId], kind: 'E-Mail', date, reference: ref + '-E1',
     from: sender, to: `${playerName} · Sachbearbeitung Haushalt`, subject: mailSubjects[chapterId],
-    content: `Hallo ${playerName},\\n\\n${mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length]}\\n\\n${mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]}\\n\\nViele Grüße\\n${sender}\\n${department.name} · Stadt Schluchz`
+    content: `Hallo ${playerName},\n\n${mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length]}\n\n${mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]}\n\nViele Grüße\n${sender}\n${department.name} · Stadt Schluchz`
   }];
   (puzzle.evidence || []).forEach((item, index) => {
     const title = item.split(/[,:–—]/)[0].trim();
@@ -592,7 +592,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
       from: department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz',
       subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`,
-      content: isEmail ? `Hallo ${playerName},\\n\\n${item.replace(/^E-Mail[^:]*:\\s*/, '').replace(/^„|“$/g, '')}\\n\\nViele Grüße\\n${department.lead}` : item.replace(/;\\s+/g, ';\\n')
+      content: isEmail ? `Hallo ${playerName},\n\n${item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '')}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
     });
   });
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', date, reference: `${ref}-T1`, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
@@ -604,12 +604,12 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   docs.push({
     id: 'memo-context', title: 'Aktennotiz · Zuständigkeit und weitere Bearbeitung', kind: 'Aktenvermerk', date, reference: `${ref}-O1`,
     from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `Geschäftsgang zum Vorgang „${puzzle.title}“`,
-    content: `Anlass: Bearbeitung des Vorgangs „${puzzle.title}“ im Rahmen der verwaltungsinternen Haushaltsprüfung.\n\nZuständigkeit: ${department.name}. Die Federführung liegt bei ${department.lead}; die finanzielle Gesamtkoordination erfolgt durch ${schluchzOfficials.treasury}.\n\nWeiteres Vorgehen: ${context.memo}\n\n${department.lead}\n${department.name} · Stadt Schluchz`
+    content: `Bearbeitung: ${playerName} · Sachbearbeitung Haushalt.\n\nAnlass: Bearbeitung des Vorgangs „${puzzle.title}“ im Rahmen der verwaltungsinternen Haushaltsprüfung.\n\nZuständigkeit: ${department.name}. Die Federführung liegt bei ${department.lead}; die finanzielle Gesamtkoordination erfolgt durch ${schluchzOfficials.treasury}.\n\nWeiteres Vorgehen: ${context.memo}\n\n${department.lead}\n${department.name} · Stadt Schluchz`
   });
   docs.push({
     id: 'agenda-context', title: 'Sitzungsunterlage · Tagesordnung', kind: 'Sitzungsunterlage', date, reference: `${ref}-S1`,
     from: schluchzOfficials.treasurer, to: 'Verwaltungsvorstand · Stadt Schluchz', subject: `Tagesordnungspunkt: ${puzzle.title}`,
-    content: `${context.agenda}\n\nDie Sitzung dient der verwaltungsinternen Koordination. Beschlüsse und fachliche Bewertungen werden in gesonderten Vorlagen dokumentiert.\n\nMartin Reuter\nKämmerer · Stadt Schluchz`
+    content: `${context.agenda}\n\nDie Sitzung dient der verwaltungsinternen Koordination. Beschlüsse und fachliche Bewertungen werden in gesonderten Vorlagen dokumentiert.\n\nBearbeitung: ${playerName} · Sachbearbeitung Haushalt\n\nMartin Reuter\nKämmerer · Stadt Schluchz`
   });
   return docs;
 }
