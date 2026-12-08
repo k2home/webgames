@@ -274,7 +274,7 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
 
 test('Every puzzle starts with an email request and hides no document relevance labels', () => {
   assert.match(source, /id: 'request-email', title: 'E-Mail · ' \+ mailSubjects\[chapterId\], kind: 'E-Mail'/);
-  assert.ok(source.includes('content: `Hallo ${firstNameOf(playerName)},'));
+  assert.ok(source.includes('content: isEmail ? `Hallo ${firstNameOf(playerName)},'));
   assert.ok(source.includes('mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]'));
   assert.doesNotMatch(source, /puzzle\.task/);
   assert.match(source, /id: 'mail-context'/);
