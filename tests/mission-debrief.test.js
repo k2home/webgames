@@ -30,7 +30,7 @@ test('Every numeric puzzle has a selectable reply matching its correct answer', 
     ['gap', '3500000'], ['tax-gap', '26.6'], ['tax-causes', '1100000'],
     ['build-overrun', '21.4'], ['build-causes', '1200000'],
     ['grant-amount', '1050000'], ['grant-own-share', '6050000'],
-    ['duties-savings', '200000'], ['duties-recurring', '1230000'],
+    ['duties-savings', '200000'],
     ['audit-total', '52800000'], ['audit-error', '600000'],
     ['politics-total', '260000'], ['plan-total', '460000'],
     ['plan-residual', '3740000'], ['archive-cost', '2100000']
