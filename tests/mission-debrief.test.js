@@ -428,10 +428,10 @@ test('The 40 assignment emails are contextual and do not disclose the correct an
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  assert.equal(contexts.split('emailSubject:').length - 1, 40);
+  assert.equal([...contexts.matchAll(/^  (?:'[^']+'|[a-z][a-z0-9-]*):\{/gm)].length, 40);
   assert.doesNotMatch(contexts, /richtige Antwort|Lösungsweg|korrekte Lösung|die Antwort lautet/i);
   assert.match(contexts, /Bitte/);
-  assert.match(source, /to: `${playerName} · Sachbearbeitung Haushalt`/);
+  assert.ok(source.includes('to: `${playerName} · Sachbearbeitung Haushalt`'));
   assert.match(source, /content: `Hallo ${firstNameOf\(playerName\)},/);
 });
 
