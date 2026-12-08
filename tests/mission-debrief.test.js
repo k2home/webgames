@@ -32,7 +32,8 @@ test('Chapter one progress and correct verification survive browser reloads', ()
   assert.match(source, /localStorage\.setItem\(STORAGE_KEY/);
   assert.match(source, /localStorage\.getItem\(STORAGE_KEY/);
   assert.match(source, /chapterProgress: \{ \.\.\.current\.chapterProgress/);
-  assert.match(source, /verified: \[\.\.\.progress\.verified, puzzle\.id\]/);
+  assert.match(source, /verified: correct \? \[\.\.\.currentProgress\.verified, puzzle\.id\] : currentProgress\.verified/);
+  assert.match(source, /responses: \{ \.\.\.\(currentProgress\.responses \|\| \{\}\), \[puzzle\.id\]: answer \}/);
 });
 
 test('Chapter one explains the difference between result, investment finance and liquidity', () => {
@@ -369,7 +370,7 @@ test('Correct numeric reply positions vary across the mission instead of always 
 
 
 test('The campaign start allows free full-name entry and keeps two suggestions', () => {
-  assert.ok(source.includes("const playerNameSuggestions = ['Alex Berger', 'Robin Weber']"));
+  assert.ok(source.includes("const playerNameSuggestions = ['Mara Berger', 'Robin Weber']"));
   assert.ok(source.includes('Name der Sachbearbeitung<input type="text" list="mission-player-name-suggestions"'));
   assert.ok(source.includes('playerName: playerNameSuggestions[0]'));
   assert.ok(source.includes("saved.playerName.trim() ? saved.playerName.trim()"));
@@ -387,6 +388,25 @@ test('Assignment and supporting emails address the selected player with first-na
   assert.ok(source.includes('Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt'));
   assert.ok(source.includes('campaign-document-link-primary'));
   assert.ok(styles.includes('.campaign-document-link-primary') && styles.includes('margin-bottom: 8px'));
+});
+
+
+test('Every mission question uses a complete send-once reply email before revealing the result', () => {
+  assert.match(source, /Gesendete E-Mail/);
+  assert.match(source, /E-Mail-Vorschau/);
+  assert.match(source, />Senden <ChevronRight/);
+  assert.match(source, /Eine Korrektur ist nicht möglich/);
+  assert.match(source, /progress\.solved\.includes\(puzzle\.id\)/);
+  assert.match(source, /responses: \{ \.\.\.\(currentProgress\.responses \|\| \{\}\), \[puzzle\.id\]: answer \}/);
+  assert.match(source, /Weiter zur nächsten Frage/);
+  assert.match(styles, /\.campaign-reply-selected-body/);
+});
+
+test('Mobile case-file modal keeps a touch-sized sticky close button visible', () => {
+  assert.match(styles, /position: sticky;[\s\S]*?\.campaign-document-modal-toolbar > button\.campaign-document-close/);
+  assert.match(styles, /min-width: 44px/);
+  assert.match(styles, /max-height: calc\(100dvh - 16px\)/);
+  assert.match(styles, /safe-area-inset-top/);
 });
 
 test('The 40 assignment emails use neutral requests without giving away the required answer contents', () => {
