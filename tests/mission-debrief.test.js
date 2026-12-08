@@ -319,7 +319,8 @@ test('All ten chapters provide realistic incoming correspondence and selectable 
   assert.ok(source.includes('const selectedReply = getReplyOptions(puzzle).find'));
   assert.ok(source.includes('Wähle den passenden Mittelteil deiner Antwortmail'));
   assert.ok(source.includes('getReplyOptions(puzzle).map'));
-  assert.ok(source.includes("openDocument.kind === 'E-Mail' ? 'Viele Grüße'"));
+  assert.ok(source.includes("openDocument.kind !== 'E-Mail' && <footer"));
+  assert.ok(source.includes("Viele Grüße\\n' + sender"));
 });
 
 test('Every numerical mission question has four authored factual reply-mail alternatives', () => {
@@ -344,4 +345,9 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
   assert.ok(source.includes("9: { name: 'Stadtarchiv', lead: schluchzOfficials.archivist"));
   assert.match(source, /function firstNameOf/);
   assert.match(source, /Viele Grüße/);
+});
+
+test('Chapter eight classifies both identified savings as recurring annual improvements', () => {
+  assert.match(source, /answer: 'Die Beträge von 480\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen\.'/);
+  assert.match(source, /Zusätzliche Erstattungsaufwendungen \+150\.000 €/);
 });
