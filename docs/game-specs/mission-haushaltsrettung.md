@@ -696,3 +696,8 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 10 · final-status | Identifiziertes Potenzial, politischer Beschluss, Umsetzungsbeginn und nachgewiesene Netto-Wirkung sind getrennte Statusstufen. |
 | 10 · final-nextsteps | Die verbleibende Lücke wird ausgewiesen; weitere Maßnahmen benötigen fachliche, rechtliche, finanzielle und soziale Prüfung sowie Kontrollpunkte. |
 | 10 · final-ending | Die drei politischen Enden verändern den erzählerischen Ausgang, nicht die geprüften Rechenergebnisse oder die fachlichen Grundlagen. |
+
+
+### Trennung von Sachbelegen und Lösungshinweisen
+
+Die Aufgaben-E-Mails aller 40 Rätsel wurden nochmals neutralisiert. Sie begründen den tatsächlichen Arbeitsanlass und bitten um eine Unterlage oder Rückmeldung, benennen aber weder die entscheidende Rechenoperation noch die richtige Einordnung. Die ergänzenden Aktenvermerke halten Bearbeitungsstand, offene Nachweise und nächste Schritte fest; sie enthalten keine entscheidenden Ergebnisbeträge und nehmen die Lösung nicht vorweg. Die zur Lösung erforderlichen Zahlen und Sachverhalte stehen in den jeweiligen Belegunterlagen. Eine Regressionstest-Prüfung sichert diese Trennung ab.
