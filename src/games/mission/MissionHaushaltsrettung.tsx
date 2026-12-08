@@ -517,7 +517,7 @@ const chapterPuzzles: Record<number, Puzzle[]> = { 1: chapterOnePuzzles, 2: chap
 
 const schluchzOfficials = {
   mayor: 'Bürgermeisterin Dr. Johanna Feld', treasurer: 'Kämmerer Martin Reuter',
-  treasury: 'Leiterin Kämmerei Sabine Vogt', tax: 'Amtsleiter Daniel Krüger',
+  treasury: 'Kämmereileiterin Sabine Vogt', tax: 'Amtsleiter Daniel Krüger',
   building: 'Amtsleiterin Petra Seidel', grants: 'Fördermittelkoordinatorin Nina Hartmann',
   social: 'Fachbereichsleiterin Miriam Albrecht', audit: 'Rechnungsprüfer Erik Brandt',
   office: 'Büroleiterin Lena Winter', personnel: 'Amtsleiter Tobias Franke'
@@ -637,7 +637,7 @@ function readSavedState(): CampaignState {
     return { ...initialState, ...saved, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
   } catch { return initialState; }
 }
-function firstNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmerer|Leiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin)\s+/, '').split(' ').slice(-2)[0]; }
+function firstNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmereileiterin|Kämmerer|Leiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin)\s+/, '').split(' ').slice(-2)[0]; }
 function normalizeAnswer(value: string) { return value.trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.').toLowerCase(); }
 
 const numericReplyOptions: Record<string, ReplyOption[]> = {
