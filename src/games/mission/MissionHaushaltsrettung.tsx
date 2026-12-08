@@ -569,28 +569,28 @@ function evidencePresentation(puzzleId: string, index: number, item: string): Ev
   return 'archive';
 }
 function reportMetrics(content: string): { label: string; value: string }[] {
-  return [...content.matchAll(/(?:^|[;\\n])\\s*([^:;\\n]{3,55}):\\s*([\\d.,]+\\s*(?:Mio\\.\\s*)?€|[\\d.,]+\\s*%)/g)].map(match => ({ label: match[1].trim(), value: match[2].trim() })).slice(0, 4);
+  return [...content.matchAll(/(?:^|[;\n])\s*([^:;\n]{3,55}):\s*([\d.,]+\s*(?:Mio\.\s*)?€|[\d.,]+\s*%)/g)].map(match => ({ label: match[1].trim(), value: match[2].trim() })).slice(0, 4);
 }
 function CaseDocumentBody({ document }: { document: CaseDocument }) {
-  const paragraphs = document.content.split('\\n').filter(Boolean);
+  const paragraphs = document.content.split('\n').filter(Boolean);
   if (document.presentationType === 'report') {
     const metrics = reportMetrics(document.content);
     return <div className="campaign-paper-report"><div className="campaign-report-heading"><span>FACHBEREICHLICHE AUSWERTUNG</span><strong>{document.subject}</strong><small>Datenstand: {document.date} · Quelle: {document.origin || document.from}</small></div>
       {metrics.length > 0 && <div className="campaign-report-metrics">{metrics.map((metric,index)=><div key={index}><small>{metric.label}</small><strong>{metric.value}</strong></div>)}</div>}
-      <div className="campaign-paper-content">{document.content.split('\\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-report-footnote">Arbeitsstand · Werte und Einordnungen gemäß vorliegendem Vorgang</div></div>;
+      <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-report-footnote">Arbeitsstand · Werte und Einordnungen gemäß vorliegendem Vorgang</div></div>;
   }
   if (document.presentationType === 'memo') return <div className="campaign-paper-memo"><div className="campaign-memo-form-heading">AKTENVERMERK <span>Interner Geschäftsgang</span></div>
     {paragraphs.map((paragraph,index)=>{const colon=paragraph.indexOf(':');const label=colon>0&&colon<42?paragraph.slice(0,colon).trim():(index===0?'Sachstand':'Ergänzung');const value=colon>0&&colon<42?paragraph.slice(colon+1).trim():paragraph;return <div className="campaign-memo-field" key={index}><strong>{label}</strong><p>{value}</p></div>;})}
     <div className="campaign-memo-disposition"><strong>Weiteres Vorgehen / Verfügung</strong><span>Zum Vorgang nehmen · Weitere Bearbeitung gemäß Zuständigkeit</span></div></div>;
   if (document.presentationType === 'archive') return <div className="campaign-paper-archive"><div className="campaign-archive-top"><span>STADT SCHLUCHZ · AKTENABLAGE</span><strong>AKTENBLATT</strong></div>
     <div className="campaign-archive-fields"><div><small>Aktenzeichen</small><strong>{document.reference}</strong></div><div><small>Blattnummer</small><strong>{String(document.pageNumber||1).padStart(2,'0')}</strong></div><div><small>Herkunft / Bestand</small><strong>{document.origin||document.from}</strong></div><div><small>Datum des Schriftstücks</small><strong>{document.date}</strong></div></div>
-    <div className="campaign-archive-source">Übernommener Schriftstückinhalt</div><div className="campaign-paper-content">{document.content.split('\\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-archive-stamp">ABLAGE<br/>VORGANG</div></div>;
+    <div className="campaign-archive-source">Übernommener Schriftstückinhalt</div><div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-archive-stamp">ABLAGE<br/>VORGANG</div></div>;
   if (document.presentationType === 'meeting') return <div className="campaign-paper-meeting"><div className="campaign-meeting-header"><span>SITZUNGSVORLAGE · VERWALTUNGSINTERNE ABSTIMMUNG</span><strong>{document.meeting?.name||'Interne Abstimmungsrunde'}</strong></div>
     <div className="campaign-meeting-meta"><div><small>Sitzungsdatum</small><strong>{document.date}</strong></div><div><small>TOP-Nummer</small><strong>{document.meeting?.topNumber||'–'}</strong></div><div><small>Zuständigkeit</small><strong>{document.meeting?.responsible||document.from}</strong></div></div>
     <h3>Tagesordnungspunkt</h3><div className="campaign-meeting-topic">{document.subject}</div><h3>Sachstand und Beratungsgrundlage</h3>
-    <div className="campaign-paper-content">{document.content.split('\\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>
+    <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>
     <h3>Anlagenverzeichnis</h3><ol className="campaign-meeting-attachments">{(document.meeting?.attachments||[]).map(item=><li key={item.reference}><span>{item.title}</span><small>{item.reference}</small></li>)}</ol></div>;
-  return <div className="campaign-paper-content">{document.content.split('\\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>;
+  return <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>;
 }
 
 function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: number, playerName: string): CaseDocument[] {
