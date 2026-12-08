@@ -155,7 +155,7 @@ Für das nächste Haushaltsjahr sind 260.000 € für das Sommerfest vorgesehen,
 ### Szenen und Rätsel
 1. **Was ist wirklich disponibel?** – Die Spielenden erkennen anhand der ausdrücklich vorgegebenen Aktenlage das freiwillige Sommerfest als die Position ohne individuellen gesetzlichen Leistungsanspruch und ohne längerfristige vertragliche Bindung.
 2. **Die realistische Einsparung** – Der rechnerische Brutto-Jahresansatz beträgt 480.000 €. Bei einem Wirksamwerden zum 1. Juli sind im ersten Jahr nur 240.000 € erreichbar; nach 40.000 € einmaligen Abwicklungs- und Übergangskosten bleiben 200.000 € Nettoentlastung 2027. Für volle Folgejahre werden 480.000 € als rechnerisches Volljahrespotenzial angesetzt; die einmaligen 40.000 € Abwicklungskosten sind bereits im ersten Jahr berücksichtigt.
-3. **Einmalig oder dauerhaft?** – Die einmalige Möblierungsbeschaffung von 70.000 € wird von der rechnerischen Volljahrespotenzial von 480.000 € pro vollem Folgejahr unterschieden. Über drei Jahre ergeben sich 200.000 € + 480.000 € + 480.000 € + einmalig 70.000 € = 1,23 Mio. €.
+3. **Einmalig oder dauerhaft?** – Die einmalige Möblierungsbeschaffung von 70.000 € wird vom rechnerischen Volljahrespotenzial von 480.000 € pro vollem Folgejahr unterschieden. Über drei Jahre ergeben sich 200.000 € + 480.000 € + 480.000 € + einmalig 70.000 € = 1,23 Mio. €.
 4. **Kein Kahlschlag per Rundschreiben** – Die Spielenden wählen eine sachgerechte Vorgehensweise: Rechtsgrundlagen, Anspruchslagen, Verträge, Bindungsfristen und Auswirkungen prüfen und anschließend priorisierte Maßnahmen mit getrennten Einmal- und Dauereffekten vorlegen.
 
 ### Hilfesystem und Rückmeldung
@@ -684,7 +684,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungsindikator von mindestens 7,5. Die Vergleichsvariante A + E erreicht nur 7,0. |
 | 7 · politics-total | Bei gestaffeltem Start und 60.000 € Einführungskosten beträgt die Nettoentlastung 2027 260.000 €; 500.000 € ist der volle Jahreswert bei ganzjähriger Wirkung. |
 | 7 · politics-presentation | Die Vorlage muss Auswirkungen und Unsicherheiten offenlegen, Beteiligung ermöglichen und die Modellwerte von tatsächlichen Rückmeldungen unterscheiden. |
-| 8 · plan-classify | 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Netto-Volljahreswerte. |
+| 8 · plan-classify | 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende rechnerische Volljahrespotenziale. |
 | 8 · plan-total | Die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 € ergeben 460.000 € für 2027; die späteren Volljahreswerte summieren sich auf 980.000 €. |
 | 8 · plan-residual | Für 2027 verbleiben nach 460.000 € Nettoentlastung 3,04 Mio. €. Bei späterer voller Jahreswirkung von 980.000 € läge der rechnerische Rest bei 2,52 Mio. €. |
 | 8 · plan-decision | Der Haushalt wird nicht als ausgeglichen bezeichnet; Potenzial, Beschluss, Umsetzung und verbleibende Lücke bleiben sichtbar. |
