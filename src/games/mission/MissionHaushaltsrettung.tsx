@@ -581,10 +581,10 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
   }
   if (document.presentationType === 'memo') {
     const sections = [
-      { label: 'Anlass', test: /^(Anlass)\\s*:/i },
-      { label: 'Prüfung / Bewertung', test: /^(Prüfung|Bewertung|Prüfhinweis|Prüfvermerk|Kontrollhinweis)\\b/i },
-      { label: 'Ergebnis', test: /^(Ergebnis|Feststellung)\\s*:/i },
-      { label: 'Verfügung / weiteres Vorgehen', test: /^(Verfügung|Weiteres Vorgehen|Empfehlung)\\s*:/i }
+      { label: 'Anlass', test: /^(Anlass)\s*:/i },
+      { label: 'Prüfung / Bewertung', test: /^(Prüfung|Bewertung|Prüfhinweis|Prüfvermerk|Kontrollhinweis)\b/i },
+      { label: 'Ergebnis', test: /^(Ergebnis|Feststellung)\s*:/i },
+      { label: 'Verfügung / weiteres Vorgehen', test: /^(Verfügung|Weiteres Vorgehen|Empfehlung)\s*:/i }
     ];
     const buckets = sections.map(section => ({ ...section, items: [] as string[] }));
     const sachstand: string[] = [];
