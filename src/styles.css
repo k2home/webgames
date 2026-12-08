@@ -1000,7 +1000,6 @@
 .campaign-document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .campaign-document-link{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;text-align:left;background:#1a1c2a;border:1px solid #ffffff1b;border-radius:9px;color:#e9e7f2;cursor:pointer}
 .campaign-document-link:hover{border-color:#9b87ff;background:#222337}
-.campaign-document-link.ancillary{background:#171923;border-style:dashed}
 .campaign-document-icon{width:34px;height:38px;display:grid;place-items:center;flex:none;border:1px solid #ffffff20;border-radius:6px;color:#b9aaff;background:#25243a}
 .campaign-document-link-copy{display:grid;gap:5px;min-width:0;flex:1}
 .campaign-document-link-copy strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
@@ -1024,7 +1023,6 @@
 .campaign-paper-address small,.campaign-paper-subject small{color:#707887;font-size:9px;text-transform:uppercase;letter-spacing:.7px}
 .campaign-paper-address strong,.campaign-paper-subject strong{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 .campaign-paper-subject{padding:11px 13px;background:#eceef1;border-left:3px solid #71829a}
-.campaign-document-ancillary-note{margin-top:13px;padding:9px 11px;background:#edf0f3;color:#526174;font-size:9px;line-height:1.5}
 .campaign-paper-content{margin-top:21px;color:#303746;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
 .campaign-paper-content p{margin:0 0 10px;white-space:pre-wrap}
 .campaign-paper-spacer{height:8px}
