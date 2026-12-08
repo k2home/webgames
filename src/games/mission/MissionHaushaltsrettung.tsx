@@ -534,6 +534,18 @@ puzzleDocumentContext['plan-residual'].supplementaryDocuments.push({
   origin: 'Konsolidierungsakte · Rechenanlage',
   sourceDate: '04.12.2026'
 });
+puzzleDocumentContext['plan-residual'].supplementaryDocuments.push({
+  id: 'extra-plan-revenue-bridge',
+  title: 'Ertragsabgleich · unveränderte Planbasis',
+  kind: 'Abstimmvermerk',
+  presentationType: 'report',
+  from: 'Kämmerei · Ertragsplanung',
+  subject: 'Abgrenzung der Aufwandskorrektur aus Kapitel 6',
+  content: 'Die Korrekturrunde aus Kapitel 6 enthält ausschließlich Änderungen auf der Aufwandsseite. Für die ordentlichen Erträge wird weiterhin der abgestimmte Planwert von 48.600.000 € zugrunde gelegt. Darin ist der vorsichtige Gewerbesteueransatz von 9.100.000 € bereits enthalten; die Prognoseabweichung aus Kapitel 2 wird nicht nochmals als zusätzlicher Minderertrag angesetzt. Die Erhöhung der Aufwandsprognose von 52.100.000 € auf 52.800.000 € erhöht daher bei unveränderter Ertragsbasis den ursprünglichen Fehlbetrag von 3.500.000 € um 700.000 € auf 4.200.000 €, bevor Konsolidierungsmaßnahmen berücksichtigt werden.',
+  origin: 'Kämmerei · Ertrags- und Ergebnisplanung',
+  sourceDate: '04.12.2026'
+});
+
 puzzleDocumentContext['archive-cause'].supplementaryDocuments.push({
   id: 'extra-archive-control-trail',
   title: 'Aktennotiz · Jährliche Plausibilitätskontrolle',
