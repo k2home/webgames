@@ -474,9 +474,9 @@ Die 40 Aufgaben wurden auf eine eigenständige digitale Fallakten-Darstellung um
 
 - Die bisherigen Textbelege werden jeweils als einzelne Aktenstücke mit Dokumenttyp, Absender, Empfänger, Betreff, Datum und eigenem Aktenzeichen angeboten.
 - Vorhandene Zahlen- und Kontenübersichten werden als eigenständige tabellarische Anlagen dargestellt. Die Werte und Zeilen bleiben unverändert.
-- Jede Aufgabe erhält zusätzlich drei organisatorische Begleitunterlagen: eine E-Mail zur Termin- und Verteilerabstimmung, einen Aktenvermerk zu Zuständigkeit und Geschäftsgang sowie eine Sitzungs-Tagesordnung.
-- Diese drei Begleitunterlagen sind ausdrücklich als organisatorisch und nicht lösungsrelevant gekennzeichnet. Ihre organisatorischen Inhalte sind je Kapitel unterschiedlich ausgestaltet (z. B. Steuerstellen-Geschäftsgang, Baustellenkoordination, Förderaktenlauf, Gremienorganisation oder Archivablage) und werden zusätzlich auf den konkreten Aufgabentitel bezogen. Sie enthalten keine zusätzlichen Rechenwerte, fachlichen Bewertungen oder versteckten Lösungshinweise.
-- Damit umfasst jede Aufgabe mindestens drei Dokumente; bei mehreren Belegen oder Tabellen entsprechend mehr. Die Zahl der Dokumente wird in der Aufgabenansicht ausgewiesen.
+- Jede Aufgabe erhält zusätzlich eine E-Mail zur Geschäftsgang- und Terminabstimmung, einen Aktenvermerk zu Zuständigkeit und Bearbeitung sowie eine Sitzungsunterlage. Die Inhalte sind je Kapitel unterschiedlich ausgestaltet und greifen den jeweiligen Verwaltungskontext auf.
+- Die fachlichen Belege und die weiteren Schriftstücke werden ohne Relevanzkennzeichnung in einer gemeinsamen Dokumentenliste geführt. Die Einordnung und Gewichtung der Informationen bleibt den Spielenden überlassen.
+- Damit umfasst jede Aufgabe mindestens drei Dokumente; bei mehreren Belegen oder Tabellen entsprechend mehr. Die Dokumente werden in einer gemeinsamen Liste geführt; die E-Mail mit dem Prüfauftrag steht stets an erster Stelle.
 
 ### Gestaltung der Schriftstücke
 
@@ -488,4 +488,15 @@ Die fiktiven Funktionsträger werden einmalig im Quelltext festgelegt und in all
 
 ### Qualitätssicherung
 
-Die Aufgabenstellung und die fachlich erforderlichen Belege bleiben voneinander getrennt. Die zusätzlichen Unterlagen bilden den realistischen Geschäftsgang ab, ohne die Lösung zu erleichtern oder neue, widersprüchliche Sachverhaltsinformationen einzuführen. Die zuvor geprüften Zahlen, Antwortoptionen, Hinweise und Erläuterungen wurden inhaltlich nicht verändert. Die Dokumente sind fiktive Spielunterlagen; Adresse, Telefonnummer und Webadresse im Briefkopf sind ebenfalls fiktiv.
+Der Prüfauftrag wird als erste E-Mail dargestellt. Die Spielenden erschließen selbst, welche Informationen aus E-Mails, Berichten, Aktenvermerken und Anlagen für die jeweilige Antwort maßgeblich sind. Die Zahlen, Hinweise und Erläuterungen bleiben erhalten. Die Antwortoptionen wurden sprachlich als vollständige, überprüfbare Tatsachenbehauptungen formuliert. Die Dokumente sind fiktive Spielunterlagen; Adresse, Telefonnummer und Webadresse im Briefkopf sind ebenfalls fiktiv.
+
+
+## Nachschärfung der E-Mail-Fallakten und Antwortsprache (Dezember 2026)
+
+Die Darstellung wurde anhand der Rückmeldung zur Spielendenperspektive weiter angepasst:
+
+- Die erste Position jeder Fallakte ist eine E-Mail der Bürgermeisterin mit dem konkreten Prüfauftrag. Die bisherige Aufgabenfrage steht im Nachrichtentext dieser E-Mail und wird nicht zusätzlich als separate Aufgabenanweisung vorweggenommen.
+- Die übrigen E-Mails, Aktenvermerke, Berichte, Sitzungsunterlagen und Tabellen folgen in derselben Dokumentenliste. Es gibt keine sichtbare Kennzeichnung, die ihre Relevanz für die Lösung bewertet.
+- Formulierungen, die den Charakter einer Anweisung oder eines Lösungsvorschlags hatten, wurden bei den 25 Multiple-Choice-Aufgaben durch vollständige Tatsachenbehauptungen ersetzt. Die Spielenden geben damit eine sachliche Antwort auf die Anfrage der Bürgermeisterin.
+- Der Antwortbereich ist ausdrücklich als Antwort auf die E-Mail bezeichnet. Bei Zahlenaufgaben wird der geforderte Zahlenwert weiterhin direkt eingegeben.
+- Die Dokumente bleiben innerhalb des Modal-Fensters einzeln lesbar; Briefkopf, Absender, Empfänger, Betreff, Aktenzeichen und Signatur bleiben erhalten.
