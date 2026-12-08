@@ -374,7 +374,7 @@ test('The campaign start selects a full player name and assigns the role Sachbea
   assert.match(source, /playerName: playerNames\[0\]/);
   assert.match(source, /playerName: typeof saved\.playerName === 'string'/);
   assert.match(source, /Funktion: Sachbearbeitung Haushalt/);
-  assert.match(source, /Bearbeitung<\\/small><strong>\{campaign\.playerName\}<br\/>Sachbearbeitung Haushalt/);
+  assert.ok(source.includes('Bearbeitung</small><strong>{campaign.playerName}<br/>Sachbearbeitung Haushalt'));
 });
 
 test('The assignment email is addressed to the selected player with full-name salutation', () => {
