@@ -22,6 +22,11 @@ test('web-triggered update is locked, detached, and restricted to the main updat
   assert.ok(server.includes('detached:true'));
   assert.ok(server.includes("'--skip-dependencies','--from-web'"));
   assert.ok(updater.includes('FROM_WEB="true"'));
+  assert.ok(updater.includes('    -pw)'));
+  assert.ok(updater.includes('NEW_PASSWORD="$2"'));
+  assert.ok(updater.includes("grep -v '^WEBGAMES_ADMIN_TOKEN=' /etc/webgames.env"));
+  assert.ok(updater.includes('SET_PASSWORD="true"'));
+  assert.ok(updater.includes('FROM_WEB" == "true" || "$SET_PASSWORD" == "true"'));
   assert.ok(updater.includes('git -C "$INSTALL_DIR" reset --hard "origin/$BRANCH"'));
   assert.ok(updater.includes('systemctl restart webgames-api'));
   assert.ok(updater.includes('rmdir /run/webgames-update.lock'));
