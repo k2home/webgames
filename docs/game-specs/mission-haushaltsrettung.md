@@ -589,3 +589,30 @@ Diese Interaktionsregel gilt einheitlich für sämtliche 40 Rätsel in allen zeh
 - Die Schließen-Schaltfläche bleibt im Dokumentfenster sichtbar und wird beim Scrollen der Unterlagen am oberen Rand gehalten.
 - Auf schmalen Bildschirmen erhält die Schaltfläche eine ausreichend große Touch-Fläche. Das Dokumentfenster berücksichtigt die verfügbare Bildschirmhöhe und die Safe-Area-Abstände.
 - Die Dokumentdarstellung bleibt unabhängig davon scrollbar; das Schließen ist jederzeit erreichbar.
+
+
+## Überarbeitung der Dokumentdarstellung für alle 40 Rätsel (8. Dezember 2026)
+
+Die Dokumentansicht verwendet für die Unterlagen nun eigenständige Darstellungsformen. Die Zuordnung wurde für jedes der 40 Rätsel in den zehn Kapiteln einzeln festgelegt; die Reihenfolge der Belegtexte in einem Rätsel ist dabei maßgeblich. Die erste eingehende E-Mail bleibt unverändert an erster Stelle und wird weiterhin getrennt über der übrigen Fallakte angezeigt.
+
+### Verbindliche Dokumenttypen
+
+- **E-Mail:** Die eingehende Nachricht und die organisatorische Korrespondenz behalten eine erkennbare E-Mail-Gestaltung mit Absender, Empfänger, Betreff, Nachrichtentext und Grußformel.
+- **Bericht / Auswertung:** Berichte erhalten einen eigenen Auswertungskopf mit Datenstand und Quelle. Zahlenangaben, die im Beleg tatsächlich mit einer eindeutigen Bezeichnung verbunden sind, können als Kennzahlen hervorgehoben werden. Die darunterliegende Textgrundlage bleibt vollständig erhalten. Es werden keine Kennzahlen aus nicht vergleichbaren Sachverhalten zusammengezogen.
+- **Aktenvermerk:** Vermerke werden als Formblatt mit einzeln ausgewiesenen Sachstands- und Bewertungsfeldern dargestellt. Textteile mit expliziter Bezeichnung werden dieser zugeordnet; nicht ausdrücklich bezeichnete Absätze bleiben als Sachstand oder Ergänzung erhalten. Eine Verfügung wird nur als nicht gesondert ausgewiesen markiert, wenn der Beleg selbst keine enthält.
+- **Aktenauszug:** Archiv- und Quellbelege erhalten eine Aktenblattgestaltung mit Aktenzeichen, fortlaufender Blattnummer, Herkunft/Fachbereich und Datum bzw. Zeitraum, soweit dieser aus dem Beleg hervorgeht. Ein nicht vorhandenes Ursprungsdatum wird ausdrücklich als nicht ausgewiesen gekennzeichnet; das technische Erfassungsdatum wird nicht als historisches Originaldatum ausgegeben.
+- **Tabellarische Anlage:** Vorhandene Tabellen bleiben inhaltlich unverändert. Die Darstellung orientiert sich an einer Tabellenkalkulation mit Kopfzeile, rechtsbündigen Zahlenwerten, einheitlicher Zahlendarstellung und dezenten Summenformatierungen. Auf schmalen Bildschirmen bleibt die Tabelle horizontal lesbar scrollbar.
+- **Sitzungsunterlage:** Die Sitzungsvorlage weist Sitzungsrahmen, Datum, TOP-Nummer, Zuständigkeit, Tagesordnungspunkt und ein Anlagenverzeichnis aus. Die TOP-Nummer wird innerhalb der jeweiligen fallbezogenen Abstimmungsrunde deterministisch vergeben; Anlagen verweisen auf die tatsächlich erzeugten Dokumente dieses Vorgangs.
+
+### Einzelprüfung der 40 Rätsel
+
+Für jedes Rätsel wurde die Präsentationsart seiner Belegtexte festgelegt. Die vier Aufgaben je Kapitel werden nicht über eine zufällige oder beim Rendern wechselnde Auswahl typisiert. Die Zuordnung ist im Quelltext als nachvollziehbares Profil je Rätsel hinterlegt. Bei nicht ausdrücklich typisierten Sonderfällen greift eine zurückhaltende inhaltliche Fallback-Zuordnung. Die Dokumente enthalten weiterhin die vollständigen ursprünglichen Belegtexte; die Gestaltung ergänzt keine Lösungshinweise und verändert keine Zahlen oder Antwortmöglichkeiten.
+
+### Technische und fachliche Prüfpunkte
+
+- Aktenzeichen und Blattnummern bleiben innerhalb eines Vorgangs stabil und reproduzierbar.
+- Datumsangaben werden nicht als Originaldatum ausgegeben, wenn der Beleg kein solches enthält.
+- Berichtskennzahlen werden nur aus tatsächlich vorhandenen, eindeutig beschrifteten Zahlenangaben gewonnen.
+- Das Anlagenverzeichnis verweist ausschließlich auf Schriftstücke, die in derselben Fallakte tatsächlich vorhanden sind.
+- Die E-Mail zur Aufgabenstellung bleibt über dem Dokumentregister und wird nicht doppelt in der Anlagenliste ausgegeben.
+- Die verschiedenen Formate bleiben auf Desktop und Mobilgeräten lesbar; Tabellen können auf schmalen Bildschirmen horizontal gescrollt werden.
