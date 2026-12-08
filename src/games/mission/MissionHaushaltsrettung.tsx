@@ -579,17 +579,39 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
       {metrics.length > 0 && <div className="campaign-report-metrics">{metrics.map((metric,index)=><div key={index}><small>{metric.label}</small><strong>{metric.value}</strong></div>)}</div>}
       <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-report-footnote">Arbeitsstand · Werte und Einordnungen gemäß vorliegendem Vorgang</div></div>;
   }
-  if (document.presentationType === 'memo') return <div className="campaign-paper-memo"><div className="campaign-memo-form-heading">AKTENVERMERK <span>Interner Geschäftsgang</span></div>
-    {paragraphs.map((paragraph,index)=>{const colon=paragraph.indexOf(':');const label=colon>0&&colon<42?paragraph.slice(0,colon).trim():(index===0?'Sachstand':'Ergänzung');const value=colon>0&&colon<42?paragraph.slice(colon+1).trim():paragraph;return <div className="campaign-memo-field" key={index}><strong>{label}</strong><p>{value}</p></div>;})}
-    <div className="campaign-memo-disposition"><strong>Weiteres Vorgehen / Verfügung</strong><span>Im vorliegenden Schriftstück nicht gesondert ausgewiesen</span></div></div>;
+  if (document.presentationType === 'memo') {
+    const sections = [
+      { label: 'Anlass', test: /^(Anlass)\\s*:/i },
+      { label: 'Prüfung / Bewertung', test: /^(Prüfung|Bewertung|Prüfhinweis|Prüfvermerk|Kontrollhinweis)\\b/i },
+      { label: 'Ergebnis', test: /^(Ergebnis|Feststellung)\\s*:/i },
+      { label: 'Verfügung / weiteres Vorgehen', test: /^(Verfügung|Weiteres Vorgehen|Empfehlung)\\s*:/i }
+    ];
+    const buckets = sections.map(section => ({ ...section, items: [] as string[] }));
+    const sachstand: string[] = [];
+    paragraphs.forEach(paragraph => {
+      const section = buckets.find(item => item.test.test(paragraph));
+      if (section) section.items.push(paragraph);
+      else sachstand.push(paragraph);
+    });
+    return <div className="campaign-paper-memo"><div className="campaign-memo-form-heading">AKTENVERMERK <span>Interner Geschäftsgang</span></div>
+      <div className="campaign-memo-field"><strong>Betreff</strong><p>{document.subject}</p></div>
+      <div className="campaign-memo-field"><strong>Anlass</strong><p>{buckets[0].items.length ? buckets[0].items.join(' ') : 'Im vorliegenden Schriftstück nicht gesondert ausgewiesen'}</p></div>
+      <div className="campaign-memo-field"><strong>Sachstand</strong><p>{sachstand.length ? sachstand.join(' ') : 'Im vorliegenden Schriftstück nicht gesondert ausgewiesen'}</p></div>
+      {buckets.slice(1).map(section => <div className="campaign-memo-field" key={section.label}><strong>{section.label}</strong><p>{section.items.length ? section.items.join(' ') : 'Im vorliegenden Schriftstück nicht gesondert ausgewiesen'}</p></div>)}
+    </div>;
+  }
   if (document.presentationType === 'archive') return <div className="campaign-paper-archive"><div className="campaign-archive-top"><span>STADT SCHLUCHZ · AKTENABLAGE</span><strong>AKTENBLATT</strong></div>
     <div className="campaign-archive-fields"><div><small>Aktenzeichen</small><strong>{document.reference}</strong></div><div><small>Blattnummer</small><strong>{String(document.pageNumber||1).padStart(2,'0')}</strong></div><div><small>Herkunft / Bestand</small><strong>{document.origin||document.from}</strong></div><div><small>Datum / Zeitraum laut Beleg</small><strong>{document.sourceDate || 'Im Belegtext nicht ausgewiesen'}</strong></div></div>
     <div className="campaign-archive-source">Übernommener Schriftstückinhalt</div><div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div><div className="campaign-archive-stamp">ABLAGE<br/>VORGANG</div></div>;
-  if (document.presentationType === 'meeting') return <div className="campaign-paper-meeting"><div className="campaign-meeting-header"><span>SITZUNGSVORLAGE · VERWALTUNGSINTERNE ABSTIMMUNG</span><strong>{document.meeting?.name||'Interne Abstimmungsrunde'}</strong></div>
-    <div className="campaign-meeting-meta"><div><small>Sitzungsdatum</small><strong>{document.date}</strong></div><div><small>TOP-Nummer</small><strong>{document.meeting?.topNumber||'–'}</strong></div><div><small>Zuständigkeit</small><strong>{document.meeting?.responsible||document.from}</strong></div></div>
-    <h3>Tagesordnungspunkt</h3><div className="campaign-meeting-topic">{document.subject}</div><h3>Sachstand und Beratungsgrundlage</h3>
-    <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>
-    <h3>Anlagenverzeichnis</h3><ol className="campaign-meeting-attachments">{(document.meeting?.attachments||[]).map(item=><li key={item.reference}><span>{item.title}</span><small>{item.reference}</small></li>)}</ol></div>;
+  if (document.presentationType === 'meeting') {
+    const agendaItems = paragraphs.slice(0, 4);
+    const meetingNotes = paragraphs.slice(4);
+    return <div className="campaign-paper-meeting"><div className="campaign-meeting-header"><span>SITZUNGSVORLAGE · VERWALTUNGSINTERNE ABSTIMMUNG</span><strong>{document.meeting?.name||'Interne Abstimmungsrunde'}</strong></div>
+      <div className="campaign-meeting-meta"><div><small>Sitzungsdatum</small><strong>{document.date}</strong></div><div><small>TOP-Nummer</small><strong>{document.meeting?.topNumber||'–'}</strong></div><div><small>Zuständigkeit</small><strong>{document.meeting?.responsible||document.from}</strong></div></div>
+      <h3>Tagesordnungspunkt</h3><div className="campaign-meeting-topic">{document.subject}</div><h3>Tagesordnung</h3><ol className="campaign-meeting-agenda">{agendaItems.map((item,index)=><li key={index}>{item}</li>)}</ol>
+      <h3>Sachstand und Beratungsgrundlage</h3><div className="campaign-paper-content">{meetingNotes.map((line,index)=><p key={index}>{line}</p>)}</div>
+      <h3>Anlagenverzeichnis</h3><ol className="campaign-meeting-attachments">{(document.meeting?.attachments||[]).map(item=><li key={item.reference}><span>{item.title}</span><small>{item.reference}</small></li>)}</ol></div>;
+  }
   return <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>;
 }
 
@@ -654,7 +676,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     content: `Bearbeitung: ${playerName} · Sachbearbeitung Haushalt.\n\nAnlass: Bearbeitung des Vorgangs „${puzzle.title}“ im Rahmen der verwaltungsinternen Haushaltsprüfung.\n\nZuständigkeit: ${department.name}. Die Federführung liegt bei ${department.lead}; die finanzielle Gesamtkoordination erfolgt durch ${schluchzOfficials.treasury}.\n\nWeiteres Vorgehen: ${context.memo}\n\n${department.lead}\n${department.name} · Stadt Schluchz`
   });
   docs.push({
-    id: 'agenda-context', title: 'Sitzungsunterlage · Tagesordnung', kind: 'Sitzungsunterlage', presentationType: 'meeting', date, reference: `${ref}-S1`, origin: department.name, meeting: { name: 'Verwaltungsvorstand · Interne Abstimmungsrunde', topNumber: `TOP ${String(puzzleIndex + 1).padStart(2, '0')}`, responsible: department.lead, attachments: docs.map(document => ({ title: document.title, reference: document.reference })) },
+    id: 'agenda-context', title: 'Sitzungsunterlage · Tagesordnung', kind: 'Sitzungsunterlage', presentationType: 'meeting', date, reference: `${ref}-S1`, origin: department.name, meeting: { name: 'Verwaltungsvorstand · Interne Abstimmungsrunde', topNumber: `TOP ${String(puzzleIndex + 1).padStart(2, '0')}`, responsible: department.lead, attachments: docs.filter(document => document.id !== 'request-email').map(document => ({ title: document.title, reference: document.reference })) },
     from: schluchzOfficials.treasurer, to: 'Verwaltungsvorstand · Stadt Schluchz', subject: `Tagesordnungspunkt: ${puzzle.title}`,
     content: `${context.agenda}\n\nDie Sitzung dient der verwaltungsinternen Koordination. Beschlüsse und fachliche Bewertungen werden in gesonderten Vorlagen dokumentiert.\n\nBearbeitung: ${playerName} · Sachbearbeitung Haushalt\n\nMartin Reuter\nKämmerer · Stadt Schluchz`
   });
