@@ -29,7 +29,7 @@ const chapterOnePuzzles: Puzzle[] = [
     task: 'Die Bürgermeisterin verlangt eine erste Lageeinschätzung, bevor sie den Verwaltungsvorstand informiert. Prüfe die Aktenauszüge: Welche Schlussfolgerung ist durch die vorliegenden Informationen tatsächlich gedeckt – und welche wäre voreilig?',
     evidence: [
       'E-Mail der Kämmereileitung, 07:58 Uhr: „Der Entwurf des Haushaltsplans weist im kommenden Jahr ein negatives ordentliches Ergebnis aus. Die Aufstellung ist noch nicht abgeschlossen.“',
-      'Vorbericht, Arbeitsstand 30. November: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €. Die Ertragszahl enthält bereits die aktualisierte Gewerbesteuer-Jahresprognose von 9,1 Mio. €.',
+      'Vorbericht, Arbeitsstand 30. November: Haushaltsentwurf 2027, Arbeitsstand 30. November 2026: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €. Die Ertragszahl enthält bereits den für 2027 angesetzten Gewerbesteuerwert von 9,1 Mio. €, der auf der zuletzt validierten Prognose für 2026 beruht.',
       'Liquiditätsübersicht: Für den nächsten Monat sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
       'Investitionsübersicht: Für bereits beschlossene Investitionen sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
     ],
@@ -119,9 +119,9 @@ const chapterTwoPuzzles: Puzzle[] = [
     id: 'tax-forecast', title: 'Die Zahl im Vorbericht', scene: '10:18 Uhr · Fachbereich Steuern und Abgaben · Prognoseblatt 04/12',
     task: 'Die Bürgermeisterin hält die bis September eingegangenen 4,7 Mio. € für den maßgeblichen Jahreswert. Prüfe die Aktenlage: Welche Aussage ist fachlich tragfähig, ohne Plan, Prognose und Zahlungsstand gleichzusetzen?',
     evidence: [
-      'Ursprünglicher Haushaltsplan: Gewerbesteuer-Ertragsansatz 12.400.000 € für das gesamte Haushaltsjahr. Die Absenkung auf die aktuelle Prognose wurde bereits im Vorbericht aus Kapitel 1 verarbeitet.',
-      'Prognoseblatt der Steuerstelle, Stand 30. September: erwarteter Jahresertrag 9.100.000 €. Die Prognose berücksichtigt bekannte Veranlagungen, Vorauszahlungen, erwartete Erstattungen und die Einschätzung für das vierte Quartal.',
-      'Kassenbericht: Bis einschließlich 30. September sind 4.700.000 € eingegangen. Der Bericht bildet Einzahlungen ab und ist kein vollständiger Nachweis des erwarteten Jahresertrags.',
+      'Ursprünglicher Haushaltsplan 2026: Gewerbesteuer-Ertragsansatz 12.400.000 € für das gesamte Haushaltsjahr. Die aktuelle Prognose für 2026 beträgt 9.100.000 €; dieser Wert wurde als vorsichtige Planungsgrundlage auch für den Gewerbesteueransatz 2027 im Vorbericht aus Kapitel 1 übernommen.',
+      'Prognoseblatt der Steuerstelle, Stand 30. September 2026: erwarteter Jahresertrag 9.100.000 € für das Haushaltsjahr 2026. Die Prognose berücksichtigt bekannte Veranlagungen, Vorauszahlungen, erwartete Erstattungen und die Einschätzung für das vierte Quartal.',
+      'Kassenbericht 2026: Bis einschließlich 30. September 2026 sind 4.700.000 € eingegangen. Der Bericht bildet Einzahlungen ab und ist kein vollständiger Nachweis des erwarteten Jahresertrags.',
       'Aktenvermerk: Die Prognose ist eine Arbeitsannahme. Noch ausstehende Veranlagungen und mögliche Änderungen bei einzelnen großen Steuerfällen bleiben mit Unsicherheit behaftet.'
     ],
     type: 'choice',
@@ -139,9 +139,9 @@ const chapterTwoPuzzles: Puzzle[] = [
     id: 'tax-gap', title: 'Die Abweichung sauber überleiten', scene: '10:42 Uhr · Abweichungsanalyse · Kontenblatt GewSt',
     task: 'Ermittle die Abweichung der aktuellen Jahresprognose vom Planansatz. Gib den Fehlbetrag gegenüber dem Ansatz in Euro ohne Tausendertrennzeichen ein. Achte auf das Vorzeichen: Gesucht ist der positive Betrag der Unterschreitung.',
     evidence: [
-      'Planansatz Gesamtjahr: 12.400.000 €.',
-      'Aktuelle Jahresprognose Gesamtjahr: 9.100.000 €.',
-      'Bisherige Einzahlungen bis 30. September: 4.700.000 € – diese Zahl ist für die Differenz zwischen Plan und Jahresprognose nicht einzusetzen.',
+      'Planansatz 2026: 12.400.000 € für das Gesamtjahr.',
+      'Aktuelle Jahresprognose 2026: 9.100.000 € für das Gesamtjahr.',
+      'Bisherige Einzahlungen bis 30. September 2026: 4.700.000 € – diese Zahl ist für die Differenz zwischen Plan und Jahresprognose nicht einzusetzen.',
       'Prüfvermerk: Die Abweichung beschreibt zunächst eine Prognoseabweichung. Sie ist nicht automatisch eine dauerhafte strukturelle Verschlechterung in gleicher Höhe.'
     ],
     type: 'number', answer: '3300000', placeholder: 'Unterschreitung in Euro',
@@ -152,7 +152,7 @@ const chapterTwoPuzzles: Puzzle[] = [
     id: 'tax-causes', title: 'Einmaleffekt oder strukturelle Lücke?', scene: '11:06 Uhr · Interne Abweichungsnotiz · Version 2',
     task: 'Die Abweichungsnotiz zerlegt die Unterschreitung in drei Ursachen. Für die mittelfristige Planung soll die Kämmerei wissen, welcher Betrag nach Herausrechnung des ausdrücklich einmaligen Effekts aus den übrigen Ursachen verbleibt. Ermittle diesen Betrag in Euro.',
     evidence: [
-      'Überleitung Plan zu Prognose: 12.400.000 € − 9.100.000 € = 3.300.000 € Unterschreitung.',
+      'Überleitung Plan 2026 zu Prognose 2026: 12.400.000 € − 9.100.000 € = 3.300.000 € Unterschreitung.',
       'Ursache A – Einmaleffekt: 2.200.000 €. Der ursprüngliche Planansatz 2026 von 12.400.000 € übernahm eine erhöhte Basis aus früheren Planungsrunden. Diese enthielt noch 2.200.000 € aus der einmaligen Nachzahlung 2021; ein wiederkehrender Steuerfall ist dafür nicht nachgewiesen.',
       'Ursache B – Wirtschaftliche Entwicklung: 600.000 €. Die Steuerstelle bewertet die aktuelle Bemessungsgrundlage und Vorauszahlungen schwächer als bei der Planaufstellung.',
       'Ursache C – Erstattungen und Herabsetzungen: 500.000 €. Für den Prognosezeitraum werden zusätzliche Minderungen erwartet.',
@@ -405,7 +405,7 @@ const chapterEightPuzzles: Puzzle[] = [
     ],
     type: 'number', answer: '980000', placeholder: 'Betrag in Euro', hints: ['Addiere nur die beiden als jährlich wiederkehrend ausgewiesenen Einsparungsansätze.', '480.000 € plus 500.000 €.', 'Die Summe beträgt 980.000 €.'], explanation: 'Genau: 480.000 € + 500.000 € = 980.000 € jährliche Entlastung. Das ist ein mögliches Maßnahmenvolumen unter den bisherigen Spielannahmen, kein bereits realisierter Haushaltsverbesserungsbetrag.' },
   { id: 'plan-residual', title: 'Die Lücke bleibt sichtbar', scene: '09:25 Uhr · Abgleich mit dem Ausgangsfehlbetrag', task: 'Aus Kapitel 1 ist ein vorläufiger ordentlicher Fehlbetrag von 3.500.000 € bekannt. Unterstellt, die beiden Maßnahmenpakete verbessern das laufende Ergebnis tatsächlich um 980.000 € pro Jahr: Wie hoch wäre der rechnerisch verbleibende Fehlbetrag?', evidence: [
-      "Ausgangsfehlbetrag ordentliches Ergebnis im Arbeitsstand 30.11.2026: 3.500.000 €. Er basiert bereits auf der aktualisierten Gewerbesteuer-Jahresprognose von 9.100.000 €.",
+      "Ausgangsfehlbetrag ordentliches Ergebnis im Haushaltsentwurf 2027, Arbeitsstand 30.11.2026: 3.500.000 €. Der Gewerbesteueransatz 2027 von 9.100.000 € verwendet bereits die aktualisierte Prognosebasis aus 2026.",
       "Mögliche jährliche Entlastung aus Kapitel 5: 480.000 €; aus Kapitel 7: 500.000 €.",
       "Die Rechnung unterstellt die vollständige Wirkung beider Maßnahmen; Umsetzungszeitpunkte und Risiken sind hier nicht abgebildet."
     ],
@@ -476,7 +476,7 @@ const chapterTenPuzzles: Puzzle[] = [
   { id: 'final-dossier', title: 'Die vollständige Lage', scene: '08:30 Uhr · Sitzungsvorlage für den Rat', task: 'Die Abschlussvorlage fasst die bisherigen Erkenntnisse zusammen. Welche Aussage ist fachlich korrekt?', evidence: [
       "Ausgangsfehlbetrag ordentliches Ergebnis: 3.500.000 €.",
       "Gewerbesteuerprognoseabweichung: 3.300.000 € gegenüber dem ursprünglichen Plan; die aktualisierte Prognose ist bereits in den 48.600.000 € ordentlichen Erträgen aus Kapitel 1 enthalten und darf nicht erneut abgezogen werden.",
-      "Bauprojektmehrkosten: 1.800.000 € im Investitionsprojekt; möglicher, noch unbewilligter Zuschuss: 1.200.000 €. Maßnahmenpotenzial: 980.000 € jährlich, als Brutto-Potenzial und noch nicht vollständig beschlossen oder umgesetzt. Die Projektwerte verändern nicht unmittelbar den ausgewiesenen ordentlichen Fehlbetrag."
+      "Bauprojektmehrkosten: 1.800.000 € im Investitionsprojekt; möglicher, noch unbewilligter Zuschuss: 1.200.000 €. Maßnahmenpotenzial für das Haushaltsjahr 2027: 980.000 € jährlich, als Brutto-Potenzial und noch nicht vollständig beschlossen oder umgesetzt. Die Projektwerte verändern nicht unmittelbar den ausgewiesenen ordentlichen Fehlbetrag."
     ],
     type: 'choice', options: [
       'Die Gewerbesteuerabweichung von 3,3 Mio. €, die Bauprojektmehrkosten von 1,8 Mio. € und der Förderzuschuss von 1,2 Mio. € sind drei zusätzliche jährliche Einsparungen.',
