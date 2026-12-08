@@ -273,7 +273,7 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
 
 test('Every puzzle starts with an email request and hides no document relevance labels', () => {
   assert.match(source, /id: 'request-email', title: 'E-Mail · Prüfauftrag', kind: 'E-Mail'/);
-  assert.match(source, /content: `Guten Morgen zusammen,[\\s\\S]*?\$\{puzzle\.task\}/);
+  assert.ok(source.includes('content: `Guten Morgen zusammen,\\n\\n${puzzle.task}'));
   assert.match(source, /id: 'mail-context'/);
   assert.match(source, /id: 'memo-context'/);
   assert.match(source, /id: 'agenda-context'/);
@@ -284,10 +284,11 @@ test('Every puzzle starts with an email request and hides no document relevance 
 });
 
 test('All multiple-choice replies are complete factual statements', () => {
-  const blocks = [...source.matchAll(/options:\\s*\\[([\\s\\S]*?)\\n\\s*\\]/g)];
+  const blocks = source.split('options: [').slice(1);
   assert.equal(blocks.length, 25);
   for (const block of blocks) {
-    const choices = [...block[1].matchAll(/'((?:\\\\.|[^'\\\\])*)'/g)].map(match => match[1]);
+    const end = block.indexOf('],');
+    const choices = [...block.slice(0, end).matchAll(/'([^']*)'/g)].map(match => match[1]);
     assert.equal(choices.length, 4);
     assert.ok(choices.every(choice => /[.!?]$/.test(choice)), 'each choice should be a complete factual statement');
   }
