@@ -14,6 +14,31 @@ test('Chapter one contains four distinct, authored puzzle stages and a coherent 
   assert.match(spec, /3\.500\.000 € Fehlbetrag/);
 });
 
+test('Case-document renderer displays complete tabular attachments', () => {
+  assert.match(source, /document\.table && <div className="campaign-paper-table-wrap"/);
+  assert.equal((source.match(/evidenceTable:\s*\{/g) || []).length, 2);
+  assert.match(source, /Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen/);
+  assert.match(source, /\['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18\.400\.000 €'\]/);
+  assert.match(source, /\['Ordentliche Aufwendungen', 'Personalaufwendungen', '23\.400\.000 €'\]/);
+  assert.match(source, /\['Außerordentlich · separat', 'Einmaliger Grundstücksvorgang \(nicht in den ordentlichen Summen enthalten\)', '900\.000 €'\]/);
+  assert.match(source, /Die Gewerbesteuer-Jahresprognose von 9\.100\.000 € ist in den 18\.400\.000 € Steuern und ähnlichen Abgaben bereits enthalten/);
+});
+
+test('Every numeric puzzle has a selectable reply matching its correct answer', () => {
+  const numericAnswers = [
+    ['gap', '3500000'], ['tax-gap', '26.6'], ['tax-causes', '1100000'],
+    ['build-overrun', '21.4'], ['build-causes', '1200000'],
+    ['grant-amount', '1050000'], ['grant-own-share', '6050000'],
+    ['duties-savings', '200000'], ['duties-recurring', '1230000'],
+    ['audit-total', '52800000'], ['audit-error', '600000'],
+    ['politics-total', '260000'], ['plan-total', '460000'],
+    ['plan-residual', '3740000'], ['archive-cost', '2100000']
+  ];
+  for (const [id, answer] of numericAnswers) {
+    assert.ok(source.includes(`'${id}': [{value:'${answer}'`) || source.includes(`${id}: [{value:'${answer}'`), `Missing selectable correct answer for ${id}`);
+  }
+});
+
 test('Puzzle answers are verified before advancing and explanations are shown', () => {
   assert.match(source, /currentProgress\.verified\.includes\(puzzle\.id\)/);
   assert.match(source, /const advancePuzzle =/);
