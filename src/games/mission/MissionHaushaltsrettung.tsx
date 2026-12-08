@@ -691,7 +691,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'table', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Die Tabelle enthält die für den Vorgang zusammengestellten Konten- und Mengenangaben.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
   context.supplementaryDocuments.forEach((item, index) => {
     docs.push({
-      id: item.id, title: item.title, kind: item.kind, presentationType: item.presentationType, date: item.sourceDate || date,
+      id: item.id, title: item.title, kind: item.kind, presentationType: item.presentationType, date,
       reference: `${ref}-X${index + 1}`, origin: item.origin || department.name, sourceDate: item.sourceDate,
       from: item.from, to: item.presentationType === 'email' ? 'Sachbearbeitung Haushalt · Stadt Schluchz' : 'Elektronische Vorgangsakte · Stadt Schluchz',
       subject: item.subject, content: item.content
