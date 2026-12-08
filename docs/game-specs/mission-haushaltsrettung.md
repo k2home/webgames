@@ -476,7 +476,7 @@ Die 40 Aufgaben wurden auf eine eigenständige digitale Fallakten-Darstellung um
 - Vorhandene Zahlen- und Kontenübersichten werden als eigenständige tabellarische Anlagen dargestellt. Die Werte und Zeilen bleiben unverändert.
 - Jede Aufgabe erhält zusätzlich eine E-Mail zur Geschäftsgang- und Terminabstimmung, einen Aktenvermerk zu Zuständigkeit und Bearbeitung sowie eine Sitzungsunterlage. Die Inhalte sind je Kapitel unterschiedlich ausgestaltet und greifen den jeweiligen Verwaltungskontext auf.
 - Die fachlichen Belege und die weiteren Schriftstücke werden ohne Relevanzkennzeichnung in einer gemeinsamen Dokumentenliste geführt. Die Einordnung und Gewichtung der Informationen bleibt den Spielenden überlassen.
-- Damit umfasst jede Aufgabe mindestens drei Dokumente; bei mehreren Belegen oder Tabellen entsprechend mehr. Die Dokumente werden in einer gemeinsamen Liste geführt; die E-Mail mit dem Prüfauftrag steht stets an erster Stelle.
+- Damit umfasst jede Aufgabe mindestens drei Dokumente; bei mehreren Belegen oder Tabellen entsprechend mehr. Die Dokumente werden in einer gemeinsamen Liste geführt; die fallbezogene E-Mail steht stets an erster Stelle.
 
 ### Gestaltung der Schriftstücke
 
