@@ -16,7 +16,7 @@ const chapters: Chapter[] = [
   { id: 3, title: 'Die Baustelle ohne Ende', subtitle: 'Ein Projekt läuft aus dem Ruder', goal: 'Kostensteigerungen eines kommunalen Bauprojekts nachvollziehen.' },
   { id: 4, title: 'Die Akte Fördermittel', subtitle: 'Geld mit Bedingungen', goal: 'Förderbedingungen, Fristen und Eigenanteile prüfen.' },
   { id: 5, title: 'Der Preis der Pflichtaufgaben', subtitle: 'Was darf die Stadt überhaupt kürzen?', goal: 'Pflichtaufgaben und freiwillige Leistungen unterscheiden.' },
-  { id: 6, title: 'Die falsche Rechnung', subtitle: 'Ein Fehler mit großen Folgen', goal: 'Unstimmigkeiten in Zahlen, Rückstellungen und Planungsannahmen aufdecken.' },
+  { id: 6, title: 'Die falsche Rechnung', subtitle: 'Ein Fehler mit großen Folgen', goal: 'Datenquellen, Doppelzählungen und fehlerhafte Planungsannahmen erkennen und eine nachvollziehbare Korrektur veranlassen.' },
   { id: 7, title: 'Der politische Preis', subtitle: 'Sparen ist selten populär', goal: 'Finanzielle Wirkung und Akzeptanz von Maßnahmen abwägen.' },
   { id: 8, title: 'Der Rettungsplan', subtitle: 'Aus Einzelmaßnahmen wird eine Strategie', goal: 'Ein tragfähiges Konsolidierungspaket zusammenstellen.' },
   { id: 9, title: 'Die Spur im Archiv', subtitle: 'Wie konnte es so weit kommen?', goal: 'Vorgeschichte und Ursachen der Krise rekonstruieren.' },
@@ -257,12 +257,12 @@ const chapterFivePuzzles: Puzzle[] = [
       "Gesucht ist nur der nicht gebundene Teil. Kündigungs-, Abwicklungs-, Personal- und Folgekosten sowie Auswirkungen auf Teilnehmende sind noch nicht bewertet."
     , "Fachbereichsvermerk: Die nicht gebundenen Jahresansätze betragen zusammen 480.000 €. Bei einem Wirksamwerden zum 1. Juli wären im Jahr 2027 nur sechs Monate, also 240.000 €, als Bruttoentlastung erreichbar. Für Abwicklung, Rückabwicklung einzelner Buchungen und Übergangslösungen werden einmalig 40.000 € angesetzt."],
     type: 'number', answer: "200000", placeholder: 'Betrag in Euro', hints: ["Die 480.000 € sind ein voller Jahreswert, die Umsetzung beginnt aber erst zur Jahresmitte.","Halbiere zunächst den Jahreswert für sechs Monate und ziehe dann die einmaligen Abwicklungskosten ab.","480.000 € × 6/12 = 240.000 €; 240.000 € − 40.000 € = 200.000 €."], explanation: "Im ersten Jahr wirken nur sechs Monate: 480.000 € × 6/12 = 240.000 €. Nach Abzug von 40.000 € einmaligen Abwicklungskosten verbleiben 200.000 € Nettoentlastung für 2027. Der volle Jahreswert von 480.000 € ist deshalb kein realistischer Ist-Effekt des ersten Jahres." },
-  { id: 'duties-recurring', title: 'Einmalig oder dauerhaft?', scene: '10:16 Uhr · Konsolidierungsübersicht', task: "Für die mittelfristige Planung sollen die Nettoeffekte über drei Haushaltsjahre verglichen werden. Die Angebotsreduzierung bringt 200.000 € netto im ersten Jahr und 440.000 € in jedem der beiden Folgejahre (nach Abzug der einmaligen Abwicklungskosten). Die verschobene Möblierung spart zusätzlich einmalig 70.000 €. Wie hoch ist die kumulierte Entlastung über drei Jahre?", evidence: [
+  { id: 'duties-recurring', title: 'Einmalig oder dauerhaft?', scene: '10:16 Uhr · Konsolidierungsübersicht', task: "Für die mittelfristige Planung sollen die Nettoeffekte über drei Haushaltsjahre verglichen werden. Die Angebotsreduzierung bringt 200.000 € netto im ersten Jahr und 440.000 € in jedem der beiden Folgejahre (nach Abzug der einmaligen Abwicklungskosten). Die Verschiebung der Möblierungsbeschaffung entlastet den Haushalt einmalig um 70.000 €, ohne eine dauerhafte Einsparung zu begründen. Wie hoch ist die kumulierte Entlastung über drei Jahre?", evidence: [
       "Einzelne Möblierungsbeschaffung: 70.000 € einmalig; in Folgejahren keine gleichartige Beschaffung eingeplant.",
       "Dauerhafte Reduzierung zweier Angebote: rechnerisch 480.000 € pro Jahr, solange die Entscheidung fortgeführt wird.",
       "Die 480.000 € sind rechnerisch nicht gebundene Planansätze, keine bestätigte Nettoeinsparung. Kündigungs-, Abwicklungs-, Personal- und Folgekosten sowie Auswirkungen auf Teilnehmende sind noch nicht eingerechnet."
     , "Mehrjahresrechnung: Jahr 1 Angebotsreduzierung 200.000 € netto; Jahr 2 440.000 €; Jahr 3 440.000 €. Die einmalige Möblierungsverschiebung bringt 70.000 € im ersten Jahr und wird in Folgejahren nicht erneut angesetzt."],
-    type: 'number', placeholder: 'Betrag in Euro', answer: "1150000", hints: ["Trenne den einmaligen Möblierungseffekt von den jährlich wiederkehrenden Nettoeffekten.","Addiere 200.000 €, 440.000 €, 440.000 € und einmalig 70.000 €.","Die Dreijahressumme beträgt 1.150.000 €."], explanation: "Über drei Jahre entstehen 200.000 € + 440.000 € + 440.000 € = 1.080.000 € aus der Angebotsreduzierung. Mit der einmaligen Möblierungsverschiebung von 70.000 € ergibt sich eine kumulierte Entlastung von 1.150.000 €. Die 70.000 € dürfen nicht als wiederkehrender Jahresbetrag fortgeschrieben werden." },
+    type: 'number', placeholder: 'Betrag in Euro', answer: "1150000", hints: ["Trenne den einmaligen Möblierungseffekt von den jährlich wiederkehrenden Nettoeffekten.","Addiere 200.000 €, 440.000 €, 440.000 € und einmalig 70.000 €.","Die Dreijahressumme beträgt 1.150.000 €."], explanation: "Über drei Jahre entstehen 200.000 € + 440.000 € + 440.000 € = 1.080.000 € aus der Angebotsreduzierung. Mit der einmaligen Möblierungsverschiebung von 70.000 € ergibt sich eine kumulierte Entlastung von 1.150.000 €. Die 70.000 € bilden nur eine einmalige Verschiebung der Auszahlung und dürfen weder als dauerhafte Einsparung noch als wiederkehrender Jahresbetrag fortgeschrieben werden." },
   { id: 'duties-decision', title: 'Kein Kahlschlag per Rundschreiben', scene: '10:48 Uhr · Sitzung des Krisenteams', task: "Die Dezernatsleitung erwägt eine pauschale Kürzung um zehn Prozent. Bereite eine Empfehlung vor, die rechtliche Bindungen, Nettoeffekte, Umsetzungszeitpunkt und Folgen für unterschiedliche Nutzergruppen zusammenführt.", evidence: [
       "Zwei Leistungen sind gesetzlich gebunden; eine Leistung unterliegt einem laufenden Vertrag.",
       "Zwei freiwillige Angebote enthalten bereits teilweise ausgelöste Einzelverpflichtungen.",
@@ -541,6 +541,19 @@ puzzleDocumentContext['archive-cause'].supplementaryDocuments.push({
   origin: 'Stadtarchiv · Haushaltsplanung',
   sourceDate: '14.09.2022'
 });
+
+puzzleDocumentContext['final-dossier'].supplementaryDocuments.push({
+  id: 'extra-final-figures-register',
+  title: 'Kennzahlenregister · Stand vor der Ratssitzung',
+  kind: 'Abstimmübersicht',
+  presentationType: 'report',
+  from: 'Kämmerei · Zentrales Berichtswesen',
+  subject: 'Abgrenzung der wesentlichen Finanzkennzahlen',
+  content: 'Ordentliches Ergebnis 2027: Ausgangsfehlbetrag 3.500.000 €. Gewerbesteuer: Prognose 2026 von 9.100.000 € gegenüber ursprünglichem Plan von 12.400.000 €; die aktualisierte Prognosebasis von 9.100.000 € ist bereits im Haushaltsentwurf 2027 berücksichtigt. Stadtteilzentrum: Endkostenprognose 10.200.000 €, davon 3.100.000 € bereits gezahlt; möglicher Zuschuss 1.050.000 € ist noch nicht bewilligt und projektbezogen. Konsolidierung: 460.000 € zeitanteilige Nettoentlastung 2027 unter den dargestellten Annahmen; rechnerischer Restfehlbetrag 3.040.000 €. Späterer Volljahreslaufzeiteffekt 940.000 € setzt vollständige Beschlüsse und Umsetzung voraus. Die Werte haben unterschiedliche Bezugsgrößen und dürfen nicht ohne Überleitung addiert werden.',
+  origin: 'Kämmerei · Ratsvorlage 2027',
+  sourceDate: '08.12.2026'
+});
+
 puzzleDocumentContext['final-nextsteps'].supplementaryDocuments.push({
   id: 'extra-final-control-calendar',
   title: 'Kontrollkalender · Haushaltskonsolidierung 2027',
