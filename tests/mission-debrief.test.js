@@ -471,7 +471,7 @@ test('Document renderers preserve evidence values and avoid invented archival da
   assert.ok(source.includes('Im Belegtext nicht ausgewiesen'));
   assert.ok(source.includes('Im vorliegenden Schriftstück nicht gesondert ausgewiesen'));
   assert.ok(source.includes('topNumber: `TOP ${String(puzzleIndex + 1)'));
-  assert.ok(source.includes('attachments: docs.map'));
+  assert.ok(source.includes("attachments: docs.filter(document => document.id !== 'request-email').map"));
   assert.ok(source.includes('Prüfung / Bewertung'));
   assert.ok(source.includes('Verfügung / weiteres Vorgehen'));
   assert.ok(source.includes('campaign-meeting-agenda'));
