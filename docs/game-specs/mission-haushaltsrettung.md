@@ -373,3 +373,94 @@ Es wurden keine dekorativen Bilder ergänzt. Für die Rätsel ist die Beleglage 
 
 ### Allgemeiner Qualitätsmaßstab
 Die Fallzahlen bleiben fiktiv. Die Aktenauszüge sollen eine prüfbare, in sich konsistente Fallwelt schaffen; sie sind keine realen Haushaltsdaten und keine Rechts-, Steuer-, Vergabe- oder Fördermittelberatung. Die Aufgaben unterscheiden ausdrücklich zwischen Planwert, Prognose, Zahlung, Bindung, Potenzial, Beschluss und realisierter Wirkung.
+
+
+## Ergänzende Einzelprüfung der 40 Rätsel und Überarbeitung der Belegdarstellung (Dezember 2026)
+
+Die 40 Rätsel wurden in ihrer Reihenfolge – vier Aufgaben je Kapitel – anhand der sichtbaren Aktenauszüge, Aufgabenstellungen, Antwortmöglichkeiten, Musterlösungen und jeweils drei gestuften Hinweise geprüft. Die Grundlagen sind fiktive Arbeitsunterlagen. Sie sollen die für die konkrete Aufgabe erforderlichen Informationen bereitstellen und nicht bloß Zahlen ohne Herkunft auflisten.
+
+### Übergreifende Darstellungsverbesserung
+
+- Aktenpositionen, die in einem Text durch Semikolons getrennt sind, werden in der Oberfläche zusätzlich zeilenweise dargestellt.
+- E-Mail-Auszüge erhalten eine eigene Dokumentdarstellung, damit Absender-/Dokumentcharakter und Nachrichtentext leichter erkennbar sind.
+- Mehrspaltige Zahlen- und Kontenübersichten werden als Tabellen mit klaren Spalten für Bereich, Position und Betrag dargestellt.
+- Tabellen bleiben auf schmalen Bildschirmen horizontal lesbar; Beträge werden rechtsbündig und mit tabellarischen Ziffern dargestellt.
+- Die Grundlagen bleiben direkt beim jeweiligen Rätsel sichtbar. Es werden keine externen Papierunterlagen vorausgesetzt.
+
+### Kapitel 1 – vier Einzelprüfungen
+
+1. **Die erste Alarmmeldung:** E-Mail, Vorbericht, Liquiditätsübersicht und Investitionsübersicht unterscheiden Ergebnisplanung, Zahlungsfähigkeit und Investitionsfinanzierung. Die Aussage zur Gewerbesteuerprognose wird ausdrücklich mit der späteren Akte abgestimmt.
+2. **Die Lücke in Zahlen:** Die acht ordentlichen Kontenpositionen stehen in einer dreispaltigen Tabelle. Summen der Erträge und Aufwendungen sind als Kontrollsummen ausgewiesen. Außerordentliche Erträge stehen außerhalb der Tabelle und sind ausdrücklich nicht einzurechnen.
+3. **Drei Zahlen, drei Bedeutungen:** Ergebnisfehlbetrag, Kreditaufnahme und stichtagsbezogener Bestand liquider Mittel bleiben als getrennte Größen gekennzeichnet. Die zeitliche Begrenzung des Liquiditätsbestands ist sichtbar.
+4. **Der Auftrag für den Krisenstab:** Die Vorlage trennt Ergebnisplausibilisierung, rollierende Liquiditätsplanung, Investitionsfinanzierung und bereits eingegangene Bindungen. Die Antwort verlangt eine Prüfstrategie und keine voreilige Sparmaßnahme.
+
+### Kapitel 2 – vier Einzelprüfungen
+
+1. **Die Zahl im Vorbericht:** Planansatz, Jahresprognose und Zahlungseingang haben unterschiedliche Zeit- und Bedeutungsbezüge. Die bereits im Kapitel 1 verwendete Prognose wird in der Akte explizit wiedererkannt.
+2. **Die Abweichung sauber überleiten:** Die Differenz wird ausschließlich aus den beiden Jahreswerten gebildet; der unterjährige Zahlungseingang ist kein zusätzlicher Rechenposten.
+3. **Einmaleffekt oder strukturelle Lücke?:** Die drei Ursachen ergeben zusammen die Planabweichung. Die Herausrechnung des Einmaleffekts wird rechnerisch durch die beiden übrigen Ursachen kontrolliert. Die verbleibende Summe wird nicht als bereits bewiesener Dauereffekt ausgegeben.
+4. **Die Prognose belastbar machen:** Basisszenario, möglicher Minderertrag, mögliche Mehrerträge und historischer Einmaleffekt werden getrennt. Risiken und Chancen werden nicht als sichere Buchungen behandelt.
+
+### Kapitel 3 – vier Einzelprüfungen
+
+1. **Was kostet das Projekt wirklich?:** Bereits gezahlte und noch gebundene Beträge sind Bestandteile des Kostenrahmens, keine zusätzlichen Kostenblöcke.
+2. **Die Überschreitung beziffern:** Kostenrahmen und Endkostenprognose sind vergleichbare Gesamtwerte; der offene Zahlungsbedarf wird ausdrücklich davon unterschieden.
+3. **Woher kommen die Mehrkosten?:** Die drei Ursachen summieren sich auf die prognostizierte Überschreitung. Notwendige Befunde, ungeprüfte Vertragsansprüche und noch nicht beauftragte Wünsche haben unterschiedliche Bindungsgrade.
+4. **Der nächste Beschluss:** Die Entscheidung berücksichtigt technische Erforderlichkeit, Anspruchsnachweise, noch nicht beauftragte Wünsche und mögliche Folgen eines Baustopps.
+
+### Kapitel 4 – vier Einzelprüfungen
+
+1. **Was ist überhaupt förderfähig?:** Gesamtkosten, förderfähige Kostenarten und begrenzte Bemessungsgrundlage werden getrennt.
+2. **Den möglichen Zuschuss berechnen:** Förderquote und absoluter Höchstbetrag werden beide geprüft.
+3. **Was bleibt bei der Stadt?:** Der Zuschuss ist ausdrücklich nur rechnerisch möglich und noch nicht bewilligt. Der verbleibende Projektfinanzierungsbedarf wird nicht als jährlicher Ergebnisfehlbetrag bezeichnet.
+4. **Der riskante nächste Schritt:** Antragsstatus, fehlende Bewilligung, fehlende Zustimmung zum vorzeitigen Maßnahmenbeginn und mögliche Verschiebungsfolgen sind sichtbar. Die Aufgabe verlangt eine vorherige schriftliche Klärung.
+
+### Kapitel 5 – vier Einzelprüfungen
+
+1. **Was ist wirklich disponibel?:** Gesetzlicher Anspruch, Vertrag, freiwillige Leistung und konkrete Pflicht werden anhand unterschiedlicher Merkmale getrennt.
+2. **Die realistische Einsparung:** Bereits gebundene Beträge werden vor der Ermittlung des rechnerisch freien Anteils abgezogen.
+3. **Einmalig oder dauerhaft?:** Einmalige Beschaffung und jährlich wiederkehrende Angebotsänderung werden nicht vermischt.
+4. **Kein Kahlschlag per Rundschreiben:** Bindungen, Abwicklungskosten, Nutzerfolgen und Umsetzungszeitpunkt verhindern die Gleichsetzung von Brutto-Spielraum und sicherer Nettoeinsparung.
+
+### Kapitel 6 – vier Einzelprüfungen
+
+1. **Die verdächtige Zusatzzeile:** Der Kontenabgleich weist aus, dass die offene Bestellposition bereits im Ausgangsplan enthalten ist.
+2. **Die korrigierte Summe:** Nur die drei zusätzlichen Prognoseveränderungen werden addiert.
+3. **Wie stark war der Fehler?:** Versandte und korrigierte Summe lassen die Doppelzählung exakt erkennen.
+4. **Was muss jetzt passieren?:** Empfängerkreis und Folgeauswertungen derselben Datenquelle werden einbezogen. Die Korrektur wird ausdrücklich nicht als Einsparung bewertet.
+
+### Kapitel 7 – vier Einzelprüfungen
+
+1. **Was trägt dauerhaft?:** Die einmalige Verschiebung einer Beschaffung wird von jährlichen Maßnahmen unterschieden.
+2. **Das tragfähige Maßnahmenpaket:** Zielsumme und Akzeptanzmittelwert müssen gleichzeitig erfüllt werden. Die Akzeptanzwerte sind ausdrücklich fiktive Modellannahmen.
+3. **Die Wirkung beziffern:** Die ausgewählten Jahreswerte werden erneut addiert; Brutto-Modellannahmen werden nicht als Ist-Einsparungen ausgegeben.
+4. **Mehr als eine Zahl:** Leistungsfolgen, Unsicherheiten, Betroffenengruppen, Beteiligung und Wirkungskontrolle sind Teil einer belastbaren Vorlage.
+
+### Kapitel 8 – vier Einzelprüfungen
+
+1. **Was gehört in den Rettungsplan?:** Nur die wiederkehrenden Einsparungspotenziale werden als Maßnahmenpaket zusammengeführt. Steuerabweichung, Projektzuschuss und Investitionsmehrkosten bleiben andere Sachverhalte.
+2. **Die jährliche Wirkung:** Die beiden jährlichen Potenziale werden addiert und ausdrücklich als noch nicht realisiert bezeichnet.
+3. **Die Lücke bleibt sichtbar:** Die Rechenannahme voller Jahreswirkung wird offengelegt; die Restlücke wird nicht als ausgeglichener Haushalt dargestellt.
+4. **Ein ehrlicher Rettungsplan:** Potenzial, Beschluss und Ist-Wirkung werden getrennt; die verbleibende Lücke und offene Umsetzungsrisiken müssen benannt werden.
+
+### Kapitel 9 – vier Einzelprüfungen
+
+1. **Die Chronologie der Krise:** Die drei datierten Archivvorgänge erlauben eine eindeutige zeitliche Rekonstruktion.
+2. **Der Denkfehler im Haushalt:** Einmaliger Ertrag und jährlich wiederkehrender Aufwand sind explizit als unterschiedliche Laufzeiten bezeichnet.
+3. **Die Folgekosten beziffern:** Alle drei Kostenpositionen fallen jährlich an und ergeben zusammen den gefragten Jahresbetrag.
+4. **Die Lehre für die Zukunft:** Die Planungsregel verbindet wiederkehrende Finanzierung, Folgekosten und regelmäßige Aktualisierung.
+
+### Kapitel 10 – vier Einzelprüfungen
+
+1. **Die vollständige Lage:** Ausgangsfehlbetrag, Steuerprognoseabweichung, Projektmehrkosten, möglicher Zuschuss und jährliches Maßnahmenpotenzial werden als unterschiedliche Größen ausgewiesen.
+2. **Potenzial ist noch kein Ergebnis:** Die vier Statusstufen – Potenzial, Beschluss, Umsetzungsbeginn und Ist-Wirkung – werden voneinander abgegrenzt.
+3. **Der Beschlussvorschlag:** Die verbleibende Lücke, noch offene Prüfung, Zuständigkeiten, Zeitplan und Kontrollpunkte bilden den Kern des Vorschlags.
+4. **Die letzte Entscheidung:** Die drei Enden sind bewusst narrative Strategien. Die Wahl verändert nicht rückwirkend die Rechenergebnisse; Hinweise erklären Konsequenzen, ohne eine Wahl zu erzwingen.
+
+### Wichtige rechnerische Abstimmung zwischen Kapitel 1 und 2
+
+Bei der Einzelprüfung wurde eine potenzielle Doppelzählung in der übergreifenden Fallrechnung präzisiert: Die Gewerbesteuer-Jahresprognose von 9,1 Mio. € muss bereits in den 48,6 Mio. € ordentlichen Erträgen aus Kapitel 1 enthalten sein, damit die Planabweichung von 3,3 Mio. € in Kapitel 2 nicht ein zweites Mal vom Ausgangsfehlbetrag abgezogen wird. Deshalb ist die Vorberichtszahl in Kapitel 1 nun ausdrücklich als bereits aktualisierte Ertragsgröße gekennzeichnet. Die Kontenübersicht in Frage 2 weist die acht Positionen tabellarisch aus und enthält Summen zur Abstimmung. Kapitel 2 stellt klar, dass 12,4 Mio. € der ursprüngliche Planansatz und 9,1 Mio. € die bereits in Kapitel 1 verarbeitete Prognose sind. Der Ausgangsfehlbetrag von 3,5 Mio. € bleibt damit die konsistente Ausgangsgröße für die späteren Kapitel.
+
+### Grenzen und verbleibende fachliche Einordnung
+
+Alle Zahlen, Dokumente, E-Mails und Vorgänge bleiben fiktiv. Die Fallakte bildet keine kommunalrechtliche Haushaltsrechnung einer konkreten Gemeinde ab. Insbesondere sind die Werte vereinfachte didaktische Größen; tatsächliche Periodenabgrenzung, Haushaltsrecht, Förderbedingungen, Verträge, Steuerfälle und Liquiditätssteuerung hängen von den jeweiligen örtlichen und rechtlichen Umständen ab. Die Hinweise werden bewusst zunehmend konkreter, der dritte Hinweis kann bei Rechenaufgaben den Rechenweg offenlegen. Das ist Teil des dreistufigen Hilfesystems und keine unbemerkte Vorwegnahme in der Aufgabenstellung.
