@@ -667,7 +667,7 @@ function evidenceDocumentTitle(item: string, presentationType: 'email' | Evidenc
     if (/Mittelfristige Ergebnisplanung/i.test(item)) return 'Mittelfristige Ergebnisplanung · Gewerbesteuer';
   }
   const title = item.split(/[,:–—]/)[0].trim();
-  return title.length > 58 ? `${presentationType === 'report' ? 'Bericht' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug'} ${index + 1}` : title;
+  return title.length > 82 ? `${title.slice(0, 79).trimEnd()}…` : title;
 }
 
 function archiveSourceAuthor(item: string): string {
