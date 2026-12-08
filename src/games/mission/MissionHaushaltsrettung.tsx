@@ -825,7 +825,12 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress" aria-label="Fragenfortschritt">{currentPuzzles.map((item, index) => {
             const answered = currentProgress.solved.includes(item.id);
-            const correct = currentProgress.verified.includes(item.id);
+            const savedResponse = currentProgress.responses?.[item.id];
+            const correct = answered && (savedResponse !== undefined
+              ? item.endingOptions
+                ? item.endingOptions.some(ending => normalizeAnswer(ending.label) === normalizeAnswer(savedResponse))
+                : normalizeAnswer(savedResponse) === normalizeAnswer(item.answer)
+              : currentProgress.verified.includes(item.id));
             const stateClass = answered ? (correct ? 'done' : 'wrong') : index === currentProgress.step ? 'current' : '';
             return <span key={item.id} className={stateClass} aria-label={answered ? (correct ? `Frage ${index + 1}: richtig` : `Frage ${index + 1}: falsch`) : `Frage ${index + 1}: noch offen`} title={answered ? (correct ? 'Richtig beantwortet' : 'Falsch beantwortet') : 'Noch offen'}>{answered ? (correct ? <Check size={13}/> : <X size={13}/>) : index + 1}</span>;
           })}</div>
