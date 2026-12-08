@@ -29,7 +29,7 @@ const chapterOnePuzzles: Puzzle[] = [
     task: 'Die Bürgermeisterin verlangt eine erste Lageeinschätzung, bevor sie den Verwaltungsvorstand informiert. Prüfe die Aktenauszüge: Welche Schlussfolgerung ist durch die vorliegenden Informationen tatsächlich gedeckt – und welche wäre voreilig?',
     evidence: [
       'E-Mail der Kämmereileitung, 07:58 Uhr: „Der Entwurf des Haushaltsplans weist im kommenden Jahr ein negatives ordentliches Ergebnis aus. Die Aufstellung ist noch nicht abgeschlossen.“',
-      'Vorbericht, Arbeitsstand 30. November: Haushaltsentwurf 2027, Arbeitsstand 30. November 2026: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €. Die Ertragszahl enthält bereits den für 2027 angesetzten Gewerbesteuerwert von 9,1 Mio. €, der auf der zuletzt validierten Prognose für 2026 beruht.',
+      'Vorbericht zum Haushaltsentwurf 2027, Arbeitsstand 30. November 2026: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €. Die Ertragszahl enthält bereits den für 2027 angesetzten Gewerbesteuerwert von 9,1 Mio. €, der auf der zuletzt validierten Prognose für 2026 beruht.',
       'Liquiditätsübersicht: Für den nächsten Monat sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
       'Investitionsübersicht: Für bereits beschlossene Investitionen sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
     ],
@@ -307,7 +307,7 @@ const chapterFivePuzzles: Puzzle[] = [
 
 const chapterSixPuzzles: Puzzle[] = [
   { id: 'audit-duplicate', title: 'Die verdächtige Zusatzzeile', scene: '08:22 Uhr · Prüfvermerk zur Haushaltsübersicht', task: 'Eine Tabelle weist den ursprünglichen Aufwandsplan von 52.100.000 € aus und addiert folgende Veränderungen: Personalprognose +450.000 €, Energieprognose +300.000 €, zusätzliche Erstattungsaufwendungen +150.000 € sowie offene Bestellungen +400.000 €. Im Hinweis zur letzten Zeile steht: „Die offenen Bestellungen sind bereits im ursprünglichen Planansatz enthalten.“ Welche Zeile darf deshalb nicht nochmals als zusätzliche Veränderung addiert werden?', evidence: [
-      "Ursprünglicher Aufwandsplan: 52.100.000 €.",
+      "Ursprünglicher Aufwandsplan 2027: 52.100.000 €.",
       "Zusätzliche Prognoseänderungen gegenüber dem Planstand 30.09.2026: Personal +450.000 € (Tarif- und Besetzungsprognose), Energie +300.000 € (aktualisierte Liefer- und Verbrauchsprognose), Erstattungsaufwendungen +150.000 € (neue Fallzahl- und Abrechnungsprognose). Die Fachbereiche haben die Beträge zum 02.12.2026 gemeldet.",
       "Offene Bestellungen +400.000 € (Kostenstellen 111.20 und 541.10, Bestelllauf 28.11.2026) sind laut Kontenabgleich bereits im ursprünglichen Plan von 52.100.000 € enthalten. Sie dürfen nicht erneut als zusätzliche Veränderung addiert werden."
     ],
@@ -399,15 +399,15 @@ const chapterEightPuzzles: Puzzle[] = [
       'Alle fünf Beträge sind jährliche Einsparungen, weil sie im Zusammenhang mit dem Haushalt stehen.'
     ], answer: 'Die Beträge von 480.000 € und 500.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen.', hints: ['Nicht jeder Betrag, der den Haushalt beeinflusst, ist eine Einsparung.', 'Eine Planabweichung ist nicht automatisch eine neue Maßnahme; ein Projektzuschuss betrifft die Projektfinanzierung.', 'Die beiden jährlichen Einsparungsansätze stammen aus Kapitel 5 und Kapitel 7.'], explanation: 'Richtig. Die 480.000 € und 500.000 € sind in den vorigen Kapiteln als mögliche wiederkehrende Einsparungen erarbeitet worden. Die Gewerbesteuerabweichung beschreibt eine bereits erkannte Prognoseverschlechterung, der Zuschuss ist projektbezogen und die Mehrkosten betreffen das Investitionsprojekt. Diese Größen dürfen nicht als gleichartige jährliche Einsparungen addiert werden.' },
   { id: 'plan-total', title: 'Die jährliche Wirkung', scene: '09:02 Uhr · Konsolidierungsübersicht', task: 'Wenn beide Maßnahmenpakete umgesetzt werden, wie hoch ist ihre gemeinsame wiederkehrende jährliche Entlastung? Gib den Betrag in Euro ein.', evidence: [
-      "Maßnahmenpaket Kapitel 5: 480.000 € jährlich, noch von Prüfung und Umsetzung abhängig.",
-      "Maßnahmenpaket Kapitel 7: 500.000 € jährlich, modellierte Wirkung A + C.",
-      "Beide Beträge sind Potenziale, keine bereits realisierten Einsparungen."
+      "Maßnahmenpaket Kapitel 5: 480.000 € jährlich im Haushaltsjahr 2027, noch von Prüfung und Umsetzung abhängig.",
+      "Maßnahmenpaket Kapitel 7: 500.000 € jährlich im Haushaltsjahr 2027, modellierte Bruttowirkung A + C.",
+      "Beide Beträge sind Potenziale für dasselbe Haushaltsjahr 2027, keine bereits realisierten Einsparungen. Die Kostenstellenabgrenzung weist keine Überschneidung zwischen den beiden Paketen aus."
     ],
     type: 'number', answer: '980000', placeholder: 'Betrag in Euro', hints: ['Addiere nur die beiden als jährlich wiederkehrend ausgewiesenen Einsparungsansätze.', '480.000 € plus 500.000 €.', 'Die Summe beträgt 980.000 €.'], explanation: 'Genau: 480.000 € + 500.000 € = 980.000 € jährliche Entlastung. Das ist ein mögliches Maßnahmenvolumen unter den bisherigen Spielannahmen, kein bereits realisierter Haushaltsverbesserungsbetrag.' },
   { id: 'plan-residual', title: 'Die Lücke bleibt sichtbar', scene: '09:25 Uhr · Abgleich mit dem Ausgangsfehlbetrag', task: 'Aus Kapitel 1 ist ein vorläufiger ordentlicher Fehlbetrag von 3.500.000 € bekannt. Unterstellt, die beiden Maßnahmenpakete verbessern das laufende Ergebnis tatsächlich um 980.000 € pro Jahr: Wie hoch wäre der rechnerisch verbleibende Fehlbetrag?', evidence: [
       "Ausgangsfehlbetrag ordentliches Ergebnis im Haushaltsentwurf 2027, Arbeitsstand 30.11.2026: 3.500.000 €. Der Gewerbesteueransatz 2027 von 9.100.000 € verwendet bereits die aktualisierte Prognosebasis aus 2026.",
       "Mögliche jährliche Entlastung aus Kapitel 5: 480.000 €; aus Kapitel 7: 500.000 €.",
-      "Die Rechnung unterstellt die vollständige Wirkung beider Maßnahmen; Umsetzungszeitpunkte und Risiken sind hier nicht abgebildet."
+      "Die Rechnung unterstellt die vollständige Netto-Wirkung beider Maßnahmen ab Beginn des Haushaltsjahres 2027. Umsetzungszeitpunkte, Anlaufkosten und Minderwirkungen sind hier nicht abgebildet; der Restbetrag ist daher ein optimistisches Szenario."
     ],
     type: 'number', answer: '2520000', placeholder: 'Betrag in Euro', hints: ['Ziehe die mögliche jährliche Entlastung vom Ausgangsfehlbetrag ab.', '3.500.000 € minus 980.000 €.', 'Es verbleiben 2.520.000 €.'], explanation: 'Richtig: 3.500.000 € − 980.000 € = 2.520.000 €. Das Maßnahmenpaket schließt die Lücke noch nicht. Der verbleibende Betrag muss offen ausgewiesen und weiter untersucht werden; ein rechnerischer Zwischenstand darf nicht als ausgeglichener Haushalt dargestellt werden.' },
   { id: 'plan-decision', title: 'Ein ehrlicher Rettungsplan', scene: '10:03 Uhr · Entwurf für die Verwaltungsleitung', task: 'Die Bürgermeisterin möchte den Entwurf als „Haushalt ausgeglichen“ bezeichnen, weil bereits 980.000 € an möglichen Einsparungen identifiziert wurden. Welche Empfehlung ist richtig?', evidence: [
@@ -474,8 +474,8 @@ const chapterTenEndings: EndingOption[] = [
 ];
 const chapterTenPuzzles: Puzzle[] = [
   { id: 'final-dossier', title: 'Die vollständige Lage', scene: '08:30 Uhr · Sitzungsvorlage für den Rat', task: 'Die Abschlussvorlage fasst die bisherigen Erkenntnisse zusammen. Welche Aussage ist fachlich korrekt?', evidence: [
-      "Ausgangsfehlbetrag ordentliches Ergebnis: 3.500.000 €.",
-      "Gewerbesteuerprognoseabweichung: 3.300.000 € gegenüber dem ursprünglichen Plan; die aktualisierte Prognose ist bereits in den 48.600.000 € ordentlichen Erträgen aus Kapitel 1 enthalten und darf nicht erneut abgezogen werden.",
+      "Ausgangsfehlbetrag ordentliches Ergebnis im Haushaltsentwurf 2027: 3.500.000 €.",
+      "Gewerbesteuerprognoseabweichung 2026: 3.300.000 € gegenüber dem ursprünglichen Plan. Die daraus abgeleitete vorsichtige Ansatzhöhe von 9.100.000 € ist bereits im Gewerbesteueransatz des Haushaltsentwurfs 2027 und damit in den 48.600.000 € ordentlichen Erträgen aus Kapitel 1 enthalten; sie darf nicht erneut abgezogen werden.",
       "Bauprojektmehrkosten: 1.800.000 € im Investitionsprojekt; möglicher, noch unbewilligter Zuschuss: 1.200.000 €. Maßnahmenpotenzial für das Haushaltsjahr 2027: 980.000 € jährlich, als Brutto-Potenzial und noch nicht vollständig beschlossen oder umgesetzt. Die Projektwerte verändern nicht unmittelbar den ausgewiesenen ordentlichen Fehlbetrag."
     ],
     type: 'choice', options: [
