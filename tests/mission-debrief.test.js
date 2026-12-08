@@ -432,7 +432,7 @@ test('The 40 assignment emails are contextual and do not disclose the correct an
   assert.doesNotMatch(contexts, /richtige Antwort|Lösungsweg|korrekte Lösung|die Antwort lautet/i);
   assert.match(contexts, /Bitte/);
   assert.ok(source.includes('to: `${playerName} · Sachbearbeitung Haushalt`'));
-  assert.match(source, /content: `Hallo ${firstNameOf\(playerName\)},/);
+  assert.ok(source.includes('content: `Hallo ${firstNameOf(playerName)},'));
 });
 
 
