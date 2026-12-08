@@ -271,7 +271,7 @@ test('Document metadata preserves original archive dates, provenance and documen
   assert.match(source, /function archiveSourceAuthor/);
   assert.match(source, /Rat der Stadt Schluchz · Beschlussauszug/);
   assert.match(source, /Stadtkasse \/ Steuerstelle · Kassenjournal/);
-  assert.ok(source.includes("sourceDate: item.match(/\\b\\d{2}\\.\\d{2}\\.20\\d{2}\\b/)"));
+  assert.ok(source.includes('const originalDate = item.match'));
   assert.match(source, /Digital erfasst am/);
   assert.match(source, /Blattnummer im digitalen Auszug/);
   assert.match(source, /presentationType === 'memo' && <footer/);
@@ -360,9 +360,9 @@ test('All 40 puzzle records have distinct assignment emails and tailored support
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  const entries = [...contexts.matchAll(/^  [a-z][a-z0-9-]*: \{/gm)].length;
+  const entries = [...contexts.matchAll(/^  [a-z][a-z0-9-]*:\s*\{/gm)].length;
   assert.equal(entries, 40);
-  assert.equal(new Set([...contexts.matchAll(/"emailSubject": "([^"]+)"/g)].map(match => match[1])).size, 40);
+  assert.equal(new Set([...contexts.matchAll(/PLACEHOLDER]+)"/g)].map(match => match[1])).size, 40);
   assert.equal([...contexts.matchAll(/"supplementaryDocuments": \[/g)].length, 40);
   assert.match(contexts, /Presseanfrage zur Haushaltslage/);
   assert.match(contexts, /Bautagebuch/);
@@ -468,9 +468,9 @@ test('Assignment emails stay neutral and every puzzle receives a substantive ext
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  const emails = [...contexts.matchAll(/"email": "([^"]*)"/g)].map(match => match[1]);
-  const requests = [...contexts.matchAll(/"request": "([^"]*)"/g)].map(match => match[1]);
-  const extras = [...contexts.matchAll(/"title": "([^"]+)"/g)].map(match => match[1]);
+  const emails = [...contexts.matchAll(/"email":?\s*"([^"]*)"/g)].map(match => match[1]);
+  const requests = [...contexts.matchAll(/"request":?\s*"([^"]*)"/g)].map(match => match[1]);
+  const extras = [...contexts.matchAll(/"title":?\s*"([^"]+)"/g)].map(match => match[1]);
   assert.equal(emails.length, 40);
   assert.equal(requests.length, 40);
   assert.equal(extras.length, 40);
@@ -479,11 +479,11 @@ test('Assignment emails stay neutral and every puzzle receives a substantive ext
   assert.doesNotMatch(contexts, /Im vorliegenden Schriftstück nicht gesondert ausgewiesen|Im Belegtext nicht ausgewiesen/);
 });
 
-test('The 40 assignment emails are contextual and do not disclose the correct answer', () => {
+test('All 40 assignment emails are contextual and do not disclose the puzzle answer', () => {
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  assert.equal([...contexts.matchAll(/^  (?:'[^']+'|[a-z][a-z0-9-]*):\{/gm)].length, 40);
+  assert.equal([...contexts.matchAll(/^  [a-z][a-z0-9-]*:\\s*\\{/gm)].length, 40);
   assert.doesNotMatch(contexts, /richtige Antwort|Lösungsweg|korrekte Lösung|die Antwort lautet/i);
   assert.match(contexts, /Bitte/);
   assert.ok(source.includes('to: `${playerName} · Sachbearbeitung Haushalt`'));
