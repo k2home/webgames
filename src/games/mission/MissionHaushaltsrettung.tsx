@@ -655,7 +655,7 @@ function emailSubjectFromEvidence(item: string, fallback: string): string {
 }
 function emailBodyFromEvidence(item: string): string {
   const closing = item.indexOf('):');
-  const body = closing >= 0 ? item.slice(closing + 2).trim() : item.replace(/^E-Mail[^:]*:\\s*/i, '');
+  const body = closing >= 0 ? item.slice(closing + 2).trim() : item.replace(/^E-Mail[^:]*:\s*/i, '');
   return body.replace(/^„|“$/g, '');
 }
 
