@@ -159,7 +159,7 @@ test('Chapter seven documents the internal scoring method and distinguishes it f
 test('Chapter eight integrates earlier measures and preserves the remaining deficit', () => {
   assert.match(source, /Kostenstelle 111\.05/);
   assert.match(source, /Produkt 571\.20/);
-  assert.match(source, /Kostenstellen 281\.10 und 362\.40 aus Kapitel 5 sind von 111\.05 und 571\.20 aus Kapitel 7 getrennt/);
+  assert.match(source, /Produkte 281\.10 und 362\.40 aus Kapitel 5 sind von Kostenstelle 111\.05 und Produkt 571\.20 aus Kapitel 7 getrennt/);
   assert.match(source, /Was gehört in den Rettungsplan/);
   assert.match(source, /Die jährliche Wirkung/);
   assert.match(source, /Die Lücke bleibt sichtbar/);
@@ -170,7 +170,7 @@ test('Chapter eight integrates earlier measures and preserves the remaining defi
 });
 
 test('Chapter eight does not confuse grants and forecast variances with recurring savings', () => {
-  assert.match(source, /projektbezogen und die Mehrkosten betreffen das Investitionsprojekt/);
+  assert.match(source, /der Zuschuss betrifft die Investitionsfinanzierung und die Bauprojektmehrkosten erhöhen Projektkosten/);
   assert.match(source, /Der ursprüngliche Fehlbetrag beträgt 3,5 Mio\. €\. Die Gewerbesteuerabweichung ist Teil der Ertragslage/);
   assert.match(source, /8: chapterEightPuzzles/);
 });
@@ -186,7 +186,7 @@ test('Chapter nine reconstructs the one-off revenue and recurring expenditure mi
 });
 
 test('Chapter nine explains why one-off income cannot support permanent annual commitments', () => {
-  assert.match(source, /Ein einmaliger Ertrag kann eine dauerhaft wiederkehrende Ausgabe nicht verlässlich finanzieren/);
+  assert.match(source, /2021 wurde eine einmalige Nachzahlung korrekt als Einmaleffekt gekennzeichnet/);
   assert.match(source, /9: chapterNinePuzzles/);
 });
 
