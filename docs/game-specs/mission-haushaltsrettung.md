@@ -475,7 +475,7 @@ Die 40 Aufgaben wurden auf eine eigenständige digitale Fallakten-Darstellung um
 - Die bisherigen Textbelege werden jeweils als einzelne Aktenstücke mit Dokumenttyp, Absender, Empfänger, Betreff, Datum und eigenem Aktenzeichen angeboten.
 - Vorhandene Zahlen- und Kontenübersichten werden als eigenständige tabellarische Anlagen dargestellt. Die Werte und Zeilen bleiben unverändert.
 - Jede Aufgabe erhält zusätzlich drei organisatorische Begleitunterlagen: eine E-Mail zur Termin- und Verteilerabstimmung, einen Aktenvermerk zu Zuständigkeit und Geschäftsgang sowie eine Sitzungs-Tagesordnung.
-- Diese drei Begleitunterlagen sind ausdrücklich als organisatorisch und nicht lösungsrelevant gekennzeichnet. Sie enthalten keine zusätzlichen Rechenwerte, fachlichen Bewertungen oder versteckten Lösungshinweise.
+- Diese drei Begleitunterlagen sind ausdrücklich als organisatorisch und nicht lösungsrelevant gekennzeichnet. Ihre organisatorischen Inhalte sind je Kapitel unterschiedlich ausgestaltet (z. B. Steuerstellen-Geschäftsgang, Baustellenkoordination, Förderaktenlauf, Gremienorganisation oder Archivablage) und werden zusätzlich auf den konkreten Aufgabentitel bezogen. Sie enthalten keine zusätzlichen Rechenwerte, fachlichen Bewertungen oder versteckten Lösungshinweise.
 - Damit umfasst jede Aufgabe mindestens drei Dokumente; bei mehreren Belegen oder Tabellen entsprechend mehr. Die Zahl der Dokumente wird in der Aufgabenansicht ausgewiesen.
 
 ### Gestaltung der Schriftstücke
