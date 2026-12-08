@@ -457,8 +457,8 @@ test('All forty mission puzzles have an explicit document-presentation review pr
     'politics-oneoff','politics-package','politics-total','politics-presentation','plan-classify','plan-total','plan-residual','plan-decision',
     'archive-timeline','archive-cause','archive-cost','archive-remedy','final-dossier','final-status','final-nextsteps','final-ending'
   ];
-  for (const id of ids) assert.match(profiles, new RegExp("(?:'" + id + "'|" + id + ")\\s*:"), 'missing document profile for ' + id);
-  assert.equal((profiles.match(/:\\[/g) || []).length, 40);
+  for (const id of ids) assert.ok(profiles.includes("'" + id + "':"), 'missing document profile for ' + id);
+  assert.equal(profiles.split('\\n').filter(line => line.includes(':[')).length, 40);
   assert.match(source, /presentationType === 'report'/);
   assert.match(source, /presentationType === 'memo'/);
   assert.match(source, /presentationType === 'archive'/);
@@ -468,13 +468,13 @@ test('All forty mission puzzles have an explicit document-presentation review pr
 
 test('Document renderers preserve evidence values and avoid invented archival dates or dispositions', () => {
   assert.ok(source.includes('sourceDate: item.match'));
-  assert.match(source, /Im Belegtext nicht ausgewiesen/);
-  assert.match(source, /Im vorliegenden Schriftstück nicht gesondert ausgewiesen/);
-  assert.match(source, /TOP \\$\\{String\\(puzzleIndex \\+ 1\\)/);
+  assert.ok(source.includes('Im Belegtext nicht ausgewiesen'));
+  assert.ok(source.includes('Im vorliegenden Schriftstück nicht gesondert ausgewiesen'));
+  assert.ok(source.includes('topNumber: `TOP ${String(puzzleIndex + 1)'));
   assert.ok(source.includes('attachments: docs.map'));
-  assert.match(styles, /campaign-paper-report/);
-  assert.match(styles, /campaign-paper-memo/);
-  assert.match(styles, /campaign-paper-archive/);
-  assert.match(styles, /campaign-paper-meeting/);
-  assert.match(styles, /campaign-table-total/);
+  assert.ok(styles.includes('campaign-paper-report'));
+  assert.ok(styles.includes('campaign-paper-memo'));
+  assert.ok(styles.includes('campaign-paper-archive'));
+  assert.ok(styles.includes('campaign-paper-meeting'));
+  assert.ok(styles.includes('campaign-table-total'));
 });
