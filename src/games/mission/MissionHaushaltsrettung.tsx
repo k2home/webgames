@@ -479,6 +479,48 @@ const puzzleDocumentContext: Record<string, PuzzleDocumentContext> = {
   'final-status': {"emailSubject":"Aktualisierung der Maßnahmenstände","email":"Vor der Ratssitzung müssen die Fachbereiche den Status ihrer Maßnahmen bestätigen. Bitte unterscheidet zwischen einer Idee, einem Beschluss, dem Beginn der Umsetzung und einer messbaren Wirkung.","request":"Bitte gleiche die Rückmeldungen ab und bereite eine Statusübersicht vor.","supplementaryDocuments":[{"id":"extra-final-status","title":"Statusmeldungen der Produktverantwortlichen","kind":"Statusbericht","presentationType":"report","from":"Fachbereiche der Stadt Schluchz","subject":"Rücklauf zum Maßnahmenstand 8. Dezember 2026","content":"Sommerfest/Jugendangebot: Prüfung der Bindungen läuft; keine abschließende Entscheidung.\nBeschaffungsworkflow: Prozessaufnahme abgeschlossen; technische Umsetzung noch nicht gestartet.\nWirtschaftsförderfonds: Varianten werden für die politische Beratung vorbereitet.\n\nDie Meldungen bestätigen, dass die ausgewiesenen Potenziale noch nicht als realisierte Einsparungen behandelt werden können.","origin":"Konsolidierungssteuerung"}]},
   'final-nextsteps': {"emailSubject":"Weitere Schritte nach der Ratssitzung","email":"Die rechnerische Restlücke bleibt bestehen. Für die nächste Beratungsrunde sollen konkrete Prüfaufträge mit Verantwortlichen, Fristen und messbaren Ergebnissen vorgeschlagen werden.","request":"Bitte formuliere einen gestuften Arbeitsplan und benenne die noch offenen Risiken.","supplementaryDocuments":[{"id":"extra-final-nextsteps","title":"Risikoregister Haushaltskonsolidierung","kind":"Risikoregister","presentationType":"report","from":"Kämmerei · Konsolidierungssteuerung","subject":"Offene Risiken und Gegenmaßnahmen","content":"Steuererträge: mögliche Änderungen aus offenen Veranlagungen; monatliche Prognoseprüfung.\nStadtteilzentrum: Kosten- und Terminrisiken aus Nachträgen; monatlicher Projektbericht.\nFreiwillige Leistungen: Bindungen und soziale Folgen; Prüfung vor jeder Entscheidung.\nMaßnahmenpaket: Nettoeffekte und Umsetzungszeitpunkt; quartalsweise Wirkungskontrolle.\n\nJedes Risiko erhält eine verantwortliche Stelle und einen Wiedervorlagetermin.","origin":"Konsolidierungsakte · Risikosteuerung"}]},
   'final-ending': {"emailSubject":"Unterlagen für die Schlussberatung","email":"Für die letzte Sitzung liegen drei politische Handlungswege vor. Die Entscheidung soll auf einer ehrlichen Darstellung der finanziellen Lage beruhen und die Folgen der jeweiligen Strategie benennen.","request":"Bitte stelle die drei Optionen samt Konsequenzen für die Schlussberatung gegenüber.","supplementaryDocuments":[{"id":"extra-final-ending","title":"Auszug aus der Bürgerfragestunde","kind":"Sitzungsprotokoll","presentationType":"report","from":"Büro des Rates · Protokollführung","subject":"Fragen zur Haushaltslage und zu den Folgen der Maßnahmen","content":"Mehrere Einwohnerinnen und Einwohner fragten nach den Auswirkungen möglicher Kürzungen auf das Stadtteilangebot und die Bibliothek. Der Kämmerer sagte zu, finanzielle Annahmen und soziale Folgen in der Beschlussvorlage getrennt darzustellen.\n\nDie Wortmeldungen zeigen unterschiedliche Erwartungen. Sie sind nicht als repräsentative Meinungsumfrage zu verstehen.","origin":"Ratsbüro · öffentliche Sitzung"}]}
+
+puzzleDocumentContext.notice.supplementaryDocuments.push({
+  id: 'extra-notice-cashflow',
+  title: 'Zahlungsvorschau Januar 2027 · Einzelpositionen',
+  kind: 'Kassenübersicht',
+  presentationType: 'report',
+  from: 'Stadtkasse · Team Zahlungsverkehr',
+  subject: 'Zusammensetzung der erwarteten Ein- und Auszahlungen',
+  content: 'Erwartete Auszahlungen Januar 2027: Personal 2.100.000 €, Kreisumlage 1.600.000 €, Bauabschläge 1.400.000 €, übrige laufende Zahlungen 500.000 €. Summe: 5.600.000 €.\n\nErwartete Einzahlungen Januar 2027: Zuweisungen 1.500.000 €, Steuern 1.200.000 €, Gebühren und Entgelte 600.000 €, übrige Einzahlungen 500.000 €. Summe: 3.800.000 €.\n\nBei zwei größeren Einzahlungsterminen ist der Zahlungstag noch nicht bestätigt. Die Beträge sind in der Vorschau enthalten, dürfen bis zur Bestätigung aber nicht als taggenau gesicherter Kassenbestand behandelt werden. Die Übersicht enthält weder eine vollständige 13-Wochen-Vorschau noch eine abschließende Aussage über verfügbare Kredit- und Kassenmittel.',
+  origin: 'Stadtkasse · Zahlungsverkehr'
+});
+puzzleDocumentContext.gap.supplementaryDocuments.push({
+  id: 'extra-gap-booking',
+  title: 'Buchungsbeleg · Einmaliger Grundstücksvorgang',
+  kind: 'Buchungsnachweis',
+  presentationType: 'archive',
+  from: 'Finanzbuchhaltung · Anlagenbuchhaltung',
+  subject: 'Abgrenzung eines außerordentlichen Ertrags',
+  content: 'Buchungstext: Veräußerung eines nicht mehr benötigten Grundstücks.\nBetrag: 900.000 €.\nZuordnung: außerordentlicher Ertrag; gesonderte Kontierung außerhalb der ordentlichen Ergebnisrechnung.\nBuchungsperiode: Haushaltsjahr 2026.\n\nDer Vorgang ist abgeschlossen und stellt keinen regelmäßig wiederkehrenden Ertrag dar. Eine Übernahme in die ordentlichen Erträge des Haushaltsentwurfs 2027 ist nicht vorgesehen. Der Beleg dient der Nachvollziehbarkeit der getrennten Kontierung.',
+  origin: 'Finanzbuchhaltung · Buchungsarchiv',
+  sourceDate: '27.11.2026'
+});
+puzzleDocumentContext.separation.supplementaryDocuments.push({
+  id: 'extra-separation-investment',
+  title: 'Investitionskredit · Abruf- und Bindungsübersicht',
+  kind: 'Investitionscontrolling',
+  presentationType: 'report',
+  from: 'Investitionsmanagement · Finanzierungssteuerung',
+  subject: 'Stand der vorgesehenen Kreditermächtigung',
+  content: 'Vorgesehene Investitionskreditermächtigung im Planungsentwurf 2027: 6.000.000 €.\nBereits abgerufen: 2.000.000 €.\nNoch nicht aufgenommen: 4.000.000 €.\n\nDie noch nicht aufgenommenen Mittel sind für konkrete beschlossene Investitionsmaßnahmen vorgesehen. Der Abruf richtet sich nach Baufortschritt, Rechnungsstellung und Liquiditätsbedarf. Eine Kreditermächtigung ist weder ein Ertrag noch ein bereits vorhandener Zahlungsmittelbestand. Die Übersicht ersetzt keine projektbezogene Mittelabflussplanung.',
+  origin: 'Investitionsmanagement · Finanzierungssteuerung'
+});
+puzzleDocumentContext.briefing.supplementaryDocuments.push({
+  id: 'extra-briefing-return-sheet',
+  title: 'Rückmeldebogen · Ergebnisansätze und Bindungen',
+  kind: 'Arbeitsunterlage',
+  presentationType: 'memo',
+  from: 'Kämmerei · Haushaltssteuerung',
+  subject: 'Einheitliche Rückmeldung der Fachbereiche',
+  content: 'Je Fachbereich sind die drei betragsmäßig größten Ertrags- und Aufwandspositionen zu bestätigen.\n\nFür jede Position sind anzugeben: aktueller Planwert, aktualisierte Prognose, Datenstand und Belegquelle, bereits eingegangene rechtliche oder vertragliche Bindungen, noch disponibler Anteil, Einmaligkeit oder Wiederholungswirkung sowie offene Risiken.\n\nAbweichungen sind mit einer kurzen Begründung und einer verantwortlichen Ansprechperson zu versehen. Nicht bestätigte Werte bleiben als Prüfbedarf gekennzeichnet und dürfen nicht als gesicherte Konsolidierungswirkung ausgewiesen werden.',
+  origin: 'Kämmerei · Haushaltssteuerung'
+});
 };
 type EvidencePresentation = 'report' | 'memo' | 'archive';
 const evidencePresentationByPuzzle: Record<string, EvidencePresentation[]> = {
