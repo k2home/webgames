@@ -140,6 +140,13 @@ test('Chapter seven models recurring savings, acceptance and transparent decisio
   assert.match(spec, /Kapitel 7 – Der politische Preis/);
 });
 
+test('Chapter seven qualitative scores have an explicit weighted methodology', () => {
+  assert.match(source, /Leistungszugang \(40 %\), soziale Betroffenheit \(35 %\) und Umsetzbarkeit \(25 %\)/);
+  assert.match(source, /Teilwerte A: 8\/7\/9, B: 3\/2\/8, C: 7\/6\/8, D: 9\/9\/8/);
+  assert.match(source, /gewichtete Wert wird auf eine ganze Zahl gerundet/);
+  assert.match(source, /durchschnittlichen qualitativen Bewertungsindikator von mindestens 7,5/);
+});
+
 test('Chapter seven documents the internal scoring method and distinguishes it from a public survey', () => {
   assert.match(source, /interne qualitative Bewertungsindikatoren/);
   assert.match(source, /keine Ergebnisse einer Bürgerbefragung/);
