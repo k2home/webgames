@@ -256,6 +256,27 @@ test('Case file documents open in a modal and preserve readable source formattin
   assert.ok(styles.includes('campaign-paper-letterhead'));
 });
 
+test('Document metadata preserves original archive dates, provenance and document-specific sign-offs', () => {
+  assert.match(source, /function archiveSourceAuthor/);
+  assert.match(source, /Rat der Stadt Schluchz · Beschlussauszug/);
+  assert.match(source, /Stadtkasse \/ Steuerstelle · Kassenjournal/);
+  assert.match(source, /item\.match\(\/\\\\b\\\\d\{2\}\\\\.\\\\d\{2\}\\\\.20\\\\d\{2\}\\\\b\//);
+  assert.match(source, /Digital erfasst am/);
+  assert.match(source, /Blattnummer im digitalen Auszug/);
+  assert.match(source, /presentationType === 'memo' && <footer/);
+  assert.match(source, /presentationType === 'report' && <footer/);
+  assert.match(source, /presentationType === 'meeting' && <footer/);
+  assert.doesNotMatch(source, /openDocument\.kind !== 'E-Mail' && <footer/);
+});
+
+test('Original email evidence keeps its full time, subject and message body', () => {
+  assert.match(source, /function emailSubjectFromEvidence/);
+  assert.match(source, /function emailBodyFromEvidence/);
+  assert.match(source, /07:58 Uhr, Betreff „Arbeitsstand Haushaltsentwurf 2027“/);
+  assert.match(source, /emailSubjectFromEvidence\(item, context\.emailSubject\)/);
+  assert.match(source, /emailBodyFromEvidence\(item\)/);
+});
+
 test('Chapter one baseline already includes the Chapter two Gewerbesteuer forecast', () => {
   assert.match(source, /für 2027 angesetzten Gewerbesteuerwert von 9,1 Mio/);
   assert.match(source, /als vorsichtige Planungsgrundlage auch für den Gewerbesteueransatz 2027 im Vorbericht aus Kapitel 1 übernommen/);
