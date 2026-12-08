@@ -1162,8 +1162,8 @@
   }
   .campaign-document-modal {
     width: 100%;
-    max-height: calc(100dvh - 16px);
     max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
     padding: 12px;
     border-radius: 12px;
   }
