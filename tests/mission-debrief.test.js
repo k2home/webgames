@@ -272,13 +272,16 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
 });
 
 test('Every puzzle starts with an email request and hides no document relevance labels', () => {
-  assert.match(source, /id: 'request-email', title: 'E-Mail · Prüfauftrag', kind: 'E-Mail'/);
-  assert.ok(source.includes('content: `Guten Morgen zusammen,\\n\\n${puzzle.task}'));
+  assert.match(source, /id: 'request-email', title: 'E-Mail · ' \+ mailSubjects\[chapterId\], kind: 'E-Mail'/);
+  assert.ok(source.includes("content: 'Hallo ' + firstNameOf(recipient)"));
+  assert.ok(source.includes('mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]'));
+  assert.doesNotMatch(source, /puzzle\.task/);
   assert.match(source, /id: 'mail-context'/);
   assert.match(source, /id: 'memo-context'/);
   assert.match(source, /id: 'agenda-context'/);
   assert.match(source, /puzzleDocuments\.map\(doc =>/);
-  assert.match(source, /DEINE ANTWORT AUF DIE E-MAIL/);
+  assert.match(source, /ANTWORT AUF DIE E-MAIL/);
+  assert.match(source, /Wähle den passenden Mittelteil deiner Antwortmail/);
   assert.doesNotMatch(source, /Begleitunterlage|nicht lösungsrelevant|ancillary: true|campaign-document-ancillary-note/);
   assert.match(source, /String\(chapterId\)\.padStart/);
 });
@@ -308,20 +311,20 @@ test('Municipal officials retain one stable fictional identity across all chapte
 
 test('All ten chapters provide realistic incoming correspondence and selectable reply-mail bodies', () => {
   assert.match(source, /const mailSubjects: Record<number, string>/);
-  assert.match(source, /const mailRequests: Record<number, string\\[\\]>/);
-  assert.match(source, /from: sender, to: recipient/);
-  assert.match(source, /content: 'Hallo ' \\+ firstNameOf\\(recipient\\)/);
-  assert.doesNotMatch(source, /Krisenstab Haushaltsrettung/);
-  assert.match(source, /Viele Grüße\\\\n' \\+ sender/);
-  assert.match(source, /const selectedReply = getReplyOptions\\(puzzle\\)\\.find/);
-  assert.match(source, /Wähle den passenden Mittelteil deiner Antwortmail/);
-  assert.match(source, /getReplyOptions\\(puzzle\\)\\.map/);
-  assert.match(source, /openDocument\\.kind === 'E-Mail' \\? 'Viele Grüße'/);
+  assert.ok(source.includes('const mailRequests: Record<number, string[]>'));
+  assert.ok(source.includes('from: sender, to: recipient'));
+  assert.ok(source.includes("content: 'Hallo ' + firstNameOf(recipient)"));
+  assert.ok(!source.includes('Krisenstab Haushaltsrettung'));
+  assert.ok(source.includes("Viele Grüße\\n' + sender"));
+  assert.ok(source.includes('const selectedReply = getReplyOptions(puzzle).find'));
+  assert.ok(source.includes('Wähle den passenden Mittelteil deiner Antwortmail'));
+  assert.ok(source.includes('getReplyOptions(puzzle).map'));
+  assert.ok(source.includes("openDocument.kind === 'E-Mail' ? 'Viele Grüße'"));
 });
 
 test('Every numerical mission question has four authored factual reply-mail alternatives', () => {
   for (const id of ['gap','tax-gap','tax-causes','build-overrun','build-causes','grant-amount','grant-own-share','duties-savings','audit-total','audit-error','politics-total','plan-total','plan-residual','archive-cost']) {
-    const start = source.indexOf("  '" + id + "': [", source.indexOf('const numericReplyOptions'));
+    const start = source.indexOf('  ' + id + ': [', source.indexOf('const numericReplyOptions'));
     assert.notEqual(start, -1, 'missing numeric reply alternatives for ' + id);
     const end = source.indexOf('],', start);
     assert.ok(end > start, 'numeric reply alternatives must be an array for ' + id);
@@ -332,12 +335,12 @@ test('Every numerical mission question has four authored factual reply-mail alte
 });
 
 test('Incoming mail senders follow chapter responsibilities and use informal salutations', () => {
-  assert.match(source, /1: \\{ name: 'Kämmerei und Finanzsteuerung', lead: schluchzOfficials\\.treasury/);
-  assert.match(source, /2: \\{ name: 'Steuern und Abgaben', lead: schluchzOfficials\\.tax/);
-  assert.match(source, /3: \\{ name: 'Hochbau und Gebäudemanagement', lead: schluchzOfficials\\.building/);
-  assert.match(source, /4: \\{ name: 'Fördermittelkoordination', lead: schluchzOfficials\\.grants/);
-  assert.match(source, /6: \\{ name: 'Rechnungsprüfung und Finanzsteuerung', lead: schluchzOfficials\\.audit/);
-  assert.match(source, /9: \\{ name: 'Stadtarchiv', lead: schluchzOfficials\\.archivist/);
+  assert.ok(source.includes("1: { name: 'Kämmerei und Finanzsteuerung', lead: schluchzOfficials.treasury"));
+  assert.ok(source.includes("2: { name: 'Steuern und Abgaben', lead: schluchzOfficials.tax"));
+  assert.ok(source.includes("3: { name: 'Hochbau und Gebäudemanagement', lead: schluchzOfficials.building"));
+  assert.ok(source.includes("4: { name: 'Fördermittelkoordination', lead: schluchzOfficials.grants"));
+  assert.ok(source.includes("6: { name: 'Rechnungsprüfung und Finanzsteuerung', lead: schluchzOfficials.audit"));
+  assert.ok(source.includes("9: { name: 'Stadtarchiv', lead: schluchzOfficials.archivist"));
   assert.match(source, /function firstNameOf/);
   assert.match(source, /Viele Grüße/);
 });
