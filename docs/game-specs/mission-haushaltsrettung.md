@@ -650,3 +650,49 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 - Berichte kennzeichnen das Datum als Dokumentdatum und nicht als Datenstand. Die Tabellenanlage zeigt ebenfalls das Erstellungsdatum und erhält keine künstliche Briefsignatur.
 - Aktenvermerke, Berichte, Sitzungsunterlagen, Tabellen und Archivblätter verwenden unterschiedliche Abschlusszeilen. Ein allgemeiner Gruß- und Unterschriftsblock wird nicht mehr an Dokumentarten angehängt, bei denen er unpassend wäre.
 - Die vier Tagesordnungspunkte je Kapitel werden unter einem gemeinsamen Sitzungsrahmen mit den TOP-Nummern 01 bis 04 geführt. Betreff, Tagesordnung, Sachstand, Zuständigkeit und Anlagenverzeichnis bleiben je Rätsel konkret.
+
+
+### Prüfliste: Einzelprüfung aller 40 Rätsel
+
+| Kapitel / Rätsel | Ergebnis der inhaltlichen Einzelprüfung |
+|---|---|
+| 1 · notice | Ergebnisfehlbetrag, Investitionskredite und Liquiditätslage sind getrennt. Der Arbeitsstand 30.11.2026 bezieht sich ausdrücklich auf den Haushaltsentwurf 2027. |
+| 1 · gap | Die vier ordentlichen Ertrags- und Aufwandspositionen stimmen mit den Kontrollsummen 48,6 Mio. € und 52,1 Mio. € überein. Außerordentliche 0,9 Mio. € bleiben außerhalb der Rechnung. |
+| 1 · separation | Die drei Werte 3,5 Mio. €, 6,0 Mio. € und 4,2 Mio. € werden als Ergebnis, Investitionsfinanzierung und Stichtagsliquidität abgegrenzt. |
+| 1 · briefing | Der Prüfauftrag verlangt Planplausibilisierung und rollierende Liquiditätsplanung; eine pauschale Kürzung wird nicht als bereits belegte Lösung dargestellt. |
+| 2 · tax-forecast | Plan 2026 (12,4 Mio. €), Prognose 2026 (9,1 Mio. €) und Zahlungseingang bis 30.09.2026 (4,7 Mio. €) haben klar getrennte Bezugsgrößen. Die 9,1 Mio. € dienen zugleich als vorsichtige Basis für den Ansatz 2027. |
+| 2 · tax-gap | Die Plan-Prognose-Abweichung beträgt 3,3 Mio. €. Der Kassenstand wird nicht zusätzlich abgezogen. |
+| 2 · tax-causes | Die Aufteilung 2,2 Mio. € Einmaleffekt, 0,6 Mio. € wirtschaftliche Entwicklung und 0,5 Mio. € Erstattungen ergibt 3,3 Mio. €. Der Rest von 1,1 Mio. € wird nicht ohne weitere Prüfung als dauerhaft bezeichnet. |
+| 2 · tax-response | Basisszenario, mögliches Risiko von 0,8 Mio. € und Chance von 0,3 Mio. € bleiben getrennt. |
+| 3 · build-forecast | 3,1 Mio. € Zahlungen und 5,3 Mio. € Bindungen sind bereits im Rahmen von 8,4 Mio. € enthalten. Die 1,8 Mio. € Mehrkosten führen zur Prognose von 10,2 Mio. €. |
+| 3 · build-overrun | Die Überschreitung von 1,8 Mio. € wird als Differenz zwischen Endkostenprognose und Beschlussrahmen abgefragt, nicht als offener Rechnungsbetrag. |
+| 3 · build-causes | Die drei Ursachen 0,75 Mio. €, 0,45 Mio. € und 0,6 Mio. € ergeben exakt 1,8 Mio. €. Optionale Wünsche sind noch nicht beauftragt; ohne sie beträgt die Szenarioprognose 9,6 Mio. €. |
+| 3 · build-decision | Notwendige Arbeiten, mögliche Vertragsansprüche und optionale Wünsche werden getrennt. Ein ungeprüfter Baustopp wird nicht als risikofrei dargestellt. |
+| 4 · grant-eligibility | Die Kostenarten ergeben 3,4 Mio. €; die Programmobergrenze begrenzt die Bemessungsgrundlage auf 3,0 Mio. €. |
+| 4 · grant-amount | 40 % von 3,0 Mio. € ergeben 1,2 Mio. € und erreichen genau den genannten Höchstbetrag. |
+| 4 · grant-own-share | 10,2 Mio. € abzüglich 1,2 Mio. € ergeben 9,0 Mio. € kumulierten kommunalen Finanzierungsanteil. Dieser ist ausdrücklich nicht der offene Zahlungsbedarf ab heute. |
+| 4 · grant-deadline | Antragseinreichung, Bewilligung und schriftliche Zustimmung zum vorzeitigen Maßnahmenbeginn werden unterschieden. |
+| 5 · duties-classify | Die Einordnung ist an die dokumentierte Einzelfallprüfung gebunden. Gesetzliche Ansprüche, Verträge und freiwillige Angebote werden nicht pauschal gleichgesetzt. |
+| 5 · duties-savings | 260.000 € minus 80.000 € und 420.000 € minus 120.000 € ergeben 480.000 € rechnerischen Spielraum. Folgekosten und Betroffenenwirkungen bleiben als offene Prüfung sichtbar. |
+| 5 · duties-recurring | Die einmalige Beschaffung von 70.000 € wird von der möglichen jährlichen Angebotsreduzierung von 480.000 € getrennt. |
+| 5 · duties-decision | Vor Leistungsänderungen sind Rechtsgrundlagen, Verträge, Abwicklungskosten und soziale Auswirkungen zu prüfen; pauschale Kürzungen werden verworfen. |
+| 6 · audit-duplicate | Die Bestellposition von 400.000 € ist laut Kontenabgleich bereits im Plan enthalten und darf nicht erneut angesetzt werden. |
+| 6 · audit-total | Nur 0,9 Mio. € zusätzliche Prognoseänderungen werden zum Ausgangsplan von 52,1 Mio. € addiert; die korrigierte Prognose beträgt 53,0 Mio. €. |
+| 6 · audit-error | Die versandte Fassung von 53,4 Mio. € war gegenüber 53,0 Mio. € um 400.000 € zu hoch. |
+| 6 · audit-response | Die Korrektur erreicht alle bekannten Empfänger; Datenquelle und weitere Auswertungen werden ebenfalls geprüft. |
+| 7 · politics-oneoff | Vier Maßnahmen unterscheiden jährliche und einmalige Wirkung. Die qualitativen Skalenwerte sind interne Bewertungsindikatoren, keine Bürgerbefragung. |
+| 7 · politics-package | A + C erreichen 500.000 € jährlich und den erforderlichen Mittelwert 7,5. Die beiden Kriterien müssen gleichzeitig erfüllt sein. |
+| 7 · politics-total | Die 500.000 € werden als Brutto-Modellpotenzial gekennzeichnet; Nettoeffekt und Umsetzung sind noch nicht belegt. |
+| 7 · politics-presentation | Die Vorlage muss Auswirkungen und Unsicherheiten offenlegen, Beteiligung ermöglichen und die Modellwerte von tatsächlichen Rückmeldungen unterscheiden. |
+| 8 · plan-classify | Nur die 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind als mögliche wiederkehrende Verbesserungen vorgesehen. |
+| 8 · plan-total | 480.000 € und 500.000 € ergeben 980.000 € für 2027; getrennte Produkte und Kostenstellen schließen eine Doppelzählung in der Modellannahme aus. |
+| 8 · plan-residual | Bei vollständiger Netto-Wirkung ab Jahresbeginn verbleiben 2,52 Mio. €. Der Betrag ist ausdrücklich ein optimistisches Szenario. |
+| 8 · plan-decision | Der Haushalt wird nicht als ausgeglichen bezeichnet; Potenzial, Beschluss, Umsetzung und verbleibende Lücke bleiben sichtbar. |
+| 9 · archive-timeline | Ratsbeschluss 17.12.2020, einmalige Nachzahlung 18.11.2021 und Fortschreibung 2022 sind chronologisch nachvollziehbar und mit Archivdaten versehen. |
+| 9 · archive-cause | Der Einmaleffekt von 2,2 Mio. € wird der dauerhaft eingerichteten Leistung mit laufenden Kosten gegenübergestellt. |
+| 9 · archive-cost | Personal 350.000 €, Gebäudebetrieb 250.000 € und Unterhaltung 100.000 € ergeben 700.000 € jährlich; Einmalkosten sind abgegrenzt. |
+| 9 · archive-remedy | Die Folgerung verlangt mehrjährige Vollkosten und eine wiederkehrende Finanzierungsgrundlage für dauerhafte Verpflichtungen. |
+| 10 · final-dossier | Der Fehlbetrag 2027, die Steuerabweichung 2026, Investitionsmehrkosten, möglicher Zuschuss und jährliche Potenziale bleiben getrennte Finanzgrößen. |
+| 10 · final-status | Identifiziertes Potenzial, politischer Beschluss, Umsetzungsbeginn und nachgewiesene Netto-Wirkung sind getrennte Statusstufen. |
+| 10 · final-nextsteps | Die verbleibende Lücke wird ausgewiesen; weitere Maßnahmen benötigen fachliche, rechtliche, finanzielle und soziale Prüfung sowie Kontrollpunkte. |
+| 10 · final-ending | Die drei politischen Enden verändern den erzählerischen Ausgang, nicht die geprüften Rechenergebnisse oder die fachlichen Grundlagen. |
