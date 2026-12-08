@@ -30,13 +30,12 @@ Das Update lädt den neuesten Stand von `main`, baut die Anwendung neu und verö
 
 ### Updates direkt in der Weboberfläche
 
-Nach der einmaligen Aktivierung kann die Anwendung selbst prüfen, ob auf GitHub im Branch `main` eine neuere Version liegt, und diese auf dem Server installieren:
+Nach der einmaligen Aktivierung kann die Anwendung selbst den neuesten Stand des Branches `main` aus GitHub laden und auf dem Server installieren:
 
 1. Im Dashboard oben rechts **Update** öffnen.
 2. Das Server-Kennwort aus `/etc/webgames.env` eingeben. Es ist dasselbe Kennwort wie für den geschützten Tabu-Karteneditor.
-3. **Version prüfen** wählen. Installierter und verfügbarer Commit werden angezeigt.
-4. Bei einer neueren Version **Update installieren** wählen und die Sicherheitsabfrage bestätigen.
-5. Webgames lädt den aktuellen Stand, baut die Anwendung und veröffentlicht sie. Der Fortschritt wird im Dialog angezeigt; anschließend kann die Seite neu geladen werden.
+3. **Aktuelles GitHub-Update laden** wählen und die Sicherheitsabfrage bestätigen.
+4. Webgames lädt automatisch den neuesten Stand von `main`, baut die Anwendung und veröffentlicht sie. Der Fortschritt wird im Dialog angezeigt; anschließend kann die Seite neu geladen werden.
 
 Der Update-Endpunkt ist ausschließlich mit dem Server-Kennwort erreichbar. Das Kennwort wird nicht dauerhaft im Browser gespeichert. Der Server aktualisiert ausschließlich den fest vorgegebenen Branch `main`; es werden keine beliebigen Befehle oder Branches aus dem Browser angenommen. Das Update-Protokoll kann im Dialog eingesehen werden.
 
