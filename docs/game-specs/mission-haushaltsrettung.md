@@ -238,14 +238,14 @@ Die Werte beschreiben unterschiedliche Sachverhalte. Insbesondere sind eine bere
 ### Szenen und Rätsel
 1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden rechnerischen wiederkehrenden Volljahrespotenziale aus Kapitel 5 und 7: 480.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
 2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € Nettoentlastung. Der spätere rechnerische Volljahreslaufzeiteffekt beträgt 480.000 € + 500.000 € = 980.000 €; beide Werte bleiben Potenziale und sind vor Umsetzung auf weitere Kosten zu prüfen.
-3. **Die Lücke bleibt sichtbar** – Vom Ausgangsfehlbetrag von 3.500.000 € werden im Jahr 2027 460.000 € Nettoentlastung abgezogen. Es verbleibt ein rechnerischer Fehlbetrag von 3.040.000 €. Bei voller Jahreswirkung der Maßnahmen läge der rechnerische Rest bei 2.520.000 €.
+3. **Die Lücke bleibt sichtbar** – Der ursprüngliche Fehlbetrag von 3.500.000 € erhöht sich durch die Aufwandskorrektur aus Kapitel 6 um 700.000 € auf eine aktualisierte Lücke von 4.200.000 €. Nach 460.000 € Nettoentlastung verbleiben 3.740.000 € für 2027. Bei voller Jahreswirkung der Maßnahmen läge der rechnerische Rest bei 3.220.000 €.
 4. **Ein ehrlicher Rettungsplan** – Die Spielenden wählen eine Darstellung, die Potenziale, Beschlüsse und realisierte Wirkungen unterscheidet, Umsetzungsbedingungen und Risiken offenlegt und die verbleibende Lücke ausdrücklich benennt.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Rettungsplan weist 460.000 € mögliche Nettoentlastung für 2027 und einen späteren Volljahreslaufzeiteffekt von 980.000 € aus. Für 2027 bleibt ein rechnerischer Fehlbetrag von 3.040.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
+Der Rettungsplan weist 460.000 € mögliche Nettoentlastung für 2027 und einen späteren Volljahreslaufzeiteffekt von 980.000 € aus. Für 2027 bleibt ein rechnerischer Fehlbetrag von 3.740.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
 
 ### Fachliche Abgrenzung
 Die Zusammenführung ist eine vereinfachte Spielrechnung. Sie unterstellt, dass die Maßnahmen bei vollständiger Umsetzung tatsächlich in der angegebenen Höhe und im relevanten Zeitraum wirken. Eine echte Haushaltskonsolidierung müsste unter anderem Periodenwirkung, Umsetzungszeitpunkt, Wechselwirkungen, Rechtslage, Beschlüsse und weitere Haushaltspositionen berücksichtigen. Die Kapitelwerte dürfen nicht als fachliche Haushaltsprognose einer realen Kommune verwendet werden.
@@ -290,12 +290,12 @@ Die Abschlussvorlage fasst die fiktiven Ergebnisse zusammen:
 - Prognostizierte Mehrkosten des Investitionsprojekts: 1.800.000 €.
 - Möglicher projektbezogener Förderzuschuss: 1.050.000 €, noch nicht bewilligt.
 - Realistische Nettoentlastung 2027: 460.000 €; späterer Volljahreslaufzeiteffekt: 980.000 €, noch nicht vollständig beschlossen oder realisiert.
-- Rechnerisch verbleibender Fehlbetrag 2027: 3.040.000 €.
+- Rechnerisch verbleibender Fehlbetrag 2027: 3.740.000 €.
 
 ### Szenen und Rätsel
 1. **Die vollständige Lage** – Die Spielenden wählen die fachlich korrekte Zusammenfassung: Der Ausgangsfehlbetrag bleibt die zentrale Ergebnisgröße; die Gewerbesteuerabweichung erklärt einen Teil der Ertragslage, während Bauprojektmehrkosten und Fördermittel in einer getrennten Projekt- und Finanzierungsbetrachtung stehen.
 2. **Potenzial ist noch kein Ergebnis** – Die Spielenden unterscheiden identifizierte Maßnahmenpotenziale von politischen Beschlüssen, Umsetzungsbeginn und tatsächlich erreichten Wirkungen.
-3. **Der Beschlussvorschlag** – Die verbleibende Lücke von 3.040.000 € für 2027 wird offen ausgewiesen. Weitere strukturelle Optionen werden mit den Fachbereichen geprüft, ihre rechtlichen, finanziellen und sozialen Folgen bewertet und mit Zeitplan sowie Kontrollpunkten vorgelegt.
+3. **Der Beschlussvorschlag** – Die verbleibende Lücke von 3.740.000 € für 2027 wird offen ausgewiesen. Weitere strukturelle Optionen werden mit den Fachbereichen geprüft, ihre rechtlichen, finanziellen und sozialen Folgen bewertet und mit Zeitplan sowie Kontrollpunkten vorgelegt.
 4. **Die letzte Entscheidung** – Die Spielenden wählen zwischen drei strategischen Ausgängen:
    - **Der transparente Stufenplan:** Die verbleibende Lücke wird offen ausgewiesen; Maßnahmen werden gestaffelt umgesetzt und quartalsweise kontrolliert. Weitere Optionen werden mit Rechts-, Sozial- und Finanzfolgen geprüft.
    - **Die gezielte Leistungspriorisierung:** Einzelne Angebote werden spürbar reduziert, um schneller wiederkehrende Entlastungen zu erreichen. Die Folgen für Nutzergruppen und Übergangsregelungen müssen offen behandelt werden.
@@ -310,7 +310,7 @@ Die ersten drei Rätsel verfügen über je drei gestufte Hinweise. Bei der letzt
 Nach der letzten Wahl zeigt die Abschlussansicht den gewählten Ausgang mit einer eigenen Zusammenfassung. Die Kampagne ist nach Abschluss von Kapitel 10 vollständig beendet. Bereits abgeschlossene Kapitel bleiben über die Kampagnenübersicht erneut aufrufbar.
 
 ### Fachliche Abgrenzung
-Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 3.040.000 € für 2027 ist eine vereinfachte Rechengröße unter den zeitanteiligen Nettoeffekten. Der spätere Volljahreslaufzeiteffekt von 980.000 € setzt vollständige und dauerhafte Umsetzung voraus. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
+Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 3.740.000 € für 2027 ist eine vereinfachte Rechengröße unter den zeitanteiligen Nettoeffekten. Der spätere Volljahreslaufzeiteffekt von 980.000 € setzt vollständige und dauerhafte Umsetzung voraus. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
 
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
@@ -360,7 +360,7 @@ Die Aktenauszüge weisen den ursprünglichen Aufwandsplan, zusätzliche Prognose
 Die Entscheidungsmatrix enthält vier Maßnahmen mit unterschiedlichen jährlichen beziehungsweise einmaligen Wirkungen und modellierten Akzeptanzwerten. Die Werte sind ausdrücklich keine echte Bürgerbefragung. Die Spielenden müssen die zeitliche Wirkung, die Zielsumme und den Akzeptanzmittelwert gemeinsam berücksichtigen. Die Abschlussaufgabe verlangt eine transparente Vorlage mit Leistungsfolgen, Annahmen, Unsicherheiten, Beteiligung und späterer Wirkungskontrolle.
 
 ### Kapitel 8 – Der Rettungsplan
-Die Konsolidierungswerkstatt führt wiederkehrende Maßnahmenpotenziale, eine Gewerbesteuer-Prognoseabweichung, einen möglichen Projektzuschuss und Investitionsmehrkosten zusammen. Die Unterlagen machen deutlich, dass nur die wiederkehrenden Einsparungsansätze als Maßnahmenpaket addiert werden dürfen. Die Restlücke von 2,52 Mio. € wird unter der Annahme voller Maßnahmenwirkung berechnet und darf nicht als bereits geschlossener Fehlbetrag dargestellt werden.
+Die Konsolidierungswerkstatt führt wiederkehrende Maßnahmenpotenziale, eine Gewerbesteuer-Prognoseabweichung, einen möglichen Projektzuschuss und Investitionsmehrkosten zusammen. Die Unterlagen machen deutlich, dass nur die wiederkehrenden Einsparungsansätze als Maßnahmenpaket addiert werden dürfen. Die Restlücke von 3,22 Mio. € wird unter der Annahme voller Maßnahmenwirkung berechnet und darf nicht als bereits geschlossener Fehlbetrag dargestellt werden.
 
 ### Kapitel 9 – Die Spur im Archiv
 Die Archivakte enthält drei datierte Vorgänge und ein Betriebskostenblatt. Die Spielenden rekonstruieren nicht nur die zeitliche Reihenfolge, sondern müssen den Unterschied zwischen einer einmaligen Einnahme und dauerhaft wiederkehrenden Folgekosten erklären. Die jährlichen Folgekosten werden aus Personal (350.000 €), Gebäudebetrieb (250.000 €) und Unterhaltung (100.000 €) zusammengesetzt.
@@ -630,7 +630,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 - **Kapitel 5 – Aufgaben und Bindungen:** Die Budgets des Sommerfests (260.000 €, davon 80.000 € gebunden) und der Erweiterung des Jugendangebots (420.000 €, davon 120.000 € gebunden) ergeben einen rechnerisch disponiblen Anteil von 480.000 €. Dieser Betrag ist ausdrücklich noch keine bestätigte Nettoeinsparung. Die rechtliche Einordnung stützt sich auf die dokumentierte Fallprüfung; sie ist nicht pauschal auf andere Kommunen oder Leistungen übertragbar.
 - **Kapitel 6 – Doppelzählung:** Die drei zusätzlichen Prognoseveränderungen von 450.000 €, 300.000 € und 150.000 € ergeben 900.000 €. Die offenen Bestellungen von 400.000 € sind bereits im Ausgangsplan enthalten. Die korrigierte Aufwandsprognose beträgt deshalb 53,0 Mio. € statt 53,4 Mio. €. Die Berichtigung eines Rechenfehlers ist keine Einsparung.
 - **Kapitel 7 – Maßnahmenbewertung:** Die Maßnahmen A bis D unterscheiden jährliche und einmalige Effekte. Die qualitativen Werte auf einer Skala von 0 bis 10 sind interne Bewertungsindikatoren zu Leistungszugang, Betroffenheit und Umsetzbarkeit, keine Bürgerbefragung. A und C ergeben 500.000 € jährliche Bruttowirkung und einen durchschnittlichen Indikator von 7,5. Die Umsetzungs- und Folgekosten sind noch zu prüfen.
-- **Kapitel 8 – Rettungsplan:** Die rechnerischen Volljahrespotenziale von 480.000 € aus Kapitel 5 (Produkte 281.10 und 362.40) und 500.000 € aus Kapitel 7 (Kostenstelle 111.05 und Produkt 571.20) werden nur unter der dokumentierten Annahme getrennter Produkte und Kostenstellen addiert. Das gemeinsame Brutto-Potenzial beträgt 980.000 € jährlich. Unter der optimistischen Annahme vollständiger Netto-Wirkung ab Beginn des Haushaltsjahres 2027 verbleiben rechnerisch 2,52 Mio. € Fehlbetrag. Anlaufkosten, zeitversetzte Umsetzung und Minderwirkungen können diesen Wert erhöhen.
+- **Kapitel 8 – Rettungsplan:** Die rechnerischen Volljahrespotenziale von 480.000 € aus Kapitel 5 (Produkte 281.10 und 362.40) und 500.000 € aus Kapitel 7 (Kostenstelle 111.05 und Produkt 571.20) werden nur unter der dokumentierten Annahme getrennter Produkte und Kostenstellen addiert. Das gemeinsame Brutto-Potenzial beträgt 980.000 € jährlich. Unter der optimistischen Annahme vollständiger Netto-Wirkung ab Beginn des Haushaltsjahres 2027 verbleiben rechnerisch 3,22 Mio. € Fehlbetrag. Anlaufkosten, zeitversetzte Umsetzung und Minderwirkungen können diesen Wert erhöhen.
 - **Kapitel 9 – Archiv:** Die historische Kette ist mit einem Ratsbeschluss vom 17. Dezember 2020, einer einmaligen Gewerbesteuernachzahlung vom November 2021 und der Fortschreibung in der mittelfristigen Planung 2022 belegt. Die jährlichen Folgekosten des erweiterten Angebots betragen 700.000 € und sind von einmaligen Einrichtungskosten getrennt.
 - **Kapitel 10 – Abschluss:** Die Abschlussunterlagen halten Ergebnis, Steuerprognose, Investitionskosten, mögliche Förderung und Maßnahmenstatus getrennt. Das Maßnahmenvolumen von 980.000 € ist weiterhin ein Potenzial, keine bereits realisierte Einsparung. Der verbleibende Fehlbetrag wird offen ausgewiesen.
 
@@ -686,7 +686,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 7 · politics-presentation | Die Vorlage muss Auswirkungen und Unsicherheiten offenlegen, Beteiligung ermöglichen und die Modellwerte von tatsächlichen Rückmeldungen unterscheiden. |
 | 8 · plan-classify | 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende rechnerische Volljahrespotenziale. |
 | 8 · plan-total | Die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 € ergeben 460.000 € für 2027; die späteren Volljahreswerte summieren sich auf 980.000 €. |
-| 8 · plan-residual | Für 2027 verbleiben nach 460.000 € Nettoentlastung 3,04 Mio. €. Bei späterer voller Jahreswirkung von 980.000 € läge der rechnerische Rest bei 2,52 Mio. €. |
+| 8 · plan-residual | Für 2027 verbleiben nach 460.000 € Nettoentlastung 3,74 Mio. €. Bei späterer voller Jahreswirkung von 980.000 € läge der rechnerische Rest bei 3,22 Mio. €. |
 | 8 · plan-decision | Der Haushalt wird nicht als ausgeglichen bezeichnet; Potenzial, Beschluss, Umsetzung und verbleibende Lücke bleiben sichtbar. |
 | 9 · archive-timeline | Ratsbeschluss 17.12.2020, einmalige Nachzahlung 18.11.2021 und Fortschreibung 2022 sind chronologisch nachvollziehbar und mit Archivdaten versehen. |
 | 9 · archive-cause | Der Einmaleffekt von 2,2 Mio. € wird der dauerhaft eingerichteten Leistung mit laufenden Kosten gegenübergestellt. |
@@ -694,7 +694,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 9 · archive-remedy | Die Folgerung verlangt mehrjährige Vollkosten und eine wiederkehrende Finanzierungsgrundlage für dauerhafte Verpflichtungen. |
 | 10 · final-dossier | Der Fehlbetrag 2027, die Steuerabweichung 2026, Investitionsmehrkosten, möglicher Zuschuss und jährliche Potenziale bleiben getrennte Finanzgrößen. |
 | 10 · final-status | Identifiziertes Potenzial, politischer Beschluss, Umsetzungsbeginn und nachgewiesene Netto-Wirkung sind getrennte Statusstufen. |
-| 10 · final-nextsteps | Die verbleibende Lücke von 3,04 Mio. € für 2027 wird ausgewiesen; weitere Maßnahmen benötigen fachliche, rechtliche, finanzielle und soziale Prüfung sowie Kontrollpunkte. |
+| 10 · final-nextsteps | Die verbleibende Lücke von 3,74 Mio. € für 2027 wird ausgewiesen; weitere Maßnahmen benötigen fachliche, rechtliche, finanzielle und soziale Prüfung sowie Kontrollpunkte. |
 | 10 · final-ending | Die drei politischen Enden verändern den erzählerischen Ausgang, nicht die geprüften Rechenergebnisse oder die fachlichen Grundlagen. |
 
 
@@ -815,13 +815,13 @@ Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualit�
 | 7 · politics-presentation | Die öffentliche Vorlage trennt interne Modellwerte von tatsächlicher Bürgerbeteiligung, legt Leistungs- und Verteilungsfolgen offen und sieht messbare Wirkungskontrollen vor. |
 | 8 · plan-classify | Die 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Volljahreswirkungen. Gewerbesteuerabweichung, Projektzuschuss und Baukosten sind keine gleichartigen jährlichen Einsparungen. |
 | 8 · plan-total | Für 2027 zählen die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 €. Die gemeinsame Nettoentlastung des ersten Umsetzungsjahres beträgt **460.000 €**. |
-| 8 · plan-residual | Vom Ausgangsfehlbetrag von 3,5 Mio. € verbleiben nach 460.000 € Nettoentlastung im Jahr 2027 **3,04 Mio. €**. Der spätere volle Jahreslaufzeiteffekt von 980.000 € darf nicht rückwirkend für 2027 angesetzt werden. |
+| 8 · plan-residual | Vom Ausgangsfehlbetrag von 3,5 Mio. € verbleiben nach 460.000 € Nettoentlastung im Jahr 2027 **3,74 Mio. €**. Der spätere volle Jahreslaufzeiteffekt von 980.000 € darf nicht rückwirkend für 2027 angesetzt werden. |
 | 8 · plan-decision | Die Vorlage zeigt vorsichtiges Szenario, Basisszenario und Volljahrespotenzial getrennt. Der Restfehlbetrag, Umsetzungsrisiken, Zuständigkeiten und erforderliche Ratsbeschlüsse bleiben sichtbar. |
 | 9 · archive-timeline | Beschlussdatum, Zahlungseingang, Erfassungsdatum und Zeitpunkt der Planfortschreibung werden getrennt. Die Digitalisierung 2024 ist kein Datum des historischen Vorgangs. |
 | 9 · archive-cause | Die Fehlerkette wird auf Entscheidung, Planung und Kontrolle zurückgeführt: dauerhafte Folgekosten ohne wiederkehrende Deckung, dokumentierter Einmaleffekt und fehlender Gegencheck bei der Fortschreibung. |
 | 9 · archive-cost | Die jährlichen Folgekosten betragen 700.000 €. Über drei volle Betriebsjahre ergibt das ohne Kostensteigerung **2,1 Mio. €** kumulierte Belastung. |
 | 9 · archive-remedy | Dauerhafte Leistungen benötigen eine wiederkehrende Deckungsquelle und eine Mehrjahres-Folgekostenrechnung. Einmalige Erträge werden gekennzeichnet und nicht automatisch in Folgejahre übertragen. |
-| 10 · final-dossier | Die Abschlusslage trennt 3,5 Mio. € Ergebnisfehlbetrag, Gewerbesteuerprognose, Investitionsmehrkosten, noch unbewilligte Förderung und Maßnahmenstatus. Für 2027 verbleiben rechnerisch 3,04 Mio. €. |
+| 10 · final-dossier | Die Abschlusslage unterscheidet den ursprünglichen Fehlbetrag von 3,5 Mio. €, die aktualisierte Lücke von 4,2 Mio. € vor Maßnahmen, Gewerbesteuerprognose, Investitionsmehrkosten, noch unbewilligte Förderung und Maßnahmenstatus. Für 2027 verbleiben nach 460.000 € zeitanteiliger Entlastung rechnerisch 3,74 Mio. €. |
 | 10 · final-status | Potenzial, Ratsbeschluss, Umsetzungsbeginn und nachgewiesene Ist-Wirkung benötigen jeweils eigene Nachweise und dürfen nicht zusammengefasst werden. |
 | 10 · final-nextsteps | Der Restbetrag wird offen ausgewiesen. Kämmerei, Fachbereiche und Rechtsstelle prüfen innerhalb von vier Wochen weitere Varianten; quartalsweise werden Beschlussstand, Umsetzung und Ist-Wirkung berichtet. |
 | 10 · final-ending | Drei vertretbare Strategien stehen gegenüber: transparenter Stufenplan, gezielte Leistungspriorisierung oder befristetes Übergangsjahr mit Investitionsverschiebungen. Jede Variante hat nachvollziehbare Vor- und Nachteile; keine wird als moralisch alternativlos dargestellt. |
@@ -833,7 +833,7 @@ Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualit�
 - **Förderung:** Die überarbeitete Förderquote von 35 % führt bei 3,0 Mio. € Bemessungsgrundlage zu 1,05 Mio. €. Der Finanzierungsbedarf ab heute (6,05 Mio. €) ist vom kumulierten kommunalen Anteil (9,15 Mio. €) zu unterscheiden.
 - **Freiwillige Leistungen:** Der volle Jahreswert von 480.000 € wird nicht als Nettoeffekt 2027 ausgewiesen. Bei Start zur Jahresmitte und 40.000 € Abwicklungskosten entstehen 200.000 € Nettoentlastung im ersten Jahr.
 - **Maßnahmenpaket A + C:** 500.000 € ist der volle Jahreswert. Die zeitanteilige Wirkung nach Einführungskosten beträgt 260.000 € im Jahr 2027.
-- **Konsolidierung:** Für 2027 werden 460.000 € Nettoentlastung und ein Restfehlbetrag von 3,04 Mio. € ausgewiesen. Der spätere volle Jahreslaufzeiteffekt von 980.000 € ist separat zu führen.
+- **Konsolidierung:** Für 2027 werden 460.000 € Nettoentlastung und ein Restfehlbetrag von 3,74 Mio. € ausgewiesen. Der spätere volle Jahreslaufzeiteffekt von 980.000 € ist separat zu führen.
 - **Prüfkorrektur:** Die geänderte Aufwandsprognose von 52,8 Mio. € ist die maßgebliche Zahl; die vorherige 53,0-Mio.-€-Rechnung ist durch die ergänzten Minderaufwendungen überholt.
 
 
@@ -847,7 +847,7 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 - **Kapitel 6 · Zielbeschreibung:** Die Kapitelzielsetzung wurde an den tatsächlichen Inhalt angepasst. Das Kapitel behandelt Datenquellen, Doppelzählungen, Prognosekorrekturen und die nachvollziehbare Berichtigung; Rückstellungen sind kein eigener Prüfgegenstand der vier Rätsel.
 - **Kapitel 7 · Zielbeschreibung:** Die Formulierung wurde präzisiert. Die Bewertungsmatrix liefert qualitative interne Modellwerte, keine gemessene Akzeptanz und keine repräsentative Bürgerbefragung.
 - **Kapitel 8 · plan-residual:** Die doppelte Beschreibung der Gewerbesteuerbasis wurde entfernt. Der aktualisierte Wert von 9,1 Mio. € ist bereits im Haushaltsentwurf 2027 enthalten und darf nicht erneut auf den Fehlbetrag aufgeschlagen werden.
-- **Kapitel 10 · final-nextsteps:** Die Erläuterung nennt jetzt durchgehend den rechnerischen Restfehlbetrag von 3,04 Mio. € für 2027; die zuvor abweichende Angabe von 2,52 Mio. € war inkonsistent.
+- **Kapitel 10 · final-nextsteps:** Die Erläuterung berücksichtigt jetzt die Aufwandskorrektur aus Kapitel 6: Der aktualisierte Restfehlbetrag beträgt 3,74 Mio. € für 2027; bei späterer voller Jahreswirkung verblieben rechnerisch 3,22 Mio. €.
 - **Kapitel 10 · final-dossier:** Ein ergänzendes Kennzahlenregister stellt Ergebnisfehlbetrag, Gewerbesteuerprognose, Projektkosten, Förderstatus und Konsolidierungswirkung nebeneinander, ohne sie unzulässig zu addieren.
 
 ### Ergänzte Aktenstücke
@@ -882,6 +882,6 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 
 ### Ergebnis der Prüfung
 
-Die Aufgabenstruktur der Kapitel 4 bis 10 bleibt mit jeweils vier Rätseln erhalten. Die Rechenwerte sind konsistent: Förderzuschuss 1,05 Mio. €, Finanzierungsbedarf ab heute 6,05 Mio. €, Mehrjahresentlastung Kapitel 5 1,23 Mio. €, korrigierte Aufwandsprognose Kapitel 6 52,8 Mio. €, zeitanteilige Entlastung Kapitel 7 260.000 €, gemeinsame Nettoentlastung 2027 460.000 € und Restfehlbetrag 2027 3,04 Mio. €. Der spätere Volljahreslaufzeiteffekt von 980.000 € bleibt als bedingtes Potenzial getrennt.
+Die Aufgabenstruktur der Kapitel 4 bis 10 bleibt mit jeweils vier Rätseln erhalten. Die Rechenwerte sind konsistent: Förderzuschuss 1,05 Mio. €, Finanzierungsbedarf ab heute 6,05 Mio. €, Mehrjahresentlastung Kapitel 5 1,23 Mio. €, korrigierte Aufwandsprognose Kapitel 6 52,8 Mio. €, aktualisierte Lücke vor Maßnahmen 4,2 Mio. €, gemeinsame Nettoentlastung 2027 460.000 € und Restfehlbetrag 2027 3,74 Mio. €. Der spätere Volljahreslaufzeiteffekt von 980.000 € würde die Lücke unter den Modellannahmen auf 3,22 Mio. € reduzieren und bleibt ein bedingtes Potenzial.
 
 Die Prüfung der technischen Umsetzung wurde über die Repository-Tests und den Produktionsbuild abgesichert. Die jüngste erfolgreiche CI-Ausführung ist im Commit-Verlauf verlinkt; ältere fehlgeschlagene Läufe bezogen sich auf Zwischenstände vor der abschließenden Korrektur der Einfügeposition der Dokumente.
