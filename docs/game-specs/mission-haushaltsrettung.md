@@ -640,3 +640,13 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 - Zahlen werden nur dann als Kennzahlen hervorgehoben, wenn die Bezeichnung und der Wert im Beleg eindeutig zusammengehören. Tabellenwerte werden nicht aus Fließtext abgeleitet.
 - Nicht belegte historische Daten, rechtliche Fundstellen oder Bewilligungen werden nicht als Tatsachen ergänzt. Wo die Fallakte nur eine zusammenfassende rechtliche Einordnung enthält, wird diese als fallbezogene Vorprüfung gekennzeichnet.
 - Die Szenariorechnungen sind als Modellrechnungen gekennzeichnet. Insbesondere das 980.000-€-Potenzial und der daraus abgeleitete Restfehlbetrag ersetzen keine geprüfte Netto-Konsolidierungsplanung.
+
+
+### Präzisierungen der Dokumentprüfung (8. Dezember 2026)
+
+- Die Datumszeile bei Archivbelegen bezeichnet nun ausdrücklich die digitale Erfassung. Das Originaldatum wird separat aus dem Beleg übernommen; vorhandene vollständige Tagesdaten werden nicht auf eine bloße Jahreszahl verkürzt.
+- Historische Archivbelege weisen ihre tatsächliche Dokumentart als Titel und – soweit aus dem Beleg erkennbar – die ursprüngliche Stelle als Absender aus. Ist der ursprüngliche Absender nicht belegt, wird dies nicht durch eine erfundene Person ersetzt.
+- Die E-Mail aus der Kämmerei behält ihre ursprüngliche Uhrzeit, ihren eigenen Betreff und den vollständigen Nachrichtentext. Die Zeitangabe wird beim Entfernen des E-Mail-Kopfes nicht versehentlich abgeschnitten.
+- Berichte kennzeichnen das Datum als Dokumentdatum und nicht als Datenstand. Die Tabellenanlage zeigt ebenfalls das Erstellungsdatum und erhält keine künstliche Briefsignatur.
+- Aktenvermerke, Berichte, Sitzungsunterlagen, Tabellen und Archivblätter verwenden unterschiedliche Abschlusszeilen. Ein allgemeiner Gruß- und Unterschriftsblock wird nicht mehr an Dokumentarten angehängt, bei denen er unpassend wäre.
+- Die vier Tagesordnungspunkte je Kapitel werden unter einem gemeinsamen Sitzungsrahmen mit den TOP-Nummern 01 bis 04 geführt. Betreff, Tagesordnung, Sachstand, Zuständigkeit und Anlagenverzeichnis bleiben je Rätsel konkret.
