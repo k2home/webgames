@@ -202,11 +202,11 @@ Alle Zahlen und Akzeptanzwerte sind erfunden. Vier Maßnahmen stehen zur Diskuss
 - **C – Neupriorisierung eines Förderbudgets:** 220.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 7/10.
 - **D – Verschiebung einer einmaligen Gerätebeschaffung:** 150.000 € einmalige Entlastung, modellierte Akzeptanz 9/10.
 
-Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € wiederkehrende jährliche Entlastung und einen gewichteten qualitativen Bewertungsindikator von mindestens 7,5/10. Die drei Kriterien sind Leistungszugang (40 %), soziale Betroffenheit (35 %) und Umsetzbarkeit (25 %); der gewichtete Wert wird auf eine ganze Zahl gerundet. Eine gleich hohe Vergleichsvariante E erreicht 7,4 und verfehlt damit die qualitative Schwelle.
+Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € wiederkehrende jährliche Entlastung und einen gewichteten qualitativen Bewertungsindikator von mindestens 7,5/10. Die drei Kriterien sind Leistungszugang (40 %), soziale Betroffenheit (35 %) und Umsetzbarkeit (25 %); der gewichtete Wert wird auf eine ganze Zahl gerundet. Eine gleich hohe Vergleichsvariante E erreicht mit Teilwerten 6/5/7 einen gewichteten, gerundeten Wert von 6; A + E erreicht damit nur 7,0 und verfehlt die qualitative Schwelle.
 
 ### Szenen und Rätsel
 1. **Was trägt dauerhaft?** – Die Spielenden erkennen, dass die verschobene Gerätebeschaffung D nur einmalig entlastet und daher nicht als wiederkehrende jährliche Einsparung angesetzt werden darf.
-2. **Das tragfähige Maßnahmenpaket** – Die Kombination A + C erfüllt beide Vorgaben: 280.000 € + 220.000 € = 500.000 € jährlich; die durchschnittliche modellierte Akzeptanz beträgt (8 + 7) ÷ 2 = 7,5/10.
+2. **Das tragfähige Maßnahmenpaket** – Die Kombination A + C erfüllt beide Vorgaben: 280.000 € + 220.000 € = 500.000 € jährlich; der Mittelwert der gerundeten gewichteten Werte beträgt (8 + 7) ÷ 2 = 7,5. Die gleich teure Kombination A + E erreicht nur (8 + 6) ÷ 2 = 7,0.
 3. **Die Wirkung beziffern** – A startet am 1. April und wirkt 2027 neun Monate (210.000 €); C startet am 1. Juli und wirkt sechs Monate (110.000 €). Nach 60.000 € einmaligen Einführungskosten beträgt die Nettoentlastung 2027 260.000 €. Der volle Jahreswert von 500.000 € wird erst bei ganzjähriger Wirkung erreicht.
 4. **Mehr als eine Zahl** – Die Spielenden wählen eine transparente Darstellung, die finanzielle Wirkung, betroffene Leistungen, Annahmen und Unsicherheiten offenlegt, Betroffene einbezieht und eine spätere Wirkungskontrolle vorsieht.
 
@@ -681,7 +681,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 6 · audit-error | Die versandte Fassung von 53,4 Mio. € war gegenüber 52,8 Mio. € um 600.000 € zu hoch; 0,4 Mio. € entfallen auf die Doppelzählung und 0,2 Mio. € auf übersehene Verbesserungen. |
 | 6 · audit-response | Die Korrektur erreicht alle bekannten Empfänger; Datenquelle und weitere Auswertungen werden ebenfalls geprüft. |
 | 7 · politics-oneoff | Vier Maßnahmen unterscheiden jährliche und einmalige Wirkung. Die qualitativen Skalenwerte sind interne Bewertungsindikatoren, keine Bürgerbefragung. |
-| 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungsindikator von mindestens 7,5. Die Vergleichsvariante E erreicht nur 7,4. |
+| 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungsindikator von mindestens 7,5. Die Vergleichsvariante A + E erreicht nur 7,0. |
 | 7 · politics-total | Bei gestaffeltem Start und 60.000 € Einführungskosten beträgt die Nettoentlastung 2027 260.000 €; 500.000 € ist der volle Jahreswert bei ganzjähriger Wirkung. |
 | 7 · politics-presentation | Die Vorlage muss Auswirkungen und Unsicherheiten offenlegen, Beteiligung ermöglichen und die Modellwerte von tatsächlichen Rückmeldungen unterscheiden. |
 | 8 · plan-classify | 440.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Netto-Volljahreswerte. |
@@ -705,7 +705,7 @@ Die Aufgaben-E-Mails aller 40 Rätsel wurden individuell neu formuliert. Sie beg
 
 ### Bewertungsmethode der Maßnahmenmatrix
 
-Die qualitativen Werte in Kapitel 7 beruhen auf einer verwaltungsinternen Bewertungsmatrix mit drei gewichteten Kriterien: Leistungszugang 40 %, soziale Betroffenheit 35 % und Umsetzbarkeit 25 %. Die Kriterien werden jeweils auf einer Skala von 0 bis 10 bewertet; der gewichtete Wert wird auf eine ganze Zahl gerundet. Für den Vergleich von Maßnahmenkombinationen werden die ausgewiesenen gerundeten Gesamtwerte verwendet. Die dokumentierten Teilwerte ergeben A = 8, B = 4, C = 7 und D = 9. Die Skala ist eine nachvollziehbare Modellbewertung, keine repräsentative Bürgerbefragung und kein empirisch gemessener Zustimmungswert.
+Die qualitativen Werte in Kapitel 7 beruhen auf einer verwaltungsinternen Bewertungsmatrix mit drei gewichteten Kriterien: Leistungszugang 40 %, soziale Betroffenheit 35 % und Umsetzbarkeit 25 %. Die Kriterien werden jeweils auf einer Skala von 0 bis 10 bewertet; der gewichtete Wert wird auf eine ganze Zahl gerundet. Für den Vergleich von Maßnahmenkombinationen werden die ausgewiesenen gerundeten Gesamtwerte verwendet. Die dokumentierten Teilwerte ergeben A = 8, B = 4, C = 7, D = 9 und E = 6. Für A + C ergibt sich ein Mittelwert von 7,5; für A + E nur 7,0. Die Skala ist eine nachvollziehbare Modellbewertung, keine repräsentative Bürgerbefragung und kein empirisch gemessener Zustimmungswert.
 
 ## Vollständige Neugestaltung der Dokumentenakten (8. Dezember 2026)
 
@@ -810,7 +810,7 @@ Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttype
 | 6 · audit-error | Die versandte Fassung von 53,4 Mio. € lag gegenüber der korrigierten Prognose von 52,8 Mio. € um **0,6 Mio. €** zu hoch, wenn die neue Nettoveränderung zugrunde gelegt wird. Die Verteilungs- und Folgeauswertungen sind mit zu korrigieren. |
 | 6 · audit-response | Korrekturprotokoll, Datenherkunft, betroffene Empfänger, berichtigte Folien und Berichte sowie Freigabe und erneute Verteilung werden dokumentiert. Ein Rechenfehler ist keine Einsparung. |
 | 7 · politics-oneoff | Wiederkehrende Einsparungen werden von der Verschiebung einer einmaligen Gerätebeschaffung getrennt. Die Folgen für Bibliotheksnutzung, Schulkooperationen und betroffene Gruppen werden zusätzlich zur Finanzwirkung dargestellt. |
-| 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungswert von mindestens 7,5. Eine gleich hohe Vergleichsvariante E erreicht nur 7,4 und verfehlt damit die qualitative Schwelle. |
+| 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungswert von mindestens 7,5. Die gleich teure Kombination A + E erreicht nur 7,0 und verfehlt damit die qualitative Schwelle. |
 | 7 · politics-total | A wirkt ab April, C ab Juli. Nach zeitanteiliger Berechnung und 60.000 € einmaligen Einführungskosten beträgt die Nettoentlastung 2027 **260.000 €**; 500.000 € ist erst der volle Jahreswert. |
 | 7 · politics-presentation | Die öffentliche Vorlage trennt interne Modellwerte von tatsächlicher Bürgerbeteiligung, legt Leistungs- und Verteilungsfolgen offen und sieht messbare Wirkungskontrollen vor. |
 | 8 · plan-classify | Die 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Volljahreswirkungen. Gewerbesteuerabweichung, Projektzuschuss und Baukosten sind keine gleichartigen jährlichen Einsparungen. |
