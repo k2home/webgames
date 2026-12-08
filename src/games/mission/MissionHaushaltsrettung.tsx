@@ -592,7 +592,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
       from: department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz',
       subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`,
-      content: isEmail ? `Hallo ${playerName},\n\n${item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '')}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
+      content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '')}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
     });
   });
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', date, reference: `${ref}-T1`, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
@@ -638,6 +638,7 @@ function readSavedState(): CampaignState {
   } catch { return initialState; }
 }
 function fullNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmerer|Kämmereileiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin|Stadtarchivarin)\s+/, ''); }
+function firstNameOf(value: string) { const cleaned = fullNameOf(value).replace(/^(?:(?:Prof\.\s+)?Dr\.|Prof\.)\s+/, '').trim(); return cleaned.split(/\s+/)[0] || cleaned; }
 function normalizeAnswer(value: string) { return value.trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.').toLowerCase(); }
 
 const numericReplyOptions: Record<string, ReplyOption[]> = {
