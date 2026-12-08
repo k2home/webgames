@@ -411,6 +411,18 @@ test('Chapter eight classifies both identified savings as recurring annual impro
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
 });
 
+test('Chapter five applies one-time transition costs only in the first year', () => {
+  assert.match(source, /id: 'duties-savings'[\\s\\S]*?answer: "200000"/);
+  assert.match(source, /id: 'duties-recurring'[\\s\\S]*?Jahr 2 480\\.000 €; Jahr 3 480\\.000 €[\\s\\S]*?1\\.230\\.000 €/);
+  assert.doesNotMatch(source, /440\\.000 €|940\\.000 €|1\\.150\\.000 €/);
+});
+
+test('Chapters eight and ten keep the corrected full-year potential separate from 2027', () => {
+  assert.match(source, /Späterer Volljahreslaufzeiteffekt: 480\\.000 € \\+ 500\\.000 € = 980\\.000 €/);
+  assert.match(source, /rechnerischer Restfehlbetrag 2027: 3\\.040\\.000 €/);
+  assert.match(source, /Maßnahmenpotenzial im Volljahreslauf: 980\\.000 € rechnerisches jährliches Potenzial/);
+});
+
 test('Correct numeric reply positions vary across the mission instead of always appearing first', () => {
   const answers = { gap:'3500000','tax-gap':'26.6','tax-causes':'1100000','build-overrun':'21.4','build-causes':'1200000','grant-amount':'1050000','grant-own-share':'6050000','duties-savings':'200000','audit-total':'52800000','audit-error':'600000','politics-total':'260000','plan-total':'460000','plan-residual':'3040000','archive-cost':'2100000' };
   const positions = Object.entries(answers).map(([id, answer]) => {
