@@ -241,7 +241,7 @@ const chapterFourPuzzles: Puzzle[] = [
       "Der rechnerische Betrag darf weder die Förderquote noch den absoluten Höchstbetrag überschreiten."
     ],
     type: 'number', answer: '1200000', placeholder: 'Betrag in Euro', hints: ['Berechne zunächst 40 % von 3.000.000 €.', '40 % entsprechen 0,4.', '3.000.000 € × 0,4 = 1.200.000 €. Prüfe anschließend den Höchstbetrag.'], explanation: 'Genau: 3.000.000 € × 40 % = 1.200.000 €. Der errechnete Betrag entspricht genau dem Höchstbetrag. Ein höherer Zuschuss kann nach den hier vorgegebenen Spielbedingungen nicht angesetzt werden.' },
-  { id: 'grant-own-share', title: 'Was bleibt bei der Stadt?', scene: '10:02 Uhr · Finanzierungsübersicht', task: 'Die Gesamtkostenprognose des Stadtteilzentrums beträgt 10.200.000 €. Unter den angenommenen Förderbedingungen könnten 1.200.000 € Zuschuss gewährt werden. Wie hoch wäre der verbleibende Finanzierungsbedarf der Stadt, wenn der Zuschuss vollständig bewilligt und ausgezahlt würde?', evidence: [
+  { id: 'grant-own-share', title: 'Was bleibt bei der Stadt?', scene: '10:02 Uhr · Finanzierungsübersicht', task: 'Die Gesamtkostenprognose des Stadtteilzentrums beträgt 10.200.000 €. Unter den angenommenen Förderbedingungen könnten 1.200.000 € Zuschuss gewährt werden. Wie hoch wäre der kumulierte kommunale Finanzierungsanteil an den Gesamtkosten, wenn der Zuschuss vollständig bewilligt würde? Gesucht ist nicht der noch offene Zahlungsbedarf ab heute.', evidence: [
       "Endkostenprognose: 10.200.000 €.",
       "Rechnerisch möglicher Zuschuss: 1.200.000 €; der Antrag ist noch nicht bewilligt.",
       "Weitere Eigen- oder Drittmittel sind in dieser vereinfachten Rechnung nicht ausgewiesen; Projektfinanzierungsbedarf ist nicht gleich jährlicher Ergebnisfehlbetrag."
