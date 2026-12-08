@@ -776,7 +776,7 @@ Die bisherige Regel, pro Rätsel automatisch einen Aktenvermerk und eine Sitzung
 - Archivunterlagen zeigen Originaldatum und digitale Erfassung getrennt. Nicht vorhandene Originaldaten und Seitenangaben werden nicht erfunden.
 - Tabellen bleiben eigenständige Anlagen und werden nur ergänzt, wenn strukturierte Werte tatsächlich vorliegen.
 
-Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualitätsprüfungen der Kapitel 1 bis 10 wurden insgesamt 19 weitere, fallbezogene Zusatzdokumente ergänzt. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
+Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualitätsprüfungen der Kapitel 1 bis 10 wurden insgesamt 20 weitere, fallbezogene Zusatzdokumente ergänzt. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
 
 
 ## Fachliche Überarbeitung aller 40 Rätsel (8. Dezember 2026)
@@ -859,6 +859,7 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 | 6 · audit-error | Abgleich Dezernatsfolie · Datenübernahme | Zeigt, dass die fehlerhafte Zahl auch in einer Folgeunterlage verwendet wurde |
 | 7 · politics-package | Bewertungsblatt · Gewichtete Maßnahmenwerte | Legt Formel, Einzelwerte und Rundung der qualitativen Modellbewertung offen |
 | 8 · plan-residual | Überleitungsblatt · Restfehlbetrag 2027 | Stimmt die zeitanteilige Entlastung 2027 und den späteren Volljahreswert getrennt ab |
+| 8 · plan-residual | Ertragsabgleich · unveränderte Planbasis | Belegt, dass die Aufwandskorrektur aus Kapitel 6 die Ertragsbasis nicht verändert und die Gewerbesteuerprognose nicht doppelt berücksichtigt wird |
 | 9 · archive-cause | Aktennotiz · Jährliche Plausibilitätskontrolle | Ergänzt die historische Fehlerkette um die fehlende Abstimmung der Planfortschreibung |
 | 10 · final-dossier | Kennzahlenregister · Stand vor der Ratssitzung | Unterstützt die abschließende Abgrenzung unterschiedlicher Finanzkennzahlen |
 | 10 · final-nextsteps | Kontrollkalender · Haushaltskonsolidierung 2027 | Konkretisiert vorgeschlagene Prüf-, Berichts- und Wiedervorlagefristen |
