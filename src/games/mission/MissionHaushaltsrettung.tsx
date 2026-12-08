@@ -759,7 +759,6 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
     const metrics = reportMetrics(document.content);
     return <div className="campaign-paper-report"><div className="campaign-report-heading"><span>{document.kind.toUpperCase()}</span><strong>{document.subject}</strong><small>Dokumentdatum: {document.date} · Quelle: {document.origin || document.from}</small></div>
       {metrics.length > 0 && <div className="campaign-report-metrics">{metrics.map((metric,index)=><div key={index}><small>{metric.label}</small><strong>{metric.value}</strong></div>)}</div>}
-      {document.table && <div className="campaign-paper-table-wrap"><table className="campaign-evidence-table" aria-label={document.title}><thead><tr>{document.table.columns.map((column,index)=><th key={index} scope="col">{column}</th>)}</tr></thead><tbody>{document.table.rows.map((row,rowIndex)=><tr key={rowIndex}>{row.map((cell,cellIndex)=><td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}
       <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div></div>;
   }
   if (document.presentationType === 'memo') {
@@ -840,7 +839,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
       content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${emailBodyFromEvidence(item)}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
     });
   });
-  if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'report', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Die Tabelle weist die ordentlichen Ertrags- und Aufwandspositionen mit ihren Summen aus. Der einmalige Grundstücksertrag von 900.000 € ist separat aufgeführt und gehört nicht zu den ordentlichen Summen. Der Gewerbesteuerwert von 9.100.000 € ist bereits in der Position „Steuern und ähnliche Abgaben“ enthalten und darf nicht nochmals addiert werden.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
+  if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'table', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Die Tabelle weist die ordentlichen Ertrags- und Aufwandspositionen mit ihren Summen aus. Der einmalige Grundstücksertrag von 900.000 € ist separat aufgeführt und gehört nicht zu den ordentlichen Summen. Der Gewerbesteuerwert von 9.100.000 € ist bereits in der Position „Steuern und ähnliche Abgaben“ enthalten und darf nicht nochmals addiert werden.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
   context.supplementaryDocuments.forEach((item, index) => {
     docs.push({
       id: item.id, title: item.title, kind: item.kind, presentationType: item.presentationType, date,
