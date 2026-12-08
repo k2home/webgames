@@ -272,6 +272,8 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
 });
 
 test('All 40 mission puzzles receive multiple case documents and three non-solving ancillary records', () => {
+  assert.match(source, /const ancillaryContext: Record<number/);
+  for (const chapterId of [1,2,3,4,5,6,7,8,9,10]) assert.ok(source.includes(`${chapterId}: { mail:`), `missing chapter-specific context ${chapterId}`);
   assert.match(source, /function buildPuzzleDocuments\(puzzle: Puzzle, chapterId: number, puzzleIndex: number\): CaseDocument\[\]/);
   assert.match(source, /id: 'mail-context'/);
   assert.match(source, /id: 'memo-context'/);
