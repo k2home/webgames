@@ -627,7 +627,7 @@ const chapterSummaries: Record<number, string> = {
   10: 'Die Kampagne endet mit der Entscheidung des Krisenteams. Je nach gewähltem Weg fällt die Zukunft der Stadt unterschiedlich aus.'
 };
 
-const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', playerName: playerNames[0], completed: [], activeChapter: 1, chapterProgress: {} };
+const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', playerName: playerNameSuggestions[0], completed: [], activeChapter: 1, chapterProgress: {} };
 const initialChapterProgress = (): ChapterProgress => ({ step: 0, solved: [], verified: [], hints: {} });
 function readSavedState(): CampaignState {
   try {
