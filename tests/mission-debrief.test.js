@@ -271,18 +271,26 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
   assert.match(spec, /Mehrspaltige Zahlen- und Kontenübersichten/);
 });
 
-test('All 40 mission puzzles receive multiple case documents and three non-solving ancillary records', () => {
-  assert.match(source, /const ancillaryContext: Record<number/);
-  for (const chapterId of [1,2,3,4,5,6,7,8,9,10]) assert.ok(source.includes(`${chapterId}: { mail:`), `missing chapter-specific context ${chapterId}`);
-  assert.match(source, /function buildPuzzleDocuments\(puzzle: Puzzle, chapterId: number, puzzleIndex: number\): CaseDocument\[\]/);
+test('Every puzzle starts with an email request and hides no document relevance labels', () => {
+  assert.match(source, /id: 'request-email', title: 'E-Mail · Prüfauftrag', kind: 'E-Mail'/);
+  assert.match(source, /content: `Guten Morgen zusammen,[\\s\\S]*?\$\{puzzle\.task\}/);
   assert.match(source, /id: 'mail-context'/);
   assert.match(source, /id: 'memo-context'/);
   assert.match(source, /id: 'agenda-context'/);
-  assert.match(source, /ancillary: true/);
-  assert.match(source, /keine zusätzliche fachliche oder rechnerische Entscheidungsgrundlage/);
   assert.match(source, /puzzleDocuments\.map\(doc =>/);
-  assert.match(source, /puzzleDocuments\.length/);
+  assert.match(source, /DEINE ANTWORT AUF DIE E-MAIL/);
+  assert.doesNotMatch(source, /Begleitunterlage|nicht lösungsrelevant|ancillary: true|campaign-document-ancillary-note/);
   assert.match(source, /String\(chapterId\)\.padStart/);
+});
+
+test('All multiple-choice replies are complete factual statements', () => {
+  const blocks = [...source.matchAll(/options:\\s*\\[([\\s\\S]*?)\\n\\s*\\]/g)];
+  assert.equal(blocks.length, 25);
+  for (const block of blocks) {
+    const choices = [...block[1].matchAll(/'((?:\\\\.|[^'\\\\])*)'/g)].map(match => match[1]);
+    assert.equal(choices.length, 4);
+    assert.ok(choices.every(choice => /[.!?]$/.test(choice)), 'each choice should be a complete factual statement');
+  }
 });
 
 test('Municipal officials retain one stable fictional identity across all chapters', () => {
