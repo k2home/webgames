@@ -650,6 +650,13 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
   return <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div>;
 }
 
+function archiveSourceAuthor(item: string): string {
+  if (/Ratsbeschluss/i.test(item)) return 'Rat der Stadt Schluchz · Beschlussauszug';
+  if (/Gewerbesteuer-Kassenjournal/i.test(item)) return 'Stadtkasse / Steuerstelle · Kassenjournal';
+  if (/Mittelfristige Ergebnisplanung/i.test(item)) return 'Kämmerei · Planungsunterlage';
+  return 'Originalbeleg · Absender im Auszug nicht ausgewiesen';
+}
+
 function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: number, playerName: string): CaseDocument[] {
   const department = departmentByChapter[chapterId] || departmentByChapter[1];
   const context = puzzleDocumentContext[puzzle.id];
@@ -668,8 +675,8 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     const presentationType = isEmail ? 'email' : evidencePresentation(puzzle.id, index, item);
     const kind = presentationType === 'email' ? 'E-Mail' : presentationType === 'report' ? 'Bericht / Auswertung' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug';
     docs.push({
-      id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: department.name, pageNumber: index + 1, sourceDate: item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
-      from: department.lead,
+      id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0] || item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
+      from: chapterId === 9 && presentationType === 'archive' ? archiveSourceAuthor(item) : department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz',
       subject: isEmail ? context.emailSubject : `${context.emailSubject} – ${kind.toLowerCase()}`,
       content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '')}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
