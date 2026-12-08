@@ -321,7 +321,7 @@ test('All 40 puzzle records have distinct, scenario-specific incoming correspond
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  const entries = [...contexts.matchAll(/^  (?:'[^']+'|[a-z][a-z0-9-]*):\\{/gm)].length;
+  const entries = [...contexts.matchAll(/^  (?:'[^']+'|[a-z][a-z0-9-]*):\{/gm)].length;
   assert.equal(entries, 40);
   assert.match(contexts, /mailSubject/);
   assert.match(contexts, /memoContent/);
