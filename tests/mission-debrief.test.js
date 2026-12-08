@@ -96,7 +96,7 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
 
 test('Campaign content registry includes chapter four and its funding debrief', () => {
   assert.match(source, /4: chapterFourPuzzles/);
-  assert.match(source, /4: 'Nach dem Programmentwurf könnten höchstens 1,2 Mio/);
+  assert.match(source, /4: 'Nach dem Programmentwurf könnten höchstens 1,05 Mio/);
   assert.match(source, /current\.chapterProgress\[selectedChapter\]/);
 });
 
@@ -121,7 +121,7 @@ test('Chapter six catches a duplicated commitment and recalculates the forecast'
   assert.match(source, /Wie stark war der Fehler/);
   assert.match(source, /Was muss jetzt passieren/);
   assert.match(source, /answer:\s*['"]52800000['"]/);
-  assert.match(source, /answer:\s*['"]400000['"]/);
+  assert.match(source, /answer:\s*['"]600000['"]/);
   assert.match(spec, /Kapitel 6 – Die falsche Rechnung/);
 });
 
@@ -407,12 +407,12 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
 });
 
 test('Chapter eight classifies both identified savings as recurring annual improvements', () => {
-  assert.match(source, /answer:\s*['"]Die Beträge von 480\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen\.['"]/);
+  assert.match(source, /answer:\s*['"]Die Beträge von 440\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende Nettoverbesserungen bei ganzjähriger Wirkung\.['"]/);
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
 });
 
 test('Correct numeric reply positions vary across the mission instead of always appearing first', () => {
-  const answers = { gap:'3500000','tax-gap':'26.6','tax-causes':'1100000','build-overrun':'21.4','build-causes':'1200000','grant-amount':'1050000','grant-own-share':'6050000','duties-savings':'200000','audit-total':'52800000','audit-error':'400000','politics-total':'260000','plan-total':'460000','plan-residual':'3040000','archive-cost':'2100000' };
+  const answers = { gap:'3500000','tax-gap':'26.6','tax-causes':'1100000','build-overrun':'21.4','build-causes':'1200000','grant-amount':'1050000','grant-own-share':'6050000','duties-savings':'200000','audit-total':'52800000','audit-error':'600000','politics-total':'260000','plan-total':'460000','plan-residual':'3040000','archive-cost':'2100000' };
   const positions = Object.entries(answers).map(([id, answer]) => {
     const key = id.includes('-') ? "  '" + id + "': [" : '  ' + id + ': [';
     const line = source.split('\n').find(item => item.startsWith(key));
