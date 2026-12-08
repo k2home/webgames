@@ -491,12 +491,44 @@ Die fiktiven Funktionsträger werden einmalig im Quelltext festgelegt und in all
 Der Prüfauftrag wird als erste E-Mail dargestellt. Die Spielenden erschließen selbst, welche Informationen aus E-Mails, Berichten, Aktenvermerken und Anlagen für die jeweilige Antwort maßgeblich sind. Die Zahlen, Hinweise und Erläuterungen bleiben erhalten. Die Antwortoptionen wurden sprachlich als vollständige, überprüfbare Tatsachenbehauptungen formuliert. Die Dokumente sind fiktive Spielunterlagen; Adresse, Telefonnummer und Webadresse im Briefkopf sind ebenfalls fiktiv.
 
 
-## Nachschärfung der E-Mail-Fallakten und Antwortsprache (Dezember 2026)
+## Überarbeitung der E-Mail-Korrespondenz und Antwortmails (Dezember 2026)
 
-Die Darstellung wurde anhand der Rückmeldung zur Spielendenperspektive weiter angepasst:
+Alle zehn Kapitel und sämtliche 40 Rätsel wurden auf Absender, Empfänger, Anrede, Grußformel, Betreff und die Perspektive der Antwort geprüft. Die Korrespondenz soll wie ein interner Verwaltungsvorgang wirken und darf weder Spielbegriffe noch Lösungshinweise enthalten.
 
-- Die erste Position jeder Fallakte ist eine E-Mail der Bürgermeisterin mit dem konkreten Prüfauftrag. Die bisherige Aufgabenfrage steht im Nachrichtentext dieser E-Mail und wird nicht zusätzlich als separate Aufgabenanweisung vorweggenommen.
-- Die übrigen E-Mails, Aktenvermerke, Berichte, Sitzungsunterlagen und Tabellen folgen in derselben Dokumentenliste. Es gibt keine sichtbare Kennzeichnung, die ihre Relevanz für die Lösung bewertet.
-- Formulierungen, die den Charakter einer Anweisung oder eines Lösungsvorschlags hatten, wurden bei den 25 Multiple-Choice-Aufgaben durch vollständige Tatsachenbehauptungen ersetzt. Die Spielenden geben damit eine sachliche Antwort auf die Anfrage der Bürgermeisterin.
-- Der Antwortbereich ist ausdrücklich als Antwort auf die E-Mail bezeichnet. Bei Zahlenaufgaben wird der geforderte Zahlenwert weiterhin direkt eingegeben.
-- Die Dokumente bleiben innerhalb des Modal-Fensters einzeln lesbar; Briefkopf, Absender, Empfänger, Betreff, Aktenzeichen und Signatur bleiben erhalten.
+### Absender und Empfänger
+
+Die erste E-Mail wird nicht pauschal von der Bürgermeisterin versandt. Die fachliche Federführung richtet sich nach dem jeweiligen Kapitel:
+
+| Kapitel | Absender der ersten E-Mail | Empfänger |
+|---|---|---|
+| 1 – Haushaltsentwurf | Sabine Vogt, Kämmerei | Martin Reuter, Kämmerer |
+| 2 – Gewerbesteuer | Daniel Krüger, Steuern und Abgaben | Sabine Vogt, Kämmerei |
+| 3 – Stadtteilzentrum | Petra Seidel, Hochbau | Sabine Vogt, Kämmerei |
+| 4 – Fördermittel | Nina Hartmann, Fördermittelkoordination | Petra Seidel, Hochbau |
+| 5 – Fachbereiche | Miriam Albrecht, Soziales und Bürgerservice | Sabine Vogt, Kämmerei |
+| 6 – Rechnungsprüfung | Erik Brandt, Rechnungsprüfung | Sabine Vogt, Kämmerei |
+| 7 – Gremienberatung | Lena Winter, Büro des Rates | Bürgermeisterin Dr. Johanna Feld |
+| 8 – Konsolidierungssteuerung | Sabine Vogt, Kämmerei | Martin Reuter, Kämmerer |
+| 9 – Archiv | Claudia Neumann, Stadtarchiv | Erik Brandt, Rechnungsprüfung |
+| 10 – Ratssitzung | Bürgermeisterin Dr. Johanna Feld | Sabine Vogt, Kämmerei |
+
+Die Grußformel und die Signatur gehören jeweils zum tatsächlichen Absender. Die Anrede verwendet den Vornamen. In der Korrespondenz wird durchgehend die Du-Ansprache verwendet. E-Mails schließen mit „Viele Grüße“; förmliche Grußformeln bleiben anderen Dokumentarten vorbehalten.
+
+### Eingehende E-Mails
+
+- Die erste Unterlage bleibt in jedem Rätsel eine E-Mail und steht an erster Stelle.
+- Betreff und Nachrichtentext orientieren sich am konkreten Verwaltungsvorgang. Die Nachrichten enthalten einen plausiblen Anlass und eine realistische Bitte um Rückmeldung.
+- Die bisherige spielmechanische Aufgabenfrage wird nicht unverändert in die E-Mail kopiert. Insbesondere enthalten die Nachrichten keine Formulierungen wie „Welche Antwort ist richtig?“, keine Aufzählung der abzudeckenden Antwortinhalte und keine Hinweise auf den Lösungsweg.
+- Die E-Mails nennen weder „Mission Haushaltsrettung“ noch einen „Krisenstab Haushaltsrettung“. Die übrigen Dokumente bleiben eigenständige Verwaltungsunterlagen; ihre Relevanz wird nicht markiert.
+
+### Antwortmails
+
+- Der Antwortbereich bildet eine Antwortmail mit Empfänger, persönlicher Anrede und Grußformel ab.
+- Ausschließlich der Mittelteil der Antwortmail ist auswählbar. Die Auswahloptionen sind vollständige, sachliche Tatsachenbehauptungen in einer plausiblen Verwaltungsantwort.
+- Die 14 bisherigen Zahleneingaben wurden in jeweils vier ausformulierte Antwortmöglichkeiten überführt. Die richtigen Zahlenwerte bleiben unverändert; die Alternativen bilden typische Verwechslungen oder Rechenfehler des jeweiligen Falls ab.
+- Die übrigen 26 Aufgaben behalten ihre fachlichen Antwortaussagen, werden aber ebenfalls als auswählbare Mittelteile einer Antwortmail dargestellt.
+- Die fachliche Erklärung erscheint weiterhin erst nach erfolgreicher Auswahl. Hinweise bleiben separat und werden nicht in die eingehende E-Mail eingebaut.
+
+### Qualitätssicherung
+
+Die Umsetzung prüft die kapitelbezogene Absenderzuordnung, die informelle Anrede, die Trennung von eingehender E-Mail und Antwortmail sowie das Vorhandensein von vier Antwortmöglichkeiten für jede Rechenaufgabe. Die Zahlen, Belege und fachlichen Erläuterungen wurden bei der Umstellung nicht verändert. Die 40 Rätsel bleiben in ihrer bisherigen Kapitelreihenfolge.
