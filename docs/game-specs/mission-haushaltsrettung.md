@@ -154,15 +154,15 @@ Für das nächste Haushaltsjahr sind 260.000 € für das Sommerfest vorgesehen,
 
 ### Szenen und Rätsel
 1. **Was ist wirklich disponibel?** – Die Spielenden erkennen anhand der ausdrücklich vorgegebenen Aktenlage das freiwillige Sommerfest als die Position ohne individuellen gesetzlichen Leistungsanspruch und ohne längerfristige vertragliche Bindung.
-2. **Die realistische Einsparung** – Der rechnerische Brutto-Jahresansatz beträgt 480.000 €. Bei einem Wirksamwerden zum 1. Juli sind im ersten Jahr nur 240.000 € erreichbar; nach 40.000 € einmaligen Abwicklungs- und Übergangskosten bleiben 200.000 € Nettoentlastung 2027. Für volle Folgejahre werden 440.000 € Nettoeffekt angesetzt.
-3. **Einmalig oder dauerhaft?** – Die einmalige Möblierungsbeschaffung von 70.000 € wird von der wiederkehrenden Nettoentlastung von 440.000 € pro vollem Folgejahr unterschieden. Über drei Jahre ergeben sich 200.000 € + 440.000 € + 440.000 € + einmalig 70.000 € = 1,15 Mio. €.
+2. **Die realistische Einsparung** – Der rechnerische Brutto-Jahresansatz beträgt 480.000 €. Bei einem Wirksamwerden zum 1. Juli sind im ersten Jahr nur 240.000 € erreichbar; nach 40.000 € einmaligen Abwicklungs- und Übergangskosten bleiben 200.000 € Nettoentlastung 2027. Für volle Folgejahre werden 480.000 € als rechnerisches Volljahrespotenzial angesetzt; die einmaligen 40.000 € Abwicklungskosten sind bereits im ersten Jahr berücksichtigt.
+3. **Einmalig oder dauerhaft?** – Die einmalige Möblierungsbeschaffung von 70.000 € wird von der wiederkehrenden Nettoentlastung von 480.000 € pro vollem Folgejahr unterschieden. Über drei Jahre ergeben sich 200.000 € + 480.000 € + 480.000 € + einmalig 70.000 € = 1,23 Mio. €.
 4. **Kein Kahlschlag per Rundschreiben** – Die Spielenden wählen eine sachgerechte Vorgehensweise: Rechtsgrundlagen, Anspruchslagen, Verträge, Bindungsfristen und Auswirkungen prüfen und anschließend priorisierte Maßnahmen mit getrennten Einmal- und Dauereffekten vorlegen.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss stellt die Nettoentlastung von 200.000 € im ersten Jahr und 440.000 € pro vollem Folgejahr dar. Die einmalige Möblierungsersparnis von 70.000 € wird nicht als wiederkehrender Betrag fortgeschrieben. Kapitel 6 führt anschließend zu einer fehlerhaften Rechnung, die den tatsächlichen Konsolidierungsbedarf verzerrt.
+Der Abschluss stellt die Nettoentlastung von 200.000 € im ersten Jahr und 480.000 € pro vollem Folgejahr dar. Die einmalige Möblierungsersparnis von 70.000 € wird nicht als wiederkehrender Betrag fortgeschrieben. Kapitel 6 führt anschließend zu einer fehlerhaften Rechnung, die den tatsächlichen Konsolidierungsbedarf verzerrt.
 
 ### Fachliche Abgrenzung
 Die rechtliche Einordnung einzelner Angebote ist nicht verallgemeinerbar. Sie gilt ausschließlich so, wie sie in dieser fiktiven Fallakte vorgegeben ist. In einer realen Kommune hängen Pflichtigkeit, Ausgestaltung und Änderbarkeit von Rechtsgrundlagen, konkreten Anspruchslagen, Verträgen, Satzungen, Förderbedingungen und tatsächlichen Umständen ab. Auch als freiwillig bezeichnete Angebote können rechtliche oder vertragliche Bindungen und erhebliche Folgewirkungen haben. Das Kapitel ersetzt keine rechtliche Einzelfallprüfung.
@@ -230,22 +230,22 @@ Alle Beträge stammen aus den vorherigen fiktiven Kapiteln:
 - 3.300.000 € Gewerbesteuerabweichung gegenüber dem Planansatz aus Kapitel 2.
 - 1.800.000 € prognostizierte Mehrkosten des Bauprojekts aus Kapitel 3.
 - 1.050.000 € möglicher projektbezogener Förderzuschuss aus Kapitel 4.
-- 440.000 € mögliche wiederkehrende Netto-Jahreswirkung aus freiwilligen Angeboten aus Kapitel 5; im ersten Jahr 2027 nur 200.000 €.
+- 480.000 € mögliche wiederkehrende Netto-Jahreswirkung aus freiwilligen Angeboten aus Kapitel 5; im ersten Jahr 2027 nur 200.000 €.
 - 500.000 € mögliche jährliche Einsparung aus dem Maßnahmenpaket A + C aus Kapitel 7.
 
 Die Werte beschreiben unterschiedliche Sachverhalte. Insbesondere sind eine bereits in der Ausgangslage enthaltene Ertragsabweichung, projektbezogene Finanzierung und Investitionsmehrkosten keine zusätzlichen jährlichen Einsparungen des laufenden Ergebnisses.
 
 ### Szenen und Rätsel
-1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden wiederkehrenden Netto-Volljahreswerte aus Kapitel 5 und 7: 440.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
-2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € Nettoentlastung. Der spätere Volljahreslaufzeiteffekt beträgt 440.000 € + 500.000 € = 940.000 €.
-3. **Die Lücke bleibt sichtbar** – Vom Ausgangsfehlbetrag von 3.500.000 € werden im Jahr 2027 460.000 € Nettoentlastung abgezogen. Es verbleibt ein rechnerischer Fehlbetrag von 3.040.000 €. Bei voller Jahreswirkung der Maßnahmen läge der rechnerische Rest bei 2.560.000 €.
+1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden wiederkehrenden Netto-Volljahreswerte aus Kapitel 5 und 7: 480.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
+2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € Nettoentlastung. Der spätere Volljahreslaufzeiteffekt beträgt 480.000 € + 500.000 € = 980.000 €.
+3. **Die Lücke bleibt sichtbar** – Vom Ausgangsfehlbetrag von 3.500.000 € werden im Jahr 2027 460.000 € Nettoentlastung abgezogen. Es verbleibt ein rechnerischer Fehlbetrag von 3.040.000 €. Bei voller Jahreswirkung der Maßnahmen läge der rechnerische Rest bei 2.520.000 €.
 4. **Ein ehrlicher Rettungsplan** – Die Spielenden wählen eine Darstellung, die Potenziale, Beschlüsse und realisierte Wirkungen unterscheidet, Umsetzungsbedingungen und Risiken offenlegt und die verbleibende Lücke ausdrücklich benennt.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Rettungsplan weist 460.000 € mögliche Nettoentlastung für 2027 und einen späteren Volljahreslaufzeiteffekt von 940.000 € aus. Für 2027 bleibt ein rechnerischer Fehlbetrag von 3.040.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
+Der Rettungsplan weist 460.000 € mögliche Nettoentlastung für 2027 und einen späteren Volljahreslaufzeiteffekt von 980.000 € aus. Für 2027 bleibt ein rechnerischer Fehlbetrag von 3.040.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
 
 ### Fachliche Abgrenzung
 Die Zusammenführung ist eine vereinfachte Spielrechnung. Sie unterstellt, dass die Maßnahmen bei vollständiger Umsetzung tatsächlich in der angegebenen Höhe und im relevanten Zeitraum wirken. Eine echte Haushaltskonsolidierung müsste unter anderem Periodenwirkung, Umsetzungszeitpunkt, Wechselwirkungen, Rechtslage, Beschlüsse und weitere Haushaltspositionen berücksichtigen. Die Kapitelwerte dürfen nicht als fachliche Haushaltsprognose einer realen Kommune verwendet werden.
@@ -289,7 +289,7 @@ Die Abschlussvorlage fasst die fiktiven Ergebnisse zusammen:
 - Gewerbesteuerprognose unter dem Planansatz: 3.300.000 €; diese Abweichung ist Teil der Ertragslage und nicht zusätzlich zum ursprünglichen Fehlbetrag zu addieren.
 - Prognostizierte Mehrkosten des Investitionsprojekts: 1.800.000 €.
 - Möglicher projektbezogener Förderzuschuss: 1.050.000 €, noch nicht bewilligt.
-- Realistische Nettoentlastung 2027: 460.000 €; späterer Volljahreslaufzeiteffekt: 940.000 €, noch nicht vollständig beschlossen oder realisiert.
+- Realistische Nettoentlastung 2027: 460.000 €; späterer Volljahreslaufzeiteffekt: 980.000 €, noch nicht vollständig beschlossen oder realisiert.
 - Rechnerisch verbleibender Fehlbetrag 2027: 3.040.000 €.
 
 ### Szenen und Rätsel
@@ -310,7 +310,7 @@ Die ersten drei Rätsel verfügen über je drei gestufte Hinweise. Bei der letzt
 Nach der letzten Wahl zeigt die Abschlussansicht den gewählten Ausgang mit einer eigenen Zusammenfassung. Die Kampagne ist nach Abschluss von Kapitel 10 vollständig beendet. Bereits abgeschlossene Kapitel bleiben über die Kampagnenübersicht erneut aufrufbar.
 
 ### Fachliche Abgrenzung
-Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 3.040.000 € für 2027 ist eine vereinfachte Rechengröße unter den zeitanteiligen Nettoeffekten. Der spätere Volljahreslaufzeiteffekt von 940.000 € setzt vollständige und dauerhafte Umsetzung voraus. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
+Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 3.040.000 € für 2027 ist eine vereinfachte Rechengröße unter den zeitanteiligen Nettoeffekten. Der spätere Volljahreslaufzeiteffekt von 980.000 € setzt vollständige und dauerhafte Umsetzung voraus. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
 
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
@@ -673,8 +673,8 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 4 · grant-own-share | Der kumulierte kommunale Anteil beträgt bei möglicher Bewilligung 9,15 Mio. €. Nach 3,1 Mio. € bereits geleisteten Zahlungen verbleiben ab heute 6,05 Mio. € Finanzierungsbedarf. |
 | 4 · grant-deadline | Antragseinreichung, Bewilligung und schriftliche Zustimmung zum vorzeitigen Maßnahmenbeginn werden unterschieden. |
 | 5 · duties-classify | Die Einordnung ist an die dokumentierte Einzelfallprüfung gebunden. Gesetzliche Ansprüche, Verträge und freiwillige Angebote werden nicht pauschal gleichgesetzt. |
-| 5 · duties-savings | Aus 480.000 € Brutto-Jahresansatz werden bei Start zum 1. Juli und 40.000 € Abwicklungskosten 200.000 € Nettoentlastung 2027; in vollen Folgejahren 440.000 €. |
-| 5 · duties-recurring | 200.000 € im ersten Jahr, 440.000 € in jedem der beiden Folgejahre und 70.000 € einmalig ergeben 1,15 Mio. € kumulierte Dreijahresentlastung. |
+| 5 · duties-savings | Aus 480.000 € Brutto-Jahresansatz werden bei Start zum 1. Juli und 40.000 € Abwicklungskosten 200.000 € Nettoentlastung 2027; in vollen Folgejahren 480.000 €. |
+| 5 · duties-recurring | 200.000 € im ersten Jahr, 480.000 € in jedem der beiden Folgejahre und 70.000 € einmalig ergeben 1,23 Mio. € kumulierte Dreijahresentlastung. |
 | 5 · duties-decision | Vor Leistungsänderungen sind Rechtsgrundlagen, Verträge, Abwicklungskosten und soziale Auswirkungen zu prüfen; pauschale Kürzungen werden verworfen. |
 | 6 · audit-duplicate | Die Bestellposition von 400.000 € ist laut Kontenabgleich bereits im Plan enthalten und darf nicht erneut angesetzt werden. |
 | 6 · audit-total | Mehrbelastungen von 0,9 Mio. € abzüglich Verbesserungen von 0,2 Mio. € ergeben netto 0,7 Mio. €; die korrigierte Prognose beträgt 52,8 Mio. €. |
@@ -684,9 +684,9 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungsindikator von mindestens 7,5. Die Vergleichsvariante A + E erreicht nur 7,0. |
 | 7 · politics-total | Bei gestaffeltem Start und 60.000 € Einführungskosten beträgt die Nettoentlastung 2027 260.000 €; 500.000 € ist der volle Jahreswert bei ganzjähriger Wirkung. |
 | 7 · politics-presentation | Die Vorlage muss Auswirkungen und Unsicherheiten offenlegen, Beteiligung ermöglichen und die Modellwerte von tatsächlichen Rückmeldungen unterscheiden. |
-| 8 · plan-classify | 440.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Netto-Volljahreswerte. |
-| 8 · plan-total | Die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 € ergeben 460.000 € für 2027; die späteren Volljahreswerte summieren sich auf 940.000 €. |
-| 8 · plan-residual | Für 2027 verbleiben nach 460.000 € Nettoentlastung 3,04 Mio. €. Bei späterer voller Jahreswirkung von 940.000 € läge der rechnerische Rest bei 2,56 Mio. €. |
+| 8 · plan-classify | 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Netto-Volljahreswerte. |
+| 8 · plan-total | Die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 € ergeben 460.000 € für 2027; die späteren Volljahreswerte summieren sich auf 980.000 €. |
+| 8 · plan-residual | Für 2027 verbleiben nach 460.000 € Nettoentlastung 3,04 Mio. €. Bei späterer voller Jahreswirkung von 980.000 € läge der rechnerische Rest bei 2,52 Mio. €. |
 | 8 · plan-decision | Der Haushalt wird nicht als ausgeglichen bezeichnet; Potenzial, Beschluss, Umsetzung und verbleibende Lücke bleiben sichtbar. |
 | 9 · archive-timeline | Ratsbeschluss 17.12.2020, einmalige Nachzahlung 18.11.2021 und Fortschreibung 2022 sind chronologisch nachvollziehbar und mit Archivdaten versehen. |
 | 9 · archive-cause | Der Einmaleffekt von 2,2 Mio. € wird der dauerhaft eingerichteten Leistung mit laufenden Kosten gegenübergestellt. |
@@ -803,7 +803,7 @@ Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttype
 | 4 · grant-deadline | Vor Veröffentlichung bzw. Vergabe werden schriftlicher Förderstatus und gegebenenfalls Zustimmung zum vorzeitigen Maßnahmenbeginn geklärt. Leistungsbeschreibung, Vergabeprüfung und Finanzierungsfreigabe werden parallel dokumentiert. |
 | 5 · duties-classify | Gesetzliche Ansprüche, Verkehrssicherungspflichten, Verträge und freiwillige Angebote werden fallbezogen unterschieden. Auch bei einer freiwilligen Leistung bleiben Bestellungen, Förderbindungen und kommunale Selbstbindungen zu prüfen. |
 | 5 · duties-savings | Aus 480.000 € noch nicht gebundenem Jahresvolumen werden bei einem Start zum 1. Juli zunächst 240.000 € Bruttoentlastung. Nach 40.000 € einmaligen Abwicklungs- und Übergangskosten beträgt die Nettoentlastung 2027 **200.000 €**. |
-| 5 · duties-recurring | Die Angebotsreduzierung bringt 200.000 € netto im ersten Jahr und 440.000 € in jedem der beiden Folgejahre. Mit 70.000 € einmaliger Möblierungsverschiebung ergibt sich über drei Jahre eine kumulierte Entlastung von **1,15 Mio. €**. |
+| 5 · duties-recurring | Die Angebotsreduzierung bringt 200.000 € netto im ersten Jahr und 480.000 € in jedem der beiden Folgejahre. Mit 70.000 € einmaliger Möblierungsverschiebung ergibt sich über drei Jahre eine kumulierte Entlastung von **1,23 Mio. €**. |
 | 5 · duties-decision | Vor einer pauschalen Kürzung werden Rechtsgrundlagen, Vertragsfristen, Abwicklungskosten, Umsetzungszeitpunkt und Folgen für unterschiedliche Nutzergruppen geprüft. |
 | 6 · audit-duplicate | Die offenen Bestellungen von 400.000 € sind bereits im Ausgangsplan enthalten. Die Datenherkunft wird mit dem Bestell- und Kontenexport abgeglichen; eine erneute Addition wäre eine Doppelzählung. |
 | 6 · audit-total | Drei Mehrbelastungen von zusammen 900.000 € werden um zwei Verbesserungen von zusammen 200.000 € reduziert. Die Nettoveränderung beträgt 700.000 €; die korrigierte Aufwandsprognose lautet **52,8 Mio. €**. |
@@ -815,7 +815,7 @@ Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttype
 | 7 · politics-presentation | Die öffentliche Vorlage trennt interne Modellwerte von tatsächlicher Bürgerbeteiligung, legt Leistungs- und Verteilungsfolgen offen und sieht messbare Wirkungskontrollen vor. |
 | 8 · plan-classify | Die 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Volljahreswirkungen. Gewerbesteuerabweichung, Projektzuschuss und Baukosten sind keine gleichartigen jährlichen Einsparungen. |
 | 8 · plan-total | Für 2027 zählen die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 €. Die gemeinsame Nettoentlastung des ersten Umsetzungsjahres beträgt **460.000 €**. |
-| 8 · plan-residual | Vom Ausgangsfehlbetrag von 3,5 Mio. € verbleiben nach 460.000 € Nettoentlastung im Jahr 2027 **3,04 Mio. €**. Der spätere volle Jahreslaufzeiteffekt von 940.000 € darf nicht rückwirkend für 2027 angesetzt werden. |
+| 8 · plan-residual | Vom Ausgangsfehlbetrag von 3,5 Mio. € verbleiben nach 460.000 € Nettoentlastung im Jahr 2027 **3,04 Mio. €**. Der spätere volle Jahreslaufzeiteffekt von 980.000 € darf nicht rückwirkend für 2027 angesetzt werden. |
 | 8 · plan-decision | Die Vorlage zeigt vorsichtiges Szenario, Basisszenario und Volljahrespotenzial getrennt. Der Restfehlbetrag, Umsetzungsrisiken, Zuständigkeiten und erforderliche Ratsbeschlüsse bleiben sichtbar. |
 | 9 · archive-timeline | Beschlussdatum, Zahlungseingang, Erfassungsdatum und Zeitpunkt der Planfortschreibung werden getrennt. Die Digitalisierung 2024 ist kein Datum des historischen Vorgangs. |
 | 9 · archive-cause | Die Fehlerkette wird auf Entscheidung, Planung und Kontrolle zurückgeführt: dauerhafte Folgekosten ohne wiederkehrende Deckung, dokumentierter Einmaleffekt und fehlender Gegencheck bei der Fortschreibung. |
@@ -833,7 +833,7 @@ Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttype
 - **Förderung:** Die überarbeitete Förderquote von 35 % führt bei 3,0 Mio. € Bemessungsgrundlage zu 1,05 Mio. €. Der Finanzierungsbedarf ab heute (6,05 Mio. €) ist vom kumulierten kommunalen Anteil (9,15 Mio. €) zu unterscheiden.
 - **Freiwillige Leistungen:** Der volle Jahreswert von 480.000 € wird nicht als Nettoeffekt 2027 ausgewiesen. Bei Start zur Jahresmitte und 40.000 € Abwicklungskosten entstehen 200.000 € Nettoentlastung im ersten Jahr.
 - **Maßnahmenpaket A + C:** 500.000 € ist der volle Jahreswert. Die zeitanteilige Wirkung nach Einführungskosten beträgt 260.000 € im Jahr 2027.
-- **Konsolidierung:** Für 2027 werden 460.000 € Nettoentlastung und ein Restfehlbetrag von 3,04 Mio. € ausgewiesen. Der spätere volle Jahreslaufzeiteffekt von 940.000 € ist separat zu führen.
+- **Konsolidierung:** Für 2027 werden 460.000 € Nettoentlastung und ein Restfehlbetrag von 3,04 Mio. € ausgewiesen. Der spätere volle Jahreslaufzeiteffekt von 980.000 € ist separat zu führen.
 - **Prüfkorrektur:** Die geänderte Aufwandsprognose von 52,8 Mio. € ist die maßgebliche Zahl; die vorherige 53,0-Mio.-€-Rechnung ist durch die ergänzten Minderaufwendungen überholt.
 
 
@@ -843,7 +843,7 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 
 ### Festgestellte Korrekturen
 
-- **Kapitel 5 · duties-recurring:** Die Mehrjahresaufgabe ist als Auswahlaufgabe mit einer vollständigen, rechnerisch richtigen Antwort formuliert. Die richtige kumulierte Entlastung beträgt 1.150.000 € (200.000 € + 440.000 € + 440.000 € + einmalig 70.000 €). Die Möblierungsverschiebung wird ausdrücklich als einmalige zeitliche Entlastung und nicht als dauerhafte Einsparung eingeordnet.
+- **Kapitel 5 · duties-recurring:** Die Mehrjahresaufgabe ist als Auswahlaufgabe mit einer vollständigen, rechnerisch richtigen Antwort formuliert. Die richtige kumulierte Entlastung beträgt 1.230.000 € (200.000 € + 480.000 € + 480.000 € + einmalig 70.000 €). Die Möblierungsverschiebung wird ausdrücklich als einmalige zeitliche Entlastung und nicht als dauerhafte Einsparung eingeordnet.
 - **Kapitel 6 · Zielbeschreibung:** Die Kapitelzielsetzung wurde an den tatsächlichen Inhalt angepasst. Das Kapitel behandelt Datenquellen, Doppelzählungen, Prognosekorrekturen und die nachvollziehbare Berichtigung; Rückstellungen sind kein eigener Prüfgegenstand der vier Rätsel.
 - **Kapitel 7 · Zielbeschreibung:** Die Formulierung wurde präzisiert. Die Bewertungsmatrix liefert qualitative interne Modellwerte, keine gemessene Akzeptanz und keine repräsentative Bürgerbefragung.
 - **Kapitel 8 · plan-residual:** Die doppelte Beschreibung der Gewerbesteuerbasis wurde entfernt. Der aktualisierte Wert von 9,1 Mio. € ist bereits im Haushaltsentwurf 2027 enthalten und darf nicht erneut auf den Fehlbetrag aufgeschlagen werden.
@@ -865,6 +865,6 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 
 ### Ergebnis der Prüfung
 
-Die Aufgabenstruktur der Kapitel 4 bis 10 bleibt mit jeweils vier Rätseln erhalten. Die Rechenwerte sind konsistent: Förderzuschuss 1,05 Mio. €, Finanzierungsbedarf ab heute 6,05 Mio. €, Mehrjahresentlastung Kapitel 5 1,15 Mio. €, korrigierte Aufwandsprognose Kapitel 6 52,8 Mio. €, zeitanteilige Entlastung Kapitel 7 260.000 €, gemeinsame Nettoentlastung 2027 460.000 € und Restfehlbetrag 2027 3,04 Mio. €. Der spätere Volljahreslaufzeiteffekt von 940.000 € bleibt als bedingtes Potenzial getrennt.
+Die Aufgabenstruktur der Kapitel 4 bis 10 bleibt mit jeweils vier Rätseln erhalten. Die Rechenwerte sind konsistent: Förderzuschuss 1,05 Mio. €, Finanzierungsbedarf ab heute 6,05 Mio. €, Mehrjahresentlastung Kapitel 5 1,23 Mio. €, korrigierte Aufwandsprognose Kapitel 6 52,8 Mio. €, zeitanteilige Entlastung Kapitel 7 260.000 €, gemeinsame Nettoentlastung 2027 460.000 € und Restfehlbetrag 2027 3,04 Mio. €. Der spätere Volljahreslaufzeiteffekt von 980.000 € bleibt als bedingtes Potenzial getrennt.
 
 Die Prüfung der technischen Umsetzung wurde über die Repository-Tests und den Produktionsbuild abgesichert. Die jüngste erfolgreiche CI-Ausführung ist im Commit-Verlauf verlinkt; ältere fehlgeschlagene Läufe bezogen sich auf Zwischenstände vor der abschließenden Korrektur der Einfügeposition der Dokumente.
