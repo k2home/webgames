@@ -418,3 +418,20 @@ test('The 40 assignment emails use neutral requests without giving away the requ
   assert.match(source, /mailRequests\[chapterId\]\[puzzleIndex % mailRequests\[chapterId\]\.length\]/);
   assert.match(source, /to: `\$\{playerName\} · Sachbearbeitung Haushalt`/);
 });
+
+
+test('question progress distinguishes correct and incorrect submitted answers', () => {
+  assert.match(source, /currentProgress\.solved\.includes\(item\.id\)/);
+  assert.match(source, /currentProgress\.verified\.includes\(item\.id\)/);
+  assert.match(source, /answered \? \(correct \? 'done' : 'wrong'\)/);
+  assert.match(source, /correct \? <Check size=\{13\}\/ > : <X size=\{13\}\/ >/ .replace(' ', ''));
+});
+
+test('document close control remains sticky and touch-accessible on mobile', () => {
+  assert.match(source, /className="campaign-document-close"/);
+  assert.match(styles, /\.campaign-document-modal-toolbar\{position:sticky/);
+  assert.match(styles, /\.campaign-document-close\{flex:0 0 44px;width:44px;height:44px/);
+  assert.match(styles, /\.campaign-document-overlay\{display:block;padding:0/);
+  assert.match(styles, /height:100dvh/);
+  assert.match(styles, /safe-area-inset-top/);
+});
