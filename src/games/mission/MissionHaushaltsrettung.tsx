@@ -206,7 +206,7 @@ const chapterThreePuzzles: Puzzle[] = [
   { id: 'build-causes', title: 'Woher kommen die Mehrkosten?', scene: '14:02 Uhr · Nachtrag zum Projektbericht', task: 'Der Projektbericht nennt drei Mehrkostenblöcke: 750.000 € für zusätzliche Arbeiten wegen unerwarteter baulicher Befunde, 450.000 € für Preissteigerungen und 600.000 € für nachträglich beschlossene zusätzliche Ausstattungs- und Flächenwünsche. Wie hoch ist die Summe dieser drei Blöcke?', evidence: [
       "Bauliche Befunde: 750.000 €; nach Fachplanung für eine sichere und funktionsfähige Fertigstellung erforderlich.",
       "Preis- und Vertragsentwicklung: 450.000 €; Anspruchshöhe und Nachweise noch zu prüfen.",
-      "Zusätzliche Ausstattung und Flächenwünsche: 600.000 €; laut Auftragsregister vom 02. Dezember 2026 noch nicht beauftragt. Dieser Block ist eine optionale Variante im aktuellen Prognoseszenario und kann bei Verzicht entfallen. Die drei Blöcke ergeben zusammen 1.800.000 €."
+      "Zusätzliche Ausstattung und Flächenwünsche: 600.000 €; laut Auftragsregister vom 02. Dezember 2026 noch nicht beauftragt. Dieser Block ist eine optionale Variante im aktuellen Prognoseszenario und kann bei Verzicht entfallen. Ohne diese Wünsche läge die Prognose rechnerisch bei 9.600.000 €. Die drei Blöcke ergeben zusammen 1.800.000 €."
     ],
     type: 'number', answer: '1800000', placeholder: 'Betrag in Euro', hints: ['Es handelt sich um drei getrennte Kostenursachen.', 'Addiere 750.000 €, 450.000 € und 600.000 €.', 'Die Summe muss mit der zuvor ermittelten Überschreitung abgeglichen werden.'], explanation: 'Richtig: 750.000 € + 450.000 € + 600.000 € = 1.800.000 €. Damit ist die rechnerische Überleitung zur Überschreitung vollständig. Inhaltlich sind die Ursachen dennoch unterschiedlich: bauliche Befunde, Preisentwicklung und zusätzliche Leistungswünsche benötigen jeweils eine eigene Bewertung.' },
   { id: 'build-decision', title: 'Der nächste Beschluss', scene: '14:35 Uhr · Krisensitzung mit dem Gebäudemanagement', task: 'Das Gebäudemanagement möchte weitere Ausstattungswünsche aufnehmen. Gleichzeitig sind die Ursachen der bereits bekannten Mehrkosten noch nicht vollständig geprüft. Welche Empfehlung ist für den Krisenstab am belastbarsten?', evidence: [
@@ -263,10 +263,10 @@ const chapterFourPuzzles: Puzzle[] = [
 
 const chapterFivePuzzles: Puzzle[] = [
   { id: 'duties-classify', title: 'Was ist wirklich disponibel?', scene: '09:08 Uhr · Übersicht der Fachbereiche', task: 'Die Fachbereiche haben ihre Leistungen mit einer ersten rechtlichen und vertraglichen Einordnung versehen. Welche Position ist in der vorliegenden Fachbereichsübersicht ausdrücklich als freiwilliges Angebot ohne individuellen gesetzlichen Leistungsanspruch und ohne längerfristige Bindung gekennzeichnet?', evidence: [
-      "Fall A: gesetzlicher Leistungsanspruch bei erfüllten Voraussetzungen.",
+      "Fall A: gesetzlicher Leistungsanspruch bei erfüllten Voraussetzungen; die Rechtsstelle hat Anspruchsgrundlage und Voraussetzungen in der Einzelfallakte geprüft. Die Übersicht fasst das Ergebnis zusammen.",
       "Fall B: mehrjähriger Wartungsvertrag mit Kündigungsfrist.",
       "Fall C: freiwilliges Stadtteil-Sommerfest ohne individuellen gesetzlichen Leistungsanspruch und ohne längerfristigen Vertrag; einzelne Bestellungen sind separat zu prüfen.",
-      "Fall D: konkret benannte gesetzliche Verkehrssicherungspflicht."
+      "Fall D: Verkehrssicherungspflicht für städtische Wege und öffentliche Gebäude; Umfang und Zuständigkeit sind in der kommunalen Dienstanweisung dokumentiert."
     ],
     type: 'choice', options: [
       'Die Bearbeitung gesetzlich geregelter Leistungsansprüche bei erfüllten Anspruchsvoraussetzungen ist eine Pflichtaufgabe.',
@@ -344,10 +344,10 @@ const chapterSixPuzzles: Puzzle[] = [
 
 
 const chapterSevenPuzzles: Puzzle[] = [
-  { id: 'politics-oneoff', title: 'Was trägt dauerhaft?', scene: '08:55 Uhr · Rückmeldung aus der Bürgerschaft', task: 'Dem Krisenteam liegen vier Maßnahmen mit modellierten jährlichen Wirkungen und Akzeptanzwerten vor: A Prozessoptimierung 280.000 € jährlich / 8 von 10; B Kürzung eines Bibliothekstages 420.000 € jährlich / 4 von 10; C Neupriorisierung eines Förderbudgets 220.000 € jährlich / 7 von 10; D Verschiebung einer einmaligen Gerätebeschaffung 150.000 € einmalig / 9 von 10. Welche Maßnahme darf nicht als wiederkehrende jährliche Einsparung angesetzt werden?', evidence: [
+  { id: 'politics-oneoff', title: 'Was trägt dauerhaft?', scene: '08:55 Uhr · Rückmeldung aus der Bürgerschaft', task: 'Dem Krisenteam liegen vier Maßnahmen mit modellierten jährlichen Wirkungen und qualitativen Bewertungsindikatoren vor: A Prozessoptimierung 280.000 € jährlich / 8 von 10; B Kürzung eines Bibliothekstages 420.000 € jährlich / 4 von 10; C Neupriorisierung eines Förderbudgets 220.000 € jährlich / 7 von 10; D Verschiebung einer einmaligen Gerätebeschaffung 150.000 € einmalig / 9 von 10. Welche Maßnahme darf nicht als wiederkehrende jährliche Einsparung angesetzt werden?', evidence: [
       "A Prozessoptimierung im zentralen Beschaffungs- und Rechnungsworkflow: 280.000 € jährlich; Modellwert 8/10. Die Kalkulation setzt sich aus 120.000 € weniger externen Prozessleistungen, 90.000 € vermiedenen Eilbeschaffungen und 70.000 € geringeren manuellen Bearbeitungskosten zusammen.",
-      "B Kürzung eines Bibliothekstages: 420.000 € jährlich; Modellwert 4/10. C Neupriorisierung des gesonderten Wirtschaftsförderfonds: 220.000 € jährlich; Modellwert 7/10. Maßnahme C betrifft nicht die in Kapitel 5 betrachteten Budgets für Sommerfest und Jugendangebot.",
-      "D Verschiebung einer einzelnen Gerätebeschaffung: 150.000 € einmalig; Modellwert 9/10. Die Modellwerte beruhen auf einer verwaltungsinternen Einschätzung von Leistungszugang, Betroffenheit und Umsetzbarkeit auf einer Skala von 0 bis 10; sie sind keine Bürgerbefragung."
+      "B Kürzung eines Bibliothekstages: 420.000 € jährlich; Modellwert 4/10. Der Betrag umfasst Personal-, Öffnungs- und Betriebskosten. C Neupriorisierung des gesonderten Wirtschaftsförderfonds: 220.000 € jährlich; Modellwert 7/10. Maßnahme C betrifft nicht die in Kapitel 5 betrachteten Budgets für Sommerfest und Jugendangebot.",
+      "D Verschiebung einer einzelnen Gerätebeschaffung: 150.000 € einmalig; Modellwert 9/10. Die Werte sind interne qualitative Bewertungsindikatoren auf einer Skala von 0 bis 10; sie berücksichtigen Leistungszugang, Betroffenheit und Umsetzbarkeit und sind keine Ergebnisse einer Bürgerbefragung."
     ],
     type: 'choice', options: [
       'Maßnahme A ist die Prozessoptimierung mit einer jährlichen finanziellen Wirkung.',
@@ -355,9 +355,9 @@ const chapterSevenPuzzles: Puzzle[] = [
       'Maßnahme C ist die Neupriorisierung eines Förderbudgets mit einer jährlichen finanziellen Wirkung.',
       'Maßnahme D ist die Verschiebung einer einmaligen Gerätebeschaffung und damit kein jährlich wiederkehrender Einsparungseffekt.'
     ], answer: 'Maßnahme D ist die Verschiebung einer einmaligen Gerätebeschaffung und damit kein jährlich wiederkehrender Einsparungseffekt.', hints: ['Achte nicht nur auf den Betrag, sondern auf die zeitliche Wirkung.', 'Drei Maßnahmen sind ausdrücklich jährlich beziffert.', 'Die Gerätebeschaffung ist eine einmalige Ausgabe und ihre Verschiebung ist deshalb keine jährliche Dauereinsparung.'], explanation: 'Richtig. Die verschobene Gerätebeschaffung entlastet einmalig um 150.000 €. Sie kann nicht Jahr für Jahr als strukturelle Einsparung fortgeschrieben werden. Die Akzeptanzwerte sind im Fall modellierte Einschätzungen und keine echte Bürgerbefragung.' },
-  { id: 'politics-package', title: 'Das tragfähige Maßnahmenpaket', scene: '09:24 Uhr · Entscheidungsmatrix', task: 'Der Stadtrat hat für ein erstes Paket zwei Bedingungen formuliert: mindestens 500.000 € wiederkehrende jährliche Entlastung und eine durchschnittliche Akzeptanz von mindestens 7,5 von 10. Welche Kombination erfüllt beide Bedingungen? Die Werte A bis D stehen in der vorigen Akte.', evidence: [
+  { id: 'politics-package', title: 'Das tragfähige Maßnahmenpaket', scene: '09:24 Uhr · Entscheidungsmatrix', task: 'Der Stadtrat hat für ein erstes Paket zwei Bedingungen formuliert: mindestens 500.000 € wiederkehrende jährliche Entlastung und einen durchschnittlichen qualitativen Bewertungsindikator von mindestens 7,5 von 10. Welche Kombination erfüllt beide Bedingungen? Die Werte A bis D stehen in der vorigen Akte.', evidence: [
       "Zielvorgabe: mindestens 500.000 € wiederkehrende jährliche Entlastung.",
-      "Zusatzbedingung: durchschnittlicher modellierter Akzeptanzindikator mindestens 7,5 von 10. Der Indikator ist eine interne qualitative Einschätzung und keine gemessene Zustimmung der Bevölkerung.",
+      "Zusatzbedingung: durchschnittlicher modellierter Bewertungsindikator mindestens 7,5 von 10. Der Indikator ist eine interne qualitative Einschätzung und keine gemessene Zustimmung der Bevölkerung.",
       "A: 280.000 €/8; B: 420.000 €/4; C: 220.000 €/7; D: 150.000 € einmalig/9. D zählt nicht zur jährlichen Zielgröße."
     ],
     type: 'choice', options: [
@@ -368,18 +368,18 @@ const chapterSevenPuzzles: Puzzle[] = [
     ], answer: 'Die Kombination A und C umfasst Prozessoptimierung sowie die Neupriorisierung eines Förderbudgets.', hints: ['Die einmalige Maßnahme D zählt nicht zur jährlichen Zielgröße.', 'Prüfe für jede Kombination sowohl die Summe der jährlichen Einsparungen als auch den Mittelwert der Akzeptanzwerte.', 'A + C ergibt 280.000 € + 220.000 € und einen Akzeptanzmittelwert aus 8 und 7.'], explanation: 'Genau. A + C erreicht 500.000 € jährlich. Die durchschnittliche Akzeptanz beträgt (8 + 7) ÷ 2 = 7,5. A + B und B + C erreichen zwar höhere Einsparungen, unterschreiten aber die vorgegebene Akzeptanzschwelle. D ist nur einmalig und darf nicht als jährlicher Beitrag gezählt werden.' },
   { id: 'politics-total', title: 'Die Wirkung beziffern', scene: '09:46 Uhr · Vorlage für den Finanzausschuss', task: 'Das ausgewählte Paket A + C umfasst 280.000 € und 220.000 € wiederkehrende jährliche Einsparungen. Wie hoch ist die gesamte jährliche Entlastung in Euro?', evidence: [
       "Ausgewähltes Paket: A Prozessoptimierung 280.000 € jährlich und C Neupriorisierung Förderbudget 220.000 € jährlich.",
-      "Die Werte sind Brutto-Modellannahmen und noch keine nachgewiesenen Ist-Einsparungen.",
+      "Die Werte sind Brutto-Modellannahmen und noch keine nachgewiesenen Ist-Einsparungen. Für Maßnahme A liegen eine Prozesskostenhochrechnung und für Maßnahme C ein eigener Förderfonds-Beschlussentwurf vor; die Nettoeffekte sind noch zu bestätigen.",
       "Die spätere Wirkung hängt von Beschluss, Umsetzung, Personal- und Sachkosten sowie dem Realisierungszeitpunkt ab."
     ],
     type: 'number', answer: '500000', placeholder: 'Betrag in Euro', hints: ['Beide ausgewählten Maßnahmen sind jährlich angesetzt.', 'Addiere 280.000 € und 220.000 €.', 'Die Summe ist zugleich die Mindestschwelle des Stadtrats.'], explanation: 'Richtig: 280.000 € + 220.000 € = 500.000 € jährliche Entlastung. Die Rechnung ist nur so belastbar wie die zugrunde liegenden Umsetzungsannahmen; die tatsächliche Wirkung muss später kontrolliert werden.' },
   { id: 'politics-presentation', title: 'Mehr als eine Zahl', scene: '10:12 Uhr · Vorbereitung der öffentlichen Beratung', task: 'Das Paket erfüllt die modellierten Finanz- und Akzeptanzschwellen. Wie sollte es der Öffentlichkeit und den politischen Gremien vorgestellt werden?', evidence: [
-      "Die Entscheidungsmatrix enthält modellierte Akzeptanzwerte, keine repräsentative Bürgerbefragung.",
+      "Die Entscheidungsmatrix enthält interne qualitative Bewertungsindikatoren, keine repräsentative Bürgerbefragung.",
       "Die Maßnahmen betreffen unterschiedliche Leistungen und Nutzergruppen.",
       "Die Vorlage soll finanzielle Wirkung, Annahmen, Unsicherheiten und Rückmeldungen sowie spätere Wirkungskontrolle sichtbar machen."
     ],
     type: 'choice', options: [
       'Die Vorlage enthält ausschließlich die Einsparsumme; Auswirkungen auf Angebote und Nutzergruppen sind nicht dokumentiert.',
-      'Die modellierten Akzeptanzwerte werden als repräsentative Bürgerumfrage ausgewiesen, obwohl keine Befragung stattgefunden hat.',
+      'Die internen Bewertungsindikatoren werden als repräsentative Bürgerumfrage ausgewiesen, obwohl keine Befragung stattgefunden hat.',
       'Die Vorlage weist Finanzwirkung, betroffene Leistungen, Annahmen und Unsicherheiten aus, dokumentiert die Beteiligung Betroffener und sieht eine Wirkungskontrolle nach Umsetzung vor.',
       'Das Maßnahmenpaket wird als alternativlos dargestellt; Rückmeldungen von Betroffenen sind ausgeschlossen.'
     ], answer: 'Die Vorlage weist Finanzwirkung, betroffene Leistungen, Annahmen und Unsicherheiten aus, dokumentiert die Beteiligung Betroffener und sieht eine Wirkungskontrolle nach Umsetzung vor.', hints: ['Ein Modellwert ist keine echte Befragung.', 'Transparenz über Auswirkungen und Unsicherheiten gehört zu einer nachvollziehbaren Entscheidung.', 'Die richtige Option verbindet Zahlen, Betroffenenperspektive und spätere Wirkungskontrolle.'], explanation: 'Genau. Die Entscheidungsmatrix ist ein Hilfsmittel, keine politische Legitimation und keine repräsentative Befragung. Eine belastbare Vorlage benennt die finanzielle Wirkung, die betroffenen Leistungen, Annahmen und Unsicherheiten, ermöglicht Rückmeldungen und sieht eine spätere Erfolgskontrolle vor.' }
@@ -428,7 +428,7 @@ const chapterNinePuzzles: Puzzle[] = [
   { id: 'archive-timeline', title: 'Die Chronologie der Krise', scene: '08:40 Uhr · Stadtarchiv, Akte „Haushalt 2020–2024“', task: 'Drei Aktenvermerke liegen vor: (1) 2020 wurde ein erweitertes Leistungsangebot mit laufenden Folgekosten beschlossen, ohne dauerhafte Gegenfinanzierung zu benennen. (2) 2021 ging eine einmalige Gewerbesteuernachzahlung von 2.200.000 € ein. (3) 2022 wurde diese Einnahme in der mittelfristigen Planung weitergeführt, obwohl ein Vermerk sie als Einmaleffekt kennzeichnete. Welche Reihenfolge bildet den Ablauf richtig ab?', evidence: [
       "17.12.2020, Ratsbeschluss 20/143: Erweiterung des kommunalen Stadtteilangebots ab 01.01.2021. Die Beschlussvorlage enthält eine jährliche Folgekostenschätzung, benennt aber keine dauerhafte Gegenfinanzierung.",
       "2021, Gewerbesteuer-Kassenjournal vom 18.11.2021: einmalige Nachzahlung eines Großbetriebs in Höhe von 2.200.000 €. Der Steuervermerk vom 22.11.2021 kennzeichnet den Vorgang ausdrücklich als nicht wiederkehrend.",
-      "Haushaltsplanentwurf 2022, Arbeitsblatt mittelfristige Ergebnisplanung vom 14.09.2022: Der erhöhte Gewerbesteuerwert wurde in die Folgejahre übertragen und in den folgenden Planungsrunden ohne erneute Prüfung fortgeschrieben. Ein Prüfhinweis zum Einmaleffekt war in der Steuerakte vorhanden, wurde in der Planüberleitung aber nicht berücksichtigt."
+      "Mittelfristige Ergebnisplanung, Arbeitsblatt vom 14.09.2022 (Planungsrunde 2023–2026): Der erhöhte Gewerbesteuerwert wurde in die Folgejahre übertragen und in den folgenden Planungsrunden ohne erneute Prüfung fortgeschrieben. Ein Prüfhinweis zum Einmaleffekt war in der Steuerakte vorhanden, wurde in der Planüberleitung aber nicht berücksichtigt."
     ],
     type: 'choice', options: [
       'Die zeitliche Reihenfolge lautet: Einmaleffekt 2021, Angebotserweiterung 2020, Fortschreibung 2022.',
