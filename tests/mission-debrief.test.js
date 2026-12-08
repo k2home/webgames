@@ -165,13 +165,13 @@ test('Chapter eight integrates earlier measures and preserves the remaining defi
   assert.match(source, /Die Lücke bleibt sichtbar/);
   assert.match(source, /Ein ehrlicher Rettungsplan/);
   assert.match(source, /answer:\s*['"]460000['"]/);
-  assert.match(source, /answer:\s*['"]3040000['"]/);
+  assert.match(source, /answer:\s*['"]3740000['"]/);
   assert.match(spec, /Kapitel 8 – Der Rettungsplan/);
 });
 
 test('Chapter eight does not confuse grants and forecast variances with recurring savings', () => {
   assert.match(source, /der Zuschuss betrifft die Investitionsfinanzierung und die Bauprojektmehrkosten erhöhen Projektkosten/);
-  assert.match(source, /Der ursprüngliche Fehlbetrag beträgt 3,5 Mio\. €\. Die Gewerbesteuerabweichung ist Teil der Ertragslage/);
+  assert.match(source, /Der ursprüngliche Fehlbetrag betrug 3,5 Mio\\. €\\. Die korrigierte Aufwandsprognose erhöht ihn bei unveränderten Erträgen um 0,7 Mio\\. € auf 4,2 Mio\\. € vor Maßnahmen/);
   assert.match(source, /8: chapterEightPuzzles/);
 });
 
@@ -421,12 +421,12 @@ test('Chapter five applies one-time transition costs only in the first year', ()
 
 test('Chapters eight and ten keep the corrected full-year potential separate from 2027', () => {
   assert.match(source, /Späterer Volljahreslaufzeiteffekt: 480\\.000 € \\+ 500\\.000 € = 980\\.000 €/);
-  assert.match(source, /rechnerischer Restfehlbetrag 2027: 3\\.040\\.000 €/);
+  assert.match(source, /rechnerischer Restfehlbetrag 2027: 3\\.740\\.000 €/);
   assert.match(source, /Maßnahmenpotenzial im Volljahreslauf: 980\\.000 € rechnerisches jährliches Potenzial/);
 });
 
 test('Correct numeric reply positions vary across the mission instead of always appearing first', () => {
-  const answers = { gap:'3500000','tax-gap':'26.6','tax-causes':'1100000','build-overrun':'21.4','build-causes':'1200000','grant-amount':'1050000','grant-own-share':'6050000','duties-savings':'200000','audit-total':'52800000','audit-error':'600000','politics-total':'260000','plan-total':'460000','plan-residual':'3040000','archive-cost':'2100000' };
+  const answers = { gap:'3500000','tax-gap':'26.6','tax-causes':'1100000','build-overrun':'21.4','build-causes':'1200000','grant-amount':'1050000','grant-own-share':'6050000','duties-savings':'200000','audit-total':'52800000','audit-error':'600000','politics-total':'260000','plan-total':'460000','plan-residual':'3740000','archive-cost':'2100000' };
   const positions = Object.entries(answers).map(([id, answer]) => {
     const key = id.includes('-') ? "  '" + id + "': [" : '  ' + id + ': [';
     const line = source.split('\n').find(item => item.startsWith(key));
