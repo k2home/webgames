@@ -33,6 +33,23 @@ const chapterOnePuzzles: Puzzle[] = [
       'Liquiditätsübersicht, Datenstand 28. November 2026: Für Januar 2027 sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
       'Investitionsübersicht, Stand 30. November 2026: Für bereits beschlossene Investitionen im Haushaltsjahr 2027 sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
     , "Zusatzblatt Liquiditätssteuerung, 02.12.2026: Von den 4,2 Mio. € liquiden Mitteln zum Stichtag sind 1,1 Mio. € zweckgebunden. Für Januar sind derzeit 5,6 Mio. € fällige Auszahlungen und 3,8 Mio. € erwartete Einzahlungen erfasst; zwei größere Zahlungstermine sind noch nicht bestätigt. Daraus lässt sich ohne rollierende Fälligkeits- und Kreditplanung noch keine abschließende Aussage zur Zahlungsfähigkeit treffen."],
+    evidenceTable: {
+      title: 'Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen',
+      columns: ['Bereich', 'Position', 'Betrag'],
+      rows: [
+        ['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18.400.000 €'],
+        ['Ordentliche Erträge', 'Zuwendungen und allgemeine Umlagen', '10.200.000 €'],
+        ['Ordentliche Erträge', 'Leistungsentgelte', '7.800.000 €'],
+        ['Ordentliche Erträge', 'Sonstige ordentliche Erträge', '12.200.000 €'],
+        ['Summe', 'Ordentliche Erträge', '48.600.000 €'],
+        ['Ordentliche Aufwendungen', 'Personalaufwendungen', '23.400.000 €'],
+        ['Ordentliche Aufwendungen', 'Sach- und Dienstleistungen', '8.600.000 €'],
+        ['Ordentliche Aufwendungen', 'Transferaufwendungen', '16.800.000 €'],
+        ['Ordentliche Aufwendungen', 'Bilanzielle Abschreibungen', '3.300.000 €'],
+        ['Summe', 'Ordentliche Aufwendungen', '52.100.000 €'],
+        ['Außerordentlich · separat', 'Einmaliger Grundstücksvorgang (nicht in den ordentlichen Summen enthalten)', '900.000 €']
+      ]
+    },
     type: 'choice',
     options: [
       'Eine aktuelle Liquiditätsübersicht belegt, dass die Stadt fällige Rechnungen nicht mehr bedienen kann und zahlungsunfähig ist.',
