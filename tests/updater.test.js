@@ -29,6 +29,8 @@ test('web-triggered update is locked, detached, and restricted to the main updat
 
 test('dashboard updater asks for the server password and explicit confirmation', () => {
   assert.ok(app.includes('Webgames aktualisieren'));
+  assert.ok(app.includes('Aktuelles GitHub-Update laden'));
+  assert.ok(app.includes("fetch('/api/update', { method: 'POST'"));
   assert.ok(app.includes('type="password"'));
   assert.ok(app.includes('window.confirm'));
   assert.ok(app.includes('/api/update/status'));
