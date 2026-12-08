@@ -634,9 +634,10 @@ function readSavedState(): CampaignState {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialState;
     const saved = JSON.parse(raw) as Partial<CampaignState>;
-    return { ...initialState, ...saved, playerName: typeof saved.playerName === 'string' && playerNames.includes(saved.playerName) ? saved.playerName : initialState.playerName, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
+    return { ...initialState, ...saved, started: typeof saved.playerName === 'string' ? !!saved.started : false, playerName: typeof saved.playerName === 'string' && playerNames.includes(saved.playerName) ? saved.playerName : initialState.playerName, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
   } catch { return initialState; }
 }
+function fullNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmerer|Kämmereileiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin|Stadtarchivarin)\\s+/, ''); }
 function normalizeAnswer(value: string) { return value.trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.').toLowerCase(); }
 
 const numericReplyOptions: Record<string, ReplyOption[]> = {
@@ -756,7 +757,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
       <div className="campaign-hero">
         <div className="eyebrow">STORY-KAMPAGNE · 10 KAPITEL</div>
         <h1>Mission<br/><span>Haushaltsrettung.</span></h1>
-        <p>Eine Stadt steht vor einer schweren Haushaltskrise. Als kleines Krisenteam der Kämmerei müsst ihr Zahlen prüfen, Entscheidungen treffen und herausfinden, wie es so weit kommen konnte.</p>
+        <p>Eine Stadt steht vor einer schweren Haushaltskrise. In der Funktion Sachbearbeitung Haushalt prüfst du Zahlen, bereitest Entscheidungen vor und rekonstruierst, wie es so weit kommen konnte.</p>
         <div className="campaign-facts">
           <div><Users size={17}/><span>Allein oder gemeinsam</span></div>
           <div><BookOpen size={17}/><span>Kapitel einzeln abschließbar</span></div>
@@ -809,7 +810,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">ANTWORT AUF DIE E-MAIL</div>
-          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {departmentByChapter[selectedChapter || 1]?.lead},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt</p></div>
+          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {fullNameOf(departmentByChapter[selectedChapter || 1]?.lead || '')},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt</p></div>
           <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
           {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
           {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.endingOptions?.find(ending => ending.id === campaign.endingId)?.explanation || puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
