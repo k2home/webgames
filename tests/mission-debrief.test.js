@@ -156,6 +156,9 @@ test('Chapter seven documents the internal scoring method and distinguishes it f
 });
 
 test('Chapter eight integrates earlier measures and preserves the remaining deficit', () => {
+  assert.match(source, /Kostenstelle 111\.05/);
+  assert.match(source, /Produkt 571\.20/);
+  assert.match(source, /Kostenstellen 281\.10 und 362\.40 aus Kapitel 5 sind von 111\.05 und 571\.20 aus Kapitel 7 getrennt/);
   assert.match(source, /Was gehört in den Rettungsplan/);
   assert.match(source, /Die jährliche Wirkung/);
   assert.match(source, /Die Lücke bleibt sichtbar/);
