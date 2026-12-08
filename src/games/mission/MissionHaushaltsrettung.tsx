@@ -7,8 +7,9 @@ type Puzzle = { id: string; title: string; scene: string; task: string; evidence
 type ReplyOption = { value: string; body: string };
 type CaseDocument = { id: string; title: string; kind: string; date: string; reference: string; from: string; to: string; subject: string; content: string; table?: { columns: string[]; rows: string[][] }; };
 type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
-type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
+type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; playerName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
+const playerNames = ['Alex Berger', 'Robin Weber', 'Kim Schneider', 'Sam Fischer', 'Mika Hoffmann', 'Jules Wagner', 'Noah Becker', 'Luca Neumann'];
 const chapters: Chapter[] = [
   { id: 1, title: 'Der Schock im Rathaus', subtitle: 'Eine Stadt vor dem finanziellen Abgrund', goal: 'Die tatsächliche Haushaltslücke erkennen und die Ausgangslage verstehen.' },
   { id: 2, title: 'Die verschwundene Gewerbesteuer', subtitle: 'Wenn Einnahmen plötzlich wegbrechen', goal: 'Steuerprognosen prüfen und eine unerklärliche Einnahmenabweichung aufklären.' },
@@ -546,7 +547,7 @@ const ancillaryContext: Record<number, { mail: string; memo: string; agenda: str
   9: { mail: 'Das Stadtarchiv stellt die angeforderten Vorgänge nach Maßgabe der geltenden Benutzungs- und Schutzregelungen bereit. Ausgehobene Akten werden im Aushebeverzeichnis erfasst und nach Abschluss der Einsicht vollständig zurückgeführt.', memo: 'Für die Rekonstruktion älterer Verwaltungsvorgänge sind Herkunft, Laufzeit und Ablagezusammenhang der Unterlagen festzuhalten. Die Archivnotiz dokumentiert den Bestand und die Ausleihe, nicht die fachliche Bewertung des damaligen Verwaltungshandelns.', agenda: 'Bereitstellung der angeforderten Archivbestände\nDokumentation der Aktenherkunft\nRückführung und Vollständigkeitskontrolle\nAblage der Recherchevermerke' },
   10: { mail: 'Das Büro der Bürgermeisterin koordiniert die abschließende Sitzungsvorbereitung. Die Vorlagen werden nach Tagesordnung sortiert; Redebeiträge und ergänzende Anlagen sind rechtzeitig an die Geschäftsstelle zu übermitteln.', memo: 'Die Sitzungsmappe wird in einer abgestimmten Fassung bereitgestellt. Beschlussvorschläge, Sachstandsberichte und Anlagen bleiben als unterschiedliche Dokumentarten erkennbar. Diese Notiz regelt ausschließlich den organisatorischen Ablauf.', agenda: 'Eröffnung und Feststellung der Tagesordnung\nVorstellung der Verwaltungsunterlagen\nBeratung und Dokumentation der Wortbeiträge\nWeiteres Verfahren und Protokollfreigabe' }
 };
-function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: number): CaseDocument[] {
+function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: number, playerName: string): CaseDocument[] {
   const department = departmentByChapter[chapterId] || departmentByChapter[1];
   const context = ancillaryContext[chapterId] || ancillaryContext[1];
   const date = '03. Dezember 2026';
@@ -572,68 +573,12 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     9: ['das Stadtarchiv hat die angeforderten älteren Vorgänge bereitgestellt. Die Akten sind im Aushebeverzeichnis erfasst und liegen zur Einsicht bereit.', 'die angeforderten Haushaltsakten aus den Vorjahren sind inzwischen eingetroffen. Ich habe die Bestandsübersicht und die zugehörigen Vermerke ergänzt.', 'ich habe die bereitgestellten Archivunterlagen zusammengestellt. Die ursprüngliche Ablage und die jeweiligen Laufzeiten sind in der Bestandsübersicht vermerkt.', 'die Rechercheunterlagen aus dem Archiv liegen jetzt vollständig im gemeinsamen Bereich.'],
     10: ['die Unterlagen für die nächste Ratssitzung sind zusammengestellt. Ich habe die aktuelle Fassung der Sitzungsmappe im gemeinsamen Bereich abgelegt.', 'für die abschließende Beratung liegen nun die aktualisierten Vorlagen und Anlagen vor. Die Geschäftsstelle hat den Eingang dokumentiert.', 'ich habe die Unterlagen für die Sitzung ergänzt und die aktuelle Reihenfolge der Tagesordnung berücksichtigt.', 'die Sitzungsmappe ist aktualisiert. Die ergänzenden Unterlagen liegen jetzt in der abgestimmten Fassung bereit.']
   };
-  const mailRequests: Record<number, string[]> = {
-    1: [
-      'Kannst du bitte kurz einschätzen, welche Aussagen sich aus dem aktuellen Haushaltsentwurf zur Ergebnislage und zur Zahlungsfähigkeit ableiten lassen?',
-      'Bitte ermittle den Fehlbetrag des ordentlichen Ergebnisses anhand der Kontenübersicht für die Gesprächsunterlage.',
-      'Kannst du die drei Angaben für die Vorlage einordnen und prüfen, ob sie zu einer gemeinsamen Kennzahl zusammengeführt werden können?',
-      'Bitte skizziere einen sinnvollen Arbeitsauftrag für die beteiligten Bereiche, damit wir die Haushaltslage fundiert weiterbearbeiten können.'
-    ],
-    2: [
-      'Kannst du mir eine abgestimmte Einordnung der unterschiedlichen Gewerbesteuerwerte für den aktuellen Sachstandsbericht geben?',
-      'Bitte beziffere die Abweichung zwischen dem ursprünglichen Jahresansatz und der aktuellen Jahresprognose.',
-      'Kannst du den Teil der Abweichung beziffern, der nach Abzug des einmaligen Vorjahreseffekts aus den übrigen Ursachen verbleibt?',
-      'Bitte schlage eine Darstellung für die Haushaltsberatung vor, die den aktuellen Erwartungswert und die noch offenen Entwicklungen nachvollziehbar abbildet.'
-    ],
-    3: [
-      'Kannst du die aktuelle Endkostenprognose auf Grundlage des ursprünglichen Kostenrahmens und der zusätzlichen Mehrkosten ermitteln?',
-      'Bitte beziffere die Abweichung zwischen dem beschlossenen Kostenrahmen und der aktuellen Endkostenprognose.',
-      'Kannst du die im Bericht genannten drei Kostenblöcke zu einer Gesamtsumme zusammenführen?',
-      'Bitte gib eine Empfehlung für das weitere Vorgehen, bevor zusätzliche Leistungen beauftragt werden.'
-    ],
-    4: [
-      'Kannst du aus dem Programmentwurf die für die Förderberechnung maßgebliche Kostenbasis bestimmen?',
-      'Bitte berechne den Zuschuss nach der im Programmentwurf genannten Quote und Obergrenze.',
-      'Kannst du den verbleibenden Finanzierungsbedarf der Stadt unter der Annahme eines vollständig bewilligten Zuschusses beziffern?',
-      'Bitte gib mir eine Einschätzung, was vor der nächsten Auftragsvergabe noch geklärt sein muss.'
-    ],
-    5: [
-      'Kannst du die vier beschriebenen Fälle im Hinblick auf ihren rechtlichen und vertraglichen Status einordnen?',
-      'Bitte ermittle den Betrag, der bei einem Verzicht auf die beiden Angebote im noch nicht gebundenen Umfang im nächsten Jahr rechnerisch entfallen könnte.',
-      'Kannst du die zeitliche Wirkung der beiden möglichen Veränderungen für die Haushaltsplanung einordnen?',
-      'Bitte formuliere eine Empfehlung für den Umgang mit dem Vorschlag pauschaler Kürzungen.'
-    ],
-    6: [
-      'Kannst du die Übersicht daraufhin prüfen, ob alle genannten Veränderungen tatsächlich zusätzlich zum ursprünglichen Planansatz berücksichtigt werden dürfen?',
-      'Bitte erstelle auf Grundlage der zusätzlichen Veränderungen eine korrigierte Aufwandsprognose.',
-      'Kannst du den Betrag der Abweichung zwischen der bereits versandten und der korrigierten Fassung beziffern?',
-      'Bitte gib mir eine Empfehlung, wie wir mit der bereits verteilten fehlerhaften Übersicht umgehen sollten.'
-    ],
-    7: [
-      'Kannst du die vier Maßnahmen im Hinblick auf ihre zeitliche finanzielle Wirkung einordnen?',
-      'Bitte prüfe, welche Kombination die beiden vom Rat genannten Anforderungen gleichzeitig erfüllt.',
-      'Kannst du die jährliche finanzielle Wirkung des ausgewählten Pakets beziffern?',
-      'Bitte skizziere, wie die Vorlage für Öffentlichkeit und politische Gremien aufgebaut sein sollte.'
-    ],
-    8: [
-      'Kannst du die fünf Werte aus den vorangegangenen Unterlagen nach ihrer finanziellen Wirkung und ihrem zeitlichen Bezug ordnen?',
-      'Bitte ermittle die gemeinsame jährliche Wirkung der beiden Maßnahmenpakete.',
-      'Kannst du den rechnerisch verbleibenden Fehlbetrag unter Berücksichtigung der angenommenen Maßnahmenwirkung ermitteln?',
-      'Bitte gib mir eine Empfehlung zur Bezeichnung und Darstellung des aktuellen Haushaltsentwurfs.'
-    ],
-    9: [
-      'Kannst du die drei Archivvermerke zeitlich einordnen und die Entwicklung in der richtigen Reihenfolge zusammenfassen?',
-      'Bitte erläutere, welche finanzielle Fehlannahme sich aus den damaligen Unterlagen ergibt.',
-      'Kannst du die jährlich anfallenden Folgekosten des erweiterten Angebots aus den drei Positionen zusammenrechnen?',
-      'Bitte leite aus dem damaligen Vorgang eine Empfehlung für die künftige mittelfristige Planung ab.'
-    ],
-    10: [
-      'Kannst du für die Sitzungsvorlage die wichtigsten finanziellen Erkenntnisse aus den vorangegangenen Abschnitten zusammenführen?',
-      'Bitte ordne den aktuellen Stand der Maßnahmen ein und zeige, welche Statusangaben in der Vorlage unterschieden werden müssen.',
-      'Kannst du einen verantwortbaren nächsten Schritt für den noch offenen Fehlbetrag vorschlagen?',
-      'Bitte formuliere eine abschließende Empfehlung für die Sitzung.'
-    ]
-  };
+  const mailRequests: Record<number, string[]> = Object.fromEntries(Array.from({ length: 10 }, (_, index) => [index + 1, [
+    'Kannst du den Vorgang bitte durchsehen und mir deine fachliche Einschätzung für die weitere Abstimmung geben?',
+    'Ich wäre dir dankbar, wenn du die Unterlagen prüfst und mir eine kurze Rückmeldung zum aktuellen Stand gibst.',
+    'Bitte nimm dir den Vorgang vor und gib mir Bescheid, sobald du dir ein Bild gemacht hast.',
+    'Kannst du die Unterlagen für unseren nächsten Termin sichten und die wesentlichen Punkte für die Besprechung festhalten?'
+  ]]));
   const docs: CaseDocument[] = [{
     id: 'request-email', title: 'E-Mail · ' + mailSubjects[chapterId], kind: 'E-Mail', date, reference: ref + '-E1',
     from: sender, to: recipient, subject: mailSubjects[chapterId],
@@ -643,12 +588,12 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     const title = item.split(/[,:–—]/)[0].trim();
     const isEmail = /^E-Mail/i.test(item);
     const kind = isEmail ? 'E-Mail' : /bericht|übersicht|kontenblatt|prognose|kostenblatt/i.test(item) ? 'Bericht / Auswertung' : /vermerk|prüfhinweis|kontrollhinweis/i.test(item) ? 'Aktenvermerk' : 'Aktenauszug';
-    docs.push({ id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, date, reference: `${ref}-A${index + 1}`, from: department.lead, to: isEmail ? department.clerk : 'Elektronische Vorgangsakte · Stadt Schluchz', subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`, content: isEmail ? 'Hallo ' + firstNameOf(department.clerk) + ',\n\n' + item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '') + '\n\nViele Grüße\n' + department.lead : item.replace(/;\s+/g, ';\n') });
+    docs.push({ id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, date, reference: `${ref}-A${index + 1}`, from: department.lead, to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz', subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`, content: isEmail ? 'Hallo ' + firstNameOf(department.clerk) + ',\n\n' + item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '') + '\n\nViele Grüße\n' + department.lead : item.replace(/;\s+/g, ';\n') });
   });
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', date, reference: `${ref}-T1`, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
   docs.push({
     id: 'mail-context', title: 'E-Mail · Organisatorische Abstimmung', kind: 'E-Mail', date, reference: `${ref}-M1`,
-    from: schluchzOfficials.office, to: `${department.lead}; ${department.clerk}`, subject: 'Abstimmung zur heutigen Besprechung',
+    from: schluchzOfficials.office, to: `${department.lead}; ${department.clerk}; ${playerName} · Sachbearbeitung Haushalt`, subject: 'Abstimmung zur heutigen Besprechung',
     content: `Hallo zusammen,\n\n${context.mail}\n\nDanke euch und viele Grüße\n${schluchzOfficials.office}\nBüro der Bürgermeisterin · Stadt Schluchz`
   });
   docs.push({
@@ -677,14 +622,14 @@ const chapterSummaries: Record<number, string> = {
   10: 'Die Kampagne endet mit der Entscheidung des Krisenteams. Je nach gewähltem Weg fällt die Zukunft der Stadt unterschiedlich aus.'
 };
 
-const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', completed: [], activeChapter: 1, chapterProgress: {} };
+const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', playerName: playerNames[0], completed: [], activeChapter: 1, chapterProgress: {} };
 const initialChapterProgress = (): ChapterProgress => ({ step: 0, solved: [], verified: [], hints: {} });
 function readSavedState(): CampaignState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return initialState;
     const saved = JSON.parse(raw) as Partial<CampaignState>;
-    return { ...initialState, ...saved, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
+    return { ...initialState, ...saved, playerName: typeof saved.playerName === 'string' && playerNames.includes(saved.playerName) ? saved.playerName : initialState.playerName, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
   } catch { return initialState; }
 }
 function firstNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmereileiterin|Kämmerer|Leiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin)\s+/, '').split(' ').slice(-2)[0]; }
@@ -730,7 +675,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const chapterDone = !!currentPuzzles && currentProgress.step >= currentPuzzles.length;
   const isComplete = completedCount === chapters.length;
   const campaignEnding = chapterTenEndings.find(ending => ending.id === campaign.endingId);
-  const puzzleDocuments = selectedChapter ? buildPuzzleDocuments(puzzle, selectedChapter, Math.max(0, (currentPuzzles || []).indexOf(puzzle))) : [];
+  const puzzleDocuments = selectedChapter ? buildPuzzleDocuments(puzzle, selectedChapter, Math.max(0, (currentPuzzles || []).indexOf(puzzle)), campaign.playerName) : [];
 
   useEffect(() => {
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(campaign)); } catch { /* Storage may be unavailable; the current session still works. */ }
@@ -826,7 +771,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
             <button className={campaign.mode === 'solo' ? 'selected' : ''} onClick={() => setCampaign(current => ({ ...current, mode: 'solo' }))}><CircleDot size={18}/><strong>Allein spielen</strong><small>Eine Person löst die Aufgaben.</small></button>
             <button className={campaign.mode === 'group' ? 'selected' : ''} onClick={() => setCampaign(current => ({ ...current, mode: 'group' }))}><Users size={18}/><strong>Gemeinsam spielen</strong><small>Eine kleine Gruppe berät und entscheidet zusammen.</small></button>
           </div>
-          {campaign.mode === 'group' && <label className="campaign-name-field">Name des Krisenteams<input value={campaign.groupName} onChange={event => setCampaign(current => ({ ...current, groupName: event.target.value }))} placeholder="z. B. Team Haushaltsrettung"/></label>}
+          {<label className="campaign-name-field">Name der Sachbearbeitung<select value={campaign.playerName} onChange={event => setCampaign(current => ({ ...current, playerName: event.target.value }))}>{playerNames.map(name => <option key={name} value={name}>{name}</option>)}</select><small>Funktion: Sachbearbeitung Haushalt</small></label>}\n          {campaign.mode === 'group' && <label className="campaign-name-field">Name des Teams<input value={campaign.groupName} onChange={event => setCampaign(current => ({ ...current, groupName: event.target.value }))} placeholder="z. B. Team Haushalt"/></label>}
           <div className="campaign-note">Die Kampagne wird an einem gemeinsamen Bildschirm gespielt. Aufgaben und Eingaben erfolgen direkt auf der Webseite; für einzelne Rätsel kann zusätzlich Papier und Stift hilfreich sein.</div>
           <button className="primary-button full" onClick={startCampaign}>Kampagne beginnen <ChevronRight size={16}/></button>
         </> : <>
@@ -855,11 +800,11 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
       {!chapterDone ? <>
-        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2>{puzzleDocuments.length > 0 && <section className="campaign-document-register"><div className="campaign-document-register-head"><div><div className="eyebrow">DIGITALE FALLAKTE · STADT SCHLUCHZ</div><h3>Unterlagen zum Vorgang</h3><p>Schriftverkehr, Berichte und Anlagen zum Vorgang</p></div><span>{puzzleDocuments.length} Dokumente</span></div><div className="campaign-document-grid">{puzzleDocuments.map(doc => <button className="campaign-document-link" key={doc.id} onClick={() => setOpenDocument(doc)}><span className="campaign-document-icon"><FileText size={17}/></span><span className="campaign-document-link-copy"><strong>{doc.title}</strong><small>{doc.kind} · {doc.reference}</small></span><ChevronRight size={16}/></button>)}</div></section>}</div>
+        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2>{puzzleDocuments.length > 0 && <section className="campaign-document-register"><div className="campaign-document-register-head"><div><div className="eyebrow">DIGITALE FALLAKTE · STADT SCHLUCHZ</div><h3>Unterlagen zum Vorgang</h3><p>Schriftverkehr, Berichte und Anlagen zum Vorgang</p></div><span>{puzzleDocuments.length} Dokumente</span></div><div className="campaign-document-grid">{puzzleDocuments.map(doc => <button className={`campaign-document-link ${doc.id === 'request-email' ? 'campaign-document-link-primary' : ''}`} key={doc.id} onClick={() => setOpenDocument(doc)}><span className="campaign-document-icon"><FileText size={17}/></span><span className="campaign-document-link-copy"><strong>{doc.title}</strong><small>{doc.kind} · {doc.reference}</small></span><ChevronRight size={16}/></button>)}</div></section>}</div>
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">ANTWORT AUF DIE E-MAIL</div>
-          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {firstNameOf(departmentByChapter[selectedChapter || 1]?.lead || 'Team')},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{departmentByChapter[selectedChapter || 1]?.clerk}</p></div>
+          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {departmentByChapter[selectedChapter || 1]?.lead},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt</p></div>
           <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
           {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
           {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.endingOptions?.find(ending => ending.id === campaign.endingId)?.explanation || puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
@@ -874,5 +819,5 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
       <div className="campaign-chapter-placeholder"><BookOpen size={27}/><strong>Dieses Kapitel wird noch ausgearbeitet.</strong><span>Die inhaltliche und spielmechanische Ausarbeitung folgt kapitelweise. Es werden keine unfertigen Aufgaben als spielbar ausgegeben.</span></div>
       <div className="campaign-controls"><button className="subtle-button" onClick={() => setSelectedChapter(null)}>Zur Kapitelübersicht</button></div>
     </section> : null}
-  {openDocument && <div className="campaign-document-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setOpenDocument(null); }}><section className="campaign-document-modal" role="dialog" aria-modal="true" aria-labelledby="campaign-document-title"><div className="campaign-document-modal-toolbar"><div><span className="eyebrow">STADT SCHLUCHZ · DIGITALE VERWALTUNGSAKTE</span><span className="campaign-document-reference">{openDocument.reference}</span></div><button className="campaign-document-close" onClick={() => setOpenDocument(null)} aria-label="Dokument schließen"><X size={20}/></button></div><article className="campaign-paper"><header className="campaign-paper-letterhead"><div className="campaign-paper-city">STADT SCHLUCHZ</div><div className="campaign-paper-department">{departmentByChapter[selectedChapter || 1]?.name || 'Stadtverwaltung'}<br/>Stadtverwaltung Schluchz</div></header><div className="campaign-paper-meta"><span>Aktenzeichen: {openDocument.reference}</span><span>Schluchz, den {openDocument.date}</span></div><div className="campaign-paper-type">{openDocument.kind}</div><h2 id="campaign-document-title">{openDocument.title}</h2><div className="campaign-paper-address"><div><small>Von</small><strong>{openDocument.from}</strong></div><div><small>An</small><strong>{openDocument.to}</strong></div></div><div className="campaign-paper-subject"><small>Betreff</small><strong>{openDocument.subject}</strong></div><div className="campaign-paper-content">{openDocument.content.split('\n').map((line, index) => line ? <p key={index}>{line}</p> : <div className="campaign-paper-spacer" key={index}/>)}</div>{openDocument.table && <div className="campaign-paper-table-wrap"><table className="campaign-evidence-table"><thead><tr>{openDocument.table.columns.map((column, index) => <th key={index}>{column}</th>)}</tr></thead><tbody>{openDocument.table.rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}{openDocument.kind !== 'E-Mail' && <footer className="campaign-paper-signature"><span>Mit freundlichen Grüßen</span><strong>{openDocument.from}</strong><span>Stadt Schluchz · {departmentByChapter[selectedChapter || 1]?.name}</span><div className="campaign-paper-seal">STADT<br/>SCHLUCHZ</div></footer>}<div className="campaign-paper-footer">Stadt Schluchz · Rathausplatz 1 · 12345 Schluchz · Telefon 02100 / 555-0 · www.schluchz.example</div></article></section></div>}</main>;
+  {openDocument && <div className="campaign-document-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setOpenDocument(null); }}><section className="campaign-document-modal" role="dialog" aria-modal="true" aria-labelledby="campaign-document-title"><div className="campaign-document-modal-toolbar"><div><span className="eyebrow">STADT SCHLUCHZ · DIGITALE VERWALTUNGSAKTE</span><span className="campaign-document-reference">{openDocument.reference}</span></div><button className="campaign-document-close" onClick={() => setOpenDocument(null)} aria-label="Dokument schließen"><X size={20}/></button></div><article className="campaign-paper"><header className="campaign-paper-letterhead"><div className="campaign-paper-city">STADT SCHLUCHZ</div><div className="campaign-paper-department">{departmentByChapter[selectedChapter || 1]?.name || 'Stadtverwaltung'}<br/>Stadtverwaltung Schluchz</div></header><div className="campaign-paper-meta"><span>Aktenzeichen: {openDocument.reference}</span><span>Schluchz, den {openDocument.date}</span></div><div className="campaign-paper-type">{openDocument.kind}</div><h2 id="campaign-document-title">{openDocument.title}</h2><div className="campaign-paper-address"><div><small>Von</small><strong>{openDocument.from}</strong></div><div><small>An</small><strong>{openDocument.to}</strong></div><div className="campaign-paper-assignment"><small>Bearbeitung</small><strong>{campaign.playerName}<br/>Sachbearbeitung Haushalt</strong></div></div><div className="campaign-paper-subject"><small>Betreff</small><strong>{openDocument.subject}</strong></div><div className="campaign-paper-content">{openDocument.content.split('\n').map((line, index) => line ? <p key={index}>{line}</p> : <div className="campaign-paper-spacer" key={index}/>)}</div>{openDocument.table && <div className="campaign-paper-table-wrap"><table className="campaign-evidence-table"><thead><tr>{openDocument.table.columns.map((column, index) => <th key={index}>{column}</th>)}</tr></thead><tbody>{openDocument.table.rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}{openDocument.kind !== 'E-Mail' && <footer className="campaign-paper-signature"><span>Mit freundlichen Grüßen</span><strong>{openDocument.from}</strong><span>Stadt Schluchz · {departmentByChapter[selectedChapter || 1]?.name}</span><div className="campaign-paper-seal">STADT<br/>SCHLUCHZ</div></footer>}<div className="campaign-paper-footer">Stadt Schluchz · Rathausplatz 1 · 12345 Schluchz · Telefon 02100 / 555-0 · www.schluchz.example</div></article></section></div>}</main>;
 }
