@@ -553,7 +553,6 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   const ref = `SZ-${String(chapterId).padStart(2, '0')}-${String(puzzleIndex + 1).padStart(2, '0')}/2026`;
   const sender = department.lead;
   const recipient = department.clerk;
-  const firstName = (value: string) => value.replace(/^(?:Bürgermeisterin|Kämmerer|Leiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin)\s+/, '').split(' ').slice(-1)[0];
   const mailSubjects: Record<number, string> = {
     1: 'Aktueller Stand zum Haushaltsentwurf', 2: 'Rückmeldungen aus der Steuerstelle',
     3: 'Projektstand Stadtteilzentrum', 4: 'Unterlagen zum Förderprogramm',
@@ -588,7 +587,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   const docs: CaseDocument[] = [{
     id: 'request-email', title: 'E-Mail · ' + mailSubjects[chapterId], kind: 'E-Mail', date, reference: ref + '-E1',
     from: sender, to: recipient, subject: mailSubjects[chapterId],
-    content: 'Hallo ' + firstName(recipient) + ',\n\n' + mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length] + '\n\n' + mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length] + '\n\nViele Grüße\n' + sender + '\n' + department.name + ' · Stadt Schluchz'
+    content: 'Hallo ' + firstNameOf(recipient) + ',\n\n' + mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length] + '\n\n' + mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length] + '\n\nViele Grüße\n' + sender + '\n' + department.name + ' · Stadt Schluchz'
   }];
   (puzzle.evidence || []).forEach((item, index) => {
     const title = item.split(/[,:–—]/)[0].trim();
@@ -638,6 +637,7 @@ function readSavedState(): CampaignState {
     return { ...initialState, ...saved, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
   } catch { return initialState; }
 }
+function firstNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmerer|Leiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin)\s+/, '').split(' ').slice(-2)[0]; }
 function normalizeAnswer(value: string) { return value.trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.').toLowerCase(); }
 
 const numericReplyOptions: Record<string, ReplyOption[]> = {
@@ -809,7 +809,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">ANTWORT AUF DIE E-MAIL</div>
-          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {departmentByChapter[selectedChapter || 1]?.lead.split(' ').slice(-1)[0]},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{departmentByChapter[selectedChapter || 1]?.clerk}</p></div>
+          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {firstNameOf(departmentByChapter[selectedChapter || 1]?.lead || 'Team')},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{departmentByChapter[selectedChapter || 1]?.clerk}</p></div>
           <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
           {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
           {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.endingOptions?.find(ending => ending.id === campaign.endingId)?.explanation || puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
