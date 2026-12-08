@@ -983,8 +983,8 @@
 }
 .campaign-evidence-table th { background:var(--surface, rgba(120,130,150,.12)); font-weight:700; }
 .campaign-evidence-table td:last-child,.campaign-evidence-table th:last-child { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.campaign-evidence-table tbody tr:nth-child(4) td,
-.campaign-evidence-table tbody tr:nth-child(8) td { border-bottom-width:2px; }
+.campaign-evidence-table tbody tr:nth-child(5) td,
+.campaign-evidence-table tbody tr:nth-child(10) td { border-bottom-width:2px; }
 @media(max-width:600px) {
   .campaign-evidence-table { font-size:.76rem; }
   .campaign-evidence-table th,.campaign-evidence-table td { padding:.45rem .38rem; }
