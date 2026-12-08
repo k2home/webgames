@@ -1095,3 +1095,31 @@
   border-color: #a795ff;
   background: #302b4a;
 }
+
+
+/* The assignment email is visually separated from the supporting case documents. */
+.campaign-document-link-primary {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  border-color: #9b87ff66;
+  background: #222137;
+}
+.campaign-paper-assignment {
+  grid-column: 1 / -1;
+  padding: 9px 11px;
+  border-left: 3px solid #71829a;
+  background: #eceef1;
+}
+.campaign-name-field select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #45465b;
+  border-radius: 8px;
+  background: #11131e;
+  color: #f2f1f8;
+  font: inherit;
+}
+.campaign-name-field small {
+  color: #85879a;
+  font-size: 10px;
+}
