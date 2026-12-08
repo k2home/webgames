@@ -349,5 +349,5 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
 
 test('Chapter eight classifies both identified savings as recurring annual improvements', () => {
   assert.match(source, /answer: 'Die Beträge von 480\.000 € und 500\.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen\.'/);
-  assert.match(source, /Zusätzliche Erstattungsaufwendungen \+150\.000 €/);
+  assert.match(source, /Erstattungsaufwendungen \\+150\\.000 €/);
 });
