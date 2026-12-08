@@ -188,8 +188,8 @@ const chapterTwoPuzzles: Puzzle[] = [
 const chapterThreePuzzles: Puzzle[] = [
   { id: 'build-forecast', title: 'Was kostet das Projekt wirklich?', scene: '13:10 Uhr · Projektstatus Neubau Stadtteilzentrum', task: 'Der ursprüngliche Kostenrahmen beträgt 8.400.000 €. Bereits gezahlt wurden 3.100.000 €, weitere 5.300.000 € sind aus dem ursprünglichen Auftrag noch vertraglich gebunden. Zusätzlich werden 1.800.000 € Mehrkosten erwartet. Wie hoch ist die aktuelle Gesamtkostenprognose?', evidence: [
       "Beschlossener Kostenrahmen: 8.400.000 €; davon 3.100.000 € bereits gezahlt und 5.300.000 € aus dem Ursprungsauftrag gebunden.",
-      "Die beiden Beträge sind Bestandteile desselben Kostenrahmens und dürfen nicht zusätzlich zum Rahmen addiert werden.",
-      "Zusätzlich prognostizierte Mehrkosten: 1.800.000 €; noch nicht vollständig beauftragt, aber nach aktuellem Projektbericht voraussichtlich erforderlich."
+      "Die beiden Beträge sind Bestandteile desselben Kostenrahmens und dürfen nicht zusätzlich zum Rahmen addiert werden. Der Kostenrahmen ist brutto angegeben; die Projektsteuerung führt Zahlungen und Bindungen im Kostenbericht auf derselben Preisbasis.",
+      "Zusätzlich prognostizierte Mehrkosten: 1.800.000 € gegenüber dem ursprünglichen Rahmen. Darin enthalten sind 750.000 € bauliche Befunde, 450.000 € Preis-/Vertragsentwicklung und 600.000 € optionale Ausstattungs- und Flächenwünsche. Die 600.000 € sind im aktuellen Szenario enthalten, aber noch nicht beauftragt."
     ],
     type: 'choice', options: [
       'Die Endkostenprognose beträgt 8.400.000 € und entspricht damit dem ursprünglichen Kostenrahmen.',
@@ -198,7 +198,7 @@ const chapterThreePuzzles: Puzzle[] = [
       'Der zusätzliche Finanzierungsbedarf beträgt 1.800.000 € und entspricht zugleich den gesamten noch offenen Rechnungen.'
     ], answer: 'Die Endkostenprognose beträgt 10.200.000 € und liegt damit 1.800.000 € über dem ursprünglichen Kostenrahmen.', hints: ['Der ursprüngliche Kostenrahmen umfasst bereits gezahlte und noch gebundene Beträge.', 'Die Mehrkosten kommen zusätzlich zum ursprünglichen Kostenrahmen hinzu.', '8.400.000 € + 1.800.000 € ergibt die aktuelle Gesamtkostenprognose.'], explanation: 'Richtig. Der ursprüngliche Kostenrahmen von 8,4 Mio. € ist durch Zahlungen und vertragliche Bindungen vollständig abgebildet. Die zusätzlichen erwarteten Kosten von 1,8 Mio. € führen zu einer aktuellen Gesamtkostenprognose von 10,2 Mio. €. Bereits gezahlte Beträge dürfen nicht ein zweites Mal addiert werden.' },
   { id: 'build-overrun', title: 'Die Überschreitung beziffern', scene: '13:28 Uhr · Kostenkontrolle', task: 'Die aktuelle Gesamtkostenprognose liegt bei 10.200.000 €, der beschlossene Kostenrahmen bei 8.400.000 €. Wie hoch ist die prognostizierte Überschreitung in Euro?', evidence: [
-      "Beschlossener Rahmen: 8.400.000 €; aktuelle Endkostenprognose: 10.200.000 €.",
+      "Beschlossener Rahmen: 8.400.000 €; aktuelle Endkostenprognose laut Projektstatusbericht PS-12/2026: 10.200.000 € brutto. Der Wert umfasst den ursprünglichen Leistungsumfang und die derzeit prognostizierten Zusatzleistungen.",
       "Bereits gezahlt: 3.100.000 €; vertraglich gebunden: 5.300.000 €; erwartete zusätzliche Kosten: 1.800.000 €.",
       "Die Endkostenprognose ist nicht mit dem noch offenen Zahlungsbedarf gleichzusetzen."
     ],
@@ -206,7 +206,7 @@ const chapterThreePuzzles: Puzzle[] = [
   { id: 'build-causes', title: 'Woher kommen die Mehrkosten?', scene: '14:02 Uhr · Nachtrag zum Projektbericht', task: 'Der Projektbericht nennt drei Mehrkostenblöcke: 750.000 € für zusätzliche Arbeiten wegen unerwarteter baulicher Befunde, 450.000 € für Preissteigerungen und 600.000 € für nachträglich beschlossene zusätzliche Ausstattungs- und Flächenwünsche. Wie hoch ist die Summe dieser drei Blöcke?', evidence: [
       "Bauliche Befunde: 750.000 €; nach Fachplanung für eine sichere und funktionsfähige Fertigstellung erforderlich.",
       "Preis- und Vertragsentwicklung: 450.000 €; Anspruchshöhe und Nachweise noch zu prüfen.",
-      "Zusätzliche Ausstattung und Flächenwünsche: 600.000 €; laut Auftragsregister noch nicht beauftragt. Die drei Blöcke ergeben zusammen 1.800.000 €."
+      "Zusätzliche Ausstattung und Flächenwünsche: 600.000 €; laut Auftragsregister vom 02. Dezember 2026 noch nicht beauftragt. Dieser Block ist eine optionale Variante im aktuellen Prognoseszenario und kann bei Verzicht entfallen. Die drei Blöcke ergeben zusammen 1.800.000 €."
     ],
     type: 'number', answer: '1800000', placeholder: 'Betrag in Euro', hints: ['Es handelt sich um drei getrennte Kostenursachen.', 'Addiere 750.000 €, 450.000 € und 600.000 €.', 'Die Summe muss mit der zuvor ermittelten Überschreitung abgeglichen werden.'], explanation: 'Richtig: 750.000 € + 450.000 € + 600.000 € = 1.800.000 €. Damit ist die rechnerische Überleitung zur Überschreitung vollständig. Inhaltlich sind die Ursachen dennoch unterschiedlich: bauliche Befunde, Preisentwicklung und zusätzliche Leistungswünsche benötigen jeweils eine eigene Bewertung.' },
   { id: 'build-decision', title: 'Der nächste Beschluss', scene: '14:35 Uhr · Krisensitzung mit dem Gebäudemanagement', task: 'Das Gebäudemanagement möchte weitere Ausstattungswünsche aufnehmen. Gleichzeitig sind die Ursachen der bereits bekannten Mehrkosten noch nicht vollständig geprüft. Welche Empfehlung ist für den Krisenstab am belastbarsten?', evidence: [
@@ -226,8 +226,8 @@ const chapterThreePuzzles: Puzzle[] = [
 const chapterFourPuzzles: Puzzle[] = [
   { id: 'grant-eligibility', title: 'Was ist überhaupt förderfähig?', scene: '09:14 Uhr · Fördermittelakte Stadtteilzentrum', task: 'Der fiktive Förderbescheid-Entwurf nennt förderfähige Kosten von höchstens 3.000.000 € innerhalb des Gesamtprojekts. Die aktuelle Projektprognose beträgt 10.200.000 €. Welche Aussage ist richtig?', evidence: [
       "Gesamte Endkostenprognose: 10.200.000 €.",
-      "Grundsätzlich förderfähige Kostenarten laut fiktivem Kostenblatt: 3.400.000 €.",
-      "Zusätzliche Programmobergrenze der Bemessungsgrundlage: 3.000.000 €. Die niedrigere Grenze ist maßgeblich."
+      "Kostenblatt Förderprogramm STZ-26, geprüfter Stand 02. Dezember 2026: Rohbau und Tragwerk 2.200.000 €, technische Gebäudeausrüstung 800.000 €, barrierefreie Erschließung 400.000 €; zusammen 3.400.000 €. Grundstückserwerb, bewegliche Ausstattung und zusätzliche Nutzerwünsche sind nach dem Programmentwurf nicht förderfähig.",
+      "Programmobergrenze der Bemessungsgrundlage: 3.000.000 €. Die Obergrenze gilt unabhängig davon, dass die nach Kostenarten grundsätzlich förderfähigen Ausgaben 3.400.000 € betragen."
     ],
     type: 'choice', options: [
       'Die gesamten Projektkosten von 10.200.000 € sind förderfähig, weil sie demselben Bauprojekt zugeordnet sind.',
@@ -275,15 +275,15 @@ const chapterFivePuzzles: Puzzle[] = [
       'Die Erfüllung einer konkret benannten gesetzlichen Verkehrssicherungspflicht ist eine freiwillige Leistung.'
     ], answer: 'Das jährliche Stadtteil-Sommerfest ohne gesetzlichen Leistungsanspruch und ohne längerfristigen Vertrag ist eine freiwillige Leistung.', hints: ['Die Akte enthält nicht nur die Bezeichnung der Leistung, sondern auch Angaben zu Anspruch und Bindung.', 'Eine gesetzliche Pflicht oder ein bestehender Vertrag ist nicht allein durch einen Sparbeschluss erledigt.', 'Gesucht ist die Position, die ausdrücklich weder einen individuellen gesetzlichen Anspruch noch eine längerfristige vertragliche Bindung hat.'], explanation: 'Richtig. Nach den ausdrücklich vorgegebenen Annahmen dieser fiktiven Akte ist das Sommerfest ein freiwilliges Angebot ohne längerfristige Bindung. Daraus folgt nicht, dass jede Kultur- oder Freizeitaufgabe in jeder Kommune rechtlich gleich einzuordnen wäre. Maßgeblich sind immer die konkreten gesetzlichen, vertraglichen und tatsächlichen Rahmenbedingungen.' },
   { id: 'duties-savings', title: 'Die realistische Einsparung', scene: '09:42 Uhr · Vertrags- und Haushaltsübersicht', task: 'Für das nächste Haushaltsjahr sind beim Sommerfest 260.000 € eingeplant, davon sind bereits 80.000 € vertraglich gebunden. Bei einer freiwilligen Erweiterung des Jugendangebots stehen 420.000 € im Plan, davon sind 120.000 € gebunden. Wenn beide Angebote für das nächste Jahr im noch nicht gebundenen Umfang entfallen, wie hoch ist die rechnerisch mögliche Einsparung?', evidence: [
-      "Sommerfest: Planansatz 260.000 €, davon 80.000 € bereits vertraglich gebunden.",
-      "Erweiterung Jugendangebot: Planansatz 420.000 €, davon 120.000 € gebunden.",
-      "Gesucht ist nur der nicht gebundene Teil; Folgekosten und soziale Auswirkungen sind in der Rechenaufgabe noch nicht berücksichtigt."
+      "Sommerfest, Produkt 281.10: Planansatz 260.000 €, davon 80.000 € durch Sicherheitsdienst, Bühne und bereits ausgelöste Bestellungen gebunden.",
+      "Erweiterung Jugendangebot, Produkt 362.40: Planansatz 420.000 €, davon 120.000 € durch laufende Trägervereinbarungen und bereits bestellte Ferienangebote gebunden.",
+      "Gesucht ist nur der nicht gebundene Teil. Kündigungs-, Abwicklungs-, Personal- und Folgekosten sowie Auswirkungen auf Teilnehmende sind noch nicht bewertet."
     ],
     type: 'number', answer: '480000', placeholder: 'Betrag in Euro', hints: ['Nicht der gesamte Planansatz ist noch frei disponibel.', 'Ziehe bei jedem Angebot zuerst die gebundenen Beträge ab.', 'Sommerfest: 260.000 € − 80.000 €; Jugendangebot: 420.000 € − 120.000 €. Addiere beide Restbeträge.'], explanation: 'Genau: Beim Sommerfest wären 180.000 € und beim erweiterten Jugendangebot 300.000 € noch nicht gebunden. Zusammen ergibt das rechnerisch 480.000 €. Das ist eine mögliche Einsparung unter den Spielannahmen, kein automatischer Beschluss und keine Aussage über die Auswirkungen auf Nutzerinnen und Nutzer.' },
   { id: 'duties-recurring', title: 'Einmalig oder dauerhaft?', scene: '10:16 Uhr · Konsolidierungsübersicht', task: 'Zusätzlich könnte die Stadt einmalig 70.000 € durch den Verzicht auf eine geplante Möblierung sparen. Die Reduzierung der beiden freiwilligen Angebote würde unter den Annahmen des Falls jährlich 480.000 € einsparen. Welche Aussage ist richtig?', evidence: [
       "Einzelne Möblierungsbeschaffung: 70.000 € einmalig; in Folgejahren keine gleichartige Beschaffung eingeplant.",
       "Dauerhafte Reduzierung zweier Angebote: rechnerisch 480.000 € pro Jahr, solange die Entscheidung fortgeführt wird.",
-      "Die 480.000 € sind Brutto-Planwerte; Umsetzungs- und Folgekosten sind noch nicht eingerechnet."
+      "Die 480.000 € sind rechnerisch nicht gebundene Planansätze, keine bestätigte Nettoeinsparung. Kündigungs-, Abwicklungs-, Personal- und Folgekosten sowie Auswirkungen auf Teilnehmende sind noch nicht eingerechnet."
     ],
     type: 'choice', options: [
       'Die Möblierung und die Angebotsreduzierung führen in jedem Folgejahr dauerhaft zu einer Entlastung von zusammen 550.000 €.',
@@ -308,8 +308,8 @@ const chapterFivePuzzles: Puzzle[] = [
 const chapterSixPuzzles: Puzzle[] = [
   { id: 'audit-duplicate', title: 'Die verdächtige Zusatzzeile', scene: '08:22 Uhr · Prüfvermerk zur Haushaltsübersicht', task: 'Eine Tabelle weist den ursprünglichen Aufwandsplan von 52.100.000 € aus und addiert folgende Veränderungen: Personalprognose +450.000 €, Energieprognose +300.000 €, zusätzliche Erstattungsaufwendungen +150.000 € sowie offene Bestellungen +400.000 €. Im Hinweis zur letzten Zeile steht: „Die offenen Bestellungen sind bereits im ursprünglichen Planansatz enthalten.“ Welche Zeile darf deshalb nicht nochmals als zusätzliche Veränderung addiert werden?', evidence: [
       "Ursprünglicher Aufwandsplan: 52.100.000 €.",
-      "Zusätzliche Prognoseänderungen: Personal +450.000 €, Energie +300.000 €, Erstattungsaufwendungen +150.000 €.",
-      "Offene Bestellungen +400.000 € sind laut Kontenabgleich bereits im ursprünglichen Plan enthalten und dürfen nicht erneut addiert werden."
+      "Zusätzliche Prognoseänderungen gegenüber dem Planstand 30.09.2026: Personal +450.000 € (Tarif- und Besetzungsprognose), Energie +300.000 € (aktualisierte Liefer- und Verbrauchsprognose), Erstattungsaufwendungen +150.000 € (neue Fallzahl- und Abrechnungsprognose). Die Fachbereiche haben die Beträge zum 02.12.2026 gemeldet.",
+      "Offene Bestellungen +400.000 € (Kostenstellen 111.20 und 541.10, Bestelllauf 28.11.2026) sind laut Kontenabgleich bereits im ursprünglichen Plan von 52.100.000 € enthalten. Sie dürfen nicht erneut als zusätzliche Veränderung addiert werden."
     ],
     type: 'choice', options: [
       'Die Personalprognose weist eine zusätzliche Belastung von 450.000 € aus.',
@@ -330,7 +330,7 @@ const chapterSixPuzzles: Puzzle[] = [
     ],
     type: 'number', answer: '400000', placeholder: 'Betrag in Euro', hints: ['Vergleiche die versandte mit der korrigierten Summe.', 'Die Differenz entspricht der doppelt gezählten Position.', '53.400.000 € minus 53.000.000 €.'], explanation: 'Richtig: Die Abweichung beträgt 400.000 €. Genau dieser Betrag wurde durch die doppelte Berücksichtigung der offenen Bestellungen zu hoch ausgewiesen.' },
   { id: 'audit-response', title: 'Was muss jetzt passieren?', scene: '09:40 Uhr · Rückmeldung an die Verwaltungsleitung', task: 'Die fehlerhafte Übersicht wurde bereits an die Verwaltungsleitung weitergegeben. Welche Reaktion ist am professionellsten und fachlich belastbarsten?', evidence: [
-      "Die fehlerhafte Fassung wurde bereits an die Verwaltungsleitung und zwei Fachbereiche verteilt.",
+      "Die fehlerhafte Fassung Version 1.3 vom 02. Dezember 2026 wurde bereits an die Verwaltungsleitung, das Gebäudemanagement und den Fachbereich Soziales verteilt.",
       "Eine weitere Auswertung nutzt dieselbe Datenquelle; die Reichweite des Fehlers ist noch nicht geklärt.",
       "Die Korrektur muss nachvollziehbar sein und betroffene Empfänger erreichen; ein Rechenfehler ist keine Einsparung."
     ],
@@ -345,9 +345,9 @@ const chapterSixPuzzles: Puzzle[] = [
 
 const chapterSevenPuzzles: Puzzle[] = [
   { id: 'politics-oneoff', title: 'Was trägt dauerhaft?', scene: '08:55 Uhr · Rückmeldung aus der Bürgerschaft', task: 'Dem Krisenteam liegen vier Maßnahmen mit modellierten jährlichen Wirkungen und Akzeptanzwerten vor: A Prozessoptimierung 280.000 € jährlich / 8 von 10; B Kürzung eines Bibliothekstages 420.000 € jährlich / 4 von 10; C Neupriorisierung eines Förderbudgets 220.000 € jährlich / 7 von 10; D Verschiebung einer einmaligen Gerätebeschaffung 150.000 € einmalig / 9 von 10. Welche Maßnahme darf nicht als wiederkehrende jährliche Einsparung angesetzt werden?', evidence: [
-      "A Prozessoptimierung: 280.000 € jährlich; modellierte Akzeptanz 8/10.",
-      "B Kürzung eines Bibliothekstages: 420.000 € jährlich; Akzeptanz 4/10. C Neupriorisierung Förderbudget: 220.000 € jährlich; Akzeptanz 7/10.",
-      "D Verschiebung einer einzelnen Gerätebeschaffung: 150.000 € einmalig; Akzeptanz 9/10. Alle Akzeptanzwerte sind fiktive Modellannahmen."
+      "A Prozessoptimierung im zentralen Beschaffungs- und Rechnungsworkflow: 280.000 € jährlich; Modellwert 8/10. Die Kalkulation setzt sich aus 120.000 € weniger externen Prozessleistungen, 90.000 € vermiedenen Eilbeschaffungen und 70.000 € geringeren manuellen Bearbeitungskosten zusammen.",
+      "B Kürzung eines Bibliothekstages: 420.000 € jährlich; Modellwert 4/10. C Neupriorisierung des gesonderten Wirtschaftsförderfonds: 220.000 € jährlich; Modellwert 7/10. Maßnahme C betrifft nicht die in Kapitel 5 betrachteten Budgets für Sommerfest und Jugendangebot.",
+      "D Verschiebung einer einzelnen Gerätebeschaffung: 150.000 € einmalig; Modellwert 9/10. Die Modellwerte beruhen auf einer verwaltungsinternen Einschätzung von Leistungszugang, Betroffenheit und Umsetzbarkeit auf einer Skala von 0 bis 10; sie sind keine Bürgerbefragung."
     ],
     type: 'choice', options: [
       'Maßnahme A ist die Prozessoptimierung mit einer jährlichen finanziellen Wirkung.',
@@ -357,7 +357,7 @@ const chapterSevenPuzzles: Puzzle[] = [
     ], answer: 'Maßnahme D ist die Verschiebung einer einmaligen Gerätebeschaffung und damit kein jährlich wiederkehrender Einsparungseffekt.', hints: ['Achte nicht nur auf den Betrag, sondern auf die zeitliche Wirkung.', 'Drei Maßnahmen sind ausdrücklich jährlich beziffert.', 'Die Gerätebeschaffung ist eine einmalige Ausgabe und ihre Verschiebung ist deshalb keine jährliche Dauereinsparung.'], explanation: 'Richtig. Die verschobene Gerätebeschaffung entlastet einmalig um 150.000 €. Sie kann nicht Jahr für Jahr als strukturelle Einsparung fortgeschrieben werden. Die Akzeptanzwerte sind im Fall modellierte Einschätzungen und keine echte Bürgerbefragung.' },
   { id: 'politics-package', title: 'Das tragfähige Maßnahmenpaket', scene: '09:24 Uhr · Entscheidungsmatrix', task: 'Der Stadtrat hat für ein erstes Paket zwei Bedingungen formuliert: mindestens 500.000 € wiederkehrende jährliche Entlastung und eine durchschnittliche Akzeptanz von mindestens 7,5 von 10. Welche Kombination erfüllt beide Bedingungen? Die Werte A bis D stehen in der vorigen Akte.', evidence: [
       "Zielvorgabe: mindestens 500.000 € wiederkehrende jährliche Entlastung.",
-      "Zusatzbedingung: durchschnittliche modellierte Akzeptanz mindestens 7,5 von 10.",
+      "Zusatzbedingung: durchschnittlicher modellierter Akzeptanzindikator mindestens 7,5 von 10. Der Indikator ist eine interne qualitative Einschätzung und keine gemessene Zustimmung der Bevölkerung.",
       "A: 280.000 €/8; B: 420.000 €/4; C: 220.000 €/7; D: 150.000 € einmalig/9. D zählt nicht zur jährlichen Zielgröße."
     ],
     type: 'choice', options: [
@@ -388,8 +388,8 @@ const chapterSevenPuzzles: Puzzle[] = [
 
 const chapterEightPuzzles: Puzzle[] = [
   { id: 'plan-classify', title: 'Was gehört in den Rettungsplan?', scene: '08:30 Uhr · Konsolidierungswerkstatt', task: 'Das Team sammelt fünf bereits untersuchte Werte: 480.000 € mögliche jährliche Einsparung aus noch nicht gebundenen freiwilligen Angeboten; 500.000 € mögliche jährliche Einsparung aus dem Paket A + C; 3.300.000 € Gewerbesteuerabweichung gegenüber dem Plan; 1.200.000 € möglicher projektbezogener Förderzuschuss; 1.800.000 € prognostizierte Mehrkosten des Bauprojekts. Welche beiden Beträge sind in diesem Fall als wiederkehrende jährliche Verbesserungen des laufenden Ergebnisses vorgesehen?', evidence: [
-      "480.000 €: möglicher jährlicher Spielraum aus noch nicht gebundenen freiwilligen Angeboten.",
-      "500.000 €: modellierte jährliche Wirkung des Pakets A + C.",
+      "480.000 €: rechnerischer jährlicher Spielraum aus den nicht gebundenen Ansätzen der Produkte 281.10 (Sommerfest) und 362.40 (Jugendangebot); noch keine nachgewiesene Nettoeinsparung.",
+      "500.000 €: modellierte jährliche Bruttowirkung des Pakets A + C aus zentralem Beschaffungs-/Rechnungsworkflow und gesondertem Wirtschaftsförderfonds. Die Kostenstellen überschneiden sich nicht mit den Produkten 281.10 und 362.40 aus Kapitel 5.",
       "3.300.000 €: Gewerbesteuer-Prognoseabweichung; 1.200.000 €: möglicher projektbezogener Zuschuss; 1.800.000 €: Bauprojektmehrkosten."
     ],
     type: 'choice', options: [
@@ -405,7 +405,7 @@ const chapterEightPuzzles: Puzzle[] = [
     ],
     type: 'number', answer: '980000', placeholder: 'Betrag in Euro', hints: ['Addiere nur die beiden als jährlich wiederkehrend ausgewiesenen Einsparungsansätze.', '480.000 € plus 500.000 €.', 'Die Summe beträgt 980.000 €.'], explanation: 'Genau: 480.000 € + 500.000 € = 980.000 € jährliche Entlastung. Das ist ein mögliches Maßnahmenvolumen unter den bisherigen Spielannahmen, kein bereits realisierter Haushaltsverbesserungsbetrag.' },
   { id: 'plan-residual', title: 'Die Lücke bleibt sichtbar', scene: '09:25 Uhr · Abgleich mit dem Ausgangsfehlbetrag', task: 'Aus Kapitel 1 ist ein vorläufiger ordentlicher Fehlbetrag von 3.500.000 € bekannt. Unterstellt, die beiden Maßnahmenpakete verbessern das laufende Ergebnis tatsächlich um 980.000 € pro Jahr: Wie hoch wäre der rechnerisch verbleibende Fehlbetrag?', evidence: [
-      "Ausgangsfehlbetrag ordentliches Ergebnis: 3.500.000 €.",
+      "Ausgangsfehlbetrag ordentliches Ergebnis im Arbeitsstand 30.11.2026: 3.500.000 €. Er basiert bereits auf der aktualisierten Gewerbesteuer-Jahresprognose von 9.100.000 €.",
       "Mögliche jährliche Entlastung aus Kapitel 5: 480.000 €; aus Kapitel 7: 500.000 €.",
       "Die Rechnung unterstellt die vollständige Wirkung beider Maßnahmen; Umsetzungszeitpunkte und Risiken sind hier nicht abgebildet."
     ],
@@ -426,9 +426,9 @@ const chapterEightPuzzles: Puzzle[] = [
 
 const chapterNinePuzzles: Puzzle[] = [
   { id: 'archive-timeline', title: 'Die Chronologie der Krise', scene: '08:40 Uhr · Stadtarchiv, Akte „Haushalt 2020–2024“', task: 'Drei Aktenvermerke liegen vor: (1) 2020 wurde ein erweitertes Leistungsangebot mit laufenden Folgekosten beschlossen, ohne dauerhafte Gegenfinanzierung zu benennen. (2) 2021 ging eine einmalige Gewerbesteuernachzahlung von 2.200.000 € ein. (3) 2022 wurde diese Einnahme in der mittelfristigen Planung weitergeführt, obwohl ein Vermerk sie als Einmaleffekt kennzeichnete. Welche Reihenfolge bildet den Ablauf richtig ab?', evidence: [
-      "2020: Erweiterung eines kommunalen Leistungsangebots; laufende Folgekosten ohne benannte dauerhafte Gegenfinanzierung.",
-      "2021: einmalige Gewerbesteuernachzahlung von 2.200.000 €.",
-      "2022: Fortschreibung des Betrags in der mittelfristigen Planung trotz Aktenvermerk „Einmaleffekt“."
+      "17.12.2020, Ratsbeschluss 20/143: Erweiterung des kommunalen Stadtteilangebots ab 01.01.2021. Die Beschlussvorlage enthält eine jährliche Folgekostenschätzung, benennt aber keine dauerhafte Gegenfinanzierung.",
+      "2021, Gewerbesteuer-Kassenjournal vom 18.11.2021: einmalige Nachzahlung eines Großbetriebs in Höhe von 2.200.000 €. Der Steuervermerk vom 22.11.2021 kennzeichnet den Vorgang ausdrücklich als nicht wiederkehrend.",
+      "Haushaltsplanentwurf 2022, Arbeitsblatt mittelfristige Ergebnisplanung vom 14.09.2021: Der erhöhte Gewerbesteuerwert wurde in die Folgejahre übertragen. Ein Prüfhinweis zum Einmaleffekt war in der Steuerakte vorhanden, wurde in der Planüberleitung aber nicht berücksichtigt."
     ],
     type: 'choice', options: [
       'Die zeitliche Reihenfolge lautet: Einmaleffekt 2021, Angebotserweiterung 2020, Fortschreibung 2022.',
@@ -437,9 +437,9 @@ const chapterNinePuzzles: Puzzle[] = [
       'Die zeitliche Reihenfolge lautet: Angebotserweiterung 2020, Fortschreibung 2022, Einmaleffekt 2021.'
     ], answer: 'Die zeitliche Reihenfolge lautet: Angebotserweiterung 2020, Einmaleffekt 2021, Fortschreibung 2022.', hints: ['Achte auf die Jahreszahlen in den drei Vermerken.', 'Der laufende Aufwand entstand vor der einmaligen Einnahme.', 'Die Fortschreibung in der Planung erfolgte erst nach dem Eingang der Nachzahlung.'], explanation: 'Richtig. Zuerst wurden 2020 laufende Folgekosten ausgelöst. 2021 kam eine einmalige Gewerbesteuernachzahlung hinzu. 2022 wurde diese Einnahme trotz des Hinweises auf ihren Einmalcharakter weitergeführt. Die zeitliche Abfolge macht den strukturellen Fehler sichtbar.' },
   { id: 'archive-cause', title: 'Der Denkfehler im Haushalt', scene: '09:06 Uhr · Randnotiz aus der Kämmerei', task: 'Die Akte zeigt: Eine einmalige Gewerbesteuernachzahlung wurde zur Finanzierung eines dauerhaft erweiterten Leistungsangebots herangezogen und später in der Planung wie eine wiederkehrende Einnahme behandelt. Welcher strukturelle Fehler liegt darin?', evidence: [
-      "Die Leistungserweiterung erzeugt jährlich wiederkehrende Kosten.",
-      "Die Gewerbesteuernachzahlung von 2.200.000 € ging nur einmal ein.",
-      "Der Aktenvermerk kennzeichnete die Zahlung ausdrücklich als Einmaleffekt; in der Folgeplanung wurde sie dennoch fortgeschrieben."
+      "Die Leistungserweiterung wurde zum 01.01.2021 dauerhaft eingerichtet und erzeugt jährlich wiederkehrende Personal-, Betriebs- und Unterhaltungskosten. Eine Befristung oder automatische Beendigung war im Ratsbeschluss nicht vorgesehen.",
+      "Die Gewerbesteuernachzahlung von 2.200.000 € ging einmalig im November 2021 ein. Ein gleichartiger Folgeanspruch oder eine Wiederholung war in der Steuerakte nicht prognostiziert.",
+      "Der Steuervermerk vom 22.11.2021 kennzeichnete die Zahlung ausdrücklich als Einmaleffekt; in der mittelfristigen Planüberleitung für 2022 wurde der erhöhte Wert dennoch ohne Bereinigung fortgeschrieben."
     ],
     type: 'choice', options: [
       'Eine einmalige Einnahme wurde zur dauerhaften Finanzierung laufender Ausgaben verwendet.',
@@ -448,9 +448,9 @@ const chapterNinePuzzles: Puzzle[] = [
       'Ein dauerhaftes Leistungsangebot darf grundsätzlich nicht aus Steuereinnahmen finanziert werden.'
     ], answer: 'Eine einmalige Einnahme wurde zur dauerhaften Finanzierung laufender Ausgaben verwendet.', hints: ['Vergleiche die Laufzeit der Einnahme mit der Laufzeit der Ausgabe.', 'Die Nachzahlung fiel nur einmal an; die zusätzlichen Leistungen verursachen jedes Jahr Kosten.', 'Das Problem ist die fehlende dauerhafte Deckung eines wiederkehrenden Aufwands.'], explanation: 'Genau. Ein einmaliger Ertrag kann eine dauerhaft wiederkehrende Ausgabe nicht verlässlich finanzieren. Wird er in späteren Planungen als dauerhaft verfügbar behandelt, entsteht eine strukturelle Lücke, sobald die Einnahme nicht erneut anfällt. Die Einnahme war nicht automatisch falsch gebucht; problematisch war die Annahme ihrer Wiederholbarkeit als Finanzierungsgrundlage.' },
   { id: 'archive-cost', title: 'Die Folgekosten beziffern', scene: '09:31 Uhr · Betriebskostenblatt des erweiterten Angebots', task: 'Das erweiterte Angebot verursacht jährlich 350.000 € Personalaufwand, 250.000 € Gebäudebetrieb und 100.000 € laufende Unterhaltung. Wie hoch sind die jährlichen Folgekosten insgesamt?', evidence: [
-      "Personalaufwand jährlich: 350.000 €.",
-      "Gebäudebetrieb jährlich: 250.000 €.",
-      "Laufende Unterhaltung jährlich: 100.000 €. Alle drei Positionen fallen jedes Jahr an."
+      "Personalaufwand jährlich: 350.000 € (5,0 Vollzeitäquivalente einschließlich Arbeitgeberanteilen und Vertretungsreserve). Der Wert stammt aus der Personalkostenhochrechnung 2026.",
+      "Gebäudebetrieb jährlich: 250.000 € (Energie, Reinigung, Hausdienst und laufender Betrieb des genutzten Gebäudeteils). Grundlage ist die Betriebskostenhochrechnung 2026.",
+      "Laufende Unterhaltung jährlich: 100.000 € (Wartung, kleinere Instandhaltung und Verbrauchsmaterial). Alle drei Positionen fallen im Regelbetrieb jedes Jahr an; einmalige Einrichtungskosten sind nicht enthalten."
     ],
     type: 'number', answer: '700000', placeholder: 'Betrag in Euro', hints: ['Alle drei Positionen fallen jedes Jahr an.', 'Addiere Personal, Gebäudebetrieb und Unterhaltung.', '350.000 € + 250.000 € + 100.000 €.'], explanation: 'Richtig: 350.000 € + 250.000 € + 100.000 € = 700.000 € pro Jahr. Damit wird deutlich, dass die Entscheidung aus 2020 jedes Jahr einen dauerhaften Finanzierungsbedarf ausgelöst hat.' },
   { id: 'archive-remedy', title: 'Die Lehre für die Zukunft', scene: '10:04 Uhr · Abschlussgespräch im Stadtarchiv', task: 'Die Bürgermeisterin fragt, wie ein solcher Fehler künftig vermieden werden kann. Welche Vorgehensweise ist am tragfähigsten?', evidence: [
@@ -476,7 +476,7 @@ const chapterTenPuzzles: Puzzle[] = [
   { id: 'final-dossier', title: 'Die vollständige Lage', scene: '08:30 Uhr · Sitzungsvorlage für den Rat', task: 'Die Abschlussvorlage fasst die bisherigen Erkenntnisse zusammen. Welche Aussage ist fachlich korrekt?', evidence: [
       "Ausgangsfehlbetrag ordentliches Ergebnis: 3.500.000 €.",
       "Gewerbesteuerprognoseabweichung: 3.300.000 € gegenüber dem ursprünglichen Plan; die aktualisierte Prognose ist bereits in den 48.600.000 € ordentlichen Erträgen aus Kapitel 1 enthalten und darf nicht erneut abgezogen werden.",
-      "Bauprojektmehrkosten: 1.800.000 €; möglicher Zuschuss: 1.200.000 €; Maßnahmenpotenzial: 980.000 € jährlich, noch nicht vollständig umgesetzt."
+      "Bauprojektmehrkosten: 1.800.000 € im Investitionsprojekt; möglicher, noch unbewilligter Zuschuss: 1.200.000 €. Maßnahmenpotenzial: 980.000 € jährlich, als Brutto-Potenzial und noch nicht vollständig beschlossen oder umgesetzt. Die Projektwerte verändern nicht unmittelbar den ausgewiesenen ordentlichen Fehlbetrag."
     ],
     type: 'choice', options: [
       'Die Gewerbesteuerabweichung von 3,3 Mio. €, die Bauprojektmehrkosten von 1,8 Mio. € und der Förderzuschuss von 1,2 Mio. € sind drei zusätzliche jährliche Einsparungen.',
