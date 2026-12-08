@@ -17,7 +17,7 @@ const chapters: Chapter[] = [
   { id: 4, title: 'Die Akte Fördermittel', subtitle: 'Geld mit Bedingungen', goal: 'Förderbedingungen, Fristen und Eigenanteile prüfen.' },
   { id: 5, title: 'Der Preis der Pflichtaufgaben', subtitle: 'Was darf die Stadt überhaupt kürzen?', goal: 'Pflichtaufgaben und freiwillige Leistungen unterscheiden.' },
   { id: 6, title: 'Die falsche Rechnung', subtitle: 'Ein Fehler mit großen Folgen', goal: 'Datenquellen, Doppelzählungen und fehlerhafte Planungsannahmen erkennen und eine nachvollziehbare Korrektur veranlassen.' },
-  { id: 7, title: 'Der politische Preis', subtitle: 'Sparen ist selten populär', goal: 'Finanzielle Wirkung und Akzeptanz von Maßnahmen abwägen.' },
+  { id: 7, title: 'Der politische Preis', subtitle: 'Sparen ist selten populär', goal: 'Finanzielle Wirkung, qualitative Folgen und Umsetzbarkeit von Maßnahmen abwägen.' },
   { id: 8, title: 'Der Rettungsplan', subtitle: 'Aus Einzelmaßnahmen wird eine Strategie', goal: 'Ein tragfähiges Konsolidierungspaket zusammenstellen.' },
   { id: 9, title: 'Die Spur im Archiv', subtitle: 'Wie konnte es so weit kommen?', goal: 'Vorgeschichte und Ursachen der Krise rekonstruieren.' },
   { id: 10, title: 'Die letzte Sitzung', subtitle: 'Die Zukunft der Stadt steht auf dem Spiel', goal: 'Den Rettungsplan vertreten und die Kampagne abschließen.' },
