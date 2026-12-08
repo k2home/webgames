@@ -112,7 +112,7 @@ const chapterOnePuzzles: Puzzle[] = [
 const chapterTwoPuzzles: Puzzle[] = [
   {
     id: 'tax-forecast', title: 'Die Zahl im Vorbericht', scene: '10:18 Uhr · Fachbereich Steuern und Abgaben · Prognoseblatt 04/12',
-    task: "Die Bürgermeisterin möchte die bis September eingegangenen 4,7 Mio. € auf zwölf Monate hochrechnen. Prüfe Planansatz, Jahresprognose und Kassenbewegung. Welche Darstellung ist fachlich tragfähig und welche zusätzliche Prüfung verhindert eine unzulässige Hochrechnung?",
+    task: "Die Bürgermeisterin möchte die bis September eingegangenen 4,7 Mio. € auf zwölf Monate hochrechnen. Prüfe Planansatz, Jahresprognose und Kassenbewegung. Welche Darstellung ist fachlich tragfähig? Prüfe außerdem, welche Abstimmung zwischen Ertragszuordnung und Zahlungseingängen vor einer Fortschreibung erforderlich ist.",
     evidence: [
       'Ursprünglicher Haushaltsplan 2026: Gewerbesteuer-Ertragsansatz 12.400.000 € für das gesamte Haushaltsjahr. Die aktuelle Prognose für 2026 beträgt 9.100.000 €; dieser Wert wurde als vorsichtige Planungsgrundlage auch für den Gewerbesteueransatz 2027 im Vorbericht aus Kapitel 1 übernommen.',
       'Prognoseblatt der Steuerstelle, Stand 30. September 2026: erwarteter Jahresertrag 9.100.000 € für das Haushaltsjahr 2026. Die Prognose berücksichtigt bekannte Veranlagungen, Vorauszahlungen, erwartete Erstattungen und die Einschätzung für das vierte Quartal.',
@@ -128,7 +128,7 @@ const chapterTwoPuzzles: Puzzle[] = [
     ],
     answer: 'Die aktuelle Jahresprognose beträgt 9.100.000 €; der Planvergleichswert beträgt 12.400.000 € und der bisherige Zahlungseingang 4.700.000 €.',
     hints: ['Prüfe zuerst, welche Größe sich auf das ganze Haushaltsjahr bezieht und welche nur den bisherigen Zahlungsfluss abbildet.', 'Die Prognose berücksichtigt laut Aktenvermerk bereits die bekannten Zahlungs- und Veranlagungsinformationen. Die Zahlungseingänge sind daher nicht nochmals abzuziehen.', 'Der Planansatz ist Soll-/Vergleichsgröße, die Jahresprognose die aktuelle Erwartung und der Kassenbericht ein unterjähriger Ist-Zahlungsstand.'],
-    explanation: 'Richtig. Die drei Werte beantworten unterschiedliche Fragen: 12,4 Mio. € ist der ursprüngliche Planansatz, 9,1 Mio. € die aktuelle Erwartung für das Gesamtjahr und 4,7 Mio. € der bis Ende September realisierte Zahlungseingang. Wichtig für die durchgehende Fallrechnung: Die 9,1 Mio. € sind bereits in den 48,6 Mio. € ordentlichen Erträgen aus Kapitel 1 enthalten. Die Planabweichung von 3,3 Mio. € wird deshalb nicht ein zweites Mal vom Ausgangsfehlbetrag abgezogen. Die Prognose darf weder durch Addition noch durch erneutes Abziehen bereits berücksichtigter Zahlungen verändert werden. Für eine belastbare Bewertung müssen Ertrags- und Zahlungsinformationen aufeinander abgestimmt werden.'
+    explanation: 'Richtig. Die drei Werte beantworten unterschiedliche Fragen: 12,4 Mio. € ist der ursprüngliche Planansatz, 9,1 Mio. € die aktuelle Erwartung für das Gesamtjahr und 4,7 Mio. € der bis Ende September realisierte Zahlungseingang. Wichtig für die durchgehende Fallrechnung: Die 9,1 Mio. € sind bereits in den 48,6 Mio. € ordentlichen Erträgen aus Kapitel 1 enthalten. Die Planabweichung von 3,3 Mio. € wird deshalb nicht ein zweites Mal vom Ausgangsfehlbetrag abgezogen. Die Prognose darf weder durch Addition noch durch erneutes Abziehen bereits berücksichtigter Zahlungen verändert werden. Für eine belastbare Bewertung müssen Ertrags- und Zahlungsinformationen aufeinander abgestimmt werden. Dazu sind die Zahlungseingänge nach Veranlagungszeitraum, Vorauszahlung, Nachzahlung und Erstattung mit den Steuerkonten abzugleichen; eine bloße Hochrechnung des Kassenstands reicht nicht.'
   },
   {
     id: 'tax-gap', title: 'Die Abweichung sauber überleiten', scene: '10:42 Uhr · Abweichungsanalyse · Kontenblatt GewSt',
@@ -139,7 +139,7 @@ const chapterTwoPuzzles: Puzzle[] = [
       'Bisherige Einzahlungen bis 30. September 2026: 4.700.000 € – diese Zahl ist für die Differenz zwischen Plan und Jahresprognose nicht einzusetzen.',
       'Prüfvermerk: Die Abweichung beschreibt zunächst eine Prognoseabweichung. Sie ist nicht automatisch eine dauerhafte strukturelle Verschlechterung in gleicher Höhe.'
     ],
-    type: 'number', answer: "26.6", placeholder: 'Unterschreitung in Euro',
+    type: 'number', answer: "26.6", placeholder: 'Unterschreitung in Prozent',
     hints: ["Die Bezugsgröße für die Prozentabweichung ist der ursprüngliche Planansatz, nicht die Prognose und nicht der bisherige Zahlungseingang.","Berechne zuerst die absolute Abweichung von 3.300.000 €.","Teile 3.300.000 € durch 12.400.000 € und multipliziere mit 100; auf eine Nachkommastelle runden."],
     explanation: "Die absolute Unterschreitung beträgt 12.400.000 € − 9.100.000 € = 3.300.000 €. Bezogen auf den Planansatz sind das 3.300.000 € ÷ 12.400.000 € × 100 = 26,6 %. Der Prozentsatz beschreibt eine Prognoseabweichung, nicht automatisch eine strukturelle oder endgültige Minderertragsquote."
   },
@@ -520,6 +520,85 @@ puzzleDocumentContext.briefing.supplementaryDocuments.push({
   subject: 'Einheitliche Rückmeldung der Fachbereiche',
   content: 'Je Fachbereich sind die drei betragsmäßig größten Ertrags- und Aufwandspositionen zu bestätigen.\n\nFür jede Position sind anzugeben: aktueller Planwert, aktualisierte Prognose, Datenstand und Belegquelle, bereits eingegangene rechtliche oder vertragliche Bindungen, noch disponibler Anteil, Einmaligkeit oder Wiederholungswirkung sowie offene Risiken.\n\nAbweichungen sind mit einer kurzen Begründung und einer verantwortlichen Ansprechperson zu versehen. Nicht bestätigte Werte bleiben als Prüfbedarf gekennzeichnet und dürfen nicht als gesicherte Konsolidierungswirkung ausgewiesen werden.',
   origin: 'Kämmerei · Haushaltssteuerung'
+});
+
+puzzleDocumentContext['tax-forecast'].supplementaryDocuments.push({
+  id: 'extra-tax-cash-reconciliation',
+  title: 'Abstimmungsliste Gewerbesteuer · Zahlung und Veranlagung',
+  kind: 'Steuerkontoauszug · Abstimmhilfe',
+  presentationType: 'table',
+  from: 'Steuerstelle · Erhebung und Vollstreckung',
+  subject: 'Zusammensetzung der bis September eingegangenen Zahlungen',
+  content: 'Die bis zum 30. September eingegangenen 4.700.000 € verteilen sich auf Vorauszahlungen für 2026, Nachzahlungen aus früheren Veranlagungszeiträumen und einzelne Abschlusszahlungen. Zahlungseingang und Ertragszuordnung fallen deshalb nicht zwingend in denselben Zeitraum. Vor einer Prognosefortschreibung sind die Steuerkonten mit den Veranlagungsfällen und den offenen Erstattungen abzugleichen. Die Liste ist eine Abstimmhilfe und ersetzt keine steuerliche Einzelfallprüfung.',
+  origin: 'Steuerstelle · Kassen- und Veranlagungsabgleich',
+  sourceDate: '30.09.2026'
+});
+puzzleDocumentContext['tax-causes'].supplementaryDocuments.push({
+  id: 'extra-tax-historic-oneoff',
+  title: 'Steuerkonto 2021 · Abschlussvermerk zur Sondernachzahlung',
+  kind: 'Historischer Buchungsnachweis',
+  presentationType: 'archive',
+  from: 'Steuerstelle · Veranlagung',
+  subject: 'Einmaliger Gewerbesteuermehrertrag aus abgeschlossener Betriebsprüfung',
+  content: 'Im November 2021 ging aus einem abgeschlossenen Einzelfall eine Gewerbesteuernachzahlung von 2.200.000 € ein. Der Vorgang beruhte auf einer rückwirkenden Änderung nach einer Betriebsprüfung. Die Steuerstelle vermerkte, dass aus diesem Sachverhalt keine gleichartige Wiederholung für die Folgejahre abgeleitet werden kann. Der Betrag wurde in der damaligen Planungsrunde als erhöhte Ausgangsbasis fortgeschrieben. Eine Bereinigung des Planansatzes ist in der vorliegenden Überleitung nicht dokumentiert.',
+  origin: 'Steuerstelle · Historische Steuerkonten',
+  sourceDate: '30.11.2021'
+});
+puzzleDocumentContext['tax-response'].supplementaryDocuments.push({
+  id: 'extra-tax-case-impact',
+  title: 'Fallbezogene Risikomatrix · Gewerbesteuer',
+  kind: 'Risikomatrix',
+  presentationType: 'table',
+  from: 'Steuerstelle · Veranlagung',
+  subject: 'Zuordnung der möglichen Prognoseänderungen',
+  content: 'Fall 26-184: möglicher Minderertrag bis zu 500.000 €; Änderungsantrag in Prüfung. Fall 26-207: möglicher Minderertrag bis zu 300.000 €; Einspruchsverfahren offen. Zusammen bilden diese Fälle das im Risikovermerk genannte maximale Risiko von 800.000 €. Zwei weitere offene Veranlagungen können zusammen bis zu 300.000 € zusätzliche Erträge auslösen. Alle Beträge sind Höchstwerte möglicher Abweichungen, keine feststehenden Bescheide. Vor einer Änderung des Basisszenarios sind Eintrittswahrscheinlichkeit, Verfahrensstand und mögliche Überschneidungen zu prüfen.',
+  origin: 'Steuerstelle · Fallcontrolling',
+  sourceDate: '02.12.2026'
+});
+
+puzzleDocumentContext['build-forecast'].supplementaryDocuments.push({
+  id: 'extra-build-cost-bridge',
+  title: 'Kostenüberleitung · Beschlussrahmen bis Endkostenprognose',
+  kind: 'Kostencontrolling',
+  presentationType: 'report',
+  from: 'Projektsteuerung · Kaufmännisches Controlling',
+  subject: 'Abstimmung von Zahlungen, Restbindungen und Zusatzprognose',
+  content: 'Ursprünglicher Beschlussrahmen: 8.400.000 €. Bereits gezahlt: 3.100.000 €. Noch gebunden aus dem Ursprungsauftrag: 5.300.000 €. Summe aus Zahlungen und Restbindungen: 8.400.000 €. Zusätzlich prognostizierte Mehrkosten: 1.800.000 €. Aktuelle Endkostenprognose: 10.200.000 €. Die Zusatzprognose enthält auch noch nicht beauftragte Nutzerwünsche in Höhe von 600.000 €. Die Endkostenprognose ist eine Erwartung des voraussichtlichen Gesamtaufwands und keine Aussage über den heute noch offenen Zahlungsbetrag.',
+  origin: 'Projektakte Stadtteilzentrum · Kostencontrolling',
+  sourceDate: '02.12.2026'
+});
+puzzleDocumentContext['build-overrun'].supplementaryDocuments.push({
+  id: 'extra-build-change-register',
+  title: 'Nachtragsstatus · Technische und kaufmännische Prüfung',
+  kind: 'Prüfregister',
+  presentationType: 'table',
+  from: 'Projektsteuerung · Vertragsmanagement',
+  subject: 'Status der drei wesentlichen Mehrkostenblöcke',
+  content: 'Bauliche Befunde: technische Notwendigkeit durch Tragwerksplanung beschrieben; Mengenansätze aufzumessen und kaufmännisch zu prüfen. Preis- und Vertragsentwicklung: Nachtragsforderungen eingegangen; Vertragsgrundlage, Anspruchsberechtigung und Preisbildung noch nicht abschließend geprüft. Zusätzliche Ausstattung und Flächenwünsche: Nutzerwünsche dokumentiert, aber nicht beauftragt und nicht Voraussetzung für die Eröffnung. Die Aufnahme in eine Prognose begründet noch keine Anerkennung eines Anspruchs und keine Beauftragung.',
+  origin: 'Projektsteuerung · Vertragsmanagement',
+  sourceDate: '02.12.2026'
+});
+puzzleDocumentContext['build-causes'].supplementaryDocuments.push({
+  id: 'extra-build-price-check',
+  title: 'Prüfvermerk zu Preis- und Vertragsanpassungen',
+  kind: 'Kaufmännischer Prüfvermerk',
+  presentationType: 'memo',
+  from: 'Zentrale Vergabestelle · Vertragsprüfung',
+  subject: 'Noch offene Nachweise zur Position von 450.000 €',
+  content: 'Für die geltend gemachten Preis- und Vertragsmehrkosten in Höhe von 450.000 € liegen bislang nicht alle prüffähigen Unterlagen vor. Erforderlich sind die einschlägigen Vertragsklauseln, die Zuordnung der betroffenen Leistungen, nachvollziehbare Mengenansätze, Preisgrundlagen und eine Prüfung möglicher bereits abgegoltener Risiken. Bis zum Abschluss dieser Prüfung ist der Betrag als Prognoserisiko zu führen; eine Anerkennung oder Zahlungsfreigabe ist damit nicht verbunden.',
+  origin: 'Zentrale Vergabestelle · Vertragsprüfung',
+  sourceDate: '03.12.2026'
+});
+puzzleDocumentContext['build-decision'].supplementaryDocuments.push({
+  id: 'extra-build-options',
+  title: 'Variantenprüfung · Fortführen, reduzieren oder unterbrechen',
+  kind: 'Entscheidungsvorlage',
+  presentationType: 'report',
+  from: 'Projektleitung Stadtteilzentrum',
+  subject: 'Folgen der möglichen Vorgehensweisen',
+  content: 'Variante A – unveränderte Fortführung: hält den bisherigen Bauablauf grundsätzlich aufrecht, setzt aber eine gesonderte Freigabe der optionalen Nutzerwünsche und eine Prüfung der Nachträge voraus. Variante B – Reduzierung des Leistungsumfangs: kann die optionalen 600.000 € vermeiden; Änderungen an bereits vergebenen Leistungen müssen auf Vertrags-, Planungs- und Terminfolgen geprüft werden. Variante C – Unterbrechung: erfordert Sicherungsmaßnahmen, eine Bewertung von Stillstands- und Wiederanlaufkosten sowie eine Prüfung möglicher Ansprüche und Auswirkungen auf den Fertigstellungstermin. Für keine Variante liegt derzeit eine vollständige belastbare Gesamtkosten- und Terminrechnung vor. Vor einer Entscheidung ist diese vergleichend nachzuliefern.',
+  origin: 'Projektakte Stadtteilzentrum · Projektleitung',
+  sourceDate: '03.12.2026'
 });
 };
 type EvidencePresentation = 'report' | 'memo' | 'archive';
