@@ -53,7 +53,7 @@ test('Chapter two adds four authored puzzles about the Gewerbesteuer forecast', 
   assert.match(source, /Die Prognose belastbar machen/);
   assert.match(source, /12\.400\.000/);
   assert.match(source, /9\.100\.000/);
-  assert.match(source, /answer: '3300000'/);
+  assert.match(source, /answer: '26\.6'/);
   assert.match(source, /answer: '1100000'/);
   assert.match(source, /Basisszenario/);
   assert.match(spec, /Kapitel 2 – Die verschwundene Gewerbesteuer/);
@@ -72,7 +72,7 @@ test('Chapter three adds four puzzles with consistent construction budget arithm
   assert.match(source, /Die Überschreitung beziffern/);
   assert.match(source, /Woher kommen die Mehrkosten/);
   assert.match(source, /Der nächste Beschluss/);
-  assert.match(source, /answer: '1800000'/);
+  assert.match(source, /answer: '21\.4'/);\n  assert.match(source, /answer: '1050000'/);
   assert.match(source, /10\.200\.000/);
   assert.match(spec, /Kapitel 3 – Die Baustelle ohne Ende/);
 });
@@ -89,7 +89,7 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
   assert.match(source, /Was bleibt bei der Stadt/);
   assert.match(source, /Der riskante nächste Schritt/);
   assert.match(source, /answer: '1200000'/);
-  assert.match(source, /answer: '9000000'/);
+  assert.match(source, /answer: '6050000'/);
   assert.match(spec, /Kapitel 4 – Die Akte Fördermittel/);
 });
 
@@ -104,7 +104,7 @@ test('Chapter five covers duty classification, binding commitments and recurring
   assert.match(source, /Die realistische Einsparung/);
   assert.match(source, /Einmalig oder dauerhaft/);
   assert.match(source, /Kein Kahlschlag per Rundschreiben/);
-  assert.match(source, /answer: '480000'/);
+  assert.match(source, /answer: '200000'/);
   assert.match(spec, /Kapitel 5 – Der Preis der Pflichtaufgaben/);
 });
 
@@ -119,7 +119,7 @@ test('Chapter six catches a duplicated commitment and recalculates the forecast'
   assert.match(source, /Die korrigierte Summe/);
   assert.match(source, /Wie stark war der Fehler/);
   assert.match(source, /Was muss jetzt passieren/);
-  assert.match(source, /answer: '53000000'/);
+  assert.match(source, /answer: '52800000'/);
   assert.match(source, /answer: '400000'/);
   assert.match(spec, /Kapitel 6 – Die falsche Rechnung/);
 });
@@ -135,8 +135,8 @@ test('Chapter seven models recurring savings, acceptance and transparent decisio
   assert.match(source, /Das tragfähige Maßnahmenpaket/);
   assert.match(source, /Die Wirkung beziffern/);
   assert.match(source, /Mehr als eine Zahl/);
-  assert.match(source, /answer: '500000'/);
-  assert.match(source, /durchschnittlichen qualitativen Bewertungsindikator von mindestens 7,5/);
+  assert.match(source, /answer: '260000'/);
+  assert.match(source, /gewichteten Bewertungsindikator von mindestens 7,5/);
   assert.match(spec, /Kapitel 7 – Der politische Preis/);
 });
 
@@ -163,8 +163,8 @@ test('Chapter eight integrates earlier measures and preserves the remaining defi
   assert.match(source, /Die jährliche Wirkung/);
   assert.match(source, /Die Lücke bleibt sichtbar/);
   assert.match(source, /Ein ehrlicher Rettungsplan/);
-  assert.match(source, /answer: '980000'/);
-  assert.match(source, /answer: '2520000'/);
+  assert.match(source, /answer: '460000'/);
+  assert.match(source, /answer: '3040000'/);
   assert.match(spec, /Kapitel 8 – Der Rettungsplan/);
 });
 
@@ -179,7 +179,7 @@ test('Chapter nine reconstructs the one-off revenue and recurring expenditure mi
   assert.match(source, /Der Denkfehler im Haushalt/);
   assert.match(source, /Die Folgekosten beziffern/);
   assert.match(source, /Die Lehre für die Zukunft/);
-  assert.match(source, /answer: '700000'/);
+  assert.match(source, /answer: '2100000'/);
   assert.match(source, /2\.200\.000 €/);
   assert.match(spec, /Kapitel 9 – Die Spur im Archiv/);
 });
@@ -195,8 +195,8 @@ test('Chapter ten includes the final synthesis and three distinct campaign endin
   assert.match(source, /Der Beschlussvorschlag/);
   assert.match(source, /Die letzte Entscheidung/);
   assert.match(source, /honest-reset/);
-  assert.match(source, /short-term/);
-  assert.match(source, /paper-balance/);
+  assert.match(source, /service-priority/);
+  assert.match(source, /bridge-year/);
   assert.match(spec, /Kapitel 10 – Die letzte Sitzung/);
 });
 
@@ -334,11 +334,11 @@ test('Every puzzle has an individual assignment email and at least one scenario-
 });
 
 test('All multiple-choice replies are complete factual statements', () => {
-  const blocks = source.split('options: [').slice(1);
+  const blocks = source.split(/options:\s*\[/).slice(1);
   assert.equal(blocks.length, 25);
   for (const block of blocks) {
     const end = block.indexOf('],');
-    const choices = [...block.slice(0, end).matchAll(/'([^']*)'/g)].map(match => match[1]);
+    const choices = [...block.slice(0, end).matchAll(/'([^']*)'|\"([^\"]*)\"/g)].map(match => match[1] ?? match[2]);
     assert.equal(choices.length, 4);
     assert.ok(choices.every(choice => /[.!?]$/.test(choice)), 'each choice should be a complete factual statement');
   }
