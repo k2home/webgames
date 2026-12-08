@@ -280,7 +280,9 @@ test('Every puzzle starts with an email request and hides no document relevance 
   assert.match(source, /id: 'mail-context'/);
   assert.match(source, /id: 'memo-context'/);
   assert.match(source, /id: 'agenda-context'/);
-  assert.match(source, /puzzleDocuments\.map\(doc =>/);
+  assert.match(source, /puzzleDocuments\.filter\(doc => doc\.id !== 'request-email'\)\.map\(doc =>/);
+  assert.match(source, /puzzleDocuments\.filter\(doc => doc\.id === 'request-email'\)/);
+  assert.match(source, /campaign-incoming-email/);
   assert.match(source, /ANTWORT AUF DIE E-MAIL/);
   assert.match(source, /Wähle den passenden Mittelteil deiner Antwortmail/);
   assert.doesNotMatch(source, /Begleitunterlage|nicht lösungsrelevant|ancillary: true|campaign-document-ancillary-note/);
