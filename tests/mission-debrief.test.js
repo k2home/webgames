@@ -276,7 +276,7 @@ test('Advanced tax chapter distinguishes one-off effects from uncertain ongoing 
 
 test('Chapter one question two renders account positions in a structured three-column table', () => {
   assert.match(source, /evidenceTable: \{/);
-  assert.match(source, /Kontenübersicht zum ordentlichen Ergebnis/);
+  assert.match(source, /Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen/);
   assert.match(source, /Steuern und ähnliche Abgaben/);
   assert.match(source, /Summe.*Ordentliche Erträge/);
   assert.match(source, /campaign-evidence-table/);
