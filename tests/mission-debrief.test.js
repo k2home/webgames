@@ -171,7 +171,7 @@ test('Chapter eight integrates earlier measures and preserves the remaining defi
 
 test('Chapter eight does not confuse grants and forecast variances with recurring savings', () => {
   assert.match(source, /der Zuschuss betrifft die Investitionsfinanzierung und die Bauprojektmehrkosten erhöhen Projektkosten/);
-  assert.match(source, /Der ursprüngliche Fehlbetrag betrug 3,5 Mio\\. €\\. Die korrigierte Aufwandsprognose erhöht ihn bei unveränderten Erträgen um 0,7 Mio\\. € auf 4,2 Mio\\. € vor Maßnahmen/);
+  assert.ok(source.includes('Der ursprüngliche Fehlbetrag betrug 3,5 Mio. €. Die korrigierte Aufwandsprognose erhöht ihn bei unveränderten Erträgen um 0,7 Mio. € auf 4,2 Mio. € vor Maßnahmen;'));
   assert.match(source, /8: chapterEightPuzzles/);
 });
 
