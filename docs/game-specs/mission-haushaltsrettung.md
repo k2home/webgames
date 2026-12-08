@@ -557,3 +557,16 @@ Diese Festlegung ersetzt für die Darstellung der Fragemail die frühere Empfän
 ### Einzelprüfung und Qualitätssicherung
 
 Die Dokumentenerzeugung wird für alle zehn Kapitel und jeweils vier Rätsel verwendet. Damit gelten Empfänger, Bearbeitungszuordnung und Anrede einheitlich für alle 40 Fragemails sowie die zugehörigen Belege. Automatisierte Prüfungen sichern insbesondere die Namensauswahl, die Empfängeradresse, die vollständige Namensansprache, die getrennte Darstellung der ersten E-Mail und die nicht lösungshinweisenden Mailtexte ab.
+
+
+## Korrektur: freie Namenseingabe und Vornamen-Anrede (8. Dezember 2026)
+
+Diese Festlegung präzisiert und ersetzt die im vorherigen Aktualisierungsabschnitt beschriebene feste Namensauswahl und vollständige Namensanrede:
+
+- Der Name der Sachbearbeitung wird beim Spielstart frei als Text eingegeben; es gibt keine Beschränkung auf eine feste Namensliste.
+- Als Orientierung bleiben genau zwei Vorschläge erhalten: **Alex Berger** und **Robin Weber**. Beide Vorschläge können überschrieben werden.
+- Die Eingabe wird nach Entfernung äußerer Leerzeichen gespeichert. Ein leerer Name kann die Kampagne nicht starten.
+- In der Empfängerzeile, in der Bearbeitungszuordnung und in der Signatur steht weiterhin der vollständige eingegebene Name.
+- Die persönliche Anrede in der Fragemail und in weiteren eingehenden E-Mails nennt nur den Vornamen: „Hallo Alex,“.
+- Auch die Anrede der Antwortmail verwendet nur den Vornamen des jeweiligen Absenders. Akademische Titel und Funktionsbezeichnungen werden dabei nicht als Vorname ausgegeben.
+- Die Funktion bleibt unverändert **Sachbearbeitung Haushalt**.
