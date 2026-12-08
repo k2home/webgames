@@ -532,3 +532,28 @@ Die Grußformel und die Signatur gehören jeweils zum tatsächlichen Absender. D
 ### Qualitätssicherung
 
 Die Umsetzung prüft die kapitelbezogene Absenderzuordnung, die informelle Anrede, die Trennung von eingehender E-Mail und Antwortmail sowie das Vorhandensein von vier Antwortmöglichkeiten für jede Rechenaufgabe. Die Zahlen, Belege und fachlichen Erläuterungen wurden bei der Umstellung nicht verändert. Die 40 Rätsel bleiben in ihrer bisherigen Kapitelreihenfolge.
+
+
+## Aktualisierung: persönliche Zuständigkeit und Korrespondenz (8. Dezember 2026)
+
+Diese Festlegung ersetzt für die Darstellung der Fragemail die frühere Empfängerzuordnung in der Tabelle „Absender und Empfänger“ sowie die dort beschriebene Anrede mit Vornamen.
+
+### Spielstart und Rolle
+
+- Vor Kampagnenbeginn wird ein vollständiger Name aus einer Auswahlliste gewählt.
+- Die ausgewählte Person übernimmt in der fiktiven Stadtverwaltung durchgehend die Funktion **Sachbearbeitung Haushalt**.
+- Die Auswahl wird zusammen mit dem Kampagnenfortschritt gespeichert. Bei älteren gespeicherten Spielständen ohne Personenauswahl wird vor dem Fortsetzen erneut die Namensauswahl angezeigt; der vorhandene Kapitel- und Rätselstand bleibt erhalten.
+
+### Fragemail und übrige Dokumente
+
+- Die erste E-Mail jedes der 40 Rätsel wird von der fachlich zuständigen Person des jeweiligen Kapitels versandt und an den ausgewählten vollständigen Namen mit dem Zusatz „Sachbearbeitung Haushalt“ adressiert.
+- Die Anrede lautet stets „Hallo [vollständiger Name],“. Es werden weder „Herr“/„Frau“ noch geschlechtsspezifische Anredeformen verwendet.
+- Die erste E-Mail wird in der Dokumentenliste über die gesamte Breite dargestellt und mit zusätzlichem Abstand von den übrigen Schriftstücken getrennt.
+- In jedem geöffneten Dokument wird die zuständige Bearbeitung mit vollständigem Namen und Funktion ausgewiesen. Eingehende E-Mails aus den Belegunterlagen verwenden ebenfalls den vollständigen Namen.
+- Die vier auswählbaren Antwortmöglichkeiten bilden ausschließlich den Mittelteil der Antwortmail. Die Antwortmail geht an die absendende Person der Fragemail; die Anrede verwendet deren vollständigen Namen ohne Funktions- oder Geschlechtsanrede. Die Signatur lautet auf den ausgewählten Namen und „Sachbearbeitung Haushalt“.
+- Die 40 Fragemail-Texte enthalten nur eine natürliche Bitte um Prüfung bzw. Rückmeldung. Sie nennen weder die erwartete Rechenoperation noch die fachlichen Antwortbestandteile oder einen Lösungsweg. Die konkreten Aufgabenstellungen und Lösungshinweise bleiben außerhalb der E-Mail.
+- Die Grußformel „Viele Grüße“ und die Signatur gehören jeweils zum tatsächlichen Absender. Bei den übrigen Dokumentarten bleibt die sachlich passende Dokument-Signatur erhalten.
+
+### Einzelprüfung und Qualitätssicherung
+
+Die Dokumentenerzeugung wird für alle zehn Kapitel und jeweils vier Rätsel verwendet. Damit gelten Empfänger, Bearbeitungszuordnung und Anrede einheitlich für alle 40 Fragemails sowie die zugehörigen Belege. Automatisierte Prüfungen sichern insbesondere die Namensauswahl, die Empfängeradresse, die vollständige Namensansprache, die getrennte Darstellung der ersten E-Mail und die nicht lösungshinweisenden Mailtexte ab.
