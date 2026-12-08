@@ -520,7 +520,7 @@ const schluchzOfficials = {
   treasury: 'Kämmereileiterin Sabine Vogt', tax: 'Amtsleiter Daniel Krüger',
   building: 'Amtsleiterin Petra Seidel', grants: 'Fördermittelkoordinatorin Nina Hartmann',
   social: 'Fachbereichsleiterin Miriam Albrecht', audit: 'Rechnungsprüfer Erik Brandt',
-  office: 'Büroleiterin Lena Winter', personnel: 'Amtsleiter Tobias Franke'
+  office: 'Büroleiterin Lena Winter', personnel: 'Amtsleiter Tobias Franke', archivist: 'Stadtarchivarin Claudia Neumann'
 };
 const departmentByChapter: Record<number, { name: string; lead: string; clerk: string }> = {
   1: { name: 'Kämmerei und Finanzsteuerung', lead: schluchzOfficials.treasury, clerk: schluchzOfficials.treasurer },
