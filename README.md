@@ -14,9 +14,14 @@ curl -fsSL https://raw.githubusercontent.com/k2home/webgames/main/install.sh | s
 ```
 
 ```bash
-# UPDATE (bei späteren Aktualisierungen):
+# UPDATE (bestehendes Server-Kennwort bleibt unverändert):
 sudo bash /opt/webgames/update.sh
+
+# UPDATE UND SERVER-KENNWORT NEU FESTLEGEN:
+sudo bash /opt/webgames/update.sh -pw 'EinNeuesSicheresKennwort'
 ```
+
+Der optionale Parameter `-pw KENNWORT` setzt das Kennwort für den geschützten Web-Updater und den Tabu-Karteneditor neu. Ohne `-pw` bleibt das bisherige Kennwort in `/etc/webgames.env` unverändert. Nach einer Änderung startet der Serverdienst neu, damit das neue Kennwort sofort gilt. Das Kennwort als Kommandozeilenargument kann vorübergehend in der Shell-History oder Prozessliste sichtbar sein; daher nur auf einem vertrauenswürdigen Server verwenden und ein eigenes starkes Kennwort wählen.
 
 Nach der Installation ist die Anwendung über die IP-Adresse des Servers erreichbar: `http://SERVER-IP/`. Für eine eigene Domain kann sie bei der Installation angegeben werden:
 
