@@ -599,7 +599,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   docs.push({
     id: 'mail-context', title: 'E-Mail · Organisatorische Abstimmung', kind: 'E-Mail', date, reference: `${ref}-M1`,
     from: schluchzOfficials.office, to: `${department.lead}; ${department.clerk}; ${playerName} · Sachbearbeitung Haushalt`, subject: 'Abstimmung zur heutigen Besprechung',
-    content: `Hallo zusammen,\n\n${context.mail}\n\nDanke euch und viele Grüße\n${schluchzOfficials.office}\nLena Winter\\nBüroleitung · Büro der Bürgermeisterin · Stadt Schluchz`
+    content: `Hallo zusammen,\n\n${context.mail}\n\nDanke euch und viele Grüße\n${schluchzOfficials.office}\nLena Winter\nBüroleitung · Büro der Bürgermeisterin · Stadt Schluchz`
   });
   docs.push({
     id: 'memo-context', title: 'Aktennotiz · Zuständigkeit und weitere Bearbeitung', kind: 'Aktenvermerk', date, reference: `${ref}-O1`,
