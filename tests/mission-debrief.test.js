@@ -233,3 +233,38 @@ test('Advanced tax chapter distinguishes one-off effects from uncertain ongoing 
   assert.match(source, /Basisszenario/);
   assert.match(source, /nicht als sicherer Minderertrag angesetzt/);
 });
+
+
+test('Chapter one question two renders account positions in a structured three-column table', () => {
+  assert.match(source, /evidenceTable: \{/);
+  assert.match(source, /Kontenübersicht zum ordentlichen Ergebnis/);
+  assert.match(source, /Steuern und ähnliche Abgaben/);
+  assert.match(source, /Summe.*Ordentliche Erträge/);
+  assert.match(source, /campaign-evidence-table/);
+});
+
+test('Campaign evidence separates semicolon-delimited line items and styles email documents', () => {
+  assert.match(source, /item\.replace\(\/;\\s\+\/g, ';\\n'\)/);
+  assert.match(source, /campaign-evidence-email/);
+  assert.match(styles, /white-space: pre-line/);
+  assert.match(styles, /campaign-evidence-document/);
+});
+
+test('Chapter one baseline already includes the Chapter two Gewerbesteuer forecast', () => {
+  assert.match(source, /aktualisierte Gewerbesteuer-Jahresprognose von 9,1 Mio/);
+  assert.match(source, /Die Absenkung auf die aktuelle Prognose wurde bereits im Vorbericht aus Kapitel 1 verarbeitet/);
+  assert.match(source, /Die 9,1 Mio\. € sind bereits in den 48,6 Mio\. € ordentlichen Erträgen aus Kapitel 1 enthalten/);
+  assert.match(spec, /Wichtige rechnerische Abstimmung zwischen Kapitel 1 und 2/);
+});
+
+test('The quality review documents each of the 40 puzzle stages and the supporting evidence approach', () => {
+  for (const chapter of [
+    'Kapitel 1 – vier Einzelprüfungen','Kapitel 2 – vier Einzelprüfungen',
+    'Kapitel 3 – vier Einzelprüfungen','Kapitel 4 – vier Einzelprüfungen',
+    'Kapitel 5 – vier Einzelprüfungen','Kapitel 6 – vier Einzelprüfungen',
+    'Kapitel 7 – vier Einzelprüfungen','Kapitel 8 – vier Einzelprüfungen',
+    'Kapitel 9 – vier Einzelprüfungen','Kapitel 10 – vier Einzelprüfungen'
+  ]) assert.ok(spec.includes(chapter), `missing documented review: ${chapter}`);
+  assert.match(spec, /E-Mail-Auszüge erhalten eine eigene Dokumentdarstellung/);
+  assert.match(spec, /mehrspaltige Zahlen- und Kontenübersichten/);
+});
