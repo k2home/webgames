@@ -196,12 +196,12 @@ test('All final choices are accepted and the selected ending is saved and shown 
 });
 
 test('Chapter one presents a detailed evidence dossier and higher-difficulty reasoning tasks', () => {
-  assert.match(source, /AKTENAUSZÜGE · PRÜFGRUNDLAGE/);
+  assert.match(source, /DIGITALE FALLAKTE · STADT SCHLUCHZ/);
   assert.match(source, /Außerordentliche Erträge aus einem einmaligen Vorgang: 900\.000 €/);
   assert.match(source, /Liquiditätsengpass ist weder belegt noch ausgeschlossen/);
   assert.match(source, /rollierende Liquiditätsplanung/);
   assert.match(source, /evidence\?\: string\[\]/);
-  assert.match(source, /campaign-evidence/);
+  assert.match(source, /campaign-document-register/);
   assert.match(spec, /### Anspruch und Informationsdesign/);
   assert.match(spec, /### Bildentscheidung/);
 });
@@ -243,11 +243,13 @@ test('Chapter one question two renders account positions in a structured three-c
   assert.match(source, /campaign-evidence-table/);
 });
 
-test('Campaign evidence separates semicolon-delimited line items and styles email documents', () => {
+test('Case file documents open in a modal and preserve readable source formatting', () => {
+  assert.match(source, /campaign-document-overlay/);
+  assert.match(source, /role=\"dialog\"/);
   assert.match(source, /item\.replace\(\/;\\s\+\/g, ';\\n'\)/);
-  assert.match(source, /campaign-evidence-email/);
-  assert.match(styles, /white-space: pre-line/);
-  assert.match(styles, /campaign-evidence-document/);
+  assert.match(source, /openDocument\.content\.split\('\\\\n'\)/);
+  assert.match(styles, /campaign-document-modal/);
+  assert.match(styles, /campaign-paper-letterhead/);
 });
 
 test('Chapter one baseline already includes the Chapter two Gewerbesteuer forecast', () => {
@@ -267,4 +269,27 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
   ]) assert.ok(spec.includes(chapter), `missing documented review: ${chapter}`);
   assert.match(spec, /E-Mail-Auszüge erhalten eine eigene Dokumentdarstellung/);
   assert.match(spec, /Mehrspaltige Zahlen- und Kontenübersichten/);
+});
+
+test('All 40 mission puzzles receive multiple case documents and three non-solving ancillary records', () => {
+  assert.match(source, /function buildPuzzleDocuments\(puzzle: Puzzle, chapterId: number, puzzleIndex: number\): CaseDocument\[\]/);
+  assert.match(source, /id: 'mail-context'/);
+  assert.match(source, /id: 'memo-context'/);
+  assert.match(source, /id: 'agenda-context'/);
+  assert.match(source, /ancillary: true/);
+  assert.match(source, /keine zusätzliche fachliche oder rechnerische Entscheidungsgrundlage/);
+  assert.match(source, /puzzleDocuments\.map\(doc =>/);
+  assert.match(source, /puzzleDocuments\.length/);
+  assert.match(source, /String\(chapterId\)\.padStart/);
+});
+
+test('Municipal officials retain one stable fictional identity across all chapters', () => {
+  assert.match(source, /mayor: 'Bürgermeisterin Dr\. Johanna Feld'/);
+  assert.match(source, /treasurer: 'Kämmerer Martin Reuter'/);
+  assert.match(source, /treasury: 'Leiterin Kämmerei Sabine Vogt'/);
+  assert.match(source, /tax: 'Amtsleiter Daniel Krüger'/);
+  assert.match(source, /building: 'Amtsleiterin Petra Seidel'/);
+  assert.match(source, /departmentByChapter: Record<number/);
+  assert.match(source, /Stadt Schluchz · Rathausplatz 1/);
+  assert.match(source, /campaign-paper-seal/);
 });
