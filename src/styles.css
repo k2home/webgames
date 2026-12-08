@@ -1265,3 +1265,7 @@
 .campaign-meeting-attachments li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e0e3e7;font-size:9px}
 .campaign-meeting-attachments li small{flex:none;color:#788292;font-family:ui-monospace,monospace}
 @media(max-width:600px){.campaign-memo-field{grid-template-columns:1fr;gap:5px}.campaign-meeting-meta{grid-template-columns:1fr 1fr}.campaign-meeting-meta>div:last-child{grid-column:1/-1}.campaign-archive-fields{grid-template-columns:1fr 1fr}.campaign-report-metrics{grid-template-columns:1fr 1fr}.campaign-paper .campaign-evidence-table{min-width:520px}}
+
+.campaign-meeting-agenda{margin:0;padding:0 0 0 24px;color:#303746}
+.campaign-meeting-agenda li{padding:7px 8px;border-bottom:1px solid #e0e3e7;font-size:10px;line-height:1.55}
+.campaign-meeting-agenda li::marker{font-weight:700;color:#5d6e84}
