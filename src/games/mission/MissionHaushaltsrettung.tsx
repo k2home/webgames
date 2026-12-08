@@ -487,7 +487,7 @@ puzzleDocumentContext.notice.supplementaryDocuments.push({
   presentationType: 'report',
   from: 'Stadtkasse · Team Zahlungsverkehr',
   subject: 'Zusammensetzung der erwarteten Ein- und Auszahlungen',
-  content: 'Erwartete Auszahlungen Januar 2027: Personal 2.100.000 €, Kreisumlage 1.600.000 €, Bauabschläge 1.400.000 €, übrige laufende Zahlungen 500.000 €. Summe: 5.600.000 €.\n\nErwartete Einzahlungen Januar 2027: Zuweisungen 1.500.000 €, Steuern 1.200.000 €, Gebühren und Entgelte 600.000 €, übrige Einzahlungen 500.000 €. Summe: 3.800.000 €.\n\nBei zwei größeren Einzahlungsterminen ist der Zahlungstag noch nicht bestätigt. Die Beträge sind in der Vorschau enthalten, dürfen bis zur Bestätigung aber nicht als taggenau gesicherter Kassenbestand behandelt werden. Die Übersicht enthält weder eine vollständige 13-Wochen-Vorschau noch eine abschließende Aussage über verfügbare Kredit- und Kassenmittel.',
+  content: 'Erwartete Auszahlungen Januar 2027: Personal 2.100.000 €, Kreisumlage 1.600.000 €, Bauabschläge 1.400.000 €, übrige laufende Zahlungen 500.000 €. Summe: 5.600.000 €.\n\nErwartete Einzahlungen Januar 2027: Zuweisungen 1.500.000 €, Steuern 1.200.000 €, Gebühren und Entgelte 600.000 €, übrige Einzahlungen 500.000 €. Summe: 3.800.000 €.\n\nBei zwei größeren Zahlungsterminen ist der genaue Zahlungstag noch nicht bestätigt. Die Beträge sind in der Vorschau enthalten, dürfen bis zur Bestätigung aber nicht als taggenau gesicherter Kassenbestand behandelt werden. Die Übersicht enthält weder eine vollständige 13-Wochen-Vorschau noch eine abschließende Aussage über verfügbare Kredit- und Kassenmittel.',
   origin: 'Stadtkasse · Zahlungsverkehr'
 });
 puzzleDocumentContext.gap.supplementaryDocuments.push({
