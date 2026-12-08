@@ -701,3 +701,8 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 ### Trennung von Sachbelegen und Lösungshinweisen
 
 Die Aufgaben-E-Mails aller 40 Rätsel wurden nochmals neutralisiert. Sie begründen den tatsächlichen Arbeitsanlass und bitten um eine Unterlage oder Rückmeldung, benennen aber weder die entscheidende Rechenoperation noch die richtige Einordnung. Die ergänzenden Aktenvermerke halten Bearbeitungsstand, offene Nachweise und nächste Schritte fest; sie enthalten keine entscheidenden Ergebnisbeträge und nehmen die Lösung nicht vorweg. Die zur Lösung erforderlichen Zahlen und Sachverhalte stehen in den jeweiligen Belegunterlagen. Eine Regressionstest-Prüfung sichert diese Trennung ab.
+
+
+### Bewertungsmethode der Maßnahmenmatrix
+
+Die qualitativen Werte in Kapitel 7 beruhen auf einer verwaltungsinternen Bewertungsmatrix mit drei gewichteten Kriterien: Leistungszugang 40 %, soziale Betroffenheit 35 % und Umsetzbarkeit 25 %. Die Kriterien werden jeweils auf einer Skala von 0 bis 10 bewertet; der gewichtete Wert wird auf eine ganze Zahl gerundet. Die dokumentierten Teilwerte ergeben A = 8, B = 4, C = 7 und D = 9. Die Skala ist eine nachvollziehbare Modellbewertung, keine repräsentative Bürgerbefragung und kein empirisch gemessener Zustimmungswert.
