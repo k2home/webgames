@@ -83,7 +83,7 @@ Alle Zahlen und Vorgänge sind erfunden. Der Haushaltsplan enthält einen Gewerb
 
 ### Szenen und Rätsel
 1. **Die Zahl im Vorbericht** – Die Spielenden prüfen Planansatz, Jahresprognose und bisherigen Zahlungseingang. Sie müssen erkennen, dass 9,1 Mio. € die aktuelle Jahreserwartung sind, 12,4 Mio. € der Planvergleichswert und 4,7 Mio. € lediglich den bis September realisierten Zahlungsstand beschreiben. Die Unterlagen warnen vor einer Doppelzählung bereits in der Prognose berücksichtigter Zahlungen.
-2. **Die Abweichung sauber überleiten** – Die Unterschreitung des Planansatzes wird aus 12,4 Mio. € minus 9,1 Mio. € ermittelt: 3,3 Mio. €. Die Aufgabe betont, dass eine Planabweichung nicht automatisch eine dauerhafte strukturelle Verschlechterung gleicher Höhe darstellt.
+2. **Die Abweichung sauber überleiten** – Die absolute Unterschreitung beträgt 3,3 Mio. €. Zusätzlich berechnen die Spielenden die relative Planabweichung bezogen auf den ursprünglichen Planansatz: 3,3 Mio. € ÷ 12,4 Mio. € = 26,6 %. Die Aufgabe betont, dass eine Planabweichung nicht automatisch eine dauerhafte strukturelle Verschlechterung gleicher Höhe darstellt.
 3. **Einmaleffekt oder strukturelle Lücke?** – Die Spielenden prüfen die vorläufige Ursachenüberleitung: 2,2 Mio. € Einmaleffekt, 0,6 Mio. € wirtschaftliche Entwicklung und 0,5 Mio. € Erstattungen/Herabsetzungen. Nach Herausrechnung des ausdrücklich einmaligen Anteils verbleiben 1,1 Mio. € als noch zu untersuchender Teil der Abweichung. Auch dieser Restbetrag ist nicht ohne weitere Prüfung als dauerhaft zu klassifizieren.
 4. **Die Prognose belastbar machen** – Die Spielenden wählen eine Szenariodarstellung, die 9,1 Mio. € als Basisszenario belässt, das Risiko von bis zu 0,8 Mio. € und die Chance von bis zu 0,3 Mio. € separat ausweist und den Vorjahres-Einmaleffekt nicht unbesehen fortschreibt.
 
@@ -91,7 +91,7 @@ Alle Zahlen und Vorgänge sind erfunden. Der Haushaltsplan enthält einen Gewerb
 Alle vier Rätsel verfügen über drei gestufte Hinweise. Die Hinweise führen von der Trennung der Datenarten über die rechnerische Überleitung zur Prüfung der Ursachen und Szenarien. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss hält fest: Die aktuelle Gewerbesteuerprognose liegt 3,3 Mio. € unter dem Planansatz; 2,2 Mio. € der vorläufigen Überleitung sind ausdrücklich als Einmaleffekt markiert, während 1,1 Mio. € aus weiteren Ursachen resultieren, deren Dauerhaftigkeit noch zu prüfen ist. Die nächste Spur führt zu einem kommunalen Bauprojekt und dessen Kostenentwicklung.
+Der Abschluss hält fest: Die aktuelle Gewerbesteuerprognose liegt 3,3 Mio. € bzw. 26,6 % unter dem Planansatz; 2,2 Mio. € der vorläufigen Überleitung sind ausdrücklich als Einmaleffekt markiert, während 1,1 Mio. € aus weiteren Ursachen resultieren, deren Dauerhaftigkeit noch zu prüfen ist. Die nächste Spur führt zu einem kommunalen Bauprojekt und dessen Kostenentwicklung.
 
 ### Fachliche Abgrenzung
 Die Angaben sind fiktive didaktische Vereinfachungen. Die Ursachenzerlegung ist eine Spielannahme und keine Aussage über reale Steuerpflichtige oder tatsächliche kommunale Steuerdaten. Eine unterjährige Zahlungssumme ist nicht ohne Weiteres mit einer Jahresprognose gleichzusetzen. Der als nicht einmalig klassifizierte Restbetrag ist nicht automatisch strukturell; die konkrete Prognosebildung hängt von den örtlichen Daten, Veranlagungsständen, Rechtsbehelfen, Vorauszahlungen und wirtschaftlichen Umständen ab.
@@ -106,8 +106,8 @@ Alle Zahlen und Vorgänge sind erfunden. Für den Neubau eines Stadtteilzentrums
 
 ### Szenen und Rätsel
 1. **Was kostet das Projekt wirklich?** – Die bereits gezahlten und noch vertraglich gebundenen Beträge bilden den ursprünglichen Kostenrahmen von 8,4 Mio. € ab. Die erwarteten Mehrkosten kommen hinzu; die aktuelle Gesamtkostenprognose beträgt 10,2 Mio. €.
-2. **Die Überschreitung beziffern** – Differenz zwischen 10,2 Mio. € Prognose und 8,4 Mio. € ursprünglichem Kostenrahmen berechnen: 1,8 Mio. €.
-3. **Woher kommen die Mehrkosten?** – Drei Kostenblöcke addieren und rechnerisch mit der Überschreitung abgleichen: 0,75 Mio. € + 0,45 Mio. € + 0,60 Mio. € = 1,8 Mio. €. Die unterschiedlichen Ursachen müssen anschließend getrennt bewertet werden.
+2. **Die Überschreitung beziffern** – Die absolute Überschreitung beträgt 1,8 Mio. €. Bezogen auf den ursprünglichen Kostenrahmen von 8,4 Mio. € entspricht das 21,4 %.
+3. **Woher kommen die Mehrkosten?** – Die drei Kostenblöcke ergeben 1,8 Mio. €. Die noch nicht beauftragten optionalen Wünsche von 0,6 Mio. € können aus dem Szenario herausgenommen werden. Ohne diese Wünsche verbleiben 1,2 Mio. € aus baulichen Befunden und prüfbedürftiger Preis-/Vertragsentwicklung.
 4. **Der nächste Beschluss** – Eine kontrollierte Vorgehensweise auswählen: optionale Wünsche zunächst zurückstellen, bereits eingegangene Verpflichtungen und notwendige Zusatzarbeiten prüfen und eine aktualisierte Kosten- und Finanzierungsentscheidung vorbereiten.
 
 ### Hilfesystem und Rückmeldung
@@ -125,19 +125,19 @@ Die Projekt- und Kostendaten sind fiktive didaktische Vereinfachungen. Die Aufga
 Das vierte Kapitel untersucht, ob und in welchem Umfang Fördermittel die Mehrkosten des Stadtteilzentrums abfedern können. Die Spielenden müssen förderfähige Kosten von Gesamtkosten unterscheiden, eine Förderquote samt Höchstbetrag berechnen und die verbleibende kommunale Finanzierungslast bestimmen. Zum Schluss erkennen sie das Risiko eines vorzeitigen Maßnahmenbeginns.
 
 ### Fiktive Ausgangslage
-Alle Zahlen und Bedingungen sind erfunden. Ein fiktives Förderprogramm erkennt innerhalb des Stadtteilzentrums höchstens 3.000.000 € als förderfähige Bemessungsgrundlage an. Die Förderquote beträgt 40 %, der Zuschuss ist auf 1.200.000 € begrenzt. Die aktuelle Gesamtkostenprognose des Projekts beträgt 10.200.000 €. Im fiktiven Förderbedingungen-Entwurf wird ein vorzeitiger Maßnahmenbeginn grundsätzlich als förderschädlich beschrieben, sofern keine ausdrückliche schriftliche Zustimmung vorliegt. Der Antrag ist eingereicht, ein Bewilligungsbescheid liegt noch nicht vor.
+Alle Zahlen und Bedingungen sind erfunden. Ein fiktives Förderprogramm erkennt innerhalb des Stadtteilzentrums höchstens 3.000.000 € als förderfähige Bemessungsgrundlage an. Die Förderquote beträgt 35 %, der Zuschuss ist auf 1.200.000 € begrenzt. Die aktuelle Gesamtkostenprognose des Projekts beträgt 10.200.000 €. Im fiktiven Förderbedingungen-Entwurf wird ein vorzeitiger Maßnahmenbeginn grundsätzlich als förderschädlich beschrieben, sofern keine ausdrückliche schriftliche Zustimmung vorliegt. Der Antrag ist eingereicht, ein Bewilligungsbescheid liegt noch nicht vor.
 
 ### Szenen und Rätsel
 1. **Was ist überhaupt förderfähig?** – Die Spielenden unterscheiden die gesamten Projektkosten von der begrenzten förderfähigen Bemessungsgrundlage. Im Szenario können höchstens 3,0 Mio. € in die Förderberechnung eingehen.
-2. **Den möglichen Zuschuss berechnen** – 40 % von 3,0 Mio. € ergeben 1,2 Mio. €. Der berechnete Betrag entspricht dem vorgegebenen Höchstbetrag.
-3. **Was bleibt bei der Stadt?** – Von 10,2 Mio. € Gesamtkosten wird ein vollständig bewilligter Zuschuss von 1,2 Mio. € abgezogen. Der verbleibende kommunale Finanzierungsbedarf beträgt 9,0 Mio. €.
+2. **Den möglichen Zuschuss berechnen** – 35 % von 3,0 Mio. € ergeben 1,05 Mio. €. Der berechnete Betrag liegt unter dem vorgegebenen Höchstbetrag von 1,2 Mio. €.
+3. **Was bleibt bei der Stadt?** – Von 10,2 Mio. € Gesamtkosten sind 3,1 Mio. € bereits bezahlt. Nach unterstellter vollständiger Bewilligung von 1,05 Mio. € verbleiben 6,05 Mio. € Finanzierungsbedarf ab heute. Der kumulierte kommunale Anteil über die gesamte Laufzeit beträgt 9,15 Mio. €.
 4. **Der riskante nächste Schritt** – Die Spielenden erkennen, dass ein eingereichter Förderantrag noch keine Bewilligung ist. Vor der Vergabe muss der Bewilligungsstand geprüft werden; ein vorzeitiger Maßnahmenbeginn benötigt nach den fiktiven Bedingungen gegebenenfalls eine vorherige ausdrückliche schriftliche Zustimmung.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss stellt klar, dass selbst bei vollständiger Bewilligung 9,0 Mio. € kommunal zu finanzieren wären. Die Kampagne führt anschließend zur Frage, welche Leistungen und Aufgaben die Stadt angesichts des Konsolidierungsdrucks überhaupt verändern kann.
+Der Abschluss stellt klar, dass der kumulierte kommunale Anteil bei vollständiger Bewilligung 9,15 Mio. € beträgt und ab heute noch 6,05 Mio. € zu finanzieren wären. Die Kampagne führt anschließend zur Frage, welche Leistungen und Aufgaben die Stadt angesichts des Konsolidierungsdrucks überhaupt verändern kann.
 
 ### Fachliche Abgrenzung
 Förderquote, Höchstbetrag, Bemessungsgrundlage und Nebenbestimmungen sind vollständig fiktiv. Im echten Fall bestimmen allein der konkrete Förderbescheid, die Richtlinie und die einschlägigen Nebenbestimmungen die Förderfähigkeit und die Regeln zum Maßnahmenbeginn. Das Spiel ersetzt keine zuwendungs- oder vergaberechtliche Prüfung.
@@ -154,15 +154,15 @@ Für das nächste Haushaltsjahr sind 260.000 € für das Sommerfest vorgesehen,
 
 ### Szenen und Rätsel
 1. **Was ist wirklich disponibel?** – Die Spielenden erkennen anhand der ausdrücklich vorgegebenen Aktenlage das freiwillige Sommerfest als die Position ohne individuellen gesetzlichen Leistungsanspruch und ohne längerfristige vertragliche Bindung.
-2. **Die realistische Einsparung** – Die noch nicht gebundenen Beträge werden ermittelt: 260.000 € − 80.000 € = 180.000 € sowie 420.000 € − 120.000 € = 300.000 €. Zusammen ergibt das einen rechnerischen Spielraum von 480.000 €.
-3. **Einmalig oder dauerhaft?** – Die einmalige Möblierungsbeschaffung von 70.000 € wird von der möglichen jährlichen Entlastung durch eine dauerhaft reduzierte Leistung von 480.000 € unterschieden.
+2. **Die realistische Einsparung** – Der rechnerische Brutto-Jahresansatz beträgt 480.000 €. Bei einem Wirksamwerden zum 1. Juli sind im ersten Jahr nur 240.000 € erreichbar; nach 40.000 € einmaligen Abwicklungs- und Übergangskosten bleiben 200.000 € Nettoentlastung 2027. Für volle Folgejahre werden 440.000 € Nettoeffekt angesetzt.
+3. **Einmalig oder dauerhaft?** – Die einmalige Möblierungsbeschaffung von 70.000 € wird von der wiederkehrenden Nettoentlastung von 440.000 € pro vollem Folgejahr unterschieden. Über drei Jahre ergeben sich 200.000 € + 440.000 € + 440.000 € + einmalig 70.000 € = 1,15 Mio. €.
 4. **Kein Kahlschlag per Rundschreiben** – Die Spielenden wählen eine sachgerechte Vorgehensweise: Rechtsgrundlagen, Anspruchslagen, Verträge, Bindungsfristen und Auswirkungen prüfen und anschließend priorisierte Maßnahmen mit getrennten Einmal- und Dauereffekten vorlegen.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss stellt die rechnerisch mögliche Entlastung von 480.000 € unter den konkreten Fallannahmen dar und unterscheidet sie von der einmaligen Möblierungsersparnis. Kapitel 6 führt anschließend zu einer fehlerhaften Rechnung, die den tatsächlichen Konsolidierungsbedarf verzerrt.
+Der Abschluss stellt die Nettoentlastung von 200.000 € im ersten Jahr und 440.000 € pro vollem Folgejahr dar. Die einmalige Möblierungsersparnis von 70.000 € wird nicht als wiederkehrender Betrag fortgeschrieben. Kapitel 6 führt anschließend zu einer fehlerhaften Rechnung, die den tatsächlichen Konsolidierungsbedarf verzerrt.
 
 ### Fachliche Abgrenzung
 Die rechtliche Einordnung einzelner Angebote ist nicht verallgemeinerbar. Sie gilt ausschließlich so, wie sie in dieser fiktiven Fallakte vorgegeben ist. In einer realen Kommune hängen Pflichtigkeit, Ausgestaltung und Änderbarkeit von Rechtsgrundlagen, konkreten Anspruchslagen, Verträgen, Satzungen, Förderbedingungen und tatsächlichen Umständen ab. Auch als freiwillig bezeichnete Angebote können rechtliche oder vertragliche Bindungen und erhebliche Folgewirkungen haben. Das Kapitel ersetzt keine rechtliche Einzelfallprüfung.
@@ -173,19 +173,19 @@ Die rechtliche Einordnung einzelner Angebote ist nicht verallgemeinerbar. Sie gi
 Das sechste Kapitel ist eine kleine interne Zahlenprüfung. Eine bereits weitergegebene Haushaltsübersicht enthält eine Doppelzählung. Die Spielenden müssen den Fehler in einer Datenzeile erkennen, die Prognose neu berechnen, die Fehlerhöhe bestimmen und eine transparente Korrektur veranlassen.
 
 ### Fiktive Ausgangslage
-Alle Beträge und Vorgänge sind erfunden. Eine Übersicht startet mit einem ursprünglichen Aufwandsplan von 52.100.000 €. Zusätzlich werden eine Personalprognose von 450.000 €, eine Energieprognose von 300.000 €, erwartete Erstattungen von 150.000 € und offene Bestellungen von 400.000 € addiert. Der Hinweis in der Tabelle hält ausdrücklich fest, dass die offenen Bestellungen bereits im ursprünglichen Planansatz enthalten sind. Die versandte Übersicht weist deshalb 53.400.000 € aus; korrekt wären nach den übrigen Annahmen 53.000.000 €.
+Alle Beträge und Vorgänge sind erfunden. Eine Übersicht startet mit einem ursprünglichen Aufwandsplan von 52.100.000 €. Zusätzlich werden Mehrbelastungen von 450.000 €, 300.000 € und 150.000 € sowie zwei Verbesserungen von 120.000 € und 80.000 € ausgewiesen. Die offenen Bestellungen von 400.000 € sind bereits im Ausgangsplan enthalten. Die Nettoveränderung beträgt 700.000 €; korrekt sind 52.800.000 €.
 
 ### Szenen und Rätsel
 1. **Die verdächtige Zusatzzeile** – Die Spielenden identifizieren die offenen Bestellungen von 400.000 € als doppelt gezählte Position, da diese bereits im ursprünglichen Planansatz enthalten sind.
-2. **Die korrigierte Summe** – Die zusätzlichen Veränderungen von 450.000 €, 300.000 € und 150.000 € ergeben zusammen 900.000 €. Zusammen mit dem ursprünglichen Plan von 52.100.000 € ergibt sich eine korrigierte Aufwandsprognose von 53.000.000 €.
-3. **Wie stark war der Fehler?** – Die Differenz zwischen versandter Summe (53.400.000 €) und korrigierter Summe (53.000.000 €) beträgt 400.000 €.
+2. **Die korrigierte Summe** – Drei Mehrbelastungen von 450.000 €, 300.000 € und 150.000 € werden um zwei Verbesserungen von 120.000 € und 80.000 € reduziert. Die Nettoveränderung beträgt 700.000 €; zusammen mit dem ursprünglichen Plan ergibt sich eine korrigierte Aufwandsprognose von 52.800.000 €.
+3. **Wie stark war der Fehler?** – Die Differenz zwischen versandter Summe (53.400.000 €) und korrigierter Summe (52.800.000 €) beträgt 600.000 €. Sie umfasst 400.000 € Doppelzählung und 200.000 € übersehene Verbesserungen.
 4. **Was muss jetzt passieren?** – Die Spielenden wählen eine nachvollziehbare Korrektur: Berechnung und Datenherkunft dokumentieren, betroffene Empfänger aktiv informieren und prüfen, ob die Doppelzählung auch in weiteren Auswertungen enthalten ist.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss stellt die korrigierte Prognose von 53,0 Mio. € und die Überhöhung von 400.000 € gegenüber. Der nächste Abschnitt behandelt die Frage, wie finanzielle Maßnahmen gestaltet und gegenüber unterschiedlichen Interessen vertreten werden können.
+Der Abschluss stellt die korrigierte Prognose von 52,8 Mio. € und die Überhöhung von 600.000 € gegenüber. Der nächste Abschnitt behandelt die Frage, wie finanzielle Maßnahmen gestaltet und gegenüber unterschiedlichen Interessen vertreten werden können.
 
 ### Fachliche Abgrenzung
 Die Tabelle ist eine fiktive didaktische Konstruktion. In realen Haushalts- und Finanzberichten müssen Datenherkunft, Buchungsstand, Periodenzuordnung und Abgrenzung anhand der jeweils gültigen Systeme und Unterlagen geprüft werden. Der Fall behauptet nicht, dass offene Bestellungen generell zusätzlich oder generell nicht zusätzlich zu einem Planansatz zu berücksichtigen sind; entscheidend ist hier allein die ausdrückliche Angabe, dass sie in diesem Beispiel bereits enthalten sind.
@@ -202,19 +202,19 @@ Alle Zahlen und Akzeptanzwerte sind erfunden. Vier Maßnahmen stehen zur Diskuss
 - **C – Neupriorisierung eines Förderbudgets:** 220.000 € wiederkehrende jährliche Entlastung, modellierte Akzeptanz 7/10.
 - **D – Verschiebung einer einmaligen Gerätebeschaffung:** 150.000 € einmalige Entlastung, modellierte Akzeptanz 9/10.
 
-Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € wiederkehrende jährliche Entlastung und eine durchschnittliche Akzeptanz von mindestens 7,5/10.
+Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € wiederkehrende jährliche Entlastung und einen gewichteten qualitativen Bewertungsindikator von mindestens 7,5/10. Die drei Kriterien sind Leistungszugang (40 %), soziale Betroffenheit (35 %) und Umsetzbarkeit (25 %); der gewichtete Wert wird auf eine ganze Zahl gerundet. Eine gleich hohe Vergleichsvariante E erreicht 7,4 und verfehlt damit die qualitative Schwelle.
 
 ### Szenen und Rätsel
 1. **Was trägt dauerhaft?** – Die Spielenden erkennen, dass die verschobene Gerätebeschaffung D nur einmalig entlastet und daher nicht als wiederkehrende jährliche Einsparung angesetzt werden darf.
 2. **Das tragfähige Maßnahmenpaket** – Die Kombination A + C erfüllt beide Vorgaben: 280.000 € + 220.000 € = 500.000 € jährlich; die durchschnittliche modellierte Akzeptanz beträgt (8 + 7) ÷ 2 = 7,5/10.
-3. **Die Wirkung beziffern** – Die jährliche Entlastung des ausgewählten Pakets wird nochmals mit 500.000 € berechnet.
+3. **Die Wirkung beziffern** – A startet am 1. April und wirkt 2027 neun Monate (210.000 €); C startet am 1. Juli und wirkt sechs Monate (110.000 €). Nach 60.000 € einmaligen Einführungskosten beträgt die Nettoentlastung 2027 260.000 €. Der volle Jahreswert von 500.000 € wird erst bei ganzjähriger Wirkung erreicht.
 4. **Mehr als eine Zahl** – Die Spielenden wählen eine transparente Darstellung, die finanzielle Wirkung, betroffene Leistungen, Annahmen und Unsicherheiten offenlegt, Betroffene einbezieht und eine spätere Wirkungskontrolle vorsieht.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss dokumentiert das ausgewählte Modellpaket mit 500.000 € jährlicher Entlastung und einem Akzeptanzmittelwert von 7,5/10. Die Spielenden erfahren ausdrücklich, dass Modellwerte keine echte Bürgerbefragung oder politische Entscheidung ersetzen. Kapitel 8 führt die zuvor erarbeiteten Bausteine zu einem umfassenden Rettungsplan zusammen.
+Der Abschluss dokumentiert das ausgewählte Modellpaket mit 500.000 € jährlicher Bruttowirkung bei ganzjähriger Umsetzung und 260.000 € Nettoentlastung im ersten Jahr 2027. Der gewichtete Modellindikator beträgt mindestens 7,5/10. Die Spielenden erfahren ausdrücklich, dass Modellwerte keine echte Bürgerbefragung oder politische Entscheidung ersetzen. Kapitel 8 führt die zuvor erarbeiteten Bausteine zu einem umfassenden Rettungsplan zusammen.
 
 ### Fachliche Abgrenzung
 Die Akzeptanzwerte sind reine Spielannahmen und keine empirischen Daten. Die Entscheidungsmatrix ist ein didaktisches Werkzeug, keine objektive politische Rangliste. In der Realität müssen finanzielle Wirkung, rechtliche Umsetzbarkeit, Verteilungswirkungen, Qualität der Leistungen, Beteiligung und politische Verantwortung im konkreten Zusammenhang bewertet werden.
@@ -229,23 +229,23 @@ Alle Beträge stammen aus den vorherigen fiktiven Kapiteln:
 - 3.500.000 € vorläufiger ordentlicher Fehlbetrag aus Kapitel 1.
 - 3.300.000 € Gewerbesteuerabweichung gegenüber dem Planansatz aus Kapitel 2.
 - 1.800.000 € prognostizierte Mehrkosten des Bauprojekts aus Kapitel 3.
-- 1.200.000 € möglicher projektbezogener Förderzuschuss aus Kapitel 4.
-- 480.000 € mögliche jährliche Einsparung aus noch nicht gebundenen freiwilligen Angeboten aus Kapitel 5.
+- 1.050.000 € möglicher projektbezogener Förderzuschuss aus Kapitel 4.
+- 440.000 € mögliche wiederkehrende Netto-Jahreswirkung aus freiwilligen Angeboten aus Kapitel 5; im ersten Jahr 2027 nur 200.000 €.
 - 500.000 € mögliche jährliche Einsparung aus dem Maßnahmenpaket A + C aus Kapitel 7.
 
 Die Werte beschreiben unterschiedliche Sachverhalte. Insbesondere sind eine bereits in der Ausgangslage enthaltene Ertragsabweichung, projektbezogene Finanzierung und Investitionsmehrkosten keine zusätzlichen jährlichen Einsparungen des laufenden Ergebnisses.
 
 ### Szenen und Rätsel
-1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden wiederkehrenden Verbesserungsansätze aus Kapitel 5 und 7: 480.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
-2. **Die jährliche Wirkung** – Die beiden Maßnahmenpakete ergeben zusammen 980.000 € mögliche wiederkehrende jährliche Entlastung.
-3. **Die Lücke bleibt sichtbar** – Vom Ausgangsfehlbetrag von 3.500.000 € werden 980.000 € abgezogen. Es verbleibt ein rechnerischer Fehlbetrag von 2.520.000 €.
+1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden wiederkehrenden Netto-Volljahreswerte aus Kapitel 5 und 7: 440.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
+2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € Nettoentlastung. Der spätere Volljahreslaufzeiteffekt beträgt 440.000 € + 500.000 € = 940.000 €.
+3. **Die Lücke bleibt sichtbar** – Vom Ausgangsfehlbetrag von 3.500.000 € werden im Jahr 2027 460.000 € Nettoentlastung abgezogen. Es verbleibt ein rechnerischer Fehlbetrag von 3.040.000 €. Bei voller Jahreswirkung der Maßnahmen läge der rechnerische Rest bei 2.560.000 €.
 4. **Ein ehrlicher Rettungsplan** – Die Spielenden wählen eine Darstellung, die Potenziale, Beschlüsse und realisierte Wirkungen unterscheidet, Umsetzungsbedingungen und Risiken offenlegt und die verbleibende Lücke ausdrücklich benennt.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Rettungsplan weist 980.000 € mögliche jährliche Verbesserungen aus, lässt aber einen rechnerischen Fehlbetrag von 2.520.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
+Der Rettungsplan weist 460.000 € mögliche Nettoentlastung für 2027 und einen späteren Volljahreslaufzeiteffekt von 940.000 € aus. Für 2027 bleibt ein rechnerischer Fehlbetrag von 3.040.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
 
 ### Fachliche Abgrenzung
 Die Zusammenführung ist eine vereinfachte Spielrechnung. Sie unterstellt, dass die Maßnahmen bei vollständiger Umsetzung tatsächlich in der angegebenen Höhe und im relevanten Zeitraum wirken. Eine echte Haushaltskonsolidierung müsste unter anderem Periodenwirkung, Umsetzungszeitpunkt, Wechselwirkungen, Rechtslage, Beschlüsse und weitere Haushaltspositionen berücksichtigen. Die Kapitelwerte dürfen nicht als fachliche Haushaltsprognose einer realen Kommune verwendet werden.
@@ -266,14 +266,14 @@ Ein Betriebskostenblatt weist für das erweiterte Angebot jährliche Personalauf
 ### Szenen und Rätsel
 1. **Die Chronologie der Krise** – Die Spielenden ordnen die drei Aktenstationen richtig: laufende Angebotserweiterung 2020, einmalige Nachzahlung 2021, Fortschreibung in der Planung 2022.
 2. **Der Denkfehler im Haushalt** – Die Spielenden erkennen, dass eine einmalige Einnahme zur dauerhaften Finanzierung wiederkehrender Ausgaben verwendet und später als wiederkehrend behandelt wurde.
-3. **Die Folgekosten beziffern** – Die jährlichen Kosten von 350.000 €, 250.000 € und 100.000 € werden zu 700.000 € addiert.
+3. **Die Folgekosten beziffern** – Die jährlichen Kosten von 350.000 €, 250.000 € und 100.000 € werden zu 700.000 € addiert. Über drei volle Betriebsjahre ergibt das 2.100.000 € kumulierte Belastung.
 4. **Die Lehre für die Zukunft** – Die Spielenden wählen eine tragfähige Planungsregel: Einmalige und wiederkehrende Erträge getrennt planen, dauerhafte Ausgaben mit wiederkehrenden Finanzierungsquellen unterlegen und mehrjährige Annahmen regelmäßig aktualisieren.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss fasst den strukturellen Fehler und die jährlichen Folgekosten von 700.000 € zusammen. Kapitel 10 bildet die abschließende Sitzung: Das Krisenteam muss die Ursachen erklären, den bisherigen Maßnahmenplan einordnen und einen verantwortbaren Ausblick vertreten.
+Der Abschluss fasst den strukturellen Fehler und die jährlichen Folgekosten von 700.000 € zusammen; über drei volle Betriebsjahre entstehen 2,1 Mio. €. Kapitel 10 bildet die abschließende Sitzung: Das Krisenteam muss die Ursachen erklären, den bisherigen Maßnahmenplan einordnen und einen verantwortbaren Ausblick vertreten.
 
 ### Fachliche Abgrenzung
 Die Archivakte ist eine fiktive didaktische Konstruktion. Sie illustriert das Risiko, einmalige Erträge als dauerhafte Finanzierungsgrundlage für wiederkehrende Aufwendungen zu behandeln. Sie behauptet nicht, dass die beschriebenen Entscheidungen oder Beträge in einer realen Kommune vorgekommen seien. Die konkrete Bewertung einer Haushaltsplanung erfordert die vollständigen Unterlagen und die örtlichen Rahmenbedingungen.
@@ -288,18 +288,18 @@ Die Abschlussvorlage fasst die fiktiven Ergebnisse zusammen:
 - Ausgangsfehlbetrag im ordentlichen Ergebnis: 3.500.000 €.
 - Gewerbesteuerprognose unter dem Planansatz: 3.300.000 €; diese Abweichung ist Teil der Ertragslage und nicht zusätzlich zum ursprünglichen Fehlbetrag zu addieren.
 - Prognostizierte Mehrkosten des Investitionsprojekts: 1.800.000 €.
-- Möglicher projektbezogener Förderzuschuss: 1.200.000 €, noch unter den fiktiven Förderbedingungen.
-- Identifiziertes Maßnahmenpotenzial: 980.000 € jährlich, noch nicht vollständig beschlossen oder realisiert.
-- Rechnerisch verbleibender Fehlbetrag nach vollständiger Wirkung der beiden Maßnahmenpakete: 2.520.000 €.
+- Möglicher projektbezogener Förderzuschuss: 1.050.000 €, noch nicht bewilligt.
+- Realistische Nettoentlastung 2027: 460.000 €; späterer Volljahreslaufzeiteffekt: 940.000 €, noch nicht vollständig beschlossen oder realisiert.
+- Rechnerisch verbleibender Fehlbetrag 2027: 3.040.000 €.
 
 ### Szenen und Rätsel
 1. **Die vollständige Lage** – Die Spielenden wählen die fachlich korrekte Zusammenfassung: Der Ausgangsfehlbetrag bleibt die zentrale Ergebnisgröße; die Gewerbesteuerabweichung erklärt einen Teil der Ertragslage, während Bauprojektmehrkosten und Fördermittel in einer getrennten Projekt- und Finanzierungsbetrachtung stehen.
 2. **Potenzial ist noch kein Ergebnis** – Die Spielenden unterscheiden identifizierte Maßnahmenpotenziale von politischen Beschlüssen, Umsetzungsbeginn und tatsächlich erreichten Wirkungen.
-3. **Der Beschlussvorschlag** – Die verbleibende Lücke von 2.520.000 € wird offen ausgewiesen. Weitere strukturelle Optionen werden mit den Fachbereichen geprüft, ihre rechtlichen, finanziellen und sozialen Folgen bewertet und mit Zeitplan sowie Kontrollpunkten vorgelegt.
+3. **Der Beschlussvorschlag** – Die verbleibende Lücke von 3.040.000 € für 2027 wird offen ausgewiesen. Weitere strukturelle Optionen werden mit den Fachbereichen geprüft, ihre rechtlichen, finanziellen und sozialen Folgen bewertet und mit Zeitplan sowie Kontrollpunkten vorgelegt.
 4. **Die letzte Entscheidung** – Die Spielenden wählen zwischen drei strategischen Ausgängen:
-   - **Der ehrliche Neustart:** Die Lücke wird transparent benannt. Maßnahmen werden stufenweise umgesetzt, weitere strukturelle Optionen geprüft und Wirkungen regelmäßig kontrolliert. Die Stadt erreicht keinen sofortigen Triumph, gewinnt aber eine belastbare Grundlage für Vertrauen.
-   - **Der schnelle Kompromiss:** Einmalige Entlastungen und Verschiebungen verschaffen kurzfristig Zeit. Die strukturelle Lücke bleibt jedoch bestehen und muss später erneut bearbeitet werden.
-   - **Der Schönwetterhaushalt:** Unterschiedliche Finanzgrößen und noch nicht realisierte Potenziale werden schöngerechnet. Die Darstellung hält einer späteren Prüfung nicht stand und beschädigt das Vertrauen.
+   - **Der transparente Stufenplan:** Die verbleibende Lücke wird offen ausgewiesen; Maßnahmen werden gestaffelt umgesetzt und quartalsweise kontrolliert. Weitere Optionen werden mit Rechts-, Sozial- und Finanzfolgen geprüft.
+   - **Die gezielte Leistungspriorisierung:** Einzelne Angebote werden spürbar reduziert, um schneller wiederkehrende Entlastungen zu erreichen. Die Folgen für Nutzergruppen und Übergangsregelungen müssen offen behandelt werden.
+   - **Das begrenzte Übergangsjahr:** Nicht dringliche Investitionen werden verschoben und eine befristete Überbrückung genutzt. Das erhält zentrale Angebote vorerst, schließt die strukturelle Lücke aber nicht automatisch.
 
 Alle drei Entscheidungen schließen die Kampagne ab; sie unterscheiden sich in ihren erzählerischen Konsequenzen. Es gibt keine Punktestrafe und keinen Zwang, nur das „richtige“ Ende zu wählen.
 
@@ -310,7 +310,7 @@ Die ersten drei Rätsel verfügen über je drei gestufte Hinweise. Bei der letzt
 Nach der letzten Wahl zeigt die Abschlussansicht den gewählten Ausgang mit einer eigenen Zusammenfassung. Die Kampagne ist nach Abschluss von Kapitel 10 vollständig beendet. Bereits abgeschlossene Kapitel bleiben über die Kampagnenübersicht erneut aufrufbar.
 
 ### Fachliche Abgrenzung
-Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 2.520.000 € ist eine vereinfachte Rechengröße unter der Annahme, dass beide Maßnahmenpakete vollständig und dauerhaft wirken. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
+Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 3.040.000 € für 2027 ist eine vereinfachte Rechengröße unter den zeitanteiligen Nettoeffekten. Der spätere Volljahreslaufzeiteffekt von 940.000 € setzt vollständige und dauerhafte Umsetzung voraus. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
 
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
