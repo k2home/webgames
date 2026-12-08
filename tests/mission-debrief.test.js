@@ -36,7 +36,7 @@ test('Chapter one progress and correct verification survive browser reloads', ()
 });
 
 test('Chapter one explains the difference between result, investment finance and liquidity', () => {
-  assert.match(source, /Ergebnisgröße, investitionsbezogene Finanzierung und stichtagsbezogener Liquiditätsbestand/);
+  assert.match(source, /Die drei Werte beschreiben unterschiedliche Größen: ordentliches Ergebnis, investitionsbezogene Finanzierung und Liquiditätsbestand zum Stichtag/);
   assert.match(source, /Ein Kredit ist kein Ertrag/);
   assert.match(spec, /kein Rechtsrat oder Ersatz für die konkrete Haushaltsplanung/);
 });
@@ -157,7 +157,7 @@ test('Chapter eight integrates earlier measures and preserves the remaining defi
 
 test('Chapter eight does not confuse grants and forecast variances with recurring savings', () => {
   assert.match(source, /projektbezogen und die Mehrkosten betreffen das Investitionsprojekt/);
-  assert.match(source, /verbleibenden Fehlbetrag von 2\.520\.000 € offen benennen/);
+  assert.match(source, /Der ursprüngliche Fehlbetrag beträgt 3,5 Mio\. €\. Die Gewerbesteuerabweichung ist Teil der Ertragslage/);
   assert.match(source, /8: chapterEightPuzzles/);
 });
 
