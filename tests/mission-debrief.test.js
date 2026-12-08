@@ -423,6 +423,10 @@ test('Chapters eight and ten keep the corrected full-year potential separate fro
   assert.match(source, /Späterer Volljahreslaufzeiteffekt: 480\\.000 € \\+ 500\\.000 € = 980\\.000 €/);
   assert.match(source, /rechnerischer Restfehlbetrag 2027: 3\\.740\\.000 €/);
   assert.match(source, /Maßnahmenpotenzial im Volljahreslauf: 980\\.000 € rechnerisches jährliches Potenzial/);
+  assert.ok(source.includes('aktualisierte Lücke auf 4.200.000 €'));
+  assert.ok(source.includes('3.740.000 €'));
+  assert.ok(source.includes('3.220.000 €'));
+  assert.ok(source.includes('extra-plan-revenue-bridge'));
 });
 
 test('Correct numeric reply positions vary across the mission instead of always appearing first', () => {
