@@ -553,7 +553,6 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   const date = '03. Dezember 2026';
   const ref = `SZ-${String(chapterId).padStart(2, '0')}-${String(puzzleIndex + 1).padStart(2, '0')}/2026`;
   const sender = department.lead;
-  const recipient = department.clerk;
   const mailSubjects: Record<number, string> = {
     1: 'Aktueller Stand zum Haushaltsentwurf', 2: 'Rückmeldungen aus der Steuerstelle',
     3: 'Projektstand Stadtteilzentrum', 4: 'Unterlagen zum Förderprogramm',
@@ -581,14 +580,20 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   ]]));
   const docs: CaseDocument[] = [{
     id: 'request-email', title: 'E-Mail · ' + mailSubjects[chapterId], kind: 'E-Mail', date, reference: ref + '-E1',
-    from: sender, to: recipient, subject: mailSubjects[chapterId],
-    content: 'Hallo ' + firstNameOf(recipient) + ',\n\n' + mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length] + '\n\n' + mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length] + '\n\nViele Grüße\n' + sender + '\n' + department.name + ' · Stadt Schluchz'
+    from: sender, to: `${playerName} · Sachbearbeitung Haushalt`, subject: mailSubjects[chapterId],
+    content: `Hallo ${playerName},\\n\\n${mailBodies[chapterId][puzzleIndex % mailBodies[chapterId].length]}\\n\\n${mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]}\\n\\nViele Grüße\\n${sender}\\n${department.name} · Stadt Schluchz`
   }];
   (puzzle.evidence || []).forEach((item, index) => {
     const title = item.split(/[,:–—]/)[0].trim();
     const isEmail = /^E-Mail/i.test(item);
     const kind = isEmail ? 'E-Mail' : /bericht|übersicht|kontenblatt|prognose|kostenblatt/i.test(item) ? 'Bericht / Auswertung' : /vermerk|prüfhinweis|kontrollhinweis/i.test(item) ? 'Aktenvermerk' : 'Aktenauszug';
-    docs.push({ id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, date, reference: `${ref}-A${index + 1}`, from: department.lead, to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz', subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`, content: isEmail ? 'Hallo ' + firstNameOf(department.clerk) + ',\n\n' + item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '') + '\n\nViele Grüße\n' + department.lead : item.replace(/;\s+/g, ';\n') });
+    docs.push({
+      id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, date, reference: `${ref}-A${index + 1}`,
+      from: department.lead,
+      to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz',
+      subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`,
+      content: isEmail ? `Hallo ${playerName},\\n\\n${item.replace(/^E-Mail[^:]*:\\s*/, '').replace(/^„|“$/g, '')}\\n\\nViele Grüße\\n${department.lead}` : item.replace(/;\\s+/g, ';\\n')
+    });
   });
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', date, reference: `${ref}-T1`, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
   docs.push({
@@ -632,7 +637,6 @@ function readSavedState(): CampaignState {
     return { ...initialState, ...saved, playerName: typeof saved.playerName === 'string' && playerNames.includes(saved.playerName) ? saved.playerName : initialState.playerName, completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter(n => Number.isInteger(n) && n >= 1 && n <= 10))] : [], chapterProgress: saved.chapterProgress && typeof saved.chapterProgress === 'object' ? saved.chapterProgress : {} };
   } catch { return initialState; }
 }
-function firstNameOf(value: string) { return value.replace(/^(?:Bürgermeisterin|Kämmereileiterin|Kämmerer|Leiterin|Amtsleiterin|Amtsleiter|Fördermittelkoordinatorin|Fachbereichsleiterin|Rechnungsprüfer|Büroleiterin)\s+/, '').split(' ').slice(-2)[0]; }
 function normalizeAnswer(value: string) { return value.trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.').toLowerCase(); }
 
 const numericReplyOptions: Record<string, ReplyOption[]> = {
