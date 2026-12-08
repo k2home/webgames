@@ -95,7 +95,7 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
 
 test('Campaign content registry includes chapter four and its funding debrief', () => {
   assert.match(source, /4: chapterFourPuzzles/);
-  assert.match(source, /4: 'Die Förderakte verspricht im fiktiven Szenario höchstens 1,2 Mio/);
+  assert.match(source, /4: 'Nach dem Programmentwurf könnten höchstens 1,2 Mio/);
   assert.match(source, /current\.chapterProgress\[selectedChapter\]/);
 });
 
@@ -109,7 +109,7 @@ test('Chapter five covers duty classification, binding commitments and recurring
 });
 
 test('Chapter five legal caveat limits classifications to the fictional case file', () => {
-  assert.match(source, /ausdrücklich vorgegebenen Annahmen dieser fiktiven Akte/);
+  assert.match(source, /Rechtsstelle hat Anspruchsgrundlage und Voraussetzungen in der Einzelfallakte geprüft/);
   assert.match(spec, /nicht verallgemeinerbar/);
   assert.match(source, /5: chapterFivePuzzles/);
 });
@@ -136,7 +136,7 @@ test('Chapter seven models recurring savings, acceptance and transparent decisio
   assert.match(source, /Die Wirkung beziffern/);
   assert.match(source, /Mehr als eine Zahl/);
   assert.match(source, /answer: '500000'/);
-  assert.match(source, /durchschnittliche Akzeptanz von mindestens 7,5/);
+  assert.match(source, /durchschnittlichen qualitativen Bewertungsindikator von mindestens 7,5/);
   assert.match(spec, /Kapitel 7 – Der politische Preis/);
 });
 
@@ -256,9 +256,9 @@ test('Case file documents open in a modal and preserve readable source formattin
 });
 
 test('Chapter one baseline already includes the Chapter two Gewerbesteuer forecast', () => {
-  assert.match(source, /aktualisierte Gewerbesteuer-Jahresprognose von 9,1 Mio/);
-  assert.match(source, /Die Absenkung auf die aktuelle Prognose wurde bereits im Vorbericht aus Kapitel 1 verarbeitet/);
-  assert.match(source, /Die 9,1 Mio\. € sind bereits in den 48,6 Mio\. € ordentlichen Erträgen aus Kapitel 1 enthalten/);
+  assert.match(source, /für 2027 angesetzten Gewerbesteuerwert von 9,1 Mio/);
+  assert.match(source, /als vorsichtige Planungsgrundlage auch für den Gewerbesteueransatz 2027 im Vorbericht aus Kapitel 1 übernommen/);
+  assert.match(source, /Gewerbesteueransatz 2027 von 9\.100\.000 € verwendet bereits die aktualisierte Prognosebasis aus 2026/);
   assert.match(spec, /Wichtige rechnerische Abstimmung zwischen Kapitel 1 und 2/);
 });
 
