@@ -6,7 +6,7 @@ type EndingOption = { id: string; label: string; title: string; explanation: str
 type Puzzle = { id: string; title: string; scene: string; task: string; evidence?: string[]; evidenceTable?: { title: string; columns: [string, string, string]; rows: [string, string, string][] }; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
 type ReplyOption = { value: string; body: string };
 type CaseDocument = { id: string; title: string; kind: string; date: string; reference: string; from: string; to: string; subject: string; content: string; table?: { columns: string[]; rows: string[][] }; };
-type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
+type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; responses?: Record<string, string>; };
 type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; playerName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
 const playerNameSuggestions = ['Mara Berger', 'Robin Weber'];
@@ -628,7 +628,7 @@ const chapterSummaries: Record<number, string> = {
 };
 
 const initialState: CampaignState = { started: false, mode: 'solo', groupName: 'Unser Kämmerei-Team', playerName: playerNameSuggestions[0], completed: [], activeChapter: 1, chapterProgress: {} };
-const initialChapterProgress = (): ChapterProgress => ({ step: 0, solved: [], verified: [], hints: {} });
+const initialChapterProgress = (): ChapterProgress => ({ step: 0, solved: [], verified: [], hints: {}, responses: {} });
 function readSavedState(): CampaignState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -695,31 +695,45 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
     setFeedback(null);
     const puzzleList = chapterPuzzles[chapter.id];
     const progress = campaign.chapterProgress[chapter.id] || initialChapterProgress();
-    if (puzzleList?.[progress.step] && progress.verified.includes(puzzleList[progress.step].id)) setFeedback('correct');
+    const activePuzzle = puzzleList?.[progress.step];
+    if (activePuzzle) {
+      setAnswer(progress.responses?.[activePuzzle.id] || '');
+      if (progress.solved.includes(activePuzzle.id)) setFeedback(progress.verified.includes(activePuzzle.id) ? 'correct' : 'incorrect');
+    }
     setSelectedChapter(chapter.id);
   };
   const submitAnswer = () => {
     if (!puzzle || selectedChapter === null || !answer.trim()) return;
+    const progress = campaign.chapterProgress[selectedChapter] || initialChapterProgress();
+    if (progress.solved.includes(puzzle.id)) return;
     const selectedReply = getReplyOptions(puzzle).find(option => option.value === answer);
     const endingChoice = puzzle.endingOptions?.find(ending => normalizeAnswer(ending.label) === normalizeAnswer(answer));
-    if (selectedReply && (endingChoice || normalizeAnswer(selectedReply.value) === normalizeAnswer(puzzle.answer))) {
-      setFeedback('correct');
-      setCampaign(current => {
-        const progress = current.chapterProgress[selectedChapter] || initialChapterProgress();
-        if (progress.verified.includes(puzzle.id)) return current;
-        return { ...current, ...(endingChoice ? { endingId: endingChoice.id } : {}), chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, verified: [...progress.verified, puzzle.id] } } };
-      });
-      setAnswer('');
-    } else {
-      setFeedback('incorrect');
-    }
+    const correct = !!selectedReply && (puzzle.endingOptions ? !!endingChoice : normalizeAnswer(selectedReply.value) === normalizeAnswer(puzzle.answer));
+    setFeedback(correct ? 'correct' : 'incorrect');
+    setCampaign(current => {
+      const currentProgress = current.chapterProgress[selectedChapter] || initialChapterProgress();
+      if (currentProgress.solved.includes(puzzle.id)) return current;
+      return {
+        ...current,
+        ...(correct && endingChoice ? { endingId: endingChoice.id } : {}),
+        chapterProgress: {
+          ...current.chapterProgress,
+          [selectedChapter]: {
+            ...currentProgress,
+            solved: [...currentProgress.solved, puzzle.id],
+            verified: correct ? [...currentProgress.verified, puzzle.id] : currentProgress.verified,
+            responses: { ...(currentProgress.responses || {}), [puzzle.id]: answer }
+          }
+        }
+      };
+    });
   };
   const advancePuzzle = () => {
     if (!puzzle || selectedChapter === null) return;
     setCampaign(current => {
       const progress = current.chapterProgress[selectedChapter] || initialChapterProgress();
-      if (!progress.verified.includes(puzzle.id) || progress.solved.includes(puzzle.id)) return current;
-      return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, solved: [...progress.solved, puzzle.id], step: Math.min((chapterPuzzles[selectedChapter] || []).length, progress.step + 1) } } };
+      if (!progress.solved.includes(puzzle.id)) return current;
+      return { ...current, chapterProgress: { ...current.chapterProgress, [selectedChapter]: { ...progress, step: Math.min((chapterPuzzles[selectedChapter] || []).length, progress.step + 1) } } };
     });
     setFeedback(null);
     setAnswer('');
@@ -811,10 +825,9 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">ANTWORT AUF DIE E-MAIL</div>
-          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>Antwortentwurf</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p>Hallo {firstNameOf(departmentByChapter[selectedChapter || 1]?.lead || '')},</p><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => { setAnswer(option.value); setFeedback(null); }}>{option.body}</button>)}</div><p>Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt</p></div>
-          <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Antwort prüfen <ChevronRight size={16}/></button>
-          {feedback === 'incorrect' && <div className="campaign-feedback incorrect">Das stimmt noch nicht. Prüfe die Unterlagen und versuche es erneut. Es gibt keinen Punktabzug.</div>}
-          {(feedback === 'correct' || currentProgress.verified.includes(puzzle.id)) && <div className="campaign-feedback correct"><strong><Check size={16}/> Richtig gelöst</strong><p>{puzzle.endingOptions?.find(ending => ending.id === campaign.endingId)?.explanation || puzzle.explanation}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Aufgabe'} <ChevronRight size={16}/></button></div>}
+          <div className="campaign-reply-mail"><div className="campaign-reply-meta"><span>{currentProgress.solved.includes(puzzle.id) ? 'Gesendete E-Mail' : answer ? 'E-Mail-Vorschau' : 'Antwortentwurf'}</span><small>An: {departmentByChapter[selectedChapter || 1]?.lead}</small></div><p><strong>Betreff: {puzzle.title}</strong></p><p>Hallo {firstNameOf(departmentByChapter[selectedChapter || 1]?.lead || '')},</p>{!answer ? <><p className="campaign-reply-instruction">Wähle den passenden Mittelteil deiner Antwortmail:</p><div className="campaign-answer-options">{getReplyOptions(puzzle).map((option, index) => <button key={`${puzzle.id}-${index}`} className={answer === option.value ? 'chosen' : ''} onClick={() => setAnswer(option.value)}>{option.body}</button>)}</div></> : <p className="campaign-reply-selected-body">{getReplyOptions(puzzle).find(option => option.value === answer)?.body || answer}</p>}<p>Viele Grüße<br/>{campaign.playerName}<br/>Sachbearbeitung Haushalt</p></div>
+          {!currentProgress.solved.includes(puzzle.id) && <button className="primary-button full" onClick={submitAnswer} disabled={!answer.trim()}>Senden <ChevronRight size={16}/></button>}
+          {currentProgress.solved.includes(puzzle.id) && <div className={`campaign-feedback ${currentProgress.verified.includes(puzzle.id) ? 'correct' : 'incorrect'}`}>{currentProgress.verified.includes(puzzle.id) ? <strong><Check size={16}/> Richtig beantwortet</strong> : <strong>Leider nicht richtig beantwortet</strong>}<p>{currentProgress.verified.includes(puzzle.id) ? (puzzle.endingOptions?.find(ending => ending.id === campaign.endingId)?.explanation || puzzle.explanation) : `Eine Korrektur ist nicht möglich. ${puzzle.explanation}`}</p><button className="primary-button" onClick={advancePuzzle}>{currentProgress.step === currentPuzzles.length - 1 ? 'Kapitelzusammenfassung öffnen' : 'Weiter zur nächsten Frage'} <ChevronRight size={16}/></button></div>}
           <div className="campaign-hints"><div><Lightbulb size={16}/> Hinweise</div><span>{currentProgress.hints[puzzle.id] || 0} / 3 geöffnet</span></div>
           <div className="campaign-hint-list">{puzzle.hints.map((hint, index) => <div key={index}>{index < (currentProgress.hints[puzzle.id] || 0) ? <p>{hint}</p> : index === (currentProgress.hints[puzzle.id] || 0) ? <button className="subtle-button" onClick={revealHint}>Hinweis {index + 1} anzeigen</button> : <small>Hinweis {index + 1} noch gesperrt</small>}</div>)}</div>
         </section>
