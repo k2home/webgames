@@ -319,19 +319,14 @@ test('The content audit records an individual result for each of the forty puzzl
   assert.match(spec, /Prüfliste: Einzelprüfung aller 40 Rätsel/);
 });
 
-test('Every puzzle has individually authored correspondence, a substantive memo and a case-specific meeting record', () => {
+test('Every puzzle has an individual assignment email and at least one scenario-specific supporting document', () => {
   assert.ok(source.includes("title: 'E-Mail · ' + context.emailSubject"));
   assert.ok(source.includes('context.email'));
   assert.ok(source.includes('context.request'));
-  assert.ok(source.includes('const context = puzzleDocumentContext[puzzle.id]'));
-  assert.ok(source.includes("id: 'memo-context'"));
-  assert.ok(source.includes("id: 'agenda-context'"));
-  assert.ok(source.includes('context.memoContent'));
-  assert.ok(source.includes('context.agenda.join'));
-  assert.ok(source.includes('context.meetingNotes'));
-  assert.ok(source.includes('puzzleDocuments.filter(doc => doc.id !== \'request-email\').map(doc =>'));
-  assert.ok(source.includes('puzzleDocuments.filter(doc => doc.id === \'request-email\')'));
-  assert.doesNotMatch(source, /mailRequests|mailBodies|ancillaryContext/);
+  assert.ok(source.includes('context.supplementaryDocuments'));
+  assert.ok(source.includes('supplementaryDocuments.forEach'));
+  assert.ok(source.includes('id: item.id, title: item.title, kind: item.kind'));
+  assert.doesNotMatch(source, /memo-context|agenda-context|context\.memoContent|context\.meetingNotes/);
   assert.match(source, /campaign-incoming-email/);
   assert.match(source, /ANTWORT AUF DIE E-MAIL/);
   assert.match(source, /Wähle den passenden Mittelteil deiner Antwortmail/);
@@ -361,21 +356,19 @@ test('Municipal officials retain one stable fictional identity across all chapte
 });
 
 
-test('All 40 puzzle records have distinct, scenario-specific incoming correspondence', () => {
+test('All 40 puzzle records have distinct assignment emails and tailored supporting documents', () => {
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  const entries = [...contexts.matchAll(/^  (?:'[^']+'|[a-z][a-z0-9-]*):\{/gm)].length;
+  const entries = [...contexts.matchAll(/^  [a-z][a-z0-9-]*: \{/gm)].length;
   assert.equal(entries, 40);
-  assert.equal(new Set([...contexts.matchAll(/emailSubject:'([^']+)'/g)].map(match => match[1])).size, 40);
-  assert.equal(new Set([...contexts.matchAll(/meetingName:'([^']+)'/g)].map(match => match[1])).size, 40);
-  assert.equal(new Set([...contexts.matchAll(/memoSubject:'([^']+)'/g)].map(match => match[1])).size, 40);
-  assert.match(contexts, /mailSubject/);
-  assert.match(contexts, /memoContent/);
-  assert.match(contexts, /meetingName/);
-  assert.match(contexts, /meetingNotes/);
+  assert.equal(new Set([...contexts.matchAll(/"emailSubject": "([^"]+)"/g)].map(match => match[1])).size, 40);
+  assert.equal([...contexts.matchAll(/"supplementaryDocuments": \[/g)].length, 40);
+  assert.match(contexts, /Presseanfrage zur Haushaltslage/);
+  assert.match(contexts, /Bautagebuch/);
+  assert.match(contexts, /Risikoregister Haushaltskonsolidierung/);
   assert.match(source, /Missing document context for puzzle/);
-  assert.ok(source.includes('from: sender, to: `${playerName} · Sachbearbeitung Haushalt`'));
+  assert.ok(source.includes('from: sender, to: \`\${playerName} · Sachbearbeitung Haushalt\`'));
   assert.ok(source.includes('context.emailSubject'));
   assert.ok(source.includes('context.email'));
   assert.ok(source.includes('context.request'));
@@ -471,20 +464,19 @@ test('Mobile case-file modal keeps a touch-sized sticky close button visible', (
   assert.match(styles, /safe-area-inset-top/);
 });
 
-test('Assignment emails and supporting memos do not state the puzzle answer or decisive calculation', () => {
+test('Assignment emails stay neutral and every puzzle receives a substantive extra document', () => {
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
   const contexts = source.slice(start, end);
-  const emails = [...contexts.matchAll(/email:'([^']*)'/g)].map(match => match[1]);
-  const requests = [...contexts.matchAll(/request:'([^']*)'/g)].map(match => match[1]);
-  const memos = [...contexts.matchAll(/memoContent:'([^']*)'/g)].map(match => match[1]);
-  const meetingNotes = [...contexts.matchAll(/meetingNotes:'([^']*)'/g)].map(match => match[1]);
+  const emails = [...contexts.matchAll(/"email": "([^"]*)"/g)].map(match => match[1]);
+  const requests = [...contexts.matchAll(/"request": "([^"]*)"/g)].map(match => match[1]);
+  const extras = [...contexts.matchAll(/"title": "([^"]+)"/g)].map(match => match[1]);
   assert.equal(emails.length, 40);
   assert.equal(requests.length, 40);
-  assert.equal(memos.length, 40);
-  assert.equal(meetingNotes.length, 40);
+  assert.equal(extras.length, 40);
   assert.doesNotMatch(emails.join(' ') + requests.join(' '), /richtige Antwort|Lösungsweg|korrekte Lösung|Einmaleffekt|Doppelzählung|Höchstbetrag|nicht förderfähig|vorzeitigen Maßnahmenbeginn/i);
-  assert.doesNotMatch(memos.join(' ') + meetingNotes.join(' '), /(?:\d[\d.,]*\s*(?:€|Mio\.))/);
+  assert.ok(extras.every(title => title.length > 10));
+  assert.doesNotMatch(contexts, /Im vorliegenden Schriftstück nicht gesondert ausgewiesen|Im Belegtext nicht ausgewiesen/);
 });
 
 test('The 40 assignment emails are contextual and do not disclose the correct answer', () => {
@@ -537,18 +529,20 @@ test('All forty mission puzzles have an explicit document-presentation review pr
   assert.match(source, /presentationType === 'table'/);
 });
 
-test('Document renderers preserve evidence values and avoid invented archival dates or dispositions', () => {
-  assert.ok(source.includes('sourceDate: item.match'));
-  assert.ok(source.includes('Im Belegtext nicht ausgewiesen'));
-  assert.ok(source.includes('Im vorliegenden Schriftstück nicht gesondert ausgewiesen'));
-  assert.ok(source.includes('topNumber: `TOP ${String(puzzleIndex + 1)'));
-  assert.ok(source.includes("attachments: docs.filter(document => document.id !== 'request-email').map"));
-  assert.ok(source.includes('Prüfung / Bewertung'));
-  assert.ok(source.includes('Verfügung / weiteres Vorgehen'));
-  assert.ok(source.includes('campaign-meeting-agenda'));
+test('Document renderers show only available metadata and omit empty memo fields', () => {
+  assert.ok(source.includes('const originalDate = item.match'));
+  assert.ok(source.includes('{document.sourceDate &&'));
+  assert.ok(source.includes('document.pageNumber !== undefined'));
+  assert.ok(source.includes('const hasLabels = labeled.some(Boolean)'));
+  assert.ok(source.includes('context.supplementaryDocuments.forEach'));
+  assert.doesNotMatch(source, /Im Belegtext nicht ausgewiesen|Im vorliegenden Schriftstück nicht gesondert ausgewiesen/);
+  assert.doesNotMatch(source, /campaign-report-footnote/);
+  assert.match(source, /presentationType === 'meeting'/);
+  assert.match(source, /presentationType === 'table'/);
   assert.ok(styles.includes('campaign-paper-report'));
   assert.ok(styles.includes('campaign-paper-memo'));
   assert.ok(styles.includes('campaign-paper-archive'));
   assert.ok(styles.includes('campaign-paper-meeting'));
   assert.ok(styles.includes('campaign-table-total'));
 });
+
