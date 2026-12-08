@@ -330,7 +330,7 @@ test('Every numerical mission question has four authored factual reply-mail alte
     const end = source.indexOf('],', start);
     assert.ok(end > start, 'numeric reply alternatives must be an array for ' + id);
     const block = source.slice(start, end);
-    assert.equal((block.match(/value:/g) || []).length, 4, 'expected four alternatives for ' + id);
+    assert.equal((block.match(/\{value:/g) || []).length, 4, 'expected four alternatives for ' + id);
     assert.match(block, /body:/);
   }
 });
