@@ -776,7 +776,7 @@ Die bisherige Regel, pro Rätsel automatisch einen Aktenvermerk und eine Sitzung
 - Archivunterlagen zeigen Originaldatum und digitale Erfassung getrennt. Nicht vorhandene Originaldaten und Seitenangaben werden nicht erfunden.
 - Tabellen bleiben eigenständige Anlagen und werden nur ergänzt, wenn strukturierte Werte tatsächlich vorliegen.
 
-Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
+Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualitätsprüfung wurden acht weitere, fallbezogene Zusatzdokumente ergänzt. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
 
 
 ## Fachliche Überarbeitung aller 40 Rätsel (8. Dezember 2026)
