@@ -30,8 +30,8 @@ const chapterOnePuzzles: Puzzle[] = [
     evidence: [
       'E-Mail der Kämmereileitung (07:58 Uhr, Betreff „Arbeitsstand Haushaltsentwurf 2027“): „Der Entwurf des Haushaltsplans weist im kommenden Jahr ein negatives ordentliches Ergebnis aus. Die Aufstellung ist noch nicht abgeschlossen.“',
       'Vorbericht zum Haushaltsentwurf 2027, Arbeitsstand 30. November 2026: Ordentliche Erträge 48,6 Mio. €; ordentliche Aufwendungen 52,1 Mio. €. Die Ertragszahl enthält bereits den für 2027 angesetzten Gewerbesteuerwert von 9,1 Mio. €, der auf der zuletzt validierten Prognose für 2026 beruht.',
-      'Liquiditätsübersicht: Für den nächsten Monat sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
-      'Investitionsübersicht: Für bereits beschlossene Investitionen sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
+      'Liquiditätsübersicht, Datenstand 28. November 2026: Für Januar 2027 sind Zahlungseingänge und -ausgänge noch nicht vollständig aktualisiert. Ein kurzfristiger Liquiditätsengpass ist weder belegt noch ausgeschlossen.',
+      'Investitionsübersicht, Stand 30. November 2026: Für bereits beschlossene Investitionen im Haushaltsjahr 2027 sind Kreditaufnahmen von 6,0 Mio. € vorgesehen. Der Betrag ist eine Finanzierungsermächtigung im Planungsentwurf, kein Ertrag.'
     ],
     type: 'choice',
     options: [
@@ -48,7 +48,7 @@ const chapterOnePuzzles: Puzzle[] = [
     id: 'gap', title: 'Die Lücke in Zahlen', scene: '08:26 Uhr · Vorläufige Eckdaten und Kontennachweis',
     task: 'Prüfe die Kontenübersicht und ermittle den Fehlbetrag des ordentlichen Ergebnisses. Die außerordentlichen Erträge sind ausdrücklich nicht in den ordentlichen Erträgen enthalten und dürfen für diese Kennzahl nicht gegengerechnet werden. Gib den Fehlbetrag in Euro ohne Tausendertrennzeichen ein.',
     evidence: [
-      'Kontenblatt – Arbeitsstand: Die folgenden Einzelpositionen sind dem ordentlichen Ergebnis zugeordnet.',
+      'Kontenblatt Ergebnisrechnung 2027, Arbeitsstand 30. November 2026: Die folgenden Einzelpositionen sind dem ordentlichen Ergebnis zugeordnet.',
       'Zusatzvermerk: Außerordentliche Erträge aus einem einmaligen Vorgang: 900.000 €. Diese Position gehört nicht zum ordentlichen Ergebnis.',
       'Abstimmhinweis: Die Summenzeilen stimmen mit dem Vorbericht überein. Die Gewerbesteuer-Jahresprognose von 9.100.000 € ist in den 18.400.000 € Steuern und ähnlichen Abgaben bereits enthalten.'
     ],
@@ -76,9 +76,9 @@ const chapterOnePuzzles: Puzzle[] = [
     id: 'separation', title: 'Drei Zahlen, drei Bedeutungen', scene: '08:41 Uhr · Aktennotiz aus dem Finanzdezernat',
     task: 'Ein Mitglied des Verwaltungsvorstands schlägt vor, die drei Werte zu saldieren und nur eine „Netto-Krisenzahl“ zu kommunizieren. Welche fachliche Bewertung der Aktennotiz ist korrekt?',
     evidence: [
-      'A · Ordentliches Ergebnis: Fehlbetrag von 3,5 Mio. € im Planungsentwurf.',
-      'B · Investitionsfinanzierung: vorgesehene Investitionskreditaufnahme von 6,0 Mio. € für konkrete Investitionsmaßnahmen.',
-      'C · Liquidität: ausgewiesener Bestand liquider Mittel von 4,2 Mio. € zum letzten Stichtag; die zwischenzeitlichen Zahlungsströme sind noch nicht vollständig verarbeitet.',
+      'A · Ordentliches Ergebnis: Fehlbetrag von 3,5 Mio. € im Haushaltsentwurf 2027, Arbeitsstand 30. November 2026.',
+      'B · Investitionsfinanzierung: vorgesehene Investitionskreditaufnahme von 6,0 Mio. € für konkrete Investitionsmaßnahmen des Haushaltsjahres 2027.',
+      'C · Liquidität: ausgewiesener Bestand liquider Mittel von 4,2 Mio. € zum Stichtag 30. November 2026; die zwischenzeitlichen Zahlungsströme sind noch nicht vollständig verarbeitet.',
       'Prüfhinweis: Die drei Angaben haben unterschiedliche Bezugsgrößen und Zeitpunkte. Die Liquiditätszahl ist ein Stichtagsbestand, keine Prognose für den gesamten Planungszeitraum.'
     ],
     type: 'choice',
@@ -167,7 +167,7 @@ const chapterTwoPuzzles: Puzzle[] = [
     task: 'Vor der nächsten Haushaltsberatung muss die Kämmerei entscheiden, wie sie mit der Prognose und den offenen Risiken umgeht. Welche Vorlage ist fachlich am belastbarsten und vermeidet sowohl eine Schönrechnung als auch eine vorschnelle Fortschreibung?',
     evidence: [
       'Basisszenario der Steuerstelle: 9.100.000 € Jahresertrag; darin sind bekannte Erstattungen und die aktuelle Einschätzung des vierten Quartals bereits berücksichtigt.',
-      'Risikovermerk: Für einen größeren Gewerbesteuerfall ist eine Herabsetzung von bis zu 800.000 € möglich. Der Vorgang ist noch nicht entschieden und im Basisszenario nicht als sicherer Minderertrag angesetzt.',
+      'Risikovermerk der Steuerstelle vom 02. Dezember 2026: Für einen größeren Gewerbesteuerfall ist eine Herabsetzung von bis zu 800.000 € möglich. Der Vorgang ist noch nicht entschieden und im Basisszenario nicht als sicherer Minderertrag angesetzt.',
       'Chancenvermerk: Bei zwei noch offenen Veranlagungen könnten zusammen bis zu 300.000 € zusätzliche Erträge entstehen. Auch diese Beträge sind nicht gesichert.',
       'Historischer Hinweis: Die außergewöhnliche Nachzahlung von 2.200.000 € aus dem Vorjahr ist ein Einmaleffekt und darf nicht ohne sachliche Grundlage als jährlich wiederkehrender Ertrag fortgeschrieben werden.',
       'Auftrag: Die Vorlage soll zwischen belastbarem Basisszenario, bezifferten Chancen und Risiken sowie strukturellen Annahmen für die Folgejahre unterscheiden.'
@@ -187,7 +187,7 @@ const chapterTwoPuzzles: Puzzle[] = [
 
 const chapterThreePuzzles: Puzzle[] = [
   { id: 'build-forecast', title: 'Was kostet das Projekt wirklich?', scene: '13:10 Uhr · Projektstatus Neubau Stadtteilzentrum', task: 'Der ursprüngliche Kostenrahmen beträgt 8.400.000 €. Bereits gezahlt wurden 3.100.000 €, weitere 5.300.000 € sind aus dem ursprünglichen Auftrag noch vertraglich gebunden. Zusätzlich werden 1.800.000 € Mehrkosten erwartet. Wie hoch ist die aktuelle Gesamtkostenprognose?', evidence: [
-      "Beschlossener Kostenrahmen: 8.400.000 €; davon 3.100.000 € bereits gezahlt und 5.300.000 € aus dem Ursprungsauftrag gebunden.",
+      "Projektstatusbericht PS-12/2026 vom 02. Dezember 2026: Beschlossener Kostenrahmen 8.400.000 €; davon 3.100.000 € bereits gezahlt und 5.300.000 € aus dem Ursprungsauftrag gebunden.",
       "Die beiden Beträge sind Bestandteile desselben Kostenrahmens und dürfen nicht zusätzlich zum Rahmen addiert werden. Der Kostenrahmen ist brutto angegeben; die Projektsteuerung führt Zahlungen und Bindungen im Kostenbericht auf derselben Preisbasis.",
       "Zusätzlich prognostizierte Mehrkosten: 1.800.000 € gegenüber dem ursprünglichen Rahmen. Darin enthalten sind 750.000 € bauliche Befunde, 450.000 € Preis-/Vertragsentwicklung und 600.000 € optionale Ausstattungs- und Flächenwünsche. Die 600.000 € sind im aktuellen Szenario enthalten, aber noch nicht beauftragt."
     ],
@@ -204,13 +204,13 @@ const chapterThreePuzzles: Puzzle[] = [
     ],
     type: 'number', answer: '1800000', placeholder: 'Betrag in Euro', hints: ['Vergleiche Prognose und ursprünglichen Kostenrahmen.', 'Die Prognose liegt über dem Kostenrahmen.', '10.200.000 € minus 8.400.000 €.'], explanation: 'Genau: 10.200.000 € − 8.400.000 € = 1.800.000 €. Das Projekt wird nach aktuellem Stand 1,8 Mio. € teurer als ursprünglich vorgesehen.' },
   { id: 'build-causes', title: 'Woher kommen die Mehrkosten?', scene: '14:02 Uhr · Nachtrag zum Projektbericht', task: 'Der Projektbericht nennt drei Mehrkostenblöcke: 750.000 € für zusätzliche Arbeiten wegen unerwarteter baulicher Befunde, 450.000 € für Preissteigerungen und 600.000 € für nachträglich beschlossene zusätzliche Ausstattungs- und Flächenwünsche. Wie hoch ist die Summe dieser drei Blöcke?', evidence: [
-      "Bauliche Befunde: 750.000 €; nach Fachplanung für eine sichere und funktionsfähige Fertigstellung erforderlich.",
+      "Nachtrag zum Projektstatusbericht PS-12/2026 vom 02. Dezember 2026 – bauliche Befunde: 750.000 €; nach Fachplanung für eine sichere und funktionsfähige Fertigstellung erforderlich.",
       "Preis- und Vertragsentwicklung: 450.000 €; Anspruchshöhe und Nachweise noch zu prüfen.",
       "Zusätzliche Ausstattung und Flächenwünsche: 600.000 €; laut Auftragsregister vom 02. Dezember 2026 noch nicht beauftragt. Dieser Block ist eine optionale Variante im aktuellen Prognoseszenario und kann bei Verzicht entfallen. Ohne diese Wünsche läge die Prognose rechnerisch bei 9.600.000 €. Die drei Blöcke ergeben zusammen 1.800.000 €."
     ],
     type: 'number', answer: '1800000', placeholder: 'Betrag in Euro', hints: ['Es handelt sich um drei getrennte Kostenursachen.', 'Addiere 750.000 €, 450.000 € und 600.000 €.', 'Die Summe muss mit der zuvor ermittelten Überschreitung abgeglichen werden.'], explanation: 'Richtig: 750.000 € + 450.000 € + 600.000 € = 1.800.000 €. Damit ist die rechnerische Überleitung zur Überschreitung vollständig. Inhaltlich sind die Ursachen dennoch unterschiedlich: bauliche Befunde, Preisentwicklung und zusätzliche Leistungswünsche benötigen jeweils eine eigene Bewertung.' },
   { id: 'build-decision', title: 'Der nächste Beschluss', scene: '14:35 Uhr · Krisensitzung mit dem Gebäudemanagement', task: 'Das Gebäudemanagement möchte weitere Ausstattungswünsche aufnehmen. Gleichzeitig sind die Ursachen der bereits bekannten Mehrkosten noch nicht vollständig geprüft. Welche Empfehlung ist für den Krisenstab am belastbarsten?', evidence: [
-      "750.000 € bauliche Befunde: fachlich erforderlich, technische Nachweise sind zu dokumentieren.",
+      "750.000 € bauliche Befunde: fachlich erforderlich, technische Nachweise sind im Prüfbericht der Bauleitung vom 02. Dezember 2026 zu dokumentieren.",
       "450.000 € Preis-/Vertragsanpassungen: möglicher Anspruch, Berechnung und Vertragsgrundlage noch offen.",
       "600.000 € zusätzliche Wünsche: noch nicht beauftragt; ein ungeprüfter Baustopp kann seinerseits Termin- und Vertragsrisiken auslösen."
     ],
@@ -225,7 +225,7 @@ const chapterThreePuzzles: Puzzle[] = [
 
 const chapterFourPuzzles: Puzzle[] = [
   { id: 'grant-eligibility', title: 'Was ist überhaupt förderfähig?', scene: '09:14 Uhr · Fördermittelakte Stadtteilzentrum', task: 'Der Entwurf des Förderbescheids zum Programm STZ-26 nennt eine Bemessungsgrenze von 3.000.000 €. Die aktuelle Projektprognose beträgt 10.200.000 €. Welche Kostenbasis darf nach den vorliegenden Programmunterlagen höchstens angesetzt werden?', evidence: [
-      "Gesamte Endkostenprognose: 10.200.000 €.",
+      "Gesamte Endkostenprognose laut Projektstatusbericht PS-12/2026 vom 02. Dezember 2026: 10.200.000 €.",
       "Kostenblatt Förderprogramm STZ-26, geprüfter Stand 02. Dezember 2026: Rohbau und Tragwerk 2.200.000 €, technische Gebäudeausrüstung 800.000 €, barrierefreie Erschließung 400.000 €; zusammen 3.400.000 €. Grundstückserwerb, bewegliche Ausstattung und zusätzliche Nutzerwünsche sind nach dem Programmentwurf nicht förderfähig.",
       "Programmobergrenze der Bemessungsgrundlage: 3.000.000 €. Die Obergrenze gilt unabhängig davon, dass die nach Kostenarten grundsätzlich förderfähigen Ausgaben 3.400.000 € betragen."
     ],
@@ -236,7 +236,7 @@ const chapterFourPuzzles: Puzzle[] = [
       'Bereits bezahlte Rechnungen sind unabhängig vom Förderbescheid vollständig förderfähig.'
     ], answer: 'Für die Förderberechnung sind nur die anerkannten Kostenarten bis zur Bemessungsgrenze von 3.000.000 € maßgeblich.', hints: ['Gesamtkosten eines Projekts und förderfähige Ausgaben sind nicht dasselbe.', 'Die Akte nennt ausdrücklich eine begrenzte förderfähige Bemessungsgrundlage.', 'Die 3 Mio. € sind die Basis für die Berechnung, nicht bereits die Höhe des Zuschusses.'], explanation: 'Richtig. Die Förderfähigkeit richtet sich nach den Bedingungen des konkreten Programms. Nach dem vorliegenden Programmentwurf können höchstens 3,0 Mio. € als Bemessungsgrundlage angesetzt werden. Die übrigen Projektkosten werden dadurch nicht automatisch förderfähig.' },
   { id: 'grant-amount', title: 'Den möglichen Zuschuss berechnen', scene: '09:36 Uhr · Förderquoten und Höchstbetrag', task: 'Das Programm sieht einen Zuschuss von 40 % der anerkannten förderfähigen Kosten vor, höchstens jedoch 1.200.000 €. Bei einer Bemessungsgrundlage von 3.000.000 €: Wie hoch wäre der Zuschuss nach dieser Regel?', evidence: [
-      "Anerkannte Bemessungsgrundlage: höchstens 3.000.000 €.",
+      "Programmentwurf STZ-26, Stand 02. Dezember 2026: anerkannte Bemessungsgrundlage höchstens 3.000.000 €.",
       "Förderquote: 40 %; absoluter Höchstbetrag: 1.200.000 €.",
       "Der rechnerische Betrag darf weder die Förderquote noch den absoluten Höchstbetrag überschreiten."
     ],
@@ -248,7 +248,7 @@ const chapterFourPuzzles: Puzzle[] = [
     ],
     type: 'number', answer: '9000000', placeholder: 'Betrag in Euro', hints: ['Der Zuschuss deckt nicht die gesamten Projektkosten.', 'Ziehe den möglichen Zuschuss von den Gesamtkosten ab.', '10.200.000 € − 1.200.000 €.'], explanation: 'Richtig: 10.200.000 € − 1.200.000 € = 9.000.000 €. Selbst bei vollständiger Bewilligung müsste die Stadt kumuliert 9,0 Mio. € der Gesamtkosten aus eigenen oder weiteren Drittmitteln decken. Das ist der kommunale Finanzierungsanteil über die gesamte Projektlaufzeit, nicht der noch offene Zahlungsbedarf ab heute. Die Förderung löst die Kostenüberschreitung also nicht allein.' },
   { id: 'grant-deadline', title: 'Der riskante nächste Schritt', scene: '10:27 Uhr · Vergabevermerk und Förderbedingungen', task: 'Der Fachbereich möchte den nächsten Bauauftrag sofort vergeben. In den vorliegenden Förderbedingungen steht: Ein vorzeitiger Maßnahmenbeginn ist grundsätzlich förderschädlich, sofern keine ausdrückliche schriftliche Zustimmung vorliegt. Der Förderantrag ist eingereicht, ein Bewilligungsbescheid liegt aber noch nicht vor. Was sollte die Kämmerei empfehlen?', evidence: [
-      "Förderstatus: Antrag eingereicht; noch keine Bewilligung und keine schriftliche Zustimmung zum vorzeitigen Maßnahmenbeginn dokumentiert.",
+      "Förderstatus, Aktenstand 03. Dezember 2026: Antrag eingereicht; noch keine Bewilligung und keine schriftliche Zustimmung zum vorzeitigen Maßnahmenbeginn dokumentiert.",
       "Nebenbestimmung im Programmentwurf: Ein vorzeitiger Beginn kann ohne vorherige schriftliche Zustimmung zum Förderausschluss führen.",
       "Ein Auftrag ist noch nicht vergeben; eine Verschiebung kann aber Termin- und Folgekosten auslösen."
     ],
@@ -275,7 +275,7 @@ const chapterFivePuzzles: Puzzle[] = [
       'Die Erfüllung einer konkret benannten gesetzlichen Verkehrssicherungspflicht ist eine freiwillige Leistung.'
     ], answer: 'Das jährliche Stadtteil-Sommerfest ohne gesetzlichen Leistungsanspruch und ohne längerfristigen Vertrag ist eine freiwillige Leistung.', hints: ['Die Akte enthält nicht nur die Bezeichnung der Leistung, sondern auch Angaben zu Anspruch und Bindung.', 'Eine gesetzliche Pflicht oder ein bestehender Vertrag ist nicht allein durch einen Sparbeschluss erledigt.', 'Gesucht ist die Position, die ausdrücklich weder einen individuellen gesetzlichen Anspruch noch eine längerfristige vertragliche Bindung hat.'], explanation: 'Richtig. Nach der dokumentierten fachlichen Einordnung ist das Sommerfest ein freiwilliges Angebot ohne längerfristige Bindung. Vor einer tatsächlichen Einstellung wären dennoch Einzelbestellungen, Förderbindungen und mögliche kommunale Selbstbindungen zu prüfen. Daraus folgt nicht, dass jede Kultur- oder Freizeitaufgabe in jeder Kommune rechtlich gleich einzuordnen wäre. Maßgeblich sind immer die konkreten gesetzlichen, vertraglichen und tatsächlichen Rahmenbedingungen.' },
   { id: 'duties-savings', title: 'Die realistische Einsparung', scene: '09:42 Uhr · Vertrags- und Haushaltsübersicht', task: 'Für das nächste Haushaltsjahr sind beim Sommerfest 260.000 € eingeplant, davon sind bereits 80.000 € vertraglich gebunden. Bei einer freiwilligen Erweiterung des Jugendangebots stehen 420.000 € im Plan, davon sind 120.000 € gebunden. Wenn beide Angebote für das nächste Jahr im noch nicht gebundenen Umfang entfallen, wie hoch ist die rechnerisch mögliche Einsparung?', evidence: [
-      "Sommerfest, Produkt 281.10: Planansatz 260.000 €, davon 80.000 € durch Sicherheitsdienst, Bühne und bereits ausgelöste Bestellungen gebunden.",
+      "Haushaltsentwurf 2027, Produktübersicht Stand 30. November 2026 – Sommerfest, Produkt 281.10: Planansatz 260.000 €, davon 80.000 € durch Sicherheitsdienst, Bühne und bereits ausgelöste Bestellungen gebunden.",
       "Erweiterung Jugendangebot, Produkt 362.40: Planansatz 420.000 €, davon 120.000 € durch laufende Trägervereinbarungen und bereits bestellte Ferienangebote gebunden.",
       "Gesucht ist nur der nicht gebundene Teil. Kündigungs-, Abwicklungs-, Personal- und Folgekosten sowie Auswirkungen auf Teilnehmende sind noch nicht bewertet."
     ],
@@ -345,7 +345,7 @@ const chapterSixPuzzles: Puzzle[] = [
 
 const chapterSevenPuzzles: Puzzle[] = [
   { id: 'politics-oneoff', title: 'Was trägt dauerhaft?', scene: '08:55 Uhr · Rückmeldung aus der Bürgerschaft', task: 'Dem Krisenteam liegen vier Maßnahmen mit modellierten jährlichen Wirkungen und qualitativen Bewertungsindikatoren vor: A Prozessoptimierung 280.000 € jährlich / 8 von 10; B Kürzung eines Bibliothekstages 420.000 € jährlich / 4 von 10; C Absenkung des jährlichen Ansatzes im Wirtschaftsförderfonds durch Neupriorisierung 220.000 € jährlich / 7 von 10; D Verschiebung einer einmaligen Gerätebeschaffung 150.000 € einmalig / 9 von 10. Welche Maßnahme darf nicht als wiederkehrende jährliche Einsparung angesetzt werden?', evidence: [
-      "A Prozessoptimierung im zentralen Beschaffungs- und Rechnungsworkflow: 280.000 € jährlich; Modellwert 8/10. Die Kalkulation setzt sich aus 120.000 € weniger externen Prozessleistungen, 90.000 € vermiedenen Eilbeschaffungen und 70.000 € geringeren manuellen Bearbeitungskosten zusammen.",
+      "Maßnahmenmatrix der Kämmerei, Stand 02. Dezember 2026 – A Prozessoptimierung im zentralen Beschaffungs- und Rechnungsworkflow: 280.000 € jährlich; Modellwert 8/10. Die Kalkulation setzt sich aus 120.000 € weniger externen Prozessleistungen, 90.000 € vermiedenen Eilbeschaffungen und 70.000 € geringeren manuellen Bearbeitungskosten zusammen.",
       "B Kürzung eines Bibliothekstages: 420.000 € jährlich; Modellwert 4/10. Der Betrag umfasst Personal-, Öffnungs- und Betriebskosten. C Absenkung des jährlichen Ansatzes im gesonderten Wirtschaftsförderfonds durch Neupriorisierung: 220.000 € jährlich; Modellwert 7/10. Maßnahme C betrifft nicht die in Kapitel 5 betrachteten Budgets für Sommerfest und Jugendangebot.",
       "D Verschiebung einer einzelnen Gerätebeschaffung: 150.000 € einmalig; Modellwert 9/10. Die Werte sind interne qualitative Bewertungsindikatoren auf einer Skala von 0 bis 10; sie berücksichtigen Leistungszugang, Betroffenheit und Umsetzbarkeit und sind keine Ergebnisse einer Bürgerbefragung."
     ],
@@ -388,7 +388,7 @@ const chapterSevenPuzzles: Puzzle[] = [
 
 const chapterEightPuzzles: Puzzle[] = [
   { id: 'plan-classify', title: 'Was gehört in den Rettungsplan?', scene: '08:30 Uhr · Konsolidierungswerkstatt', task: 'Das Team sammelt fünf bereits untersuchte Werte: 480.000 € mögliche jährliche Einsparung aus noch nicht gebundenen freiwilligen Angeboten; 500.000 € mögliche jährliche Einsparung aus dem Paket A + C; 3.300.000 € Gewerbesteuerabweichung gegenüber dem Plan; 1.200.000 € möglicher projektbezogener Förderzuschuss; 1.800.000 € prognostizierte Mehrkosten des Bauprojekts. Welche beiden Beträge sind in diesem Fall als wiederkehrende jährliche Verbesserungen des laufenden Ergebnisses vorgesehen?', evidence: [
-      "480.000 €: rechnerischer jährlicher Spielraum aus den nicht gebundenen Ansätzen der Produkte 281.10 (Sommerfest) und 362.40 (Jugendangebot); noch keine nachgewiesene Nettoeinsparung.",
+      "Konsolidierungsübersicht 2027, Stand 03. Dezember 2026 – 480.000 €: rechnerischer jährlicher Spielraum aus den nicht gebundenen Ansätzen der Produkte 281.10 (Sommerfest) und 362.40 (Jugendangebot); noch keine nachgewiesene Nettoeinsparung.",
       "500.000 €: modellierte jährliche Bruttowirkung des Pakets A + C aus zentralem Beschaffungs-/Rechnungsworkflow und gesondertem Wirtschaftsförderfonds. Die Kostenstellen überschneiden sich nicht mit den Produkten 281.10 und 362.40 aus Kapitel 5.",
       "3.300.000 €: Gewerbesteuer-Prognoseabweichung; 1.200.000 €: möglicher projektbezogener Zuschuss; 1.800.000 €: Bauprojektmehrkosten."
     ],
@@ -474,7 +474,7 @@ const chapterTenEndings: EndingOption[] = [
 ];
 const chapterTenPuzzles: Puzzle[] = [
   { id: 'final-dossier', title: 'Die vollständige Lage', scene: '08:30 Uhr · Sitzungsvorlage für den Rat', task: 'Die Abschlussvorlage fasst die bisherigen Erkenntnisse zusammen. Welche Aussage ist fachlich korrekt?', evidence: [
-      "Ausgangsfehlbetrag ordentliches Ergebnis im Haushaltsentwurf 2027: 3.500.000 €.",
+      "Konsolidierungsübersicht 2027, Stand 03. Dezember 2026 – Ausgangsfehlbetrag ordentliches Ergebnis: 3.500.000 €.",
       "Gewerbesteuerprognoseabweichung 2026: 3.300.000 € gegenüber dem ursprünglichen Plan. Die daraus abgeleitete vorsichtige Ansatzhöhe von 9.100.000 € ist bereits im Gewerbesteueransatz des Haushaltsentwurfs 2027 und damit in den 48.600.000 € ordentlichen Erträgen aus Kapitel 1 enthalten; sie darf nicht erneut abgezogen werden.",
       "Bauprojektmehrkosten: 1.800.000 € im Investitionsprojekt; möglicher, noch unbewilligter Zuschuss: 1.200.000 €. Maßnahmenpotenzial für das Haushaltsjahr 2027: 980.000 € jährlich, als Brutto-Potenzial und noch nicht vollständig beschlossen oder umgesetzt. Die Projektwerte verändern nicht unmittelbar den ausgewiesenen ordentlichen Fehlbetrag."
     ],
