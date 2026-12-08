@@ -245,14 +245,14 @@ test('Chapter one question two renders account positions in a structured three-c
 });
 
 test('Case file documents open in a modal and preserve readable source formatting', () => {
-  assert.match(source, /campaign-document-overlay/);
-  assert.match(source, /role="dialog"/);
-  assert.match(source, /item\\.replace/);
-  assert.match(source, /function CaseDocumentBody/);
-  assert.match(source, /document\\.content\\.split/);
-  assert.match(source, /presentationType === 'archive'/);
-  assert.match(styles, /campaign-document-modal/);
-  assert.match(styles, /campaign-paper-letterhead/);
+  assert.ok(source.includes('campaign-document-overlay'));
+  assert.ok(source.includes('role="dialog"'));
+  assert.ok(source.includes('item.replace'));
+  assert.ok(source.includes('function CaseDocumentBody'));
+  assert.ok(source.includes('document.content.split'));
+  assert.ok(source.includes("presentationType === 'archive'"));
+  assert.ok(styles.includes('campaign-document-modal'));
+  assert.ok(styles.includes('campaign-paper-letterhead'));
 });
 
 test('Chapter one baseline already includes the Chapter two Gewerbesteuer forecast', () => {
