@@ -700,7 +700,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 
 ### Trennung von Sachbelegen und Lösungshinweisen
 
-Die Aufgaben-E-Mails aller 40 Rätsel wurden nochmals neutralisiert. Sie begründen den tatsächlichen Arbeitsanlass und bitten um eine Unterlage oder Rückmeldung, benennen aber weder die entscheidende Rechenoperation noch die richtige Einordnung. Die ergänzenden Aktenvermerke halten Bearbeitungsstand, offene Nachweise und nächste Schritte fest; sie enthalten keine entscheidenden Ergebnisbeträge und nehmen die Lösung nicht vorweg. Die zur Lösung erforderlichen Zahlen und Sachverhalte stehen in den jeweiligen Belegunterlagen. Eine Regressionstest-Prüfung sichert diese Trennung ab.
+Die Aufgaben-E-Mails aller 40 Rätsel wurden nochmals neutralisiert. Sie begründen den tatsächlichen Arbeitsanlass und bitten um eine Unterlage oder Rückmeldung, benennen aber weder die entscheidende Rechenoperation noch die richtige Einordnung. Die ergänzenden Aktenvermerke und Sitzungsnotizen halten Bearbeitungsstand, offene Nachweise und nächste Schritte fest; sie enthalten keine entscheidenden Ergebnisbeträge und nehmen die Lösung nicht vorweg. Die zur Lösung erforderlichen Zahlen und Sachverhalte stehen in den jeweiligen Belegunterlagen. Eine Regressionstest-Prüfung sichert diese Trennung ab.
 
 
 ### Bewertungsmethode der Maßnahmenmatrix
