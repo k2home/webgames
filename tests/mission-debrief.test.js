@@ -15,7 +15,7 @@ test('Chapter one contains four distinct, authored puzzle stages and a coherent 
 });
 
 test('Puzzle answers are verified before advancing and explanations are shown', () => {
-  assert.match(source, /progress\.verified\.includes\(puzzle\.id\)/);
+  assert.match(source, /currentProgress\.verified\.includes\(puzzle\.id\)/);
   assert.match(source, /const advancePuzzle =/);
   assert.match(source, /progress\.solved\.includes\(puzzle\.id\)/);
   assert.match(source, /puzzle\.explanation/);
@@ -314,7 +314,7 @@ test('All ten chapters provide realistic incoming correspondence and selectable 
   assert.match(source, /const mailSubjects: Record<number, string>/);
   assert.ok(source.includes('const mailRequests: Record<number, string[]>'));
   assert.ok(source.includes('from: sender, to: `${playerName} · Sachbearbeitung Haushalt`'));
-  assert.ok(source.includes('content: `Hallo ${playerName},'));
+  assert.ok(source.includes('content: `Hallo ${firstNameOf(playerName)},'));
   assert.ok(!source.includes('Krisenstab Haushaltsrettung'));
   assert.match(source, /Viele Grüße\\n\$\{sender\}/);
   assert.ok(source.includes('const selectedReply = getReplyOptions(puzzle).find'));
@@ -344,7 +344,7 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
   assert.ok(source.includes("4: { name: 'Fördermittelkoordination', lead: schluchzOfficials.grants"));
   assert.ok(source.includes("6: { name: 'Rechnungsprüfung und Finanzsteuerung', lead: schluchzOfficials.audit"));
   assert.ok(source.includes("9: { name: 'Stadtarchiv', lead: schluchzOfficials.archivist"));
-  assert.doesNotMatch(source, /firstNameOf/);
+  assert.match(source, /firstNameOf\(departmentByChapter/);
   assert.match(source, /function fullNameOf/);
   assert.match(source, /Viele Grüße/);
 });
