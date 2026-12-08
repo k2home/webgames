@@ -620,7 +620,7 @@ Für jedes Rätsel wurde die Präsentationsart seiner Belegtexte festgelegt. Die
 
 ## Inhaltliche Einzelprüfung und Ergänzung aller 40 Vorgänge (8. Dezember 2026)
 
-Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für jedes der 40 Rätsel wurde ein eigener Dokumentkontext hinterlegt. Die eingehende Aufgabenmail, der Aktenvermerk und die Sitzungsunterlage beziehen sich nun auf den konkreten Vorgang. Kapitelweit wiederholte organisatorische Standardtexte wurden entfernt. Die Sitzungsunterlagen erhalten eine fallbezogene Tagesordnung und einen Sachstandsvermerk; die Aktenvermerke unterscheiden Anlass, Sachstand, Prüfung, Ergebnis und weiteres Vorgehen.
+Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für jedes der 40 Rätsel wurde ein eigener E-Mail- und Zusatzdokumentkontext hinterlegt. Die eingehende Aufgabenmail und die ergänzenden Unterlagen beziehen sich auf den konkreten Vorgang. Die zuvor routinemäßig erzeugten Aktenvermerke und Sitzungsunterlagen wurden als Pflichtbestandteile entfernt; an ihre Stelle treten fallbezogene Unterlagen mit eigenem Informationswert.
 
 ### Fachliche und rechnerische Abstimmungen
 
@@ -636,7 +636,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 
 ### Dokumentqualität und offene Grenzen
 
-- Alle 40 Rätsel besitzen einen eigenen E-Mail-, Aktenvermerk- und Sitzungsunterlagenkontext; die Belegtexte bleiben zusätzlich als einzelne Dokumente erhalten.
+- Alle 40 Rätsel besitzen eine individuell formulierte Eingangs-E-Mail und mindestens ein zusätzliches, fallbezogenes Dokument. Weitere Dokumente entstehen aus den vorhandenen Belegen und Tabellen. Aktenvermerke oder Sitzungsunterlagen werden nur eingesetzt, wenn sie inhaltlich passen.
 - Zahlen werden nur dann als Kennzahlen hervorgehoben, wenn die Bezeichnung und der Wert im Beleg eindeutig zusammengehören. Tabellenwerte werden nicht aus Fließtext abgeleitet.
 - Nicht belegte historische Daten, rechtliche Fundstellen oder Bewilligungen werden nicht als Tatsachen ergänzt. Wo die Fallakte nur eine zusammenfassende rechtliche Einordnung enthält, wird diese als fallbezogene Vorprüfung gekennzeichnet.
 - Die Szenariorechnungen sind als Modellrechnungen gekennzeichnet. Insbesondere das 980.000-€-Potenzial und der daraus abgeleitete Restfehlbetrag ersetzen keine geprüfte Netto-Konsolidierungsplanung.
@@ -700,9 +700,80 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 
 ### Trennung von Sachbelegen und Lösungshinweisen
 
-Die Aufgaben-E-Mails aller 40 Rätsel wurden nochmals neutralisiert. Sie begründen den tatsächlichen Arbeitsanlass und bitten um eine Unterlage oder Rückmeldung, benennen aber weder die entscheidende Rechenoperation noch die richtige Einordnung. Die ergänzenden Aktenvermerke und Sitzungsnotizen halten Bearbeitungsstand, offene Nachweise und nächste Schritte fest; sie enthalten keine entscheidenden Ergebnisbeträge und nehmen die Lösung nicht vorweg. Die zur Lösung erforderlichen Zahlen und Sachverhalte stehen in den jeweiligen Belegunterlagen. Eine Regressionstest-Prüfung sichert diese Trennung ab.
+Die Aufgaben-E-Mails aller 40 Rätsel wurden individuell neu formuliert. Sie begründen den tatsächlichen Arbeitsanlass und bitten um eine Unterlage oder Rückmeldung, benennen aber weder die entscheidende Rechenoperation noch die richtige Einordnung. Die zusätzlichen Dokumente liefern einen glaubwürdigen fachlichen, organisatorischen oder historischen Kontext. Sie dürfen für die konkrete Lösung entbehrlich sein; ihre thematische Verbindung zum Vorgang muss jedoch erkennbar bleiben. Die zur Lösung erforderlichen Zahlen und Sachverhalte stehen in den jeweiligen Belegunterlagen. Eine Regressionstest-Prüfung sichert die Trennung zwischen Arbeitsauftrag und Lösung.
 
 
 ### Bewertungsmethode der Maßnahmenmatrix
 
 Die qualitativen Werte in Kapitel 7 beruhen auf einer verwaltungsinternen Bewertungsmatrix mit drei gewichteten Kriterien: Leistungszugang 40 %, soziale Betroffenheit 35 % und Umsetzbarkeit 25 %. Die Kriterien werden jeweils auf einer Skala von 0 bis 10 bewertet; der gewichtete Wert wird auf eine ganze Zahl gerundet. Für den Vergleich von Maßnahmenkombinationen werden die ausgewiesenen gerundeten Gesamtwerte verwendet. Die dokumentierten Teilwerte ergeben A = 8, B = 4, C = 7 und D = 9. Die Skala ist eine nachvollziehbare Modellbewertung, keine repräsentative Bürgerbefragung und kein empirisch gemessener Zustimmungswert.
+
+## Vollständige Neugestaltung der Dokumentenakten (8. Dezember 2026)
+
+Die bisherige Regel, pro Rätsel automatisch einen Aktenvermerk und eine Sitzungsunterlage zu erzeugen, ist aufgehoben. Dokumententypen werden nicht nach einer Quote verteilt: Ein Typ darf mehrfach vorkommen, muss aber nicht in jedem Fall erscheinen. Entscheidend ist, ob das Schriftstück zum konkreten Vorgang passt.
+
+### Verbindliche redaktionelle Grundsätze
+
+- Jede der 40 Fragen behält eine individuelle eingehende E-Mail als Arbeitsauftrag. Betreff, Absender, Nachricht und konkrete Bitte beziehen sich auf den jeweiligen Fall.
+- Jedes Rätsel erhält mindestens ein zusätzliches, eigens verfasstes thematisch passendes Dokument. Weitere Anlagen können ergänzt werden, wenn sie die Aktenlage plausibel erweitern.
+- Zusatzunterlagen müssen nicht lösungsnotwendig sein. Sie können beispielsweise Verwaltungsabläufe, Beteiligte, Terminlagen, technische Hintergründe, öffentliche Reaktionen, historische Zusammenhänge oder organisatorische Randbedingungen zeigen.
+- Ein zusätzliches Dokument darf keine künstliche Wiederholung der Aufgabenstellung sein und soll nicht nur mitteilen, dass Unterlagen geprüft oder nachgereicht werden.
+- Floskeln und leere Formularfelder entfallen. Insbesondere werden fehlende Angaben nicht mehrfach mit „Im vorliegenden Schriftstück nicht gesondert ausgewiesen“ ersetzt. Felder ohne Inhalt werden nicht gerendert.
+- Historische Originaldaten und digitale Erfassungsdaten bleiben getrennt. Ein Datum wird nur als Originaldatum dargestellt, wenn es aus dem Beleg hervorgeht.
+- Zahlen und Sachverhalte aus der bisherigen fachlichen Prüfung bleiben erhalten. Ergänzungen schaffen Kontext, verändern aber nicht stillschweigend die Rechenbasis oder die korrekte Lösung.
+- Die Dokumente verraten nicht die Antwort. Zusatzinformationen können eine alternative Perspektive eröffnen, dürfen aber die fachliche Herleitung nicht ersetzen.
+
+### Individuelle Zusatzunterlagen je Rätsel
+
+| Rätsel | Zusätzliches Dokument | Zweck und Kontext |
+|---|---|---|
+| notice | Presseanfrage zur Haushaltslage | Realistische externe Nachfrage und Grenze belastbarer öffentlicher Aussagen |
+| gap | Kontierungsleitfaden zur Ergebnisrechnung | Verwaltungsinterne Einordnung von Ergebnispositionen |
+| separation | Kasseninformation zum Monatswechsel | Ergänzt die Liquiditätsperspektive durch anstehende Zahlungsläufe |
+| briefing | Terminplan der Haushaltsaufstellung | Zeigt Zuständigkeiten und zeitliche Abhängigkeiten |
+| tax-forecast | Konjunkturbericht der Wirtschaftsförderung | Qualitative Hinweise aus örtlichen Unternehmen, ausdrücklich keine Steuerbemessungsgrundlage |
+| tax-gap | Muster für den unterjährigen Steuerbericht | Verdeutlicht die getrennte Berichterstattung von Plan, Prognose und Zahlung |
+| tax-causes | Historische Aktennotiz zur Planungsrunde 2022 | Ergänzt die Überlieferung der damaligen Planungsannahmen |
+| tax-response | Wiedervorlage größerer Veranlagungsfälle | Zeigt offene steuerliche Verfahren ohne eine Entscheidung vorwegzunehmen |
+| build-forecast | Auszug aus dem Bautagebuch | Ergänzt Baufortschritt, Witterung und Behinderungsanzeigen |
+| build-overrun | Nachtragsregister | Trennt eingegangene Angebote, geprüfte Ansprüche und offene Wünsche |
+| build-causes | Stellungnahme des Tragwerksplaners | Liefert technische Hintergründe zu zusätzlichen Arbeiten |
+| build-decision | Nutzerprotokoll zum Raumprogramm | Zeigt Wünsche der Nutzergruppe ohne einen Auftrag zu fingieren |
+| grant-eligibility | Programminformation STZ-26 | Ergänzt die Förderakte um Zweck, Ausschlüsse und Nachweisbedingungen |
+| grant-amount | Fördermittel-FAQ | Unterscheidet Förderquote, Höchstbetrag und spätere Bewilligung |
+| grant-own-share | Investitionsprogramm zum Mittelabfluss 2027 | Verdeutlicht den Unterschied zwischen Gesamtfinanzierung und jährlichem Zahlungsplan |
+| grant-deadline | Vergabekalender zum Jahreswechsel | Macht Termin- und Freigabeabhängigkeiten sichtbar |
+| duties-classify | Eingabe des Stadtteilvereins | Ergänzt die Fallakte um die Sicht eines beteiligten Trägers |
+| duties-savings | Vertrags- und Bestellübersicht | Zeigt bereits ausgelöste Bindungen und offene Prüfungen |
+| duties-recurring | Beschaffungsplanung für das Bürgerzentrum | Ergänzt die einmalige Möblierungsentscheidung |
+| duties-decision | Stellungnahme des Jugendbeirats | Bringt die Perspektive betroffener Nutzergruppen ein |
+| audit-duplicate | Exportprotokoll der Finanzsoftware | Dokumentiert technische Datenläufe, ohne die fachliche Kontenprüfung zu ersetzen |
+| audit-total | Rückmeldungen der Fachbereiche | Belegt Herkunft und Aktualität der Prognoseänderungen |
+| audit-error | Rückfrage aus dem Gebäudemanagement | Zeigt die praktische Folge einer bereits verteilten Fehlfassung |
+| audit-response | Verteiler- und Versionsnachweis | Unterstützt die nachvollziehbare Korrekturkommunikation |
+| politics-oneoff | Sitzungsnotiz des Bibliotheksbeirats | Ergänzt die Nutzerperspektive auf mögliche Öffnungszeitänderungen |
+| politics-package | Protokoll der Fraktionsrunde | Dokumentiert politische Erwartungen, ohne einen Beschluss vorzutäuschen |
+| politics-total | Prozesskostenanalyse des Beschaffungsworkflows | Erklärt Voraussetzungen und Bruttocharakter des Prozesspotenzials |
+| politics-presentation | Bürgereingabe zur Folgenabschätzung | Ergänzt die öffentliche Perspektive auf Beteiligung und Betroffenheit |
+| plan-classify | Leitfaden zur Konsolidierungsberichterstattung | Liefert Kategorien für Ergebniswirkung, Einmaligkeit und Status |
+| plan-total | Produkt- und Kostenstellenverzeichnis | Macht die organisatorische Abgrenzung der beiden Maßnahmenpakete nachvollziehbar |
+| plan-residual | Umsetzungsfahrplan der Maßnahmen | Zeigt, warum der volle Jahresbetrag zeitlich unsicher sein kann |
+| plan-decision | Sitzungshinweis des Ratsbüros | Ergänzt die formalen Anforderungen an eine Beratungsunterlage |
+| archive-timeline | Historisches Informationsblatt zur Angebotserweiterung | Liefert zeitgenössischen Kontext zum Ratsbeschluss 2020 |
+| archive-cause | Historischer Schriftwechsel der Steuerstelle | Belegt die damalige Warnung vor einer Fortschreibung des Einmaleffekts |
+| archive-cost | Historischer Personaleinsatz- und Gebäudekostenbeleg | Ergänzt die laufenden Kosten aus Sicht des damaligen Betriebs |
+| archive-remedy | Historischer Prüfbericht zu Folgekosten | Zeigt, dass die Frage der Mehrjahreskosten bereits früher aufgegriffen wurde |
+| final-dossier | Tagesordnung der Haushaltsberatung | Verankert den Abschlussfall im Sitzungskalender |
+| final-status | Statusmeldungen der Produktverantwortlichen | Belegt, dass die Potenziale noch nicht umgesetzt sind |
+| final-nextsteps | Risikoregister der Konsolidierung | Bündelt offene Risiken, Zuständigkeiten und Kontrollpunkte |
+| final-ending | Auszug aus der Bürgerfragestunde | Ergänzt die Schlussentscheidung um öffentliche Erwartungen |
+
+### Darstellung und technische Umsetzung
+
+- Die Zusatzdokumente werden als eigenständige Einträge in der digitalen Fallakte geführt. Die eingehende Aufgaben-E-Mail bleibt oberhalb des Dokumentregisters und erscheint dort nicht ein zweites Mal.
+- Der Dokumenttyp richtet sich nach dem Inhalt: E-Mails werden als Korrespondenz, Berichte als fachliche Unterlage, Archivstücke mit Herkunft und Originaldatum sowie Aktenvermerke mit tatsächlich vorhandenen Feldern dargestellt.
+- Berichte erhalten eine auf den konkreten Dokumenttyp abgestimmte Kopfzeile. Die pauschale Fußnote „Arbeitsstand · Werte und Einordnungen gemäß vorliegendem Vorgang“ entfällt.
+- Aktenvermerke zeigen nur die im Text vorhandenen Abschnitte. Fehlende Abschnitte werden nicht mit Standardformulierungen aufgefüllt.
+- Archivunterlagen zeigen Originaldatum und digitale Erfassung getrennt. Nicht vorhandene Originaldaten und Seitenangaben werden nicht erfunden.
+- Tabellen bleiben eigenständige Anlagen und werden nur ergänzt, wenn strukturierte Werte tatsächlich vorliegen.
+
+Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
