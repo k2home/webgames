@@ -367,6 +367,9 @@ test('All 40 puzzle records have distinct, scenario-specific incoming correspond
   const contexts = source.slice(start, end);
   const entries = [...contexts.matchAll(/^  (?:'[^']+'|[a-z][a-z0-9-]*):\{/gm)].length;
   assert.equal(entries, 40);
+  assert.equal(new Set([...contexts.matchAll(/emailSubject:'([^']+)'/g)].map(match => match[1])).size, 40);
+  assert.equal(new Set([...contexts.matchAll(/meetingName:'([^']+)'/g)].map(match => match[1])).size, 40);
+  assert.equal(new Set([...contexts.matchAll(/memoSubject:'([^']+)'/g)].map(match => match[1])).size, 40);
   assert.match(contexts, /mailSubject/);
   assert.match(contexts, /memoContent/);
   assert.match(contexts, /meetingName/);
