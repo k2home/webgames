@@ -659,6 +659,17 @@ function emailBodyFromEvidence(item: string): string {
   return body.replace(/^„|“$/g, '');
 }
 
+function evidenceDocumentTitle(item: string, presentationType: 'email' | EvidencePresentation, index: number): string {
+  if (presentationType === 'email') return emailSubjectFromEvidence(item, 'Eingegangene Nachricht');
+  if (presentationType === 'archive') {
+    if (/Ratsbeschluss/i.test(item)) return 'Ratsbeschluss 20/143 · Stadtteilangebot';
+    if (/Gewerbesteuer-Kassenjournal/i.test(item)) return 'Gewerbesteuer-Kassenjournal · Nachzahlung 2021';
+    if (/Mittelfristige Ergebnisplanung/i.test(item)) return 'Mittelfristige Ergebnisplanung · Gewerbesteuer';
+  }
+  const title = item.split(/[,:–—]/)[0].trim();
+  return title.length > 58 ? `${presentationType === 'report' ? 'Bericht' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug'} ${index + 1}` : title;
+}
+
 function archiveSourceAuthor(item: string): string {
   if (/Ratsbeschluss/i.test(item)) return 'Rat der Stadt Schluchz · Beschlussauszug';
   if (/Gewerbesteuer-Kassenjournal/i.test(item)) return 'Stadtkasse / Steuerstelle · Kassenjournal';
@@ -679,12 +690,12 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     content: `Hallo ${firstNameOf(playerName)},\n\n${context.email}\n\n${context.request}\n\nViele Grüße\n${sender}\n${department.name} · Stadt Schluchz`
   }];
   (puzzle.evidence || []).forEach((item, index) => {
-    const title = item.split(/[,:–—]/)[0].trim();
     const isEmail = /^E-Mail/i.test(item);
     const presentationType = isEmail ? 'email' : evidencePresentation(puzzle.id, index, item);
+    const title = evidenceDocumentTitle(item, presentationType, index);
     const kind = presentationType === 'email' ? 'E-Mail' : presentationType === 'report' ? 'Bericht / Auswertung' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug';
     docs.push({
-      id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0] || item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
+      id: `source-${index}`, title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0] || item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
       from: chapterId === 9 && presentationType === 'archive' ? archiveSourceAuthor(item) : department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : chapterId === 9 && presentationType === 'archive' ? 'Stadtarchiv · Bestand Haushalt 2020–2024' : 'Elektronische Vorgangsakte · Stadt Schluchz',
       subject: isEmail ? emailSubjectFromEvidence(item, context.emailSubject) : `${context.emailSubject} – ${kind.toLowerCase()}`,
