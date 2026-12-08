@@ -465,11 +465,11 @@ test('All forty mission puzzles have an explicit document-presentation review pr
 });
 
 test('Document renderers preserve evidence values and avoid invented archival dates or dispositions', () => {
-  assert.match(source, /sourceDate: item\\.match/);
+  assert.ok(source.includes('sourceDate: item.match'));
   assert.match(source, /Im Belegtext nicht ausgewiesen/);
   assert.match(source, /Im vorliegenden Schriftstück nicht gesondert ausgewiesen/);
   assert.match(source, /TOP \\$\\{String\\(puzzleIndex \\+ 1\\)/);
-  assert.match(source, /attachments: docs\\.map/);
+  assert.ok(source.includes('attachments: docs.map'));
   assert.match(styles, /campaign-paper-report/);
   assert.match(styles, /campaign-paper-memo/);
   assert.match(styles, /campaign-paper-archive/);
