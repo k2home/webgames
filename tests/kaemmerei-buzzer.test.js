@@ -8,7 +8,7 @@ const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8'
 const rules = await readFile(new URL('../docs/game-specs/kaemmerei-buzzer.md', import.meta.url), 'utf8');
 
 test('Kämmerei-Buzzer is connected as a playable dashboard game', () => {
-  assert.match(app, /import KaemmereiBuzzer from '.\/games\/buzzer\/KaemmereiBuzzer'/);
+  assert.match(app, /const KaemmereiBuzzer = lazy\(\(\) => import\('.\/games\/buzzer\/KaemmereiBuzzer'\)\)/);
   assert.match(app, /selectedGame === 'kaemmerei-buzzer'.*<KaemmereiBuzzer/s);
   assert.match(app, /const ready = .*kaemmerei-buzzer/);
 });
