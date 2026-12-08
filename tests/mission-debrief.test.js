@@ -424,6 +424,8 @@ test('The 40 assignment emails use neutral requests without giving away the requ
 
 test('question progress distinguishes correct and incorrect submitted answers', () => {
   assert.match(source, /currentProgress\.solved\.includes\(item\.id\)/);
+  assert.match(source, /const savedResponse = currentProgress\.responses\?\.\[item\.id\]/);
+  assert.match(source, /normalizeAnswer\(savedResponse\) === normalizeAnswer\(item\.answer\)/);
   assert.match(source, /currentProgress\.verified\.includes\(item\.id\)/);
   assert.match(source, /answered \? \(correct \? 'done' : 'wrong'\)/);
   assert.match(source, /correct \? <Check size=\{13\}\/> : <X size=\{13\}\/>/);
