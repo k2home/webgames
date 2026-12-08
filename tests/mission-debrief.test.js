@@ -455,7 +455,7 @@ test('All forty mission puzzles have an explicit document-presentation review pr
     'politics-oneoff','politics-package','politics-total','politics-presentation','plan-classify','plan-total','plan-residual','plan-decision',
     'archive-timeline','archive-cause','archive-cost','archive-remedy','final-dossier','final-status','final-nextsteps','final-ending'
   ];
-  for (const id of ids) assert.match(profiles, new RegExp("'" + id + "'?\\s*:"), 'missing document profile for ' + id);
+  for (const id of ids) assert.match(profiles, new RegExp("(?:'" + id + "'|" + id + ")\\s*:"), 'missing document profile for ' + id);
   assert.equal((profiles.match(/:\\[/g) || []).length, 40);
   assert.match(source, /presentationType === 'report'/);
   assert.match(source, /presentationType === 'memo'/);
