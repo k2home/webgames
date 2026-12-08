@@ -658,7 +658,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   const ref = `SZ-${String(chapterId).padStart(2, '0')}-${String(puzzleIndex + 1).padStart(2, '0')}/2026`;
   const sender = department.lead;
   const docs: CaseDocument[] = [{
-    id: 'request-email', title: 'E-Mail · ' + mailSubjects[chapterId], kind: 'E-Mail', presentationType: 'email', date, reference: ref + '-E1', origin: department.name,
+    id: 'request-email', title: 'E-Mail · ' + context.emailSubject, kind: 'E-Mail', presentationType: 'email', date, reference: ref + '-E1', origin: department.name,
     from: sender, to: `${playerName} · Sachbearbeitung Haushalt`, subject: context.emailSubject,
     content: `Hallo ${firstNameOf(playerName)},\n\n${context.email}\n\n${context.request}\n\nViele Grüße\n${sender}\n${department.name} · Stadt Schluchz`
   }];
@@ -671,8 +671,8 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
       id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: department.name, pageNumber: index + 1, sourceDate: item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
       from: department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz',
-      subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`,
-      content: isEmail ? `Hallo ${firstNameOf(playerName)},\\n\\n${item.replace(/^E-Mail[^:]*:\\s*/, '').replace(/^„|“$/g, '')}\\n\\nViele Grüße\\n${department.lead}` : item.replace(/;\\s+/g, ';\\n')
+      subject: isEmail ? context.emailSubject : `${context.emailSubject} – ${kind.toLowerCase()}`,
+      content: isEmail ? `Hallo ${firstNameOf(playerName)},\n\n${item.replace(/^E-Mail[^:]*:\s*/, '').replace(/^„|“$/g, '')}\n\nViele Grüße\n${department.lead}` : item.replace(/;\s+/g, ';\n')
     });
   });
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', presentationType: 'table', date, reference: `${ref}-T1`, origin: department.name, from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
