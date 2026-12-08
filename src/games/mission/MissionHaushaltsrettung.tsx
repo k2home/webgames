@@ -3,7 +3,7 @@ import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, FileText, Flag, Li
 
 type Chapter = { id: number; title: string; subtitle: string; goal: string };
 type EndingOption = { id: string; label: string; title: string; explanation: string; summary: string; };
-type Puzzle = { id: string; title: string; scene: string; task: string; evidence?: string[]; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
+type Puzzle = { id: string; title: string; scene: string; task: string; evidence?: string[]; evidenceTable?: { title: string; columns: [string, string, string]; rows: [string, string, string][] }; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
 type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
 type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
@@ -45,11 +45,24 @@ const chapterOnePuzzles: Puzzle[] = [
     id: 'gap', title: 'Die Lücke in Zahlen', scene: '08:26 Uhr · Vorläufige Eckdaten und Kontennachweis',
     task: 'Prüfe die Kontenübersicht und ermittle den Fehlbetrag des ordentlichen Ergebnisses. Die außerordentlichen Erträge sind ausdrücklich nicht in den ordentlichen Erträgen enthalten und dürfen für diese Kennzahl nicht gegengerechnet werden. Gib den Fehlbetrag in Euro ohne Tausendertrennzeichen ein.',
     evidence: [
-      'ORDENTLICHE ERTRÄGE: Steuern und ähnliche Abgaben 18.400.000 €; Zuwendungen und allgemeine Umlagen 10.200.000 €; Leistungsentgelte 7.800.000 €; sonstige ordentliche Erträge 12.200.000 €.',
-      'ORDENTLICHE AUFWENDUNGEN: Personal 23.400.000 €; Sach- und Dienstleistungen 8.600.000 €; Transferaufwendungen 16.800.000 €; bilanzielle Abschreibungen 3.300.000 €.',
+      'Kontenblatt – Arbeitsstand: Die folgenden Einzelpositionen sind dem ordentlichen Ergebnis zugeordnet.',
       'Zusatzvermerk: Außerordentliche Erträge aus einem einmaligen Vorgang: 900.000 €. Diese Position gehört nicht zum ordentlichen Ergebnis.',
       'Kontrollsummen des Vorberichts: Ordentliche Erträge 48.600.000 €; ordentliche Aufwendungen 52.100.000 €.'
     ],
+    evidenceTable: {
+      title: 'Kontenübersicht zum ordentlichen Ergebnis',
+      columns: ['Bereich', 'Position', 'Betrag'],
+      rows: [
+        ['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18.400.000 €'],
+        ['Ordentliche Erträge', 'Zuwendungen und allgemeine Umlagen', '10.200.000 €'],
+        ['Ordentliche Erträge', 'Leistungsentgelte', '7.800.000 €'],
+        ['Ordentliche Erträge', 'Sonstige ordentliche Erträge', '12.200.000 €'],
+        ['Ordentliche Aufwendungen', 'Personalaufwendungen', '23.400.000 €'],
+        ['Ordentliche Aufwendungen', 'Sach- und Dienstleistungen', '8.600.000 €'],
+        ['Ordentliche Aufwendungen', 'Transferaufwendungen', '16.800.000 €'],
+        ['Ordentliche Aufwendungen', 'Bilanzielle Abschreibungen', '3.300.000 €']
+      ]
+    },
     type: 'number', answer: '3500000', placeholder: 'Fehlbetrag in Euro',
     hints: ['Bilde zunächst die Summe der vier ordentlichen Ertragspositionen und kontrolliere sie mit der Kontrollsumme.', 'Prüfe anschließend die vier ordentlichen Aufwandspositionen. Die außerordentlichen Erträge gehören nicht in diesen Saldo.', '52.100.000 € minus 48.600.000 €. Nicht die 900.000 € außerordentlichen Erträge abziehen.'],
     explanation: 'Genau: Die vier ordentlichen Ertragspositionen ergeben 48.600.000 €, die vier ordentlichen Aufwandspositionen 52.100.000 €. Daraus folgt ein negatives ordentliches Ergebnis von 3.500.000 €. Die außerordentlichen Erträge von 900.000 € verändern diese Kennzahl nicht. Gerade die Prüfung der Kontenzuordnung verhindert, dass unterschiedliche Ergebnisbestandteile vermischt werden.'
@@ -561,7 +574,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
       {!chapterDone ? <>
-        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p>{puzzle.evidence && <div className="campaign-evidence"><div className="eyebrow">AKTENAUSZÜGE · PRÜFGRUNDLAGE</div>{puzzle.evidence.map((item, index) => <p key={index}>{item}</p>)}</div>}</div>
+        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p>{(puzzle.evidence || puzzle.evidenceTable) && <div className="campaign-evidence"><div className="eyebrow">AKTENAUSZÜGE · PRÜFGRUNDLAGE</div>{puzzle.evidenceTable && <div className="campaign-evidence-table-wrap"><strong>{puzzle.evidenceTable.title}</strong><table className="campaign-evidence-table"><thead><tr>{puzzle.evidenceTable.columns.map((column, index) => <th key={index}>{column}</th>)}</tr></thead><tbody>{puzzle.evidenceTable.rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}{puzzle.evidence?.map((item, index) => <div className={item.startsWith('E-Mail') ? 'campaign-evidence-document campaign-evidence-email' : 'campaign-evidence-document'} key={index}>{item.replace(/;\\s+/g, ';\\n')}</div>)}</div>}</div>
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">DEINE ERMITTLUNG</div>
