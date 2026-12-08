@@ -24,6 +24,8 @@ test('web-triggered update is locked, detached, and restricted to the main updat
   assert.ok(updater.includes('FROM_WEB="true"'));
   assert.ok(updater.includes('    -pw)'));
   assert.ok(updater.includes('NEW_PASSWORD="$2"'));
+  assert.ok(updater.includes("printf 'WEBGAMES_ADMIN_TOKEN=\\\"%s\\\"\\n'"));
+  assert.ok(!updater.includes('\\\\nWEBGAMES_DIR='));
   assert.ok(updater.includes("grep -v '^WEBGAMES_ADMIN_TOKEN=' /etc/webgames.env"));
   assert.ok(updater.includes('SET_PASSWORD="true"'));
   assert.ok(updater.includes('FROM_WEB" == "true" || "$SET_PASSWORD" == "true"'));
