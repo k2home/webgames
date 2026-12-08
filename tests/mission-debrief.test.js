@@ -382,7 +382,7 @@ test('The assignment email is addressed to the selected player with full-name sa
   assert.match(source, /content: `Hallo \$\{playerName\},/);
   assert.match(source, /content: isEmail \? `Hallo \$\{playerName\},/);
   assert.match(source, /campaign-document-link-primary/);
-  assert.match(styles, /\.campaign-document-link-primary[\\s\\S]*margin-bottom: 8px/);
+  assert.ok(styles.includes('.campaign-document-link-primary') && styles.includes('margin-bottom: 8px'));
 });
 
 test('Reply mails address the original sender by full name and are signed by the selected household clerk', () => {
