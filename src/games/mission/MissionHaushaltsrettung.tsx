@@ -757,7 +757,7 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
   const paragraphs = document.content.split('\n').filter(Boolean);
   if (document.presentationType === 'report') {
     const metrics = reportMetrics(document.content);
-    return <div className="campaign-paper-report"><div className="campaign-report-heading"><span>{document.kind.toUpperCase()}</span><strong>{document.subject}</strong><small>Dokumentdatum: {document.date} · Quelle: {document.origin || document.from}</small></div>
+    return <div className="campaign-paper-report"><div className="campaign-report-heading"><span>{document.kind.toUpperCase()}</span><strong>{document.subject}</strong><small>Dokumentdatum: {document.sourceDate || document.date} · Quelle: {document.origin || document.from}</small></div>
       {metrics.length > 0 && <div className="campaign-report-metrics">{metrics.map((metric,index)=><div key={index}><small>{metric.label}</small><strong>{metric.value}</strong></div>)}</div>}
       <div className="campaign-paper-content">{document.content.split('\n').map((line,index)=>line?<p key={index}>{line}</p>:<div className="campaign-paper-spacer" key={index}/>)}</div></div>;
   }
@@ -767,7 +767,7 @@ function CaseDocumentBody({ document }: { document: CaseDocument }) {
       return match ? { label: match[1].trim(), value: match[2].trim() } : null;
     });
     const hasLabels = labeled.some(Boolean);
-    return <div className="campaign-paper-memo"><div className="campaign-memo-form-heading">AKTENVERMERK <span>{document.origin || document.from}</span></div>
+    return <div className="campaign-paper-memo"><div className="campaign-memo-form-heading">AKTENVERMERK <span>{document.origin || document.from} · Datum: {document.sourceDate || document.date}</span></div>
       <div className="campaign-memo-field"><strong>Betreff</strong><p>{document.subject}</p></div>
       {hasLabels ? labeled.map((field,index) => field ? <div className="campaign-memo-field" key={index}><strong>{field.label}</strong><p>{field.value}</p></div> : <p key={index}>{paragraphs[index]}</p>) : <div className="campaign-paper-content">{paragraphs.map((paragraph,index)=><p key={index}>{paragraph}</p>)}</div>}
     </div>;
