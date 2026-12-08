@@ -307,7 +307,7 @@ const chapterFivePuzzles: Puzzle[] = [
 const chapterSixPuzzles: Puzzle[] = [
   { id: 'audit-duplicate', title: 'Die verdächtige Zusatzzeile', scene: '08:22 Uhr · Prüfvermerk zur Haushaltsübersicht', task: 'Eine Tabelle weist den ursprünglichen Aufwandsplan von 52.100.000 € aus und addiert folgende Veränderungen: Personalprognose +450.000 €, Energieprognose +300.000 €, zusätzliche Erstattungsaufwendungen +150.000 € sowie offene Bestellungen +400.000 €. Im Hinweis zur letzten Zeile steht: „Die offenen Bestellungen sind bereits im ursprünglichen Planansatz enthalten.“ Welche Zeile darf deshalb nicht nochmals als zusätzliche Veränderung addiert werden?', evidence: [
       "Ursprünglicher Aufwandsplan: 52.100.000 €.",
-      "Zusätzliche Prognoseänderungen: Personal +450.000 €, Energie +300.000 €, Erstattungen +150.000 €.",
+      "Zusätzliche Prognoseänderungen: Personal +450.000 €, Energie +300.000 €, Erstattungsaufwendungen +150.000 €.",
       "Offene Bestellungen +400.000 € sind laut Kontenabgleich bereits im ursprünglichen Plan enthalten und dürfen nicht erneut addiert werden."
     ],
     type: 'choice', options: [
@@ -316,9 +316,9 @@ const chapterSixPuzzles: Puzzle[] = [
       'Zusätzliche Erstattungsaufwendungen erhöhen die Aufwandsprognose um 150.000 €.',
       'Offene Bestellungen verursachen eine zusätzliche Belastung von 400.000 €.'
     ], answer: 'Offene Bestellungen verursachen eine zusätzliche Belastung von 400.000 €.', hints: ['Prüfe, ob die Position bereits im ursprünglichen Planansatz steckt.', 'Eine bereits enthaltene Verpflichtung darf nicht ein zweites Mal hinzugerechnet werden.', 'Der Hinweis benennt ausdrücklich die offenen Bestellungen als Bestandteil des Planansatzes.'], explanation: 'Richtig. Die offenen Bestellungen von 400.000 € sind laut Aktenhinweis bereits im ursprünglichen Planansatz enthalten. Werden sie erneut addiert, entsteht eine Doppelzählung. Die übrigen drei Positionen sind in diesem fiktiven Beispiel zusätzliche Prognoseveränderungen.' },
-  { id: 'audit-total', title: 'Die korrigierte Summe', scene: '08:47 Uhr · Gegenrechnung der Kämmerei', task: 'Berechne die korrigierte Aufwandsprognose: ursprünglicher Plan 52.100.000 € zuzüglich Personal +450.000 €, Energie +300.000 € und Erstattungen +150.000 €. Die bereits im Plan enthaltenen offenen Bestellungen von 400.000 € werden nicht erneut addiert. Wie hoch ist die korrigierte Summe?', evidence: [
+  { id: 'audit-total', title: 'Die korrigierte Summe', scene: '08:47 Uhr · Gegenrechnung der Kämmerei', task: 'Berechne die korrigierte Aufwandsprognose: ursprünglicher Plan 52.100.000 € zuzüglich Personal +450.000 €, Energie +300.000 € und Erstattungsaufwendungen +150.000 €. Die bereits im Plan enthaltenen offenen Bestellungen von 400.000 € werden nicht erneut addiert. Wie hoch ist die korrigierte Summe?', evidence: [
       "Ausgangsplan: 52.100.000 €.",
-      "Zusätzliche Veränderungen: Personal +450.000 €, Energie +300.000 €, Erstattungen +150.000 €.",
+      "Zusätzliche Veränderungen: Personal +450.000 €, Energie +300.000 €, Erstattungsaufwendungen +150.000 €.",
       "Offene Bestellungen +400.000 € sind bereits im Ausgangsplan enthalten; die korrigierte Summe muss diese Doppelzählung vermeiden."
     ],
     type: 'number', answer: '53000000', placeholder: 'Betrag in Euro', hints: ['Addiere nur die drei zusätzlichen Veränderungen.', '450.000 € + 300.000 € + 150.000 € ergeben zusammen 900.000 €.', '52.100.000 € + 900.000 €.'], explanation: 'Genau: Die zusätzlichen Veränderungen betragen zusammen 900.000 €. 52.100.000 € + 900.000 € = 53.000.000 €. Das ist die korrigierte Aufwandsprognose nach den vorgegebenen Annahmen.' },
@@ -393,10 +393,10 @@ const chapterEightPuzzles: Puzzle[] = [
     ],
     type: 'choice', options: [
       'Die Beträge von 480.000 € und 500.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen.',
-      'Die Beträge von 3.300.000 € und 1.200.000 € beschreiben das jährliche Maßnahmenpotenzial und den einmaligen Effekt.',
-      'Die Beträge von 1.200.000 € und 1.800.000 € beschreiben das jährliche Maßnahmenpotenzial und den einmaligen Effekt.',
+      'Die Beträge von 3.300.000 € und 1.200.000 € beschreiben zwei wiederkehrende jährliche Verbesserungen.',
+      'Die Beträge von 1.200.000 € und 1.800.000 € beschreiben zwei wiederkehrende jährliche Verbesserungen.',
       'Alle fünf Beträge sind jährliche Einsparungen, weil sie im Zusammenhang mit dem Haushalt stehen.'
-    ], answer: 'Die Beträge von 480.000 € und 500.000 € beschreiben das jährliche Maßnahmenpotenzial und den einmaligen Effekt.', hints: ['Nicht jeder Betrag, der den Haushalt beeinflusst, ist eine Einsparung.', 'Eine Planabweichung ist nicht automatisch eine neue Maßnahme; ein Projektzuschuss betrifft die Projektfinanzierung.', 'Die beiden jährlichen Einsparungsansätze stammen aus Kapitel 5 und Kapitel 7.'], explanation: 'Richtig. Die 480.000 € und 500.000 € sind in den vorigen Kapiteln als mögliche wiederkehrende Einsparungen erarbeitet worden. Die Gewerbesteuerabweichung beschreibt eine bereits erkannte Prognoseverschlechterung, der Zuschuss ist projektbezogen und die Mehrkosten betreffen das Investitionsprojekt. Diese Größen dürfen nicht als gleichartige jährliche Einsparungen addiert werden.' },
+    ], answer: 'Die Beträge von 480.000 € und 500.000 € beschreiben zwei mögliche wiederkehrende jährliche Verbesserungen.', hints: ['Nicht jeder Betrag, der den Haushalt beeinflusst, ist eine Einsparung.', 'Eine Planabweichung ist nicht automatisch eine neue Maßnahme; ein Projektzuschuss betrifft die Projektfinanzierung.', 'Die beiden jährlichen Einsparungsansätze stammen aus Kapitel 5 und Kapitel 7.'], explanation: 'Richtig. Die 480.000 € und 500.000 € sind in den vorigen Kapiteln als mögliche wiederkehrende Einsparungen erarbeitet worden. Die Gewerbesteuerabweichung beschreibt eine bereits erkannte Prognoseverschlechterung, der Zuschuss ist projektbezogen und die Mehrkosten betreffen das Investitionsprojekt. Diese Größen dürfen nicht als gleichartige jährliche Einsparungen addiert werden.' },
   { id: 'plan-total', title: 'Die jährliche Wirkung', scene: '09:02 Uhr · Konsolidierungsübersicht', task: 'Wenn beide Maßnahmenpakete umgesetzt werden, wie hoch ist ihre gemeinsame wiederkehrende jährliche Entlastung? Gib den Betrag in Euro ein.', evidence: [
       "Maßnahmenpaket Kapitel 5: 480.000 € jährlich, noch von Prüfung und Umsetzung abhängig.",
       "Maßnahmenpaket Kapitel 7: 500.000 € jährlich, modellierte Wirkung A + C.",
