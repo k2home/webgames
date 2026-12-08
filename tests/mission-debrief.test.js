@@ -457,6 +457,20 @@ test('Mobile case-file modal keeps a touch-sized sticky close button visible', (
   assert.match(styles, /safe-area-inset-top/);
 });
 
+test('Assignment emails and supporting memos do not state the puzzle answer or decisive calculation', () => {
+  const start = source.indexOf('const puzzleDocumentContext');
+  const end = source.indexOf('type EvidencePresentation', start);
+  const contexts = source.slice(start, end);
+  const emails = [...contexts.matchAll(/email:'([^']*)'/g)].map(match => match[1]);
+  const requests = [...contexts.matchAll(/request:'([^']*)'/g)].map(match => match[1]);
+  const memos = [...contexts.matchAll(/memoContent:'([^']*)'/g)].map(match => match[1]);
+  assert.equal(emails.length, 40);
+  assert.equal(requests.length, 40);
+  assert.equal(memos.length, 40);
+  assert.doesNotMatch(emails.join(' ') + requests.join(' '), /richtige Antwort|Lösungsweg|korrekte Lösung|Einmaleffekt|Doppelzählung|Höchstbetrag|nicht förderfähig|vorzeitigen Maßnahmenbeginn/i);
+  assert.doesNotMatch(memos.join(' '), /(?:\d[\d.,]*\s*(?:€|Mio\.))/);
+});
+
 test('The 40 assignment emails are contextual and do not disclose the correct answer', () => {
   const start = source.indexOf('const puzzleDocumentContext');
   const end = source.indexOf('type EvidencePresentation', start);
