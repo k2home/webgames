@@ -55,7 +55,7 @@ rsync -a --delete "$INSTALL_DIR/dist/" "$WEB_ROOT/"
 # Bestehende API-Zugangsdaten erhalten; nur -pw ersetzt gezielt das Kennwort.
 if [[ ! -s /etc/webgames.env ]]; then
   TOKEN="$(openssl rand -hex 24)"
-  printf 'WEBGAMES_ADMIN_TOKEN=%s\\nWEBGAMES_DIR=%s\\nWEBGAMES_WEB_ROOT=%s\\n' "$TOKEN" "$INSTALL_DIR" "$WEB_ROOT" > /etc/webgames.env
+  printf 'WEBGAMES_ADMIN_TOKEN=%s\nWEBGAMES_DIR=%s\nWEBGAMES_WEB_ROOT=%s\n' "$TOKEN" "$INSTALL_DIR" "$WEB_ROOT" > /etc/webgames.env
   chmod 600 /etc/webgames.env
   echo "Server-Kennwort wurde neu erzeugt und in /etc/webgames.env gespeichert."
 fi
@@ -64,7 +64,7 @@ if [[ "$SET_PASSWORD" == "true" ]]; then
   grep -v '^WEBGAMES_ADMIN_TOKEN=' /etc/webgames.env > /etc/webgames.env.tmp || true
   ESCAPED_PASSWORD="${NEW_PASSWORD//\\\\/\\\\\\\\}"
   ESCAPED_PASSWORD="${ESCAPED_PASSWORD//\\\"/\\\\\\\"}"
-  printf 'WEBGAMES_ADMIN_TOKEN="%s"\\n' "$ESCAPED_PASSWORD" >> /etc/webgames.env.tmp
+  printf 'WEBGAMES_ADMIN_TOKEN="%s"\n' "$ESCAPED_PASSWORD" >> /etc/webgames.env.tmp
   mv /etc/webgames.env.tmp /etc/webgames.env
   chmod 600 /etc/webgames.env
   echo "Server-Kennwort wurde aktualisiert."
