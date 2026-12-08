@@ -531,7 +531,7 @@ const departmentByChapter: Record<number, { name: string; lead: string; clerk: s
   6: { name: 'Rechnungsprüfung und Finanzsteuerung', lead: schluchzOfficials.audit, clerk: schluchzOfficials.treasury },
   7: { name: 'Büro des Rates und Beteiligungsmanagement', lead: schluchzOfficials.office, clerk: schluchzOfficials.mayor },
   8: { name: 'Kämmerei und Konsolidierungssteuerung', lead: schluchzOfficials.treasury, clerk: schluchzOfficials.treasurer },
-  9: { name: 'Zentrale Dienste und Stadtarchiv', lead: schluchzOfficials.office, clerk: schluchzOfficials.audit },
+  9: { name: 'Stadtarchiv', lead: schluchzOfficials.archivist, clerk: schluchzOfficials.audit },
   10: { name: 'Büro der Bürgermeisterin', lead: schluchzOfficials.mayor, clerk: schluchzOfficials.treasury }
 };
 const ancillaryContext: Record<number, { mail: string; memo: string; agenda: string }> = {
