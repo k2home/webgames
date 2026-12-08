@@ -635,7 +635,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     const presentationType = isEmail ? 'email' : evidencePresentation(puzzle.id, index, item);
     const kind = presentationType === 'email' ? 'E-Mail' : presentationType === 'report' ? 'Bericht / Auswertung' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug';
     docs.push({
-      id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: department.name, pageNumber: index + 1, sourceDate: item.match(/\\b20\\d{2}\\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
+      id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: department.name, pageNumber: index + 1, sourceDate: item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
       from: department.lead,
       to: isEmail ? `${playerName} · Sachbearbeitung Haushalt` : 'Elektronische Vorgangsakte · Stadt Schluchz',
       subject: isEmail ? mailSubjects[chapterId] : `${mailSubjects[chapterId]} – ${kind.toLowerCase()}`,
