@@ -464,3 +464,28 @@ Bei der Einzelprüfung wurde eine potenzielle Doppelzählung in der übergreifen
 ### Grenzen und verbleibende fachliche Einordnung
 
 Alle Zahlen, Dokumente, E-Mails und Vorgänge bleiben fiktiv. Die Fallakte bildet keine kommunalrechtliche Haushaltsrechnung einer konkreten Gemeinde ab. Insbesondere sind die Werte vereinfachte didaktische Größen; tatsächliche Periodenabgrenzung, Haushaltsrecht, Förderbedingungen, Verträge, Steuerfälle und Liquiditätssteuerung hängen von den jeweiligen örtlichen und rechtlichen Umständen ab. Die Hinweise werden bewusst zunehmend konkreter, der dritte Hinweis kann bei Rechenaufgaben den Rechenweg offenlegen. Das ist Teil des dreistufigen Hilfesystems und keine unbemerkte Vorwegnahme in der Aufgabenstellung.
+
+
+## Überarbeitung der Fallakten – Modal-Dokumente für alle 40 Rätsel (Dezember 2026)
+
+Die 40 Aufgaben wurden auf eine eigenständige digitale Fallakten-Darstellung umgestellt. Die bisherigen Beleginformationen bleiben erhalten, werden aber nicht mehr als lange Textblöcke in der Aufgabenansicht ausgegeben. Stattdessen öffnet jedes Schriftstück in einem eigenen Modal-Fenster innerhalb des Spiels.
+
+### Dokumentbestand je Aufgabe
+
+- Die bisherigen Textbelege werden jeweils als einzelne Aktenstücke mit Dokumenttyp, Absender, Empfänger, Betreff, Datum und eigenem Aktenzeichen angeboten.
+- Vorhandene Zahlen- und Kontenübersichten werden als eigenständige tabellarische Anlagen dargestellt. Die Werte und Zeilen bleiben unverändert.
+- Jede Aufgabe erhält zusätzlich drei organisatorische Begleitunterlagen: eine E-Mail zur Termin- und Verteilerabstimmung, einen Aktenvermerk zu Zuständigkeit und Geschäftsgang sowie eine Sitzungs-Tagesordnung.
+- Diese drei Begleitunterlagen sind ausdrücklich als organisatorisch und nicht lösungsrelevant gekennzeichnet. Sie enthalten keine zusätzlichen Rechenwerte, fachlichen Bewertungen oder versteckten Lösungshinweise.
+- Damit umfasst jede Aufgabe mindestens drei Dokumente; bei mehreren Belegen oder Tabellen entsprechend mehr. Die Zahl der Dokumente wird in der Aufgabenansicht ausgewiesen.
+
+### Gestaltung der Schriftstücke
+
+Die Modal-Dokumente verwenden ein einheitliches, an kommunale Verwaltungsvorgänge angelehntes Layout: Briefkopf „Stadt Schluchz“, Fachbereich, Aktenzeichen, Datum, Dokumentart, Absender, Empfänger, Betreff, Fließtext, Signatur und Fußzeile. Tabellen werden innerhalb des Dokuments lesbar eingebettet. Das Fenster lässt sich über die Schaltfläche, durch Klick auf den abgedunkelten Hintergrund und auf kleinen Bildschirmen über die responsive Darstellung schließen.
+
+### Fester Personenkreis
+
+Die fiktiven Funktionsträger werden einmalig im Quelltext festgelegt und in allen Kapiteln wiederverwendet. Dazu gehören insbesondere Bürgermeisterin Dr. Johanna Feld, Kämmerer Martin Reuter, Kämmereileiterin Sabine Vogt, Steueramtsleiter Daniel Krüger, Hochbauamtsleiterin Petra Seidel, Fördermittelkoordinatorin Nina Hartmann, Fachbereichsleiterin Miriam Albrecht, Rechnungsprüfer Erik Brandt und Büroleiterin Lena Winter. Die Zuordnung zu den Fachbereichen bleibt kapitelübergreifend stabil; Namen werden nicht bei jedem Rendern neu ausgelost.
+
+### Qualitätssicherung
+
+Die Aufgabenstellung und die fachlich erforderlichen Belege bleiben voneinander getrennt. Die zusätzlichen Unterlagen bilden den realistischen Geschäftsgang ab, ohne die Lösung zu erleichtern oder neue, widersprüchliche Sachverhaltsinformationen einzuführen. Die zuvor geprüften Zahlen, Antwortoptionen, Hinweise und Erläuterungen wurden inhaltlich nicht verändert. Die Dokumente sind fiktive Spielunterlagen; Adresse, Telefonnummer und Webadresse im Briefkopf sind ebenfalls fiktiv.
