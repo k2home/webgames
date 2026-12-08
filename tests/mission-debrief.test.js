@@ -424,7 +424,7 @@ test('question progress distinguishes correct and incorrect submitted answers', 
   assert.match(source, /currentProgress\.solved\.includes\(item\.id\)/);
   assert.match(source, /currentProgress\.verified\.includes\(item\.id\)/);
   assert.match(source, /answered \? \(correct \? 'done' : 'wrong'\)/);
-  assert.match(source, /correct \? <Check size=\{13\}\/ > : <X size=\{13\}\/ >/ .replace(' ', ''));
+  assert.match(source, /correct \? <Check size=\{13\}\/> : <X size=\{13\}\/>/);
 });
 
 test('document close control remains sticky and touch-accessible on mobile', () => {
