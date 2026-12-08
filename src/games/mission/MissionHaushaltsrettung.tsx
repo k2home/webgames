@@ -659,7 +659,7 @@ function emailBodyFromEvidence(item: string): string {
   return body.replace(/^„|“$/g, '');
 }
 
-function evidenceDocumentTitle(item: string, presentationType: 'email' | EvidencePresentation, index: number): string {
+function evidenceDocumentTitle(item: string, presentationType: 'email' | EvidencePresentation): string {
   if (presentationType === 'email') return emailSubjectFromEvidence(item, 'Eingegangene Nachricht');
   if (presentationType === 'archive') {
     if (/Ratsbeschluss/i.test(item)) return 'Ratsbeschluss 20/143 · Stadtteilangebot';
@@ -692,7 +692,7 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   (puzzle.evidence || []).forEach((item, index) => {
     const isEmail = /^E-Mail/i.test(item);
     const presentationType = isEmail ? 'email' : evidencePresentation(puzzle.id, index, item);
-    const title = evidenceDocumentTitle(item, presentationType, index);
+    const title = evidenceDocumentTitle(item, presentationType);
     const kind = presentationType === 'email' ? 'E-Mail' : presentationType === 'report' ? 'Bericht / Auswertung' : presentationType === 'memo' ? 'Aktenvermerk' : 'Aktenauszug';
     docs.push({
       id: `source-${index}`, title, kind, presentationType, date, reference: `${ref}-A${index + 1}`, origin: chapterId === 9 ? 'Bestand Haushalt 2020–2024 · Stadtarchiv' : department.name, pageNumber: index + 1, sourceDate: item.match(/\b\d{2}\.\d{2}\.20\d{2}\b/)?.[0] || item.match(/\b20\d{2}\b/)?.[0] || 'Im Belegtext nicht ausgewiesen',
