@@ -266,5 +266,5 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
     'Kapitel 9 – vier Einzelprüfungen','Kapitel 10 – vier Einzelprüfungen'
   ]) assert.ok(spec.includes(chapter), `missing documented review: ${chapter}`);
   assert.match(spec, /E-Mail-Auszüge erhalten eine eigene Dokumentdarstellung/);
-  assert.match(spec, /mehrspaltige Zahlen- und Kontenübersichten/);
+  assert.match(spec, /Mehrspaltige Zahlen- und Kontenübersichten/);
 });
