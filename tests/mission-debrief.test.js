@@ -89,7 +89,7 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
   assert.match(source, /Den möglichen Zuschuss berechnen/);
   assert.match(source, /Was bleibt bei der Stadt/);
   assert.match(source, /Der riskante nächste Schritt/);
-  assert.match(source, /answer: '1200000'/);
+  assert.match(source, /answer: '1050000'/);
   assert.match(source, /answer: '6050000'/);
   assert.match(spec, /Kapitel 4 – Die Akte Fördermittel/);
 });
