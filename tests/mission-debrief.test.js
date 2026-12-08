@@ -315,12 +315,12 @@ test('All ten chapters provide realistic incoming correspondence and selectable 
   assert.ok(source.includes('from: sender, to: `${playerName} · Sachbearbeitung Haushalt`'));
   assert.ok(source.includes('content: `Hallo ${playerName},'));
   assert.ok(!source.includes('Krisenstab Haushaltsrettung'));
-  assert.match(source, /Viele Grüße\\\\n\$\{sender\}/);
+  assert.match(source, /Viele Grüße\\n\$\{sender\}/);
   assert.ok(source.includes('const selectedReply = getReplyOptions(puzzle).find'));
   assert.ok(source.includes('Wähle den passenden Mittelteil deiner Antwortmail'));
   assert.ok(source.includes('getReplyOptions(puzzle).map'));
   assert.ok(source.includes("openDocument.kind !== 'E-Mail' && <footer"));
-  assert.ok(source.includes("Viele Grüße\\n' + sender"));
+  assert.ok(source.includes('Viele Grüße\\n${sender}'));
 });
 
 test('Every numerical mission question has four authored factual reply-mail alternatives', () => {
