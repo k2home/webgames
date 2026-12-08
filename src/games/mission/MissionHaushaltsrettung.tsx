@@ -556,7 +556,7 @@ const evidencePresentationByPuzzle: Record<string, EvidencePresentation[]> = {
   'grant-eligibility':['report','report','memo'], 'grant-amount':['report','report','memo'], 'grant-own-share':['report','report','memo'], 'grant-deadline':['memo','memo','archive'],
   'duties-classify':['archive','archive','archive','memo'], 'duties-savings':['report','report','memo'], 'duties-recurring':['report','report','memo'], 'duties-decision':['memo','memo','report'],
   'audit-duplicate':['report','report','report','report'], 'audit-total':['report','report','memo'], 'audit-error':['report','report','memo'], 'audit-response':['memo','memo','report'],
-  'politics-oneoff':['report','report','report','archive'], 'politics-package':['report','report','report','memo'], 'politics-total':['report','report','memo'], 'politics-presentation':['memo','report','memo'],
+  'politics-oneoff':['report','report','report','archive'], 'politics-package':['report','report','report'], 'politics-total':['report','report','memo'], 'politics-presentation':['memo','report','memo'],
   'plan-classify':['report','report','memo'], 'plan-total':['report','report','memo'], 'plan-residual':['report','report','memo'], 'plan-decision':['memo','memo','report'],
   'archive-timeline':['archive','archive','archive'], 'archive-cause':['archive','archive','memo'], 'archive-cost':['report','report','report'], 'archive-remedy':['memo','archive','memo'],
   'final-dossier':['report','report','report','memo'], 'final-status':['report','memo','memo'], 'final-nextsteps':['memo','memo','report'], 'final-ending':['memo','report','archive']
