@@ -273,7 +273,7 @@ test('The quality review documents each of the 40 puzzle stages and the supporti
 
 test('Every puzzle starts with an email request and hides no document relevance labels', () => {
   assert.match(source, /id: 'request-email', title: 'E-Mail · ' \+ mailSubjects\[chapterId\], kind: 'E-Mail'/);
-  assert.ok(source.includes("content: 'Hallo ' + firstNameOf(recipient)"));
+  assert.ok(source.includes('content: `Hallo ${playerName},'));
   assert.ok(source.includes('mailRequests[chapterId][puzzleIndex % mailRequests[chapterId].length]'));
   assert.doesNotMatch(source, /puzzle\.task/);
   assert.match(source, /id: 'mail-context'/);
@@ -312,10 +312,10 @@ test('Municipal officials retain one stable fictional identity across all chapte
 test('All ten chapters provide realistic incoming correspondence and selectable reply-mail bodies', () => {
   assert.match(source, /const mailSubjects: Record<number, string>/);
   assert.ok(source.includes('const mailRequests: Record<number, string[]>'));
-  assert.ok(source.includes('from: sender, to: recipient'));
-  assert.ok(source.includes("content: 'Hallo ' + firstNameOf(recipient)"));
+  assert.ok(source.includes('from: sender, to: `${playerName} · Sachbearbeitung Haushalt`'));
+  assert.ok(source.includes('content: `Hallo ${playerName},'));
   assert.ok(!source.includes('Krisenstab Haushaltsrettung'));
-  assert.ok(source.includes("Viele Grüße\\n' + sender"));
+  assert.match(source, /Viele Grüße\\\\n\$\{sender\}/);
   assert.ok(source.includes('const selectedReply = getReplyOptions(puzzle).find'));
   assert.ok(source.includes('Wähle den passenden Mittelteil deiner Antwortmail'));
   assert.ok(source.includes('getReplyOptions(puzzle).map'));
@@ -343,7 +343,8 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
   assert.ok(source.includes("4: { name: 'Fördermittelkoordination', lead: schluchzOfficials.grants"));
   assert.ok(source.includes("6: { name: 'Rechnungsprüfung und Finanzsteuerung', lead: schluchzOfficials.audit"));
   assert.ok(source.includes("9: { name: 'Stadtarchiv', lead: schluchzOfficials.archivist"));
-  assert.match(source, /function firstNameOf/);
+  assert.doesNotMatch(source, /firstNameOf/);
+  assert.match(source, /function fullNameOf/);
   assert.match(source, /Viele Grüße/);
 });
 
@@ -364,4 +365,39 @@ test('Correct numeric reply positions vary across the mission instead of always 
   assert.ok(positions.every(position => position >= 0));
   assert.ok(new Set(positions).size >= 4);
   assert.ok(positions.some(position => position !== 0));
+});
+
+
+test('The campaign start selects a full player name and assigns the role Sachbearbeitung Haushalt', () => {
+  assert.match(source, /const playerNames = \[/);
+  assert.match(source, /Name der Sachbearbeitung<select value=\{campaign\.playerName\}/);
+  assert.match(source, /playerName: playerNames\[0\]/);
+  assert.match(source, /playerName: typeof saved\.playerName === 'string'/);
+  assert.match(source, /Funktion: Sachbearbeitung Haushalt/);
+  assert.match(source, /Bearbeitung<\\/small><strong>\{campaign\.playerName\}<br\/>Sachbearbeitung Haushalt/);
+});
+
+test('The assignment email is addressed to the selected player with full-name salutation', () => {
+  assert.match(source, /from: sender, to: `\$\{playerName\} · Sachbearbeitung Haushalt`/);
+  assert.match(source, /content: `Hallo \$\{playerName\},/);
+  assert.match(source, /content: isEmail \? `Hallo \$\{playerName\},/);
+  assert.match(source, /campaign-document-link-primary/);
+  assert.match(styles, /\.campaign-document-link-primary[\\s\\S]*margin-bottom: 8px/);
+});
+
+test('Reply mails address the original sender by full name and are signed by the selected household clerk', () => {
+  assert.match(source, /Hallo \{fullNameOf\(departmentByChapter/);
+  assert.match(source, /Viele Grüße<br\/>\{campaign\.playerName\}<br\/>Sachbearbeitung Haushalt/);
+  assert.match(source, /function fullNameOf\(value: string\)/);
+  assert.doesNotMatch(source, /firstNameOf/);
+});
+
+test('The 40 assignment emails use neutral requests without giving away the required answer contents', () => {
+  const start = source.indexOf('const mailRequests: Record<number, string[]>');
+  const end = source.indexOf('const docs: CaseDocument[]', start);
+  const requests = source.slice(start, end);
+  assert.match(requests, /fachliche Einschätzung für die weitere Abstimmung/);
+  assert.doesNotMatch(requests, /ermittle|berechne|beziffere|welche Antwort|richtige Antwort|Lösungsweg/i);
+  assert.match(source, /mailRequests\[chapterId\]\[puzzleIndex % mailRequests\[chapterId\]\.length\]/);
+  assert.match(source, /to: `\$\{playerName\} · Sachbearbeitung Haushalt`/);
 });
