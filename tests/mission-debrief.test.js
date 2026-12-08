@@ -420,7 +420,7 @@ test('Chapter five applies one-time transition costs only in the first year', ()
 });
 
 test('Chapters eight and ten keep the corrected full-year potential separate from 2027', () => {
-  assert.match(source, /Späterer Volljahreslaufzeiteffekt: 480\\.000 € \\+ 500\\.000 € = 980\\.000 €/);
+  assert.ok(source.includes('Späterer rechnerischer Volljahreslaufzeiteffekt: 480.000 € + 500.000 € = 980.000 €'));
   assert.match(source, /rechnerischer Restfehlbetrag 2027: 3\\.740\\.000 €/);
   assert.match(source, /Maßnahmenpotenzial im Volljahreslauf: 980\\.000 € rechnerisches jährliches Potenzial/);
   assert.ok(source.includes('aktualisierte Lücke auf 4.200.000 €'));
