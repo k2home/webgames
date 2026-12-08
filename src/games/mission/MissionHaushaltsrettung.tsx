@@ -573,16 +573,66 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     10: ['die Unterlagen für die nächste Ratssitzung sind zusammengestellt. Ich habe die aktuelle Fassung der Sitzungsmappe im gemeinsamen Bereich abgelegt.', 'für die abschließende Beratung liegen nun die aktualisierten Vorlagen und Anlagen vor. Die Geschäftsstelle hat den Eingang dokumentiert.', 'ich habe die Unterlagen für die Sitzung ergänzt und die aktuelle Reihenfolge der Tagesordnung berücksichtigt.', 'die Sitzungsmappe ist aktualisiert. Die ergänzenden Unterlagen liegen jetzt in der abgestimmten Fassung bereit.']
   };
   const mailRequests: Record<number, string[]> = {
-    1: ['Kannst du mir vor der heutigen Runde eine kurze Einschätzung zum aktuellen Stand geben?', 'Bitte gleiche die Zahlenunterlagen für die Besprechung noch einmal ab und gib mir anschließend eine kurze Rückmeldung.', 'Für die Unterlagen des Verwaltungsvorstands brauche ich eine nachvollziehbare Einordnung des aktuellen Sachstands.', 'Bitte bereite für heute Nachmittag eine kurze Rückmeldung vor, auf die wir unsere weitere Abstimmung stützen können.'],
-    2: ['Für die nächste Besprechung brauche ich eine kurze Rückmeldung zum aktuellen Stand der Gewerbesteuer.', 'Kannst du die aktuelle Abweichung für unsere interne Abstimmung einordnen?', 'Bitte fasse den derzeitigen Bearbeitungsstand für die mittelfristige Planung zusammen.', 'Für die Haushaltsberatung benötige ich eine aktualisierte Einschätzung, die wir als Grundlage weiterverwenden können.'],
-    3: ['Kannst du mir für die nächste Baubesprechung eine aktuelle Einschätzung zum Projektstand geben?', 'Bitte bereite eine kurze Rückmeldung zur Kostenentwicklung für die interne Abstimmung vor.', 'Für die weitere Projektbesprechung benötige ich eine abgestimmte Übersicht der aktuellen Kostenstände.', 'Bitte gib mir eine belastbare Empfehlung für das weitere Vorgehen am Stadtteilzentrum.'],
-    4: ['Kannst du mir eine kurze Rückmeldung zum aktuellen Bearbeitungsstand der Förderung geben?', 'Bitte bereite die Unterlagen für die anstehende Abstimmung mit dem Fachbereich vor.', 'Für die weitere Projektplanung benötige ich eine belastbare Einschätzung zu den Förderbedingungen.', 'Bitte gib mir vor der nächsten Vergabeabstimmung eine kurze Rückmeldung zum derzeitigen Stand.'],
-    5: ['Kannst du die Rückmeldungen der Fachbereiche für unsere nächste Abstimmung zusammenführen?', 'Bitte gib mir eine Einschätzung zu den im kommenden Jahr noch offenen Ansätzen.', 'Für die weitere Planung benötige ich eine kurze Einordnung der zeitlichen Wirkung möglicher Änderungen.', 'Bitte bereite eine Empfehlung für das Gespräch mit den Fachbereichen vor.'],
-    6: ['Kannst du die aktuelle Übersicht mit den zugrunde liegenden Belegen abgleichen?', 'Bitte prüfe die überarbeitete Fassung vor der nächsten Weitergabe noch einmal.', 'Für die Rückmeldung an die Verwaltungsleitung benötige ich eine nachvollziehbare Einordnung der Abweichung.', 'Bitte gib mir eine Empfehlung, wie wir mit der bereits verteilten Fassung weiter verfahren.'],
-    7: ['Kannst du die vorliegenden Maßnahmen für die nächste Beratung kurz einordnen?', 'Bitte prüfe, welche Kombination für die weitere Abstimmung in Betracht kommt.', 'Für die Sitzungsvorlage benötige ich eine nachvollziehbare Zusammenfassung der finanziellen Wirkung.', 'Bitte bereite eine ausgewogene Darstellung für die anstehende öffentliche Beratung vor.'],
-    8: ['Kannst du die bisher erarbeiteten Ansätze für die gemeinsame Übersicht einordnen?', 'Bitte ermittle die gemeinsame Wirkung der derzeit diskutierten Maßnahmen.', 'Für die weitere Haushaltsplanung benötige ich eine aktualisierte Übersicht zur verbleibenden Lage.', 'Bitte gib mir eine Empfehlung zur Darstellung des aktuellen Planungsstands.'],
-    9: ['Kannst du die bereitgestellten Unterlagen zeitlich einordnen und für die weitere Recherche zusammenfassen?', 'Bitte gib mir eine Einschätzung, welche Entwicklung sich aus den älteren Vorgängen abzeichnet.', 'Für die Fortschreibung der Unterlagen benötige ich eine Übersicht der laufenden finanziellen Folgen.', 'Bitte formuliere eine kurze Empfehlung, welche Konsequenzen wir für die künftige Planung ziehen sollten.'],
-    10: ['Kannst du die bisherige Entwicklung für die Sitzungsvorlage zusammenfassen?', 'Bitte gib mir eine Rückmeldung zur Darstellung des aktuellen Umsetzungsstands.', 'Für den Beschlussvorschlag benötige ich eine nachvollziehbare Einschätzung zum weiteren Vorgehen.', 'Bitte bereite eine abschließende Empfehlung für die Beratung vor.']
+    1: [
+      'Kannst du bitte kurz einschätzen, welche Aussagen sich aus dem aktuellen Haushaltsentwurf zur Ergebnislage und zur Zahlungsfähigkeit ableiten lassen?',
+      'Bitte ermittle den Fehlbetrag des ordentlichen Ergebnisses anhand der Kontenübersicht für die Gesprächsunterlage.',
+      'Kannst du die drei Angaben für die Vorlage einordnen und prüfen, ob sie zu einer gemeinsamen Kennzahl zusammengeführt werden können?',
+      'Bitte skizziere einen sinnvollen Arbeitsauftrag für die beteiligten Bereiche, damit wir die Haushaltslage fundiert weiterbearbeiten können.'
+    ],
+    2: [
+      'Kannst du mir eine abgestimmte Einordnung der unterschiedlichen Gewerbesteuerwerte für den aktuellen Sachstandsbericht geben?',
+      'Bitte beziffere die Abweichung zwischen dem ursprünglichen Jahresansatz und der aktuellen Jahresprognose.',
+      'Kannst du den Teil der Abweichung beziffern, der nach Abzug des einmaligen Vorjahreseffekts aus den übrigen Ursachen verbleibt?',
+      'Bitte schlage eine Darstellung für die Haushaltsberatung vor, die den aktuellen Erwartungswert und die noch offenen Entwicklungen nachvollziehbar abbildet.'
+    ],
+    3: [
+      'Kannst du die aktuelle Endkostenprognose auf Grundlage des ursprünglichen Kostenrahmens und der zusätzlichen Mehrkosten ermitteln?',
+      'Bitte beziffere die Abweichung zwischen dem beschlossenen Kostenrahmen und der aktuellen Endkostenprognose.',
+      'Kannst du die im Bericht genannten drei Kostenblöcke zu einer Gesamtsumme zusammenführen?',
+      'Bitte gib eine Empfehlung für das weitere Vorgehen, bevor zusätzliche Leistungen beauftragt werden.'
+    ],
+    4: [
+      'Kannst du aus dem Programmentwurf die für die Förderberechnung maßgebliche Kostenbasis bestimmen?',
+      'Bitte berechne den Zuschuss nach der im Programmentwurf genannten Quote und Obergrenze.',
+      'Kannst du den verbleibenden Finanzierungsbedarf der Stadt unter der Annahme eines vollständig bewilligten Zuschusses beziffern?',
+      'Bitte gib mir eine Einschätzung, was vor der nächsten Auftragsvergabe noch geklärt sein muss.'
+    ],
+    5: [
+      'Kannst du die vier beschriebenen Fälle im Hinblick auf ihren rechtlichen und vertraglichen Status einordnen?',
+      'Bitte ermittle den Betrag, der bei einem Verzicht auf die beiden Angebote im noch nicht gebundenen Umfang im nächsten Jahr rechnerisch entfallen könnte.',
+      'Kannst du die zeitliche Wirkung der beiden möglichen Veränderungen für die Haushaltsplanung einordnen?',
+      'Bitte formuliere eine Empfehlung für den Umgang mit dem Vorschlag pauschaler Kürzungen.'
+    ],
+    6: [
+      'Kannst du die Übersicht daraufhin prüfen, ob alle genannten Veränderungen tatsächlich zusätzlich zum ursprünglichen Planansatz berücksichtigt werden dürfen?',
+      'Bitte erstelle auf Grundlage der zusätzlichen Veränderungen eine korrigierte Aufwandsprognose.',
+      'Kannst du den Betrag der Abweichung zwischen der bereits versandten und der korrigierten Fassung beziffern?',
+      'Bitte gib mir eine Empfehlung, wie wir mit der bereits verteilten fehlerhaften Übersicht umgehen sollten.'
+    ],
+    7: [
+      'Kannst du die vier Maßnahmen im Hinblick auf ihre zeitliche finanzielle Wirkung einordnen?',
+      'Bitte prüfe, welche Kombination die beiden vom Rat genannten Anforderungen gleichzeitig erfüllt.',
+      'Kannst du die jährliche finanzielle Wirkung des ausgewählten Pakets beziffern?',
+      'Bitte skizziere, wie die Vorlage für Öffentlichkeit und politische Gremien aufgebaut sein sollte.'
+    ],
+    8: [
+      'Kannst du die fünf Werte aus den vorangegangenen Unterlagen nach ihrer finanziellen Wirkung und ihrem zeitlichen Bezug ordnen?',
+      'Bitte ermittle die gemeinsame jährliche Wirkung der beiden Maßnahmenpakete.',
+      'Kannst du den rechnerisch verbleibenden Fehlbetrag unter Berücksichtigung der angenommenen Maßnahmenwirkung ermitteln?',
+      'Bitte gib mir eine Empfehlung zur Bezeichnung und Darstellung des aktuellen Haushaltsentwurfs.'
+    ],
+    9: [
+      'Kannst du die drei Archivvermerke zeitlich einordnen und die Entwicklung in der richtigen Reihenfolge zusammenfassen?',
+      'Bitte erläutere, welche finanzielle Fehlannahme sich aus den damaligen Unterlagen ergibt.',
+      'Kannst du die jährlich anfallenden Folgekosten des erweiterten Angebots aus den drei Positionen zusammenrechnen?',
+      'Bitte leite aus dem damaligen Vorgang eine Empfehlung für die künftige mittelfristige Planung ab.'
+    ],
+    10: [
+      'Kannst du für die Sitzungsvorlage die wichtigsten finanziellen Erkenntnisse aus den vorangegangenen Abschnitten zusammenführen?',
+      'Bitte ordne den aktuellen Stand der Maßnahmen ein und zeige, welche Statusangaben in der Vorlage unterschieden werden müssen.',
+      'Kannst du einen verantwortbaren nächsten Schritt für den noch offenen Fehlbetrag vorschlagen?',
+      'Bitte formuliere eine abschließende Empfehlung für die Sitzung.'
+    ]
   };
   const docs: CaseDocument[] = [{
     id: 'request-email', title: 'E-Mail · ' + mailSubjects[chapterId], kind: 'E-Mail', date, reference: ref + '-E1',
