@@ -10,7 +10,7 @@ test('Chapter one contains four distinct, authored puzzle stages and a coherent 
   assert.equal((source.match(/id: '(notice|gap|separation|briefing)'/g) || []).length, 4);
   assert.match(source, /48\.600\.000/);
   assert.match(source, /52\.100\.000/);
-  assert.match(source, /answer: '3500000'/);
+  assert.match(source, /answer:\s*['"]3500000['"]/);
   assert.match(spec, /3\.500\.000 € Fehlbetrag/);
 });
 
@@ -54,7 +54,7 @@ test('Chapter two adds four authored puzzles about the Gewerbesteuer forecast', 
   assert.match(source, /12\.400\.000/);
   assert.match(source, /9\.100\.000/);
   assert.match(source, /answer: '26\.6'/);
-  assert.match(source, /answer: '1100000'/);
+  assert.match(source, /answer:\s*['"]1100000['"]/);
   assert.match(source, /Basisszenario/);
   assert.match(spec, /Kapitel 2 – Die verschwundene Gewerbesteuer/);
 });
@@ -73,7 +73,7 @@ test('Chapter three adds four puzzles with consistent construction budget arithm
   assert.match(source, /Woher kommen die Mehrkosten/);
   assert.match(source, /Der nächste Beschluss/);
   assert.match(source, /answer: '21\.4'/);
-  assert.match(source, /answer: '1200000'/);
+  assert.match(source, /answer:\s*['"]1200000['"]/);
   assert.match(source, /10\.200\.000/);
   assert.match(spec, /Kapitel 3 – Die Baustelle ohne Ende/);
 });
@@ -89,8 +89,8 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
   assert.match(source, /Den möglichen Zuschuss berechnen/);
   assert.match(source, /Was bleibt bei der Stadt/);
   assert.match(source, /Der riskante nächste Schritt/);
-  assert.match(source, /answer: '1050000'/);
-  assert.match(source, /answer: '6050000'/);
+  assert.match(source, /answer:\s*['"]1050000['"]/);
+  assert.match(source, /answer:\s*['"]6050000['"]/);
   assert.match(spec, /Kapitel 4 – Die Akte Fördermittel/);
 });
 
@@ -105,7 +105,7 @@ test('Chapter five covers duty classification, binding commitments and recurring
   assert.match(source, /Die realistische Einsparung/);
   assert.match(source, /Einmalig oder dauerhaft/);
   assert.match(source, /Kein Kahlschlag per Rundschreiben/);
-  assert.match(source, /answer: '200000'/);
+  assert.match(source, /answer:\s*['"]200000['"]/);
   assert.match(spec, /Kapitel 5 – Der Preis der Pflichtaufgaben/);
 });
 
@@ -120,8 +120,8 @@ test('Chapter six catches a duplicated commitment and recalculates the forecast'
   assert.match(source, /Die korrigierte Summe/);
   assert.match(source, /Wie stark war der Fehler/);
   assert.match(source, /Was muss jetzt passieren/);
-  assert.match(source, /answer: '52800000'/);
-  assert.match(source, /answer: '400000'/);
+  assert.match(source, /answer:\s*['"]52800000['"]/);
+  assert.match(source, /answer:\s*['"]400000['"]/);
   assert.match(spec, /Kapitel 6 – Die falsche Rechnung/);
 });
 
@@ -136,7 +136,7 @@ test('Chapter seven models recurring savings, acceptance and transparent decisio
   assert.match(source, /Das tragfähige Maßnahmenpaket/);
   assert.match(source, /Die Wirkung beziffern/);
   assert.match(source, /Mehr als eine Zahl/);
-  assert.match(source, /answer: '260000'/);
+  assert.match(source, /answer:\s*['"]260000['"]/);
   assert.match(source, /gewichteten Bewertungsindikator von mindestens 7,5/);
   assert.match(spec, /Kapitel 7 – Der politische Preis/);
 });
@@ -164,8 +164,8 @@ test('Chapter eight integrates earlier measures and preserves the remaining defi
   assert.match(source, /Die jährliche Wirkung/);
   assert.match(source, /Die Lücke bleibt sichtbar/);
   assert.match(source, /Ein ehrlicher Rettungsplan/);
-  assert.match(source, /answer: '460000'/);
-  assert.match(source, /answer: '3040000'/);
+  assert.match(source, /answer:\s*['"]460000['"]/);
+  assert.match(source, /answer:\s*['"]3040000['"]/);
   assert.match(spec, /Kapitel 8 – Der Rettungsplan/);
 });
 
@@ -180,7 +180,7 @@ test('Chapter nine reconstructs the one-off revenue and recurring expenditure mi
   assert.match(source, /Der Denkfehler im Haushalt/);
   assert.match(source, /Die Folgekosten beziffern/);
   assert.match(source, /Die Lehre für die Zukunft/);
-  assert.match(source, /answer: '2100000'/);
+  assert.match(source, /answer:\s*['"]2100000['"]/);
   assert.match(source, /2\.200\.000 €/);
   assert.match(spec, /Kapitel 9 – Die Spur im Archiv/);
 });
@@ -412,7 +412,7 @@ test('Chapter eight classifies both identified savings as recurring annual impro
 });
 
 test('Correct numeric reply positions vary across the mission instead of always appearing first', () => {
-  const answers = { gap:'3500000','tax-gap':'3300000','tax-causes':'1100000','build-overrun':'1800000','build-causes':'1800000','grant-amount':'1200000','grant-own-share':'9000000','duties-savings':'480000','audit-total':'53000000','audit-error':'400000','politics-total':'500000','plan-total':'980000','plan-residual':'2520000','archive-cost':'700000' };
+  const answers = { gap:'3500000','tax-gap':'26.6','tax-causes':'1100000','build-overrun':'21.4','build-causes':'1200000','grant-amount':'1050000','grant-own-share':'6050000','duties-savings':'200000','audit-total':'52800000','audit-error':'400000','politics-total':'260000','plan-total':'460000','plan-residual':'3040000','archive-cost':'2100000' };
   const positions = Object.entries(answers).map(([id, answer]) => {
     const key = id.includes('-') ? "  '" + id + "': [" : '  ' + id + ': [';
     const line = source.split('\n').find(item => item.startsWith(key));
