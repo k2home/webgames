@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, FileText, Flag, Lightbulb, Lock, RotateCcw, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, FileText, Flag, Lightbulb, Lock, RotateCcw, ShieldCheck, Users, X } from 'lucide-react';
 
 type Chapter = { id: number; title: string; subtitle: string; goal: string };
 type EndingOption = { id: string; label: string; title: string; explanation: string; summary: string; };
 type Puzzle = { id: string; title: string; scene: string; task: string; evidence?: string[]; evidenceTable?: { title: string; columns: [string, string, string]; rows: [string, string, string][] }; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
+type CaseDocument = { id: string; title: string; kind: string; date: string; reference: string; from: string; to: string; subject: string; content: string; table?: { columns: string[]; rows: string[][] }; ancillary?: boolean };
 type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
 type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
@@ -412,6 +413,55 @@ const chapterTenPuzzles: Puzzle[] = [
 ];
 
 const chapterPuzzles: Record<number, Puzzle[]> = { 1: chapterOnePuzzles, 2: chapterTwoPuzzles, 3: chapterThreePuzzles, 4: chapterFourPuzzles, 5: chapterFivePuzzles, 6: chapterSixPuzzles, 7: chapterSevenPuzzles, 8: chapterEightPuzzles, 9: chapterNinePuzzles, 10: chapterTenPuzzles };
+
+const schluchzOfficials = {
+  mayor: 'Bürgermeisterin Dr. Johanna Feld', treasurer: 'Kämmerer Martin Reuter',
+  treasury: 'Leiterin Kämmerei Sabine Vogt', tax: 'Amtsleiter Daniel Krüger',
+  building: 'Amtsleiterin Petra Seidel', grants: 'Fördermittelkoordinatorin Nina Hartmann',
+  social: 'Fachbereichsleiterin Miriam Albrecht', audit: 'Rechnungsprüfer Erik Brandt',
+  office: 'Büroleiterin Lena Winter', personnel: 'Amtsleiter Tobias Franke'
+};
+const departmentByChapter: Record<number, { name: string; lead: string; clerk: string }> = {
+  1: { name: 'Kämmerei und Finanzsteuerung', lead: schluchzOfficials.treasury, clerk: schluchzOfficials.treasurer },
+  2: { name: 'Steuern und Abgaben', lead: schluchzOfficials.tax, clerk: schluchzOfficials.treasury },
+  3: { name: 'Hochbau und Gebäudemanagement', lead: schluchzOfficials.building, clerk: schluchzOfficials.treasury },
+  4: { name: 'Fördermittelkoordination', lead: schluchzOfficials.grants, clerk: schluchzOfficials.building },
+  5: { name: 'Soziales, Kultur und Bürgerservice', lead: schluchzOfficials.social, clerk: schluchzOfficials.treasury },
+  6: { name: 'Rechnungsprüfung und Finanzsteuerung', lead: schluchzOfficials.audit, clerk: schluchzOfficials.treasury },
+  7: { name: 'Büro des Rates und Beteiligungsmanagement', lead: schluchzOfficials.office, clerk: schluchzOfficials.mayor },
+  8: { name: 'Kämmerei und Konsolidierungssteuerung', lead: schluchzOfficials.treasury, clerk: schluchzOfficials.treasurer },
+  9: { name: 'Zentrale Dienste und Stadtarchiv', lead: schluchzOfficials.office, clerk: schluchzOfficials.audit },
+  10: { name: 'Büro der Bürgermeisterin', lead: schluchzOfficials.mayor, clerk: schluchzOfficials.treasury }
+};
+function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: number): CaseDocument[] {
+  const department = departmentByChapter[chapterId] || departmentByChapter[1];
+  const date = '03. Dezember 2026';
+  const ref = `SZ-${String(chapterId).padStart(2, '0')}-${String(puzzleIndex + 1).padStart(2, '0')}/2026`;
+  const docs: CaseDocument[] = (puzzle.evidence || []).map((item, index) => {
+    const title = item.split(/[,:–—]/)[0].trim();
+    const isEmail = /^E-Mail/i.test(item);
+    const kind = isEmail ? 'E-Mail' : /bericht|übersicht|kontenblatt|prognose|kostenblatt/i.test(item) ? 'Bericht / Auswertung' : /vermerk|prüfhinweis|kontrollhinweis/i.test(item) ? 'Aktenvermerk' : 'Aktenauszug';
+    return { id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, date, reference: `${ref}-A${index + 1}`, from: isEmail ? schluchzOfficials.treasury : department.lead, to: isEmail ? schluchzOfficials.mayor : 'Akte Haushaltsrettung · Prüfteam', subject: `${puzzle.title} – ${kind.toLowerCase()}`, content: item.replace(/;\\s+/g, ';\\n') };
+  });
+  if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', date, reference: `${ref}-T1`, from: department.lead, to: 'Akte Haushaltsrettung · Prüfteam', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zur fachlichen Prüfung. Die Werte sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
+  docs.push({
+    id: 'mail-context', title: 'E-Mail · Geschäftsgang und Terminabstimmung', kind: 'E-Mail · Begleitkorrespondenz', date, reference: `${ref}-M1`,
+    from: schluchzOfficials.office, to: `${department.lead}; ${department.clerk}`, subject: `Abstimmung zum Vorgang „${puzzle.title}“`,
+    content: `Guten Morgen zusammen,\\n\\nfür die heutige Bearbeitungsrunde habe ich den Vorgang „${puzzle.title}“ auf die Tagesordnung gesetzt. Bitte stellt sicher, dass die zuständigen Organisationseinheiten ihre Unterlagen vollständig in der elektronischen Akte abgelegt haben. Rückfragen zum Geschäftsgang bündelt bitte über die Kämmerei, damit die Bürgermeisterin eine einheitliche Rückmeldung erhält.\\n\\nDie fachliche Bewertung und die zugrunde liegenden Zahlen werden ausschließlich in den jeweiligen Fachunterlagen dokumentiert. Diese Nachricht dient der Termin- und Verteilerkoordination.\\n\\nViele Grüße\\n${schluchzOfficials.office}\\nBüro der Bürgermeisterin · Stadt Schluchz`, ancillary: true
+  });
+  docs.push({
+    id: 'memo-context', title: 'Aktennotiz · Zuständigkeit und weitere Bearbeitung', kind: 'Organisationsvermerk · Begleitunterlage', date, reference: `${ref}-O1`,
+    from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `Geschäftsgang zum Vorgang „${puzzle.title}“`,
+    content: `Anlass: Bearbeitung des Vorgangs „${puzzle.title}“ im Rahmen der verwaltungsinternen Haushaltsprüfung.\\n\\nZuständigkeit: ${department.name}. Die Federführung liegt bei ${department.lead}; die finanzielle Gesamtkoordination erfolgt durch ${schluchzOfficials.treasury}.\\n\\nWeiteres Vorgehen: Eingehende Rückmeldungen werden mit Eingangsdatum zur Akte genommen. Entwürfe sind als solche zu kennzeichnen; abgestimmte Fassungen werden über die zentrale Geschäftsstelle verteilt. Die Wiedervorlage erfolgt nach der nächsten verwaltungsinternen Abstimmungsrunde.\\n\\nDieser Organisationsvermerk dokumentiert ausschließlich Zuständigkeit, Ablage und Geschäftsgang. Er enthält keine zusätzliche fachliche oder rechnerische Entscheidungsgrundlage.\\n\\n${department.lead}\\n${department.name} · Stadt Schluchz`, ancillary: true
+  });
+  docs.push({
+    id: 'agenda-context', title: 'Sitzungsunterlage · Tagesordnung', kind: 'Sitzungsorganisation · Begleitunterlage', date, reference: `${ref}-S1`,
+    from: schluchzOfficials.treasurer, to: 'Verwaltungsvorstand · Stadt Schluchz', subject: `Tagesordnungspunkt: ${puzzle.title}`,
+    content: `1. Sachstand und Zuständigkeit zum Vorgang „${puzzle.title}“\\n2. Rückmeldungen der beteiligten Organisationseinheiten\\n3. Dokumentation offener Prüfaufträge und Wiedervorlagen\\n4. Festlegung des weiteren Geschäftsgangs\\n\\nDie Sitzung dient der verwaltungsinternen Koordination. Beschlüsse oder fachliche Bewertungen werden nur in gesonderten, ausdrücklich dafür vorgesehenen Vorlagen dokumentiert.\\n\\nMartin Reuter\\nKämmerer · Stadt Schluchz`, ancillary: true
+  });
+  return docs;
+}
+
 const chapterSummaries: Record<number, string> = {
   1: 'Das Krisenteam hat die vorläufige Ergebnislücke von 3,5 Mio. € identifiziert und Ergebnisplanung, Investitionsfinanzierung und Liquidität sauber getrennt. Im nächsten Kapitel führt die Spur zu einer auffälligen Abweichung bei der Gewerbesteuer.',
   2: 'Die Gewerbesteuerprognose liegt 3,3 Mio. € unter dem Ansatz. Das Team hat Plan, Prognose und unterjährige Zahlungseingänge unterschieden und die Abweichung in vorläufige Ursachen zerlegt. Der nächste Prüfpunkt ist ein kommunales Bauprojekt, dessen Kostenentwicklung ebenfalls aus dem Ruder zu laufen scheint.',
@@ -443,6 +493,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const [confirmReset, setConfirmReset] = useState(false);
   const [answer, setAnswer] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
+  const [openDocument, setOpenDocument] = useState<CaseDocument | null>(null);
   const completedCount = campaign.completed.length;
   const unlockedThrough = useMemo(() => Math.min(10, Math.max(1, ...campaign.completed.map(n => n + 1))), [campaign.completed]);
   const selected = chapters.find(chapter => chapter.id === selectedChapter);
@@ -453,6 +504,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
   const chapterDone = !!currentPuzzles && currentProgress.step >= currentPuzzles.length;
   const isComplete = completedCount === chapters.length;
   const campaignEnding = chapterTenEndings.find(ending => ending.id === campaign.endingId);
+  const puzzleDocuments = selectedChapter ? buildPuzzleDocuments(puzzle, selectedChapter, Math.max(0, (currentPuzzles || []).indexOf(puzzle))) : [];
 
   useEffect(() => {
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(campaign)); } catch { /* Storage may be unavailable; the current session still works. */ }
@@ -576,7 +628,7 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
       <h1>{selected.title}</h1>
       <p className="campaign-chapter-subtitle">{selected.subtitle}</p>
       {!chapterDone ? <>
-        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p>{(puzzle.evidence || puzzle.evidenceTable) && <div className="campaign-evidence"><div className="eyebrow">AKTENAUSZÜGE · PRÜFGRUNDLAGE</div>{puzzle.evidenceTable && <div className="campaign-evidence-table-wrap"><strong>{puzzle.evidenceTable.title}</strong><table className="campaign-evidence-table"><thead><tr>{puzzle.evidenceTable.columns.map((column, index) => <th key={index}>{column}</th>)}</tr></thead><tbody>{puzzle.evidenceTable.rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}{puzzle.evidence?.map((item, index) => <div className={item.startsWith('E-Mail') ? 'campaign-evidence-document campaign-evidence-email' : 'campaign-evidence-document'} key={index}>{item.replace(/;\s+/g, ';\n')}</div>)}</div>}</div>
+        <div className="campaign-story-card"><div className="campaign-story-meta"><FileText size={15}/> {puzzle.scene}</div><h2>{puzzle.title}</h2><p>{puzzle.task}</p>{puzzleDocuments.length > 0 && <section className="campaign-document-register"><div className="campaign-document-register-head"><div><div className="eyebrow">DIGITALE FALLAKTE · STADT SCHLUCHZ</div><h3>Unterlagen zum Vorgang</h3><p>Öffne die einzelnen Schriftstücke. Fachliche Belege und organisatorische Begleitunterlagen sind getrennt gekennzeichnet.</p></div><span>{puzzleDocuments.length} Dokumente</span></div><div className="campaign-document-grid">{puzzleDocuments.map(doc => <button className={doc.ancillary ? 'campaign-document-link ancillary' : 'campaign-document-link'} key={doc.id} onClick={() => setOpenDocument(doc)}><span className="campaign-document-icon"><FileText size={17}/></span><span className="campaign-document-link-copy"><strong>{doc.title}</strong><small>{doc.kind} · {doc.reference}</small></span><ChevronRight size={16}/></button>)}</div></section>}v>
         <section className="campaign-puzzle-panel">
           <div className="campaign-puzzle-progress">{currentPuzzles.map((item, index) => <span key={item.id} className={index < currentProgress.step ? 'done' : index === currentProgress.step ? 'current' : ''}>{index < currentProgress.step ? <Check size={13}/> : index + 1}</span>)}</div>
           <div className="eyebrow">DEINE ERMITTLUNG</div>
@@ -595,5 +647,5 @@ export default function MissionHaushaltsrettung({ onExit }: { onExit: () => void
       <div className="campaign-chapter-placeholder"><BookOpen size={27}/><strong>Dieses Kapitel wird noch ausgearbeitet.</strong><span>Die inhaltliche und spielmechanische Ausarbeitung folgt kapitelweise. Es werden keine unfertigen Aufgaben als spielbar ausgegeben.</span></div>
       <div className="campaign-controls"><button className="subtle-button" onClick={() => setSelectedChapter(null)}>Zur Kapitelübersicht</button></div>
     </section> : null}
-  </main>;
+  {openDocument && <div className="campaign-document-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setOpenDocument(null); }}><section className="campaign-document-modal" role="dialog" aria-modal="true" aria-labelledby="campaign-document-title"><div className="campaign-document-modal-toolbar"><div><span className="eyebrow">STADT SCHLUCHZ · DIGITALE VERWALTUNGSAKTE</span><span className="campaign-document-reference">{openDocument.reference}</span></div><button className="campaign-document-close" onClick={() => setOpenDocument(null)} aria-label="Dokument schließen"><X size={20}/></button></div><article className="campaign-paper"><header className="campaign-paper-letterhead"><div className="campaign-paper-city">STADT SCHLUCHZ</div><div className="campaign-paper-department">{departmentByChapter[selectedChapter || 1]?.name || 'Stadtverwaltung'}<br/>Die Bürgermeisterin</div></header><div className="campaign-paper-meta"><span>Aktenzeichen: {openDocument.reference}</span><span>Schluchz, den {openDocument.date}</span></div><div className="campaign-paper-type">{openDocument.kind}</div><h2 id="campaign-document-title">{openDocument.title}</h2><div className="campaign-paper-address"><div><small>Von</small><strong>{openDocument.from}</strong></div><div><small>An</small><strong>{openDocument.to}</strong></div></div><div className="campaign-paper-subject"><small>Betreff</small><strong>{openDocument.subject}</strong></div>{openDocument.ancillary && <div className="campaign-document-ancillary-note">Organisatorische Begleitunterlage – dient der Einordnung des Verwaltungsvorgangs und ist keine zusätzliche fachliche Lösungsgrundlage.</div>}<div className="campaign-paper-content">{openDocument.content.split('\n').map((line, index) => line ? <p key={index}>{line}</p> : <div className="campaign-paper-spacer" key={index}/>)}</div>{openDocument.table && <div className="campaign-paper-table-wrap"><table className="campaign-evidence-table"><thead><tr>{openDocument.table.columns.map((column, index) => <th key={index}>{column}</th>)}</tr></thead><tbody>{openDocument.table.rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}<footer className="campaign-paper-signature"><span>Mit freundlichen Grüßen</span><strong>{openDocument.from}</strong><span>Stadt Schluchz · {departmentByChapter[selectedChapter || 1]?.name}</span><div className="campaign-paper-seal">STADT<br/>SCHLUCHZ</div></footer><div className="campaign-paper-footer">Stadt Schluchz · Rathausplatz 1 · 12345 Schluchz · Telefon 02100 / 555-0 · www.schluchz.example</div></article></section></div>}</main>;
 }
