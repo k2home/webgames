@@ -777,3 +777,61 @@ Die bisherige Regel, pro Rätsel automatisch einen Aktenvermerk und eine Sitzung
 - Tabellen bleiben eigenständige Anlagen und werden nur ergänzt, wenn strukturierte Werte tatsächlich vorliegen.
 
 Die 40 Zusatzunterlagen sind redaktionell individuell verfasst. Die Dokumenttypen werden nicht künstlich gleichmäßig verteilt. Die fachlichen Belege, die bisherigen Aufgabenlösungen und die Zahlenabstimmungen der zehn Kapitel bleiben davon getrennt und werden weiterhin durch die Einzelprüfung und automatisierte Tests abgesichert.
+
+
+## Fachliche Überarbeitung aller 40 Rätsel (8. Dezember 2026)
+
+**Diese Überarbeitung ist maßgeblich, wenn frühere Kapitelbeschreibungen oder die vorherige Prüfliste abweichende Rechenwerte nennen.** Die Anpassungen schärfen jede einzelne Aufgabe, ergänzen Belege und machen die Rechenwege sowie die politischen Zielkonflikte anspruchsvoller. Die folgenden Werte sind weiterhin fiktive Spielannahmen.
+
+| Rätsel | Überarbeiteter Prüfauftrag und verbindlicher Stand |
+|---|---|
+| 1 · notice | Der Ergebnisfehlbetrag bleibt von der Liquiditätslage getrennt. Von 4,2 Mio. € Stichtagsliquidität sind 1,1 Mio. € zweckgebunden; für Januar stehen 5,6 Mio. € erwarteten Auszahlungen 3,8 Mio. € erwartete Einzahlungen gegenüber. Zwei größere Zahlungstermine sind noch unbestätigt. Eine Aussage zur Zahlungsfähigkeit verlangt daher eine aktualisierte rollierende Planung. |
+| 1 · gap | Der ordentliche Fehlbetrag bleibt 3,5 Mio. €. Die Konten werden Produkten zugeordnet; 0,9 Mio. € außerordentliche Einmalerträge bleiben ausdrücklich außerhalb der ordentlichen Rechnung. Bereits in der Steuerposition enthaltene Prognosewerte dürfen nicht doppelt berücksichtigt werden. |
+| 1 · separation | Die Kreditermächtigung von 6,0 Mio. € wird in 2,0 Mio. € bereits abgerufene und 4,0 Mio. € noch nicht aufgenommene Mittel aufgeteilt. Kredit, Ergebnis und Stichtagsliquidität bleiben getrennte Größen. |
+| 1 · briefing | Der Krisenstab erhält konkrete Arbeitspakete mit Zuständigkeiten und Fristen: Ergebnisplausibilisierung, rollierende 13-Wochen-Liquiditätsvorschau und Abgleich von Investitionsmitteln und Bauzeiten. |
+| 2 · tax-forecast | Planansatz 12,4 Mio. €, Jahresprognose 9,1 Mio. € und Zahlungseingang bis September 4,7 Mio. € bleiben getrennt. Die 4,7 Mio. € dürfen nicht linear auf zwölf Monate hochgerechnet werden, weil sie unterschiedliche Veranlagungs- und Zahlungszeiträume enthalten. |
+| 2 · tax-gap | Neben der absoluten Abweichung von 3,3 Mio. € wird die relative Unterschreitung bezogen auf den Planansatz berechnet: 3,3 Mio. € / 12,4 Mio. € = **26,6 %** (gerundet). |
+| 2 · tax-causes | Nach Herausrechnung des Einmaleffekts von 2,2 Mio. € verbleiben 1,1 Mio. €. Die 0,6 Mio. € wirtschaftliche Entwicklung und 0,5 Mio. € Erstattungen sind anhand von Vorauszahlungsbescheiden, Falllisten und Bearbeitungsständen zu belegen. |
+| 2 · tax-response | 9,1 Mio. € bleiben das Basisszenario. Ein mögliches Risiko von bis zu 0,8 Mio. € und eine Chance von bis zu 0,3 Mio. € werden separat ausgewiesen; weder wird als sicher behandelt. |
+| 3 · build-forecast | Die 3,1 Mio. € gezahlten und 5,3 Mio. € noch gebundenen Beträge bilden gemeinsam den ursprünglichen Rahmen von 8,4 Mio. €. Die zusätzliche Prognose von 1,8 Mio. € führt zu Endkosten von **10,2 Mio. €**. |
+| 3 · build-overrun | Die Überschreitung beträgt 1,8 Mio. € bzw. **21,4 %** des ursprünglichen Kostenrahmens von 8,4 Mio. €. Die Quote bezieht sich nicht auf bereits gezahlte Beträge. |
+| 3 · build-causes | Von 1,8 Mio. € Zusatzprognose entfallen 0,6 Mio. € auf noch nicht beauftragte optionale Wünsche. Ohne diese Wünsche verbleiben **1,2 Mio. €**: 0,75 Mio. € bauliche Befunde und 0,45 Mio. € noch zu prüfende Preis-/Vertragsentwicklung. |
+| 3 · build-decision | Fortführung, Reduzierung und Unterbrechung werden als echte Alternativen mit Sicherheits-, Vertrags-, Termin- und Wiederanlaufrisiken verglichen. Optionale Wünsche werden bis zur Finanzierungsentscheidung zurückgestellt. |
+| 4 · grant-eligibility | 3,4 Mio. € grundsätzlich geeignete Kostenarten werden durch die Programmbemessungsgrenze auf 3,0 Mio. € begrenzt. Die Bemessungsgrundlage ist weder Gesamtprojektkosten noch bereits der bewilligte Zuschuss. |
+| 4 · grant-amount | Die Förderquote beträgt in der überarbeiteten Aufgabe **35 %**. 35 % von 3,0 Mio. € ergeben **1,05 Mio. €**; der absolute Höchstbetrag von 1,2 Mio. € wird nicht erreicht. |
+| 4 · grant-own-share | Von 10,2 Mio. € Gesamtkosten sind 3,1 Mio. € bereits bezahlt. Nach unterstellter Bewilligung von 1,05 Mio. € verbleiben **6,05 Mio. € Finanzierungsbedarf ab heute**. Der kumulierte kommunale Anteil über die Laufzeit wäre dagegen 9,15 Mio. €. |
+| 4 · grant-deadline | Vor Veröffentlichung bzw. Vergabe werden schriftlicher Förderstatus und gegebenenfalls Zustimmung zum vorzeitigen Maßnahmenbeginn geklärt. Leistungsbeschreibung, Vergabeprüfung und Finanzierungsfreigabe werden parallel dokumentiert. |
+| 5 · duties-classify | Gesetzliche Ansprüche, Verkehrssicherungspflichten, Verträge und freiwillige Angebote werden fallbezogen unterschieden. Auch bei einer freiwilligen Leistung bleiben Bestellungen, Förderbindungen und kommunale Selbstbindungen zu prüfen. |
+| 5 · duties-savings | Aus 480.000 € noch nicht gebundenem Jahresvolumen werden bei einem Start zum 1. Juli zunächst 240.000 € Bruttoentlastung. Nach 40.000 € einmaligen Abwicklungs- und Übergangskosten beträgt die Nettoentlastung 2027 **200.000 €**. |
+| 5 · duties-recurring | Die Angebotsreduzierung bringt 200.000 € netto im ersten Jahr und 440.000 € in jedem der beiden Folgejahre. Mit 70.000 € einmaliger Möblierungsverschiebung ergibt sich über drei Jahre eine kumulierte Entlastung von **1,15 Mio. €**. |
+| 5 · duties-decision | Vor einer pauschalen Kürzung werden Rechtsgrundlagen, Vertragsfristen, Abwicklungskosten, Umsetzungszeitpunkt und Folgen für unterschiedliche Nutzergruppen geprüft. |
+| 6 · audit-duplicate | Die offenen Bestellungen von 400.000 € sind bereits im Ausgangsplan enthalten. Die Datenherkunft wird mit dem Bestell- und Kontenexport abgeglichen; eine erneute Addition wäre eine Doppelzählung. |
+| 6 · audit-total | Drei Mehrbelastungen von zusammen 900.000 € werden um zwei Verbesserungen von zusammen 200.000 € reduziert. Die Nettoveränderung beträgt 700.000 €; die korrigierte Aufwandsprognose lautet **52,8 Mio. €**. |
+| 6 · audit-error | Die versandte Fassung von 53,4 Mio. € lag gegenüber der korrigierten Prognose von 52,8 Mio. € um **0,6 Mio. €** zu hoch, wenn die neue Nettoveränderung zugrunde gelegt wird. Die Verteilungs- und Folgeauswertungen sind mit zu korrigieren. |
+| 6 · audit-response | Korrekturprotokoll, Datenherkunft, betroffene Empfänger, berichtigte Folien und Berichte sowie Freigabe und erneute Verteilung werden dokumentiert. Ein Rechenfehler ist keine Einsparung. |
+| 7 · politics-oneoff | Wiederkehrende Einsparungen werden von der Verschiebung einer einmaligen Gerätebeschaffung getrennt. Die Folgen für Bibliotheksnutzung, Schulkooperationen und betroffene Gruppen werden zusätzlich zur Finanzwirkung dargestellt. |
+| 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungswert von mindestens 7,5. Eine gleich hohe Vergleichsvariante E erreicht nur 7,4 und verfehlt damit die qualitative Schwelle. |
+| 7 · politics-total | A wirkt ab April, C ab Juli. Nach zeitanteiliger Berechnung und 60.000 € einmaligen Einführungskosten beträgt die Nettoentlastung 2027 **260.000 €**; 500.000 € ist erst der volle Jahreswert. |
+| 7 · politics-presentation | Die öffentliche Vorlage trennt interne Modellwerte von tatsächlicher Bürgerbeteiligung, legt Leistungs- und Verteilungsfolgen offen und sieht messbare Wirkungskontrollen vor. |
+| 8 · plan-classify | Die 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Volljahreswirkungen. Gewerbesteuerabweichung, Projektzuschuss und Baukosten sind keine gleichartigen jährlichen Einsparungen. |
+| 8 · plan-total | Für 2027 zählen die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 €. Die gemeinsame Nettoentlastung des ersten Umsetzungsjahres beträgt **460.000 €**. |
+| 8 · plan-residual | Vom Ausgangsfehlbetrag von 3,5 Mio. € verbleiben nach 460.000 € Nettoentlastung im Jahr 2027 **3,04 Mio. €**. Der spätere volle Jahreslaufzeiteffekt von 940.000 € darf nicht rückwirkend für 2027 angesetzt werden. |
+| 8 · plan-decision | Die Vorlage zeigt vorsichtiges Szenario, Basisszenario und Volljahrespotenzial getrennt. Der Restfehlbetrag, Umsetzungsrisiken, Zuständigkeiten und erforderliche Ratsbeschlüsse bleiben sichtbar. |
+| 9 · archive-timeline | Beschlussdatum, Zahlungseingang, Erfassungsdatum und Zeitpunkt der Planfortschreibung werden getrennt. Die Digitalisierung 2024 ist kein Datum des historischen Vorgangs. |
+| 9 · archive-cause | Die Fehlerkette wird auf Entscheidung, Planung und Kontrolle zurückgeführt: dauerhafte Folgekosten ohne wiederkehrende Deckung, dokumentierter Einmaleffekt und fehlender Gegencheck bei der Fortschreibung. |
+| 9 · archive-cost | Die jährlichen Folgekosten betragen 700.000 €. Über drei volle Betriebsjahre ergibt das ohne Kostensteigerung **2,1 Mio. €** kumulierte Belastung. |
+| 9 · archive-remedy | Dauerhafte Leistungen benötigen eine wiederkehrende Deckungsquelle und eine Mehrjahres-Folgekostenrechnung. Einmalige Erträge werden gekennzeichnet und nicht automatisch in Folgejahre übertragen. |
+| 10 · final-dossier | Die Abschlusslage trennt 3,5 Mio. € Ergebnisfehlbetrag, Gewerbesteuerprognose, Investitionsmehrkosten, noch unbewilligte Förderung und Maßnahmenstatus. Für 2027 verbleiben rechnerisch 3,04 Mio. €. |
+| 10 · final-status | Potenzial, Ratsbeschluss, Umsetzungsbeginn und nachgewiesene Ist-Wirkung benötigen jeweils eigene Nachweise und dürfen nicht zusammengefasst werden. |
+| 10 · final-nextsteps | Der Restbetrag wird offen ausgewiesen. Kämmerei, Fachbereiche und Rechtsstelle prüfen innerhalb von vier Wochen weitere Varianten; quartalsweise werden Beschlussstand, Umsetzung und Ist-Wirkung berichtet. |
+| 10 · final-ending | Drei vertretbare Strategien stehen gegenüber: transparenter Stufenplan, gezielte Leistungspriorisierung oder befristetes Übergangsjahr mit Investitionsverschiebungen. Jede Variante hat nachvollziehbare Vor- und Nachteile; keine wird als moralisch alternativlos dargestellt. |
+
+### Ergänzende Rechen- und Konsistenzregeln
+
+- **Gewerbesteuer:** Die relative Abweichung von 26,6 % wird auf den ursprünglichen Planansatz bezogen. Der aktualisierte Wert von 9,1 Mio. € ist bereits in den ordentlichen Erträgen des Haushaltsentwurfs 2027 enthalten und wird nicht erneut abgezogen.
+- **Bauprojekt:** Der optionale Wunschblock von 0,6 Mio. € ist noch nicht beauftragt. Die verbleibenden 1,2 Mio. € Zusatzprognose sind in notwendige bauliche Befunde und prüfbedürftige Preis-/Vertragspositionen aufzuteilen.
+- **Förderung:** Die überarbeitete Förderquote von 35 % führt bei 3,0 Mio. € Bemessungsgrundlage zu 1,05 Mio. €. Der Finanzierungsbedarf ab heute (6,05 Mio. €) ist vom kumulierten kommunalen Anteil (9,15 Mio. €) zu unterscheiden.
+- **Freiwillige Leistungen:** Der volle Jahreswert von 480.000 € wird nicht als Nettoeffekt 2027 ausgewiesen. Bei Start zur Jahresmitte und 40.000 € Abwicklungskosten entstehen 200.000 € Nettoentlastung im ersten Jahr.
+- **Maßnahmenpaket A + C:** 500.000 € ist der volle Jahreswert. Die zeitanteilige Wirkung nach Einführungskosten beträgt 260.000 € im Jahr 2027.
+- **Konsolidierung:** Für 2027 werden 460.000 € Nettoentlastung und ein Restfehlbetrag von 3,04 Mio. € ausgewiesen. Der spätere volle Jahreslaufzeiteffekt von 940.000 € ist separat zu führen.
+- **Prüfkorrektur:** Die geänderte Aufwandsprognose von 52,8 Mio. € ist die maßgebliche Zahl; die vorherige 53,0-Mio.-€-Rechnung ist durch die ergänzten Minderaufwendungen überholt.
