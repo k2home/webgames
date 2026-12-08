@@ -4,7 +4,7 @@ import { ArrowLeft, BookOpen, Check, ChevronRight, CircleDot, FileText, Flag, Li
 type Chapter = { id: number; title: string; subtitle: string; goal: string };
 type EndingOption = { id: string; label: string; title: string; explanation: string; summary: string; };
 type Puzzle = { id: string; title: string; scene: string; task: string; evidence?: string[]; evidenceTable?: { title: string; columns: [string, string, string]; rows: [string, string, string][] }; type: 'choice' | 'number'; options?: string[]; answer: string; placeholder?: string; hints: [string, string, string]; explanation: string; endingOptions?: EndingOption[]; };
-type CaseDocument = { id: string; title: string; kind: string; date: string; reference: string; from: string; to: string; subject: string; content: string; table?: { columns: string[]; rows: string[][] }; ancillary?: boolean };
+type CaseDocument = { id: string; title: string; kind: string; date: string; reference: string; from: string; to: string; subject: string; content: string; table?: { columns: string[]; rows: string[][] };  };
 type ChapterProgress = { step: number; solved: string[]; verified: string[]; hints: Record<string, number>; };
 type CampaignState = { started: boolean; mode: 'solo' | 'group'; groupName: string; completed: number[]; activeChapter: number; chapterProgress: Record<number, ChapterProgress>; endingId?: string };
 const STORAGE_KEY = 'webgames-mission-haushaltsrettung-campaign-v1';
@@ -554,29 +554,29 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
     id: 'request-email', title: 'E-Mail · Prüfauftrag', kind: 'E-Mail', date, reference: `${ref}-E1`,
     from: schluchzOfficials.mayor, to: `${department.lead}; Krisenstab Haushaltsrettung`,
     subject: `Prüfauftrag: ${puzzle.title}`,
-    content: `Guten Morgen zusammen,\\n\\n${puzzle.task}\\n\\nBitte beziehen Sie Ihre Rückmeldung auf die vorliegenden Unterlagen und halten Sie die festgestellten Sachverhalte nachvollziehbar fest.\\n\\nVielen Dank und freundliche Grüße\\nDr. Johanna Feld\\nBürgermeisterin · Stadt Schluchz`
+    content: `Guten Morgen zusammen,\n\n${puzzle.task}\n\nBitte beziehen Sie Ihre Rückmeldung auf die vorliegenden Unterlagen und halten Sie die festgestellten Sachverhalte nachvollziehbar fest.\n\nVielen Dank und freundliche Grüße\nDr. Johanna Feld\nBürgermeisterin · Stadt Schluchz`
   }];
   (puzzle.evidence || []).forEach((item, index) => {
     const title = item.split(/[,:–—]/)[0].trim();
     const isEmail = /^E-Mail/i.test(item);
     const kind = isEmail ? 'E-Mail' : /bericht|übersicht|kontenblatt|prognose|kostenblatt/i.test(item) ? 'Bericht / Auswertung' : /vermerk|prüfhinweis|kontrollhinweis/i.test(item) ? 'Aktenvermerk' : 'Aktenauszug';
-    docs.push({ id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, date, reference: `${ref}-A${index + 1}`, from: department.lead, to: isEmail ? schluchzOfficials.mayor : 'Akte Haushaltsrettung · Prüfteam', subject: `${puzzle.title} – ${kind.toLowerCase()}`, content: item.replace(/;\\s+/g, ';\\n') });
+    docs.push({ id: `source-${index}`, title: title.length > 58 ? `${kind} ${index + 1}` : title, kind, date, reference: `${ref}-A${index + 1}`, from: department.lead, to: isEmail ? schluchzOfficials.mayor : 'Akte Haushaltsrettung · Prüfteam', subject: `${puzzle.title} – ${kind.toLowerCase()}`, content: item.replace(/;\s+/g, ';\n') });
   });
   if (puzzle.evidenceTable) docs.push({ id: 'table', title: puzzle.evidenceTable.title, kind: 'Tabellarische Anlage', date, reference: `${ref}-T1`, from: department.lead, to: 'Akte Haushaltsrettung · Prüfteam', subject: `${puzzle.title} – Zahlenwerk`, content: 'Tabellarische Anlage zum Vorgang. Die Werte und Summen sind dem nachfolgenden Tabellenstand zu entnehmen.', table: { columns: [...puzzle.evidenceTable.columns], rows: puzzle.evidenceTable.rows.map(row => [...row]) } });
   docs.push({
     id: 'mail-context', title: 'E-Mail · Geschäftsgang und Terminabstimmung', kind: 'E-Mail', date, reference: `${ref}-M1`,
     from: schluchzOfficials.office, to: `${department.lead}; ${department.clerk}`, subject: `Abstimmung zum Vorgang „${puzzle.title}“`,
-    content: `Guten Morgen zusammen,\\n\\nfür die heutige Bearbeitungsrunde habe ich den Vorgang „${puzzle.title}“ auf die Tagesordnung gesetzt. ${context.mail}\\n\\nDie fachliche Bewertung wird in den jeweiligen Fachunterlagen dokumentiert.\\n\\nViele Grüße\\n${schluchzOfficials.office}\\nBüro der Bürgermeisterin · Stadt Schluchz`
+    content: `Guten Morgen zusammen,\n\nfür die heutige Bearbeitungsrunde habe ich den Vorgang „${puzzle.title}“ auf die Tagesordnung gesetzt. ${context.mail}\n\nDie fachliche Bewertung wird in den jeweiligen Fachunterlagen dokumentiert.\n\nViele Grüße\n${schluchzOfficials.office}\nBüro der Bürgermeisterin · Stadt Schluchz`
   });
   docs.push({
     id: 'memo-context', title: 'Aktennotiz · Zuständigkeit und weitere Bearbeitung', kind: 'Aktenvermerk', date, reference: `${ref}-O1`,
     from: department.lead, to: 'Elektronische Vorgangsakte · Stadt Schluchz', subject: `Geschäftsgang zum Vorgang „${puzzle.title}“`,
-    content: `Anlass: Bearbeitung des Vorgangs „${puzzle.title}“ im Rahmen der verwaltungsinternen Haushaltsprüfung.\\n\\nZuständigkeit: ${department.name}. Die Federführung liegt bei ${department.lead}; die finanzielle Gesamtkoordination erfolgt durch ${schluchzOfficials.treasury}.\\n\\nWeiteres Vorgehen: ${context.memo}\\n\\n${department.lead}\\n${department.name} · Stadt Schluchz`
+    content: `Anlass: Bearbeitung des Vorgangs „${puzzle.title}“ im Rahmen der verwaltungsinternen Haushaltsprüfung.\n\nZuständigkeit: ${department.name}. Die Federführung liegt bei ${department.lead}; die finanzielle Gesamtkoordination erfolgt durch ${schluchzOfficials.treasury}.\n\nWeiteres Vorgehen: ${context.memo}\n\n${department.lead}\n${department.name} · Stadt Schluchz`
   });
   docs.push({
     id: 'agenda-context', title: 'Sitzungsunterlage · Tagesordnung', kind: 'Sitzungsunterlage', date, reference: `${ref}-S1`,
     from: schluchzOfficials.treasurer, to: 'Verwaltungsvorstand · Stadt Schluchz', subject: `Tagesordnungspunkt: ${puzzle.title}`,
-    content: `${context.agenda}\\n\\nDie Sitzung dient der verwaltungsinternen Koordination. Beschlüsse und fachliche Bewertungen werden in gesonderten Vorlagen dokumentiert.\\n\\nMartin Reuter\\nKämmerer · Stadt Schluchz`
+    content: `${context.agenda}\n\nDie Sitzung dient der verwaltungsinternen Koordination. Beschlüsse und fachliche Bewertungen werden in gesonderten Vorlagen dokumentiert.\n\nMartin Reuter\nKämmerer · Stadt Schluchz`
   });
   return docs;
 }
