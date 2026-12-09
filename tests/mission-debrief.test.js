@@ -17,6 +17,7 @@ test('Chapter one contains four distinct, authored puzzle stages and a coherent 
 test('Case-document renderer displays complete tabular attachments', () => {
   assert.match(source, /id: 'table', title: puzzle\.evidenceTable\.title, kind: 'Tabellarische Anlage', presentationType: 'table'/);
   assert.match(source, /openDocument\.presentationType === 'table' && <div className="campaign-paper-table-wrap"/);
+  assert.match(source, /openDocument\.presentationType === 'table' && <div className="campaign-paper-content"/);
   assert.equal((source.match(/evidenceTable:\s*\{/g) || []).length, 2);
   assert.match(source, /Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen/);
   assert.match(source, /\['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18\.400\.000 €'\]/);
