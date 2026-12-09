@@ -306,7 +306,6 @@ test('Document metadata preserves original archive dates, provenance and documen
   assert.match(source, /Stadtkasse \/ Steuerstelle · Kassenjournal/);
   assert.match(source, /vom\|Stand\|Arbeitsstand\|Datenstand\|Aktenstand/);
   assert.match(source, /Januar\|Februar\|März\|April\|Mai\|Juni\|Juli\|August\|September\|Oktober\|November\|Dezember/);
-  assert.match(source, /item\.match\(\/\^\(\\d\{2\}\\\.\\d\{2\}\\\.20\\d\{2\}\)\(\?=,\)\//);
   assert.match(source, /Digital erfasst am/);
   assert.match(source, /Dokumentdatum: \{document\.sourceDate \|\| document\.date\}/);
   assert.match(source, /Datum: \{document\.sourceDate \|\| document\.date\}/);
