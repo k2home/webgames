@@ -635,6 +635,8 @@ test('Supplementary documents carry source dates for the grant checklist and bri
 });
 
 test('Chapter ten includes an auditable quarterly impact-report template without presenting targets as actual savings', () => {
+  assert.match(source, /Prozesspaket A \+ C – rechnerischer Entlastungsbetrag 260\.000 € für 2027 nach einmaligen Einführungskosten, aber vor Prüfung laufender Folgekosten/);
+  assert.doesNotMatch(source, /Prozesspaket A \+ C – Zielwirkung 260\.000 € netto 2027/);
   assert.match(source, /id: 'extra-final-impact-report-template'/);
   assert.match(source, /Muster · Quartalsbericht zur Maßnahmenwirkung/);
   assert.match(source, /gebuchte Ist-Wirkung mit Buchungs- oder Leistungsnachweis/);
