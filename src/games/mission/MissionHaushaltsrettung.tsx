@@ -836,7 +836,8 @@ function buildPuzzleDocuments(puzzle: Puzzle, chapterId: number, puzzleIndex: nu
   const department = departmentByChapter[chapterId] || departmentByChapter[1];
   const context = puzzleDocumentContext[puzzle.id];
   if (!context) throw new Error(`Missing document context for puzzle ${puzzle.id}`);
-  const date = '03. Dezember 2026';
+  const documentDateByChapter: Record<number, string> = { 8: '04. Dezember 2026', 9: '08. Dezember 2026', 10: '08. Dezember 2026' };
+  const date = documentDateByChapter[chapterId] || '03. Dezember 2026';
   const ref = `SZ-${String(chapterId).padStart(2, '0')}-${String(puzzleIndex + 1).padStart(2, '0')}/2026`;
   const sender = department.lead;
   const docs: CaseDocument[] = [{
