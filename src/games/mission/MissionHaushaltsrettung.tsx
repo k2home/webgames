@@ -65,7 +65,7 @@ const chapterOnePuzzles: Puzzle[] = [
   },
   {
     id: 'gap', title: 'Die Lücke in Zahlen', scene: '08:26 Uhr · Vorläufige Eckdaten und Kontennachweis',
-    task: "Stimme die Konten- und Produktsummen mit dem Vorbericht ab. Ermittle den Fehlbetrag des ordentlichen Ergebnisses; prüfe dabei, ob die 900.000 € außerordentlichen Erträge oder eine bereits in den Steuerpositionen enthaltene Prognose ein zweites Mal berücksichtigt werden dürfen. Gib den Fehlbetrag in Euro ein.",
+    task: "Stimme die Kontensummen und die dokumentierte Produktzuordnung mit dem Vorbericht ab. Ermittle den Fehlbetrag des ordentlichen Ergebnisses; prüfe dabei, ob die 900.000 € außerordentlichen Erträge oder eine bereits in den Steuerpositionen enthaltene Prognose ein zweites Mal berücksichtigt werden dürfen. Gib den Fehlbetrag in Euro ein.",
     evidence: [
       'Kontenblatt Ergebnisrechnung 2027, Arbeitsstand 30. November 2026: Die folgenden Einzelpositionen sind dem ordentlichen Ergebnis zugeordnet.',
       'Zusatzvermerk: Außerordentliche Erträge aus einem einmaligen Vorgang: 900.000 €. Diese Position gehört nicht zum ordentlichen Ergebnis.',
