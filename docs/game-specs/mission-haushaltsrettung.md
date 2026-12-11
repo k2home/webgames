@@ -237,7 +237,7 @@ Die Werte beschreiben unterschiedliche Sachverhalte. Insbesondere sind eine bere
 
 ### Szenen und Rätsel
 1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden rechnerischen wiederkehrenden Volljahrespotenziale aus Kapitel 5 und 7: 480.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
-2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € rechnerischen Entlastungsbetrag vor vollständiger Prüfung laufender Folgekosten. Der spätere rechnerische Volljahreslaufzeiteffekt beträgt 480.000 € + 500.000 € = 980.000 €; beide Werte bleiben Potenziale und sind vor Umsetzung auf weitere Kosten zu prüfen.
+2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € rechnerischen Entlastungsbetrag vor vollständiger Prüfung laufender Folgekosten. Das spätere rechnerische Brutto-Volljahrespotenzial beträgt 480.000 € + 500.000 € = 980.000 €; beide Werte bleiben Potenziale und sind vor Umsetzung auf weitere Kosten zu prüfen.
 3. **Die Lücke bleibt sichtbar** – Der ursprüngliche Fehlbetrag von 3.500.000 € erhöht sich durch die Aufwandskorrektur aus Kapitel 6 um 700.000 € auf eine aktualisierte Lücke von 4.200.000 €. Nach dem bislang bezifferten rechnerischen Entlastungsbetrag von 460.000 € verbleiben modellhaft 3.740.000 € für 2027. Bei voller Brutto-Jahreswirkung läge der rechnerische Rest vor weiteren Folgekosten bei 3.220.000 €.
 4. **Ein ehrlicher Rettungsplan** – Die Spielenden wählen eine Darstellung, die Potenziale, Beschlüsse und realisierte Wirkungen unterscheidet, Umsetzungsbedingungen und Risiken offenlegt und die verbleibende Lücke ausdrücklich benennt.
 
