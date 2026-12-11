@@ -20,7 +20,9 @@ test('Case-document renderer displays complete tabular attachments', () => {
   assert.match(source, /openDocument\.presentationType === 'table' && <div className="campaign-paper-content"/);
   assert.equal((source.match(/evidenceTable:\s*\{/g) || []).length, 2);
   assert.match(source, /Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen/);
-  assert.match(source, /\['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18\.400\.000 €'\]/);
+  assert.match(source, /\['Ordentliche Erträge', 'Gewerbesteuer \(Teilbetrag der Steuern und ähnlichen Abgaben\)', '9\.100\.000 €'\]/);
+  assert.match(source, /\['Ordentliche Erträge', 'Übrige Steuern und ähnliche Abgaben', '9\.300\.000 €'\]/);
+  assert.match(source, /\['Summe', 'Steuern und ähnliche Abgaben', '18\.400\.000 €'\]/);
   assert.match(source, /\['Ordentliche Aufwendungen', 'Personalaufwendungen', '23\.400\.000 €'\]/);
   assert.match(source, /\['Außerordentlich · separat', 'Einmaliger Grundstücksvorgang \(nicht in den ordentlichen Summen enthalten\)', '900\.000 €'\]/);
   assert.match(source, /Die Gewerbesteuer-Jahresprognose von 9\.100\.000 € ist in den 18\.400\.000 € Steuern und ähnlichen Abgaben bereits enthalten/);
