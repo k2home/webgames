@@ -459,7 +459,7 @@ test('Chapter eight classifies both identified savings as recurring gross potent
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
   assert.match(source, /rechnerische jährliche Bruttoentlastung vor Prüfung laufender Folgekosten/);
   assert.match(source, /260\.000 € rechnerischer Entlastungsbetrag 2027 vor Prüfung weiterer laufender Folgekosten/);
-  assert.match(source, /tatsächliche Netto-Wirkung ist noch zu ermitteln/);
+  assert.match(source, /tatsächliche Netto-Wirkung bleibt offen/);
 });
 
 test('Chapter five applies one-time transition costs only in the first year', () => {
@@ -473,7 +473,7 @@ test('Chapter five applies one-time transition costs only in the first year', ()
 });
 
 test('Chapters eight and ten keep the corrected full-year potential separate from 2027', () => {
-  assert.ok(source.includes('Späterer rechnerischer Volljahreslaufzeiteffekt: 480.000 € + 500.000 € = 980.000 €'));
+  assert.ok(source.includes('Späteres rechnerisches Brutto-Volljahrespotenzial: 480.000 € + 500.000 € = 980.000 €'));
   assert.ok(source.includes('3.740.000 €'));
   assert.ok(source.includes('3.220.000 €'));
   assert.ok(source.includes('Maßnahmenpotenzial im Volljahreslauf: 980.000 € rechnerisches jährliches Potenzial'));
