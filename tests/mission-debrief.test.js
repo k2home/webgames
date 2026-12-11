@@ -11,6 +11,7 @@ test('Chapter one contains four distinct, authored puzzle stages and a coherent 
   assert.match(source, /48\.600\.000/);
   assert.match(source, /52\.100\.000/);
   assert.match(source, /answer:\s*['"]3500000['"]/);
+  assert.match(source, /Stimme die Kontensummen und die dokumentierte Produktzuordnung mit dem Vorbericht ab/);
   assert.match(spec, /3\.500\.000 € Fehlbetrag/);
 });
 
