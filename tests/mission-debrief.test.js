@@ -463,6 +463,8 @@ test('Chapter eight classifies both identified savings as recurring gross potent
 });
 
 test('Chapter five applies one-time transition costs only in the first year', () => {
+  assert.match(source, /rechnerischer Entlastungsbetrag 2027 unter der vereinfachten Kostenannahme/);
+  assert.match(source, /Brutto-Volljahrespotenzial 480\.000 € vor weiterer Folgekostenprüfung/);
   assert.ok(source.includes("id: 'duties-savings'"));
   assert.ok(source.includes('answer: "200000"'));
   assert.ok(source.includes('Jahr 2 480.000 €; Jahr 3 480.000 €'));
