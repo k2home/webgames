@@ -454,9 +454,12 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
   assert.match(source, /Viele Grüße/);
 });
 
-test('Chapter eight classifies both identified savings as recurring annual improvements', () => {
+test('Chapter eight classifies both identified savings as recurring gross potentials pending follow-up-cost review', () => {
   assert.match(source, /answer:\s*['"]Die Beträge von 480\.000 € und 500\.000 € sind die beiden rechnerischen wiederkehrenden Volljahrespotenziale; sie sind noch keine nachgewiesenen Netto-Ist-Einsparungen\.['"]/);
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
+  assert.match(source, /rechnerische jährliche Bruttoentlastung vor Prüfung laufender Folgekosten/);
+  assert.match(source, /260\.000 € rechnerischer Entlastungsbetrag 2027 vor Prüfung weiterer laufender Folgekosten/);
+  assert.match(source, /tatsächliche Netto-Wirkung ist noch zu ermitteln/);
 });
 
 test('Chapter five applies one-time transition costs only in the first year', () => {
