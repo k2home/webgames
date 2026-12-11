@@ -682,11 +682,11 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 6 · audit-response | Die Korrektur erreicht alle bekannten Empfänger; Datenquelle und weitere Auswertungen werden ebenfalls geprüft. |
 | 7 · politics-oneoff | Vier Maßnahmen unterscheiden jährliche und einmalige Wirkung. Die qualitativen Skalenwerte sind interne Bewertungsindikatoren, keine Bürgerbefragung. |
 | 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungsindikator von mindestens 7,5. Die Vergleichsvariante A + E erreicht nur 7,0. |
-| 7 · politics-total | Bei gestaffeltem Start und 60.000 € Einführungskosten beträgt die Nettoentlastung 2027 260.000 €; 500.000 € ist der volle Jahreswert bei ganzjähriger Wirkung. |
+| 7 · politics-total | Bei gestaffeltem Start und 60.000 € einmaligen Einführungskosten beträgt der rechnerische Entlastungsbetrag 2027 260.000 € vor Prüfung laufender Folgekosten; 500.000 € ist das Brutto-Volljahrespotenzial. |
 | 7 · politics-presentation | Die Vorlage muss Auswirkungen und Unsicherheiten offenlegen, Beteiligung ermöglichen und die Modellwerte von tatsächlichen Rückmeldungen unterscheiden. |
 | 8 · plan-classify | 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende rechnerische Volljahrespotenziale. |
-| 8 · plan-total | Die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 € ergeben 460.000 € für 2027; die späteren Volljahreswerte summieren sich auf 980.000 €. |
-| 8 · plan-residual | Für 2027 verbleiben nach 460.000 € Nettoentlastung 3,74 Mio. €. Bei späterer voller Jahreswirkung von 980.000 € läge der rechnerische Rest bei 3,22 Mio. €. |
+| 8 · plan-total | Die zeitanteiligen rechnerischen Beträge von 200.000 € und 260.000 € ergeben 460.000 € für 2027; die späteren Brutto-Volljahrespotenziale summieren sich auf 980.000 € vor weiterer Folgekostenprüfung. |
+| 8 · plan-residual | Für 2027 verbleiben nach dem bislang bezifferten rechnerischen Entlastungsbetrag 3,74 Mio. €. Bei späterer voller Brutto-Jahreswirkung von 980.000 € läge der rechnerische Rest vor weiteren Folgekosten bei 3,22 Mio. €. |
 | 8 · plan-decision | Der Haushalt wird nicht als ausgeglichen bezeichnet; Potenzial, Beschluss, Umsetzung und verbleibende Lücke bleiben sichtbar. |
 | 9 · archive-timeline | Ratsbeschluss 17.12.2020, einmalige Nachzahlung 18.11.2021 und Fortschreibung 2022 sind chronologisch nachvollziehbar und mit Archivdaten versehen. |
 | 9 · archive-cause | Der Einmaleffekt von 2,2 Mio. € wird der dauerhaft eingerichteten Leistung mit laufenden Kosten gegenübergestellt. |
@@ -811,11 +811,11 @@ Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualit�
 | 6 · audit-response | Korrekturprotokoll, Datenherkunft, betroffene Empfänger, berichtigte Folien und Berichte sowie Freigabe und erneute Verteilung werden dokumentiert. Ein Rechenfehler ist keine Einsparung. |
 | 7 · politics-oneoff | Wiederkehrende Einsparungen werden von der Verschiebung einer einmaligen Gerätebeschaffung getrennt. Die Folgen für Bibliotheksnutzung, Schulkooperationen und betroffene Gruppen werden zusätzlich zur Finanzwirkung dargestellt. |
 | 7 · politics-package | A + C erreichen 500.000 € wiederkehrende Jahreswirkung und einen gewichteten Bewertungswert von mindestens 7,5. Die gleich teure Kombination A + E erreicht nur 7,0 und verfehlt damit die qualitative Schwelle. |
-| 7 · politics-total | A wirkt ab April, C ab Juli. Nach zeitanteiliger Berechnung und 60.000 € einmaligen Einführungskosten beträgt die Nettoentlastung 2027 **260.000 €**; 500.000 € ist erst der volle Jahreswert. |
+| 7 · politics-total | A wirkt ab April, C ab Juli. Nach zeitanteiliger Berechnung und 60.000 € einmaligen Einführungskosten beträgt der rechnerische Entlastungsbetrag 2027 **260.000 €** vor Prüfung laufender Folgekosten; 500.000 € ist das Brutto-Volljahrespotenzial. |
 | 7 · politics-presentation | Die öffentliche Vorlage trennt interne Modellwerte von tatsächlicher Bürgerbeteiligung, legt Leistungs- und Verteilungsfolgen offen und sieht messbare Wirkungskontrollen vor. |
 | 8 · plan-classify | Die 480.000 € aus Kapitel 5 und 500.000 € aus Kapitel 7 sind mögliche wiederkehrende Volljahreswirkungen. Gewerbesteuerabweichung, Projektzuschuss und Baukosten sind keine gleichartigen jährlichen Einsparungen. |
-| 8 · plan-total | Für 2027 zählen die zeitanteiligen Nettoeffekte von 200.000 € und 260.000 €. Die gemeinsame Nettoentlastung des ersten Umsetzungsjahres beträgt **460.000 €**. |
-| 8 · plan-residual | Der ursprüngliche Fehlbetrag von 3,5 Mio. € steigt durch die Aufwandskorrektur aus Kapitel 6 um 700.000 € auf 4,2 Mio. €. Nach 460.000 € Nettoentlastung verbleiben im Jahr 2027 **3,74 Mio. €**. Der spätere volle Jahreslaufzeiteffekt von 980.000 € darf nicht rückwirkend für 2027 angesetzt werden. |
+| 8 · plan-total | Für 2027 zählen 200.000 € unter der vereinfachten Kostenannahme aus Kapitel 5 und 260.000 € nach einmaligen Einführungskosten aus Kapitel 7, aber vor Prüfung laufender Folgekosten. Zusammen ergeben sie **460.000 €** rechnerischen Entlastungsbetrag, nicht einen bestätigten Nettoeffekt. |
+| 8 · plan-residual | Der ursprüngliche Fehlbetrag von 3,5 Mio. € steigt durch die Aufwandskorrektur aus Kapitel 6 um 700.000 € auf 4,2 Mio. €. Nach dem bislang bezifferten rechnerischen Entlastungsbetrag von 460.000 € verbleiben modellhaft **3,74 Mio. €** für 2027; laufende Folgekosten von A + C sind noch offen. Das spätere Brutto-Volljahrespotenzial von 980.000 € darf nicht rückwirkend für 2027 angesetzt werden. |
 | 8 · plan-decision | Die Vorlage zeigt vorsichtiges Szenario, Basisszenario und Volljahrespotenzial getrennt. Der Restfehlbetrag, Umsetzungsrisiken, Zuständigkeiten und erforderliche Ratsbeschlüsse bleiben sichtbar. |
 | 9 · archive-timeline | Beschlussdatum, Zahlungseingang, Erfassungsdatum und Zeitpunkt der Planfortschreibung werden getrennt. Die Digitalisierung 2024 ist kein Datum des historischen Vorgangs. |
 | 9 · archive-cause | Die Fehlerkette wird auf Entscheidung, Planung und Kontrolle zurückgeführt: dauerhafte Folgekosten ohne wiederkehrende Deckung, dokumentierter Einmaleffekt und fehlender Gegencheck bei der Fortschreibung. |
@@ -833,7 +833,7 @@ Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualit�
 - **Förderung:** Die überarbeitete Förderquote von 35 % führt bei 3,0 Mio. € Bemessungsgrundlage zu 1,05 Mio. €. Der Finanzierungsbedarf ab heute (6,05 Mio. €) ist vom kumulierten kommunalen Anteil (9,15 Mio. €) zu unterscheiden.
 - **Freiwillige Leistungen:** Der volle Jahreswert von 480.000 € wird nicht als Nettoeffekt 2027 ausgewiesen. Bei Start zur Jahresmitte und 40.000 € Abwicklungskosten entstehen 200.000 € Nettoentlastung im ersten Jahr.
 - **Maßnahmenpaket A + C:** 500.000 € ist der volle Jahreswert. Die zeitanteilige Wirkung nach Einführungskosten beträgt 260.000 € im Jahr 2027.
-- **Konsolidierung:** Für 2027 werden 460.000 € Nettoentlastung und ein Restfehlbetrag von 3,74 Mio. € ausgewiesen. Der spätere volle Jahreslaufzeiteffekt von 980.000 € ist separat zu führen.
+- **Konsolidierung:** Für 2027 werden 460.000 € rechnerischer Entlastungsbetrag vor vollständiger Folgekostenprüfung und ein modellhafter Restfehlbetrag von 3,74 Mio. € ausgewiesen. Das spätere Brutto-Volljahrespotenzial von 980.000 € ist separat zu führen; die tatsächliche Netto-Wirkung bleibt offen.
 - **Prüfkorrektur:** Die geänderte Aufwandsprognose von 52,8 Mio. € ist die maßgebliche Zahl; die vorherige 53,0-Mio.-€-Rechnung ist durch die ergänzten Minderaufwendungen überholt.
 
 
