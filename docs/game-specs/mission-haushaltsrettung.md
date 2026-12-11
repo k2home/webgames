@@ -673,7 +673,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 4 · grant-own-share | Der kumulierte kommunale Anteil beträgt bei möglicher Bewilligung 9,15 Mio. €. Nach 3,1 Mio. € bereits geleisteten Zahlungen verbleiben ab heute 6,05 Mio. € Finanzierungsbedarf. |
 | 4 · grant-deadline | Antragseinreichung, Bewilligung und schriftliche Zustimmung zum vorzeitigen Maßnahmenbeginn werden unterschieden. |
 | 5 · duties-classify | Die Einordnung ist an die dokumentierte Einzelfallprüfung gebunden. Gesetzliche Ansprüche, Verträge und freiwillige Angebote werden nicht pauschal gleichgesetzt. |
-| 5 · duties-savings | Aus 480.000 € Brutto-Jahresansatz werden bei Start zum 1. Juli und 40.000 € Abwicklungskosten 200.000 € Nettoentlastung 2027; in vollen Folgejahren 480.000 €. |
+| 5 · duties-savings | Aus 480.000 € Brutto-Jahresansatz werden bei Start zum 1. Juli und 40.000 € Abwicklungskosten 200.000 € rechnerischer Entlastungsbetrag 2027 unter vereinfachter Kostenannahme; in vollen Folgejahren 480.000 € Brutto-Volljahrespotenzial vor weiterer Folgekostenprüfung. |
 | 5 · duties-recurring | 200.000 € im ersten Jahr, 480.000 € in jedem der beiden Folgejahre und 70.000 € einmalig ergeben 1,23 Mio. € kumulierte Dreijahresentlastung. |
 | 5 · duties-decision | Vor Leistungsänderungen sind Rechtsgrundlagen, Verträge, Abwicklungskosten und soziale Auswirkungen zu prüfen; pauschale Kürzungen werden verworfen. |
 | 6 · audit-duplicate | Die Bestellposition von 400.000 € ist laut Kontenabgleich bereits im Plan enthalten und darf nicht erneut angesetzt werden. |
@@ -831,7 +831,7 @@ Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualit�
 - **Gewerbesteuer:** Die relative Abweichung von 26,6 % wird auf den ursprünglichen Planansatz bezogen. Der aktualisierte Wert von 9,1 Mio. € ist bereits in den ordentlichen Erträgen des Haushaltsentwurfs 2027 enthalten und wird nicht erneut abgezogen.
 - **Bauprojekt:** Der optionale Wunschblock von 0,6 Mio. € ist noch nicht beauftragt. Die verbleibenden 1,2 Mio. € Zusatzprognose sind in notwendige bauliche Befunde und prüfbedürftige Preis-/Vertragspositionen aufzuteilen.
 - **Förderung:** Die überarbeitete Förderquote von 35 % führt bei 3,0 Mio. € Bemessungsgrundlage zu 1,05 Mio. €. Der Finanzierungsbedarf ab heute (6,05 Mio. €) ist vom kumulierten kommunalen Anteil (9,15 Mio. €) zu unterscheiden.
-- **Freiwillige Leistungen:** Der volle Jahreswert von 480.000 € wird nicht als Nettoeffekt 2027 ausgewiesen. Bei Start zur Jahresmitte und 40.000 € Abwicklungskosten entstehen 200.000 € Nettoentlastung im ersten Jahr.
+- **Freiwillige Leistungen:** Der volle Jahreswert von 480.000 € ist ein Brutto-Volljahrespotenzial vor weiterer Folgekostenprüfung. Bei Start zur Jahresmitte und 40.000 € Abwicklungskosten entstehen 200.000 € rechnerischer Entlastungsbetrag im ersten Jahr unter vereinfachter Kostenannahme; weitere Folgekosten bleiben offen.
 - **Maßnahmenpaket A + C:** 500.000 € ist der volle Jahreswert. Die zeitanteilige Wirkung nach Einführungskosten beträgt 260.000 € im Jahr 2027.
 - **Konsolidierung:** Für 2027 werden 460.000 € rechnerischer Entlastungsbetrag vor vollständiger Folgekostenprüfung und ein modellhafter Restfehlbetrag von 3,74 Mio. € ausgewiesen. Das spätere Brutto-Volljahrespotenzial von 980.000 € ist separat zu führen; die tatsächliche Netto-Wirkung bleibt offen.
 - **Prüfkorrektur:** Die geänderte Aufwandsprognose von 52,8 Mio. € ist die maßgebliche Zahl; die vorherige 53,0-Mio.-€-Rechnung ist durch die ergänzten Minderaufwendungen überholt.
@@ -884,7 +884,7 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 
 ### Ergebnis der Prüfung
 
-Die Aufgabenstruktur der Kapitel 4 bis 10 bleibt mit jeweils vier Rätseln erhalten. Die Rechenwerte sind konsistent: Förderzuschuss 1,05 Mio. €, Finanzierungsbedarf ab heute 6,05 Mio. €, Mehrjahresentlastung Kapitel 5 1,23 Mio. €, korrigierte Aufwandsprognose Kapitel 6 52,8 Mio. €, aktualisierte Lücke vor Maßnahmen 4,2 Mio. €, gemeinsame Nettoentlastung 2027 460.000 € und Restfehlbetrag 2027 3,74 Mio. €. Der spätere Volljahreslaufzeiteffekt von 980.000 € würde die Lücke unter den Modellannahmen auf 3,22 Mio. € reduzieren und bleibt ein bedingtes Potenzial.
+Die Aufgabenstruktur der Kapitel 4 bis 10 bleibt mit jeweils vier Rätseln erhalten. Die Rechenwerte sind konsistent: Förderzuschuss 1,05 Mio. €, Finanzierungsbedarf ab heute 6,05 Mio. €, Mehrjahresentlastung Kapitel 5 1,23 Mio. €, korrigierte Aufwandsprognose Kapitel 6 52,8 Mio. €, aktualisierte Lücke vor Maßnahmen 4,2 Mio. €, gemeinsamer rechnerischer Entlastungsbetrag 2027 von 460.000 € vor vollständiger Prüfung laufender Folgekosten und Restfehlbetrag 2027 3,74 Mio. €. Der spätere Volljahreslaufzeiteffekt von 980.000 € würde die Lücke unter den Modellannahmen auf 3,22 Mio. € reduzieren und bleibt ein bedingtes Potenzial.
 
 Die Prüfung der technischen Umsetzung wurde über die Repository-Tests und den Produktionsbuild abgesichert. Frühere fehlgeschlagene CI-Läufe betrafen Zwischenstände mit noch nicht abgestimmten Antworttexten, Regressionserwartungen und einer vorübergehend fehlenden Abschlussfrage; diese Punkte wurden korrigiert. Maßgeblich ist die erfolgreiche CI-Ausführung des abschließenden Stands.
 
