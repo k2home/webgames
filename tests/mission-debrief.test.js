@@ -7,10 +7,13 @@ const spec = await readFile(new URL('../docs/game-specs/mission-haushaltsrettung
 const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
 test('Chapter one contains four distinct, authored puzzle stages and a coherent calculation', () => {
+  assert.match(source, /außergewöhnliche Nachzahlung von 2\.200\.000 € aus dem Jahr 2021/);
+  assert.match(source, /Der Einmaleffekt aus dem Jahr 2021 darf nicht/);
   assert.equal((source.match(/id: '(notice|gap|separation|briefing)'/g) || []).length, 4);
   assert.match(source, /48\.600\.000/);
   assert.match(source, /52\.100\.000/);
   assert.match(source, /answer:\s*['"]3500000['"]/);
+  assert.match(source, /Stimme die Kontensummen und die dokumentierte Produktzuordnung mit dem Vorbericht ab/);
   assert.match(spec, /3\.500\.000 € Fehlbetrag/);
 });
 
@@ -20,10 +23,16 @@ test('Case-document renderer displays complete tabular attachments', () => {
   assert.match(source, /openDocument\.presentationType === 'table' && <div className="campaign-paper-content"/);
   assert.equal((source.match(/evidenceTable:\s*\{/g) || []).length, 2);
   assert.match(source, /Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen/);
-  assert.match(source, /\['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18\.400\.000 €'\]/);
+  assert.match(source, /\['Ordentliche Erträge', 'Gewerbesteuer \(Teilbetrag der Steuern und ähnlichen Abgaben\)', '9\.100\.000 €'\]/);
+  assert.match(source, /\['Ordentliche Erträge', 'Übrige Steuern und ähnliche Abgaben', '9\.300\.000 €'\]/);
+  assert.match(source, /\['Summe', 'Steuern und ähnliche Abgaben', '18\.400\.000 €'\]/);
   assert.match(source, /\['Ordentliche Aufwendungen', 'Personalaufwendungen', '23\.400\.000 €'\]/);
-  assert.match(source, /\['Außerordentlich · separat', 'Einmaliger Grundstücksvorgang \(nicht in den ordentlichen Summen enthalten\)', '900\.000 €'\]/);
+  assert.match(source, /\['Außerordentliche Erträge · separat', 'Einmaliger Grundstücksverkauf \(nicht in den ordentlichen Erträgen enthalten\)', '900\.000 €'\]/);
   assert.match(source, /Die Gewerbesteuer-Jahresprognose von 9\.100\.000 € ist in den 18\.400\.000 € Steuern und ähnlichen Abgaben bereits enthalten/);
+});
+
+test('Chapter three percentage answer has a matching input label', () => {
+  assert.match(source, /answer: "21\.4", placeholder: 'Überschreitung in Prozent'/);
 });
 
 test('Every numeric puzzle has a selectable reply matching its correct answer', () => {
@@ -125,6 +134,7 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
   assert.match(source, /answer:\s*['"]1050000['"]/);
   assert.match(source, /answer:\s*['"]6050000['"]/);
   assert.match(spec, /Kapitel 4 – Die Akte Fördermittel/);
+  assert.match(spec, /Förderquote von 35 %/);
 });
 
 test('Campaign content registry includes chapter four and its funding debrief', () => {
@@ -208,6 +218,11 @@ test('Chapter eight does not confuse grants and forecast variances with recurrin
   assert.match(source, /8: chapterEightPuzzles/);
 });
 
+test('Chapter nine labels the three-year follow-up-cost total as a 2026-based model calculation', () => {
+  assert.match(source, /Kostenhochrechnungen 2026 für das erweiterte Angebot[\s\S]*?nicht eine historische Ist-Ausgabe der Jahre 2021 bis 2023/);
+  assert.match(spec, /keine historische Ist-Kostensumme 2021–2023/);
+});
+
 test('Chapter nine reconstructs the one-off revenue and recurring expenditure mismatch', () => {
   assert.match(source, /Die Chronologie der Krise/);
   assert.match(source, /Der Denkfehler im Haushalt/);
@@ -242,7 +257,14 @@ test('All final choices are accepted and the selected ending is saved and shown 
   assert.match(source, /10: chapterTenPuzzles/);
 });
 
+test('Chapter six identifies already-budgeted open orders with a factually correct answer option', () => {
+  assert.match(source, /Offene Bestellungen von 400\.000 € sind bereits im Ausgangsplan enthalten und keine zusätzliche Veränderung/);
+  assert.doesNotMatch(source, /Offene Bestellungen verursachen eine zusätzliche Belastung von 400\.000 €/);
+});
+
 test('Chapter one presents a detailed evidence dossier and higher-difficulty reasoning tasks', () => {
+  assert.equal((source.match(/Außerordentliche Erträge · separat/g) || []).length, 2);
+  assert.equal((source.match(/Einmaliger Grundstücksverkauf \(nicht in den ordentlichen Erträgen enthalten\)/g) || []).length, 2);
   assert.match(source, /DIGITALE FALLAKTE · STADT SCHLUCHZ/);
   assert.match(source, /Außerordentliche Erträge aus einem einmaligen Vorgang: 900\.000 €/);
   assert.match(source, /Liquiditätsengpass ist weder belegt noch ausgeschlossen/);
@@ -445,12 +467,17 @@ test('Incoming mail senders follow chapter responsibilities and use informal sal
   assert.match(source, /Viele Grüße/);
 });
 
-test('Chapter eight classifies both identified savings as recurring annual improvements', () => {
+test('Chapter eight classifies both identified savings as recurring gross potentials pending follow-up-cost review', () => {
   assert.match(source, /answer:\s*['"]Die Beträge von 480\.000 € und 500\.000 € sind die beiden rechnerischen wiederkehrenden Volljahrespotenziale; sie sind noch keine nachgewiesenen Netto-Ist-Einsparungen\.['"]/);
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
+  assert.match(source, /rechnerische jährliche Bruttoentlastung vor Prüfung laufender Folgekosten/);
+  assert.match(source, /260\.000 € rechnerischer Entlastungsbetrag 2027 vor Prüfung weiterer laufender Folgekosten/);
+  assert.match(source, /tatsächliche Netto-Wirkung ist noch zu prüfen/);
 });
 
 test('Chapter five applies one-time transition costs only in the first year', () => {
+  assert.match(source, /rechnerischer Entlastungsbetrag 2027 unter der vereinfachten Kostenannahme/);
+  assert.match(source, /Brutto-Volljahrespotenzial 480\.000 € vor weiterer Folgekostenprüfung/);
   assert.ok(source.includes("id: 'duties-savings'"));
   assert.ok(source.includes('answer: "200000"'));
   assert.ok(source.includes('Jahr 2 480.000 €; Jahr 3 480.000 €'));
@@ -459,10 +486,10 @@ test('Chapter five applies one-time transition costs only in the first year', ()
 });
 
 test('Chapters eight and ten keep the corrected full-year potential separate from 2027', () => {
-  assert.ok(source.includes('Späterer rechnerischer Volljahreslaufzeiteffekt: 480.000 € + 500.000 € = 980.000 €'));
+  assert.ok(source.includes('Späteres rechnerisches Brutto-Volljahrespotenzial: 480.000 € + 500.000 € = 980.000 €'));
   assert.ok(source.includes('3.740.000 €'));
   assert.ok(source.includes('3.220.000 €'));
-  assert.ok(source.includes('Maßnahmenpotenzial im Volljahreslauf: 980.000 € rechnerisches jährliches Potenzial'));
+  assert.ok(source.includes('Maßnahmenpotenzial im Volljahreslauf: 980.000 € rechnerisches Brutto-Potenzial vor vollständiger Folgekostenprüfung'));
   assert.ok(source.includes('aktualisierte Lücke auf 4.200.000 €'));
   assert.ok(source.includes('3.740.000 €'));
   assert.ok(source.includes('3.220.000 €'));
@@ -610,3 +637,23 @@ test('Document renderers show only available metadata and omit empty memo fields
   assert.ok(styles.includes('campaign-table-total'));
 });
 
+test('Generated document dates follow the chapter chronology', () => {
+  assert.match(source, /documentDateByChapter: Record<number, string> = \{ 8: '04\. Dezember 2026', 9: '08\. Dezember 2026', 10: '08\. Dezember 2026' \}/);
+  assert.match(source, /documentDateByChapter\[chapterId\] \|\| '03\. Dezember 2026'/);
+});
+
+test('Supplementary documents carry source dates for the grant checklist and briefing return sheet', () => {
+  assert.match(source, /id: 'extra-grant-cost-checklist'[\s\S]*?sourceDate: '02\.12\.2026'/);
+  assert.match(source, /id: 'extra-briefing-return-sheet'[\s\S]*?sourceDate: '03\.12\.2026'/);
+});
+
+test('Chapter ten includes an auditable quarterly impact-report template without presenting targets as actual savings', () => {
+  assert.match(source, /Prozesspaket A \+ C – rechnerischer Entlastungsbetrag 260\.000 € für 2027 nach einmaligen Einführungskosten, aber vor Prüfung laufender Folgekosten/);
+  assert.doesNotMatch(source, /Prozesspaket A \+ C – Zielwirkung 260\.000 € netto 2027/);
+  assert.match(source, /id: 'extra-final-impact-report-template'/);
+  assert.match(source, /Muster · Quartalsbericht zur Maßnahmenwirkung/);
+  assert.match(source, /gebuchte Ist-Wirkung mit Buchungs- oder Leistungsnachweis/);
+  assert.match(source, /Beide Werte sind Planannahmen und keine Ist-Ergebnisse/);
+  assert.match(spec, /61 ergänzende Dokumente/);
+  assert.match(spec, /257 Dokumenteinträge/);
+});
