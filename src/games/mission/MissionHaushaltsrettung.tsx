@@ -186,7 +186,7 @@ const chapterTwoPuzzles: Puzzle[] = [
       'Basisszenario der Steuerstelle: 9.100.000 € Jahresertrag; darin sind bekannte Erstattungen und die aktuelle Einschätzung des vierten Quartals bereits berücksichtigt.',
       'Risikovermerk der Steuerstelle vom 02. Dezember 2026: Für einen größeren Gewerbesteuerfall ist eine Herabsetzung von bis zu 800.000 € möglich. Der Vorgang ist noch nicht entschieden und im Basisszenario nicht als sicherer Minderertrag angesetzt.',
       'Chancenvermerk: Bei zwei noch offenen Veranlagungen könnten zusammen bis zu 300.000 € zusätzliche Erträge entstehen. Auch diese Beträge sind nicht gesichert.',
-      'Historischer Hinweis: Die außergewöhnliche Nachzahlung von 2.200.000 € aus dem Vorjahr ist ein Einmaleffekt und darf nicht ohne sachliche Grundlage als jährlich wiederkehrender Ertrag fortgeschrieben werden.',
+      'Historischer Hinweis: Die außergewöhnliche Nachzahlung von 2.200.000 € aus dem Jahr 2021 ist ein Einmaleffekt und darf nicht ohne sachliche Grundlage als jährlich wiederkehrender Ertrag fortgeschrieben werden.',
       'Auftrag: Die Vorlage soll zwischen belastbarem Basisszenario, bezifferten Chancen und Risiken sowie strukturellen Annahmen für die Folgejahre unterscheiden.'
     , "Szenariohinweis: Bei vollständiger Herabsetzung des Großfalls läge der Jahreswert rechnerisch bei 8,3 Mio. €; bei Realisierung beider offenen Mehrerträge und ohne Herabsetzung könnte er bis zu 9,4 Mio. € erreichen. Beide Werte sind Sensitivitäten, keine gleich wahrscheinlichen Prognosen. Der Basisertrag bleibt 9,1 Mio. €."],
     type: 'choice',
@@ -198,7 +198,7 @@ const chapterTwoPuzzles: Puzzle[] = [
     ],
     answer: 'Das Basisszenario beträgt 9.100.000 €. Chancen und Risiken werden separat quantifiziert; der Einmaleffekt von 2.200.000 € wird nicht als wiederkehrender Ertrag fortgeschrieben.',
     hints: ['Ein möglicher Vorgang ist weder automatisch sicher noch bedeutungslos. Achte darauf, was bereits im Basisszenario enthalten ist.', 'Die 800.000 € und 300.000 € sind ausdrücklich als Risiko beziehungsweise Chance gekennzeichnet, nicht als feststehende Änderungen.', 'Gesucht ist eine transparente Szenariodarstellung: Basisszenario unverändert, Unsicherheiten separat, Einmaleffekt nicht dauerhaft fortschreiben.'],
-    explanation: 'Genau. Die aktuelle Prognose von 9,1 Mio. € bleibt das Basisszenario, solange keine belastbaren neuen Erkenntnisse eine Änderung rechtfertigen. Der mögliche Minderertrag von bis zu 800.000 € und die Chance von bis zu 300.000 € sind getrennt als Risiken und Chancen darzustellen. Der Einmaleffekt aus dem Vorjahr darf nicht ohne belastbare Wiederholungsannahme in die Folgejahre übernommen werden. So bleibt sichtbar, was erwartet, was unsicher und was strukturell ist.'
+    explanation: 'Genau. Die aktuelle Prognose von 9,1 Mio. € bleibt das Basisszenario, solange keine belastbaren neuen Erkenntnisse eine Änderung rechtfertigen. Der mögliche Minderertrag von bis zu 800.000 € und die Chance von bis zu 300.000 € sind getrennt als Risiken und Chancen darzustellen. Der Einmaleffekt aus dem Jahr 2021 darf nicht ohne belastbare Wiederholungsannahme in die Folgejahre übernommen werden. So bleibt sichtbar, was erwartet, was unsicher und was strukturell ist.'
   }
 ];
 
