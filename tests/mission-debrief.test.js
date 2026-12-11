@@ -7,6 +7,8 @@ const spec = await readFile(new URL('../docs/game-specs/mission-haushaltsrettung
 const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
 test('Chapter one contains four distinct, authored puzzle stages and a coherent calculation', () => {
+  assert.match(source, /außergewöhnliche Nachzahlung von 2\.200\.000 € aus dem Jahr 2021/);
+  assert.match(source, /Der Einmaleffekt aus dem Jahr 2021 darf nicht/);
   assert.equal((source.match(/id: '(notice|gap|separation|briefing)'/g) || []).length, 4);
   assert.match(source, /48\.600\.000/);
   assert.match(source, /52\.100\.000/);
