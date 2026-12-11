@@ -134,6 +134,7 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
   assert.match(source, /answer:\s*['"]1050000['"]/);
   assert.match(source, /answer:\s*['"]6050000['"]/);
   assert.match(spec, /Kapitel 4 – Die Akte Fördermittel/);
+  assert.match(spec, /Förderquote von 35 %/);
 });
 
 test('Campaign content registry includes chapter four and its funding debrief', () => {
