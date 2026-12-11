@@ -251,6 +251,11 @@ test('All final choices are accepted and the selected ending is saved and shown 
   assert.match(source, /10: chapterTenPuzzles/);
 });
 
+test('Chapter six identifies already-budgeted open orders with a factually correct answer option', () => {
+  assert.match(source, /Offene Bestellungen von 400\.000 € sind bereits im Ausgangsplan enthalten und keine zusätzliche Veränderung/);
+  assert.doesNotMatch(source, /Offene Bestellungen verursachen eine zusätzliche Belastung von 400\.000 €/);
+});
+
 test('Chapter one presents a detailed evidence dossier and higher-difficulty reasoning tasks', () => {
   assert.equal((source.match(/Außerordentliche Erträge · separat/g) || []).length, 2);
   assert.equal((source.match(/Einmaliger Grundstücksverkauf \(nicht in den ordentlichen Erträgen enthalten\)/g) || []).length, 2);
