@@ -648,6 +648,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 - Historische Archivbelege weisen ihre tatsächliche Dokumentart als Titel und – soweit aus dem Beleg erkennbar – die ursprüngliche Stelle als Absender aus. Ist der ursprüngliche Absender nicht belegt, wird dies nicht durch eine erfundene Person ersetzt.
 - Die E-Mail aus der Kämmerei behält ihre ursprüngliche Uhrzeit, ihren eigenen Betreff und den vollständigen Nachrichtentext. Die Zeitangabe wird beim Entfernen des E-Mail-Kopfes nicht versehentlich abgeschnitten.
 - Berichte kennzeichnen das Datum als Dokumentdatum und nicht als Datenstand. Die Tabellenanlage zeigt ebenfalls das Erstellungsdatum und erhält keine künstliche Briefsignatur.
+- Die Dokumentdaten folgen dem Bearbeitungsstand der Kampagne: Kapitel 1–7 tragen den 3. Dezember 2026, Kapitel 8 den 4. Dezember 2026 und Kapitel 9–10 den 8. Dezember 2026. Abweichende Originaldaten historischer Belege bleiben separat ausgewiesen.
 - Aktenvermerke, Berichte, Sitzungsunterlagen, Tabellen und Archivblätter verwenden unterschiedliche Abschlusszeilen. Ein allgemeiner Gruß- und Unterschriftsblock wird nicht mehr an Dokumentarten angehängt, bei denen er unpassend wäre.
 - Sitzungsunterlagen werden nicht mehr automatisch für jede Frage erzeugt. Wenn eine Sitzung für den konkreten Vorgang sinnvoll ist, erhält sie eine eigene Tagesordnung oder ein Protokoll; andernfalls wird ein passenderer Dokumenttyp verwendet.
 
