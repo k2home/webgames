@@ -624,6 +624,11 @@ test('Document renderers show only available metadata and omit empty memo fields
   assert.ok(styles.includes('campaign-table-total'));
 });
 
+test('Generated document dates follow the chapter chronology', () => {
+  assert.match(source, /documentDateByChapter: Record<number, string> = \{ 8: '04\. Dezember 2026', 9: '08\. Dezember 2026', 10: '08\. Dezember 2026' \}/);
+  assert.match(source, /documentDateByChapter\[chapterId\] \|\| '03\. Dezember 2026'/);
+});
+
 test('Supplementary documents carry source dates for the grant checklist and briefing return sheet', () => {
   assert.match(source, /id: 'extra-grant-cost-checklist'[\s\S]*?sourceDate: '02\.12\.2026'/);
   assert.match(source, /id: 'extra-briefing-return-sheet'[\s\S]*?sourceDate: '03\.12\.2026'/);
