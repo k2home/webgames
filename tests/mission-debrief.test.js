@@ -625,8 +625,8 @@ test('Document renderers show only available metadata and omit empty memo fields
 });
 
 test('Supplementary documents carry source dates for the grant checklist and briefing return sheet', () => {
-  assert.match(source, /id: 'extra-grant-cost-checklist'[\\s\\S]*?sourceDate: '02\.12\.2026'/);
-  assert.match(source, /id: 'extra-briefing-return-sheet'[\\s\\S]*?sourceDate: '03\.12\.2026'/);
+  assert.match(source, /id: 'extra-grant-cost-checklist'[\s\S]*?sourceDate: '02\.12\.2026'/);
+  assert.match(source, /id: 'extra-briefing-return-sheet'[\s\S]*?sourceDate: '03\.12\.2026'/);
 });
 
 test('Chapter ten includes an auditable quarterly impact-report template without presenting targets as actual savings', () => {
