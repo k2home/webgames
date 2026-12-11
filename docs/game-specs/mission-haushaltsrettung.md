@@ -202,19 +202,19 @@ Alle Zahlen und qualitativen Bewertungswerte sind erfunden. Vier Maßnahmen steh
 - **C – Neupriorisierung eines Förderbudgets:** 220.000 € wiederkehrende jährliche Entlastung, gewichteter qualitativer Modellwert 7/10.
 - **D – Verschiebung einer einmaligen Gerätebeschaffung:** 150.000 € einmalige Entlastung, gewichteter qualitativer Modellwert 9/10.
 
-Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € wiederkehrende jährliche Entlastung und einen gewichteten qualitativen Bewertungsindikator von mindestens 7,5/10. Die drei Kriterien sind Leistungszugang (40 %), soziale Betroffenheit (35 %) und Umsetzbarkeit (25 %); der gewichtete Wert wird auf eine ganze Zahl gerundet. Eine gleich hohe Vergleichsvariante E erreicht mit Teilwerten 6/5/7 einen gewichteten, gerundeten Wert von 6; A + E erreicht damit nur 7,0 und verfehlt die qualitative Schwelle.
+Der Stadtrat setzt für ein erstes Maßnahmenpaket zwei Spielbedingungen: mindestens 500.000 € rechnerische jährliche Bruttoentlastung vor Prüfung laufender Folgekosten und einen gewichteten qualitativen Bewertungsindikator von mindestens 7,5/10. Die drei Kriterien sind Leistungszugang (40 %), soziale Betroffenheit (35 %) und Umsetzbarkeit (25 %); der gewichtete Wert wird auf eine ganze Zahl gerundet. Eine gleich hohe Vergleichsvariante E erreicht mit Teilwerten 6/5/7 einen gewichteten, gerundeten Wert von 6; A + E erreicht damit nur 7,0 und verfehlt die qualitative Schwelle.
 
 ### Szenen und Rätsel
 1. **Was trägt dauerhaft?** – Die Spielenden erkennen, dass die verschobene Gerätebeschaffung D nur einmalig entlastet und daher nicht als wiederkehrende jährliche Einsparung angesetzt werden darf.
-2. **Das tragfähige Maßnahmenpaket** – Die Kombination A + C erfüllt beide Vorgaben: 280.000 € + 220.000 € = 500.000 € jährlich; der Mittelwert der gerundeten gewichteten Werte beträgt (8 + 7) ÷ 2 = 7,5. Die gleich teure Kombination A + E erreicht nur (8 + 6) ÷ 2 = 7,0.
-3. **Die Wirkung beziffern** – A startet am 1. April und wirkt 2027 neun Monate (210.000 €); C startet am 1. Juli und wirkt sechs Monate (110.000 €). Nach 60.000 € einmaligen Einführungskosten beträgt die Nettoentlastung 2027 260.000 €. Der volle Jahreswert von 500.000 € wird erst bei ganzjähriger Wirkung erreicht.
+2. **Das tragfähige Maßnahmenpaket** – Die Kombination A + C erfüllt beide rechnerischen Vorgaben auf Bruttobasis: 280.000 € + 220.000 € = 500.000 € jährlich; laufende Folgekosten sind noch nicht berücksichtigt. der Mittelwert der gerundeten gewichteten Werte beträgt (8 + 7) ÷ 2 = 7,5. Die gleich teure Kombination A + E erreicht nur (8 + 6) ÷ 2 = 7,0.
+3. **Die Wirkung beziffern** – A startet am 1. April und wirkt 2027 neun Monate (210.000 €); C startet am 1. Juli und wirkt sechs Monate (110.000 €). Nach 60.000 € einmaligen Einführungskosten beträgt der rechnerische Entlastungsbetrag 2027 260.000 € vor Prüfung weiterer laufender Folgekosten. Der Brutto-Jahreswert von 500.000 € wird erst bei ganzjähriger Wirkung erreicht.
 4. **Mehr als eine Zahl** – Die Spielenden wählen eine transparente Darstellung, die finanzielle Wirkung, betroffene Leistungen, Annahmen und Unsicherheiten offenlegt, Betroffene einbezieht und eine spätere Wirkungskontrolle vorsieht.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss dokumentiert das ausgewählte Modellpaket mit 500.000 € jährlicher Bruttowirkung bei ganzjähriger Umsetzung und 260.000 € Nettoentlastung im ersten Jahr 2027. Der gewichtete Modellindikator beträgt mindestens 7,5/10. Die Spielenden erfahren ausdrücklich, dass Modellwerte keine echte Bürgerbefragung oder politische Entscheidung ersetzen. Kapitel 8 führt die zuvor erarbeiteten Bausteine zu einem umfassenden Rettungsplan zusammen.
+Der Abschluss dokumentiert das ausgewählte Modellpaket mit 500.000 € rechnerischer jährlicher Bruttowirkung bei ganzjähriger Umsetzung und 260.000 € rechnerischem Entlastungsbetrag im ersten Jahr 2027 nach einmaligen Einführungskosten, aber vor Prüfung laufender Folgekosten. Der gewichtete Modellindikator beträgt mindestens 7,5/10. Die Spielenden erfahren ausdrücklich, dass Modellwerte keine echte Bürgerbefragung oder politische Entscheidung ersetzen. Kapitel 8 führt die zuvor erarbeiteten Bausteine zu einem umfassenden Rettungsplan zusammen.
 
 ### Fachliche Abgrenzung
 Die Akzeptanzwerte sind reine Spielannahmen und keine empirischen Daten. Die Entscheidungsmatrix ist ein didaktisches Werkzeug, keine objektive politische Rangliste. In der Realität müssen finanzielle Wirkung, rechtliche Umsetzbarkeit, Verteilungswirkungen, Qualität der Leistungen, Beteiligung und politische Verantwortung im konkreten Zusammenhang bewertet werden.
@@ -237,15 +237,15 @@ Die Werte beschreiben unterschiedliche Sachverhalte. Insbesondere sind eine bere
 
 ### Szenen und Rätsel
 1. **Was gehört in den Rettungsplan?** – Die Spielenden identifizieren die beiden rechnerischen wiederkehrenden Volljahrespotenziale aus Kapitel 5 und 7: 480.000 € und 500.000 €. Die übrigen Werte sind Prognoseabweichungen oder projektbezogene Größen.
-2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € Nettoentlastung. Der spätere rechnerische Volljahreslaufzeiteffekt beträgt 480.000 € + 500.000 € = 980.000 €; beide Werte bleiben Potenziale und sind vor Umsetzung auf weitere Kosten zu prüfen.
-3. **Die Lücke bleibt sichtbar** – Der ursprüngliche Fehlbetrag von 3.500.000 € erhöht sich durch die Aufwandskorrektur aus Kapitel 6 um 700.000 € auf eine aktualisierte Lücke von 4.200.000 €. Nach 460.000 € Nettoentlastung verbleiben 3.740.000 € für 2027. Bei voller Jahreswirkung der Maßnahmen läge der rechnerische Rest bei 3.220.000 €.
+2. **Die jährliche Wirkung** – Im ersten Umsetzungsjahr 2027 ergeben die beiden Maßnahmenpakete zusammen 460.000 € rechnerischen Entlastungsbetrag vor vollständiger Prüfung laufender Folgekosten. Der spätere rechnerische Volljahreslaufzeiteffekt beträgt 480.000 € + 500.000 € = 980.000 €; beide Werte bleiben Potenziale und sind vor Umsetzung auf weitere Kosten zu prüfen.
+3. **Die Lücke bleibt sichtbar** – Der ursprüngliche Fehlbetrag von 3.500.000 € erhöht sich durch die Aufwandskorrektur aus Kapitel 6 um 700.000 € auf eine aktualisierte Lücke von 4.200.000 €. Nach dem bislang bezifferten rechnerischen Entlastungsbetrag von 460.000 € verbleiben modellhaft 3.740.000 € für 2027. Bei voller Brutto-Jahreswirkung läge der rechnerische Rest vor weiteren Folgekosten bei 3.220.000 €.
 4. **Ein ehrlicher Rettungsplan** – Die Spielenden wählen eine Darstellung, die Potenziale, Beschlüsse und realisierte Wirkungen unterscheidet, Umsetzungsbedingungen und Risiken offenlegt und die verbleibende Lücke ausdrücklich benennt.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Rettungsplan weist 460.000 € mögliche Nettoentlastung für 2027 und einen späteren Volljahreslaufzeiteffekt von 980.000 € aus. Für 2027 bleibt ein rechnerischer Fehlbetrag von 3.740.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
+Der Rettungsplan weist 460.000 € rechnerischen Entlastungsbetrag für 2027 vor vollständiger Prüfung laufender Folgekosten und ein späteres Brutto-Volljahrespotenzial von 980.000 € aus. Für 2027 bleibt ein rechnerischer Fehlbetrag von 3.740.000 € offen. Die Kampagne erklärt diesen Zwischenstand ausdrücklich nicht zum ausgeglichenen Haushalt. Kapitel 9 untersucht deshalb die Vorgeschichte und mögliche strukturelle Ursachen der Krise.
 
 ### Fachliche Abgrenzung
 Die Zusammenführung ist eine vereinfachte Spielrechnung. Sie unterstellt, dass die Maßnahmen bei vollständiger Umsetzung tatsächlich in der angegebenen Höhe und im relevanten Zeitraum wirken. Eine echte Haushaltskonsolidierung müsste unter anderem Periodenwirkung, Umsetzungszeitpunkt, Wechselwirkungen, Rechtslage, Beschlüsse und weitere Haushaltspositionen berücksichtigen. Die Kapitelwerte dürfen nicht als fachliche Haushaltsprognose einer realen Kommune verwendet werden.
@@ -289,7 +289,7 @@ Die Abschlussvorlage fasst die fiktiven Ergebnisse zusammen:
 - Gewerbesteuerprognose unter dem Planansatz: 3.300.000 €; diese Abweichung ist Teil der Ertragslage und nicht zusätzlich zum ursprünglichen Fehlbetrag zu addieren.
 - Prognostizierte Mehrkosten des Investitionsprojekts: 1.800.000 €.
 - Möglicher projektbezogener Förderzuschuss: 1.050.000 €, noch nicht bewilligt.
-- Realistische Nettoentlastung 2027: 460.000 €; späterer Volljahreslaufzeiteffekt: 980.000 €, noch nicht vollständig beschlossen oder realisiert.
+- Rechnerischer Entlastungsbetrag 2027: 460.000 € vor vollständiger Prüfung laufender Folgekosten; späteres Brutto-Volljahrespotenzial: 980.000 €, noch nicht vollständig beschlossen oder realisiert.
 - Rechnerisch verbleibender Fehlbetrag 2027: 3.740.000 €.
 
 ### Szenen und Rätsel
@@ -310,7 +310,7 @@ Die ersten drei Rätsel verfügen über je drei gestufte Hinweise. Bei der letzt
 Nach der letzten Wahl zeigt die Abschlussansicht den gewählten Ausgang mit einer eigenen Zusammenfassung. Die Kampagne ist nach Abschluss von Kapitel 10 vollständig beendet. Bereits abgeschlossene Kapitel bleiben über die Kampagnenübersicht erneut aufrufbar.
 
 ### Fachliche Abgrenzung
-Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 3.740.000 € für 2027 ist eine vereinfachte Rechengröße unter den zeitanteiligen Nettoeffekten. Der spätere Volljahreslaufzeiteffekt von 980.000 € setzt vollständige und dauerhafte Umsetzung voraus. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
+Die Abschlusszahlen sind fiktive Spielwerte und bilden keine echte kommunale Haushaltsplanung ab. Die Restlücke von 3.740.000 € für 2027 ist eine vereinfachte Rechengröße unter den bislang bezifferten Modellannahmen; beim Paket A + C sind laufende Folgekosten noch nicht berücksichtigt. Das spätere Brutto-Volljahrespotenzial von 980.000 € setzt vollständige Umsetzung voraus; die tatsächliche Netto-Wirkung bleibt offen. Die drei Enden sind narrative Konsequenzen, keine rechtliche oder politische Bewertung realer Entscheidungen.
 
 ## Geplanter Aufbau der weiteren Kapitel
 Die konkrete Ausgestaltung folgt kapitelweise. Als wiederkehrendes Grundgerüst sind vorgesehen:
@@ -821,7 +821,7 @@ Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualit�
 | 9 · archive-cause | Die Fehlerkette wird auf Entscheidung, Planung und Kontrolle zurückgeführt: dauerhafte Folgekosten ohne wiederkehrende Deckung, dokumentierter Einmaleffekt und fehlender Gegencheck bei der Fortschreibung. |
 | 9 · archive-cost | Die jährlichen Folgekosten betragen 700.000 €. Über drei volle Betriebsjahre ergibt das ohne Kostensteigerung **2,1 Mio. €** kumulierte Belastung. |
 | 9 · archive-remedy | Dauerhafte Leistungen benötigen eine wiederkehrende Deckungsquelle und eine Mehrjahres-Folgekostenrechnung. Einmalige Erträge werden gekennzeichnet und nicht automatisch in Folgejahre übertragen. |
-| 10 · final-dossier | Die Abschlusslage unterscheidet den ursprünglichen Fehlbetrag von 3,5 Mio. €, die aktualisierte Lücke von 4,2 Mio. € vor Maßnahmen, Gewerbesteuerprognose, Investitionsmehrkosten, noch unbewilligte Förderung und Maßnahmenstatus. Für 2027 verbleiben nach 460.000 € zeitanteiliger Entlastung rechnerisch 3,74 Mio. €. |
+| 10 · final-dossier | Die Abschlusslage unterscheidet den ursprünglichen Fehlbetrag von 3,5 Mio. €, die aktualisierte Lücke von 4,2 Mio. € vor Maßnahmen, Gewerbesteuerprognose, Investitionsmehrkosten, noch unbewilligte Förderung und Maßnahmenstatus. Für 2027 verbleiben nach dem bislang bezifferten rechnerischen Entlastungsbetrag vor vollständiger Folgekostenprüfung modellhaft 3,74 Mio. €. |
 | 10 · final-status | Potenzial, Ratsbeschluss, Umsetzungsbeginn und nachgewiesene Ist-Wirkung benötigen jeweils eigene Nachweise und dürfen nicht zusammengefasst werden. |
 | 10 · final-nextsteps | Der Restbetrag wird offen ausgewiesen. Kämmerei, Fachbereiche und Rechtsstelle prüfen innerhalb von vier Wochen weitere Varianten; quartalsweise werden Beschlussstand, Umsetzung und Ist-Wirkung berichtet. |
 | 10 · final-ending | Drei vertretbare Strategien stehen gegenüber: transparenter Stufenplan, gezielte Leistungspriorisierung oder befristetes Übergangsjahr mit Investitionsverschiebungen. Jede Variante hat nachvollziehbare Vor- und Nachteile; keine wird als moralisch alternativlos dargestellt. |
