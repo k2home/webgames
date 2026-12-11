@@ -266,14 +266,14 @@ Ein Betriebskostenblatt weist für das erweiterte Angebot jährliche Personalauf
 ### Szenen und Rätsel
 1. **Die Chronologie der Krise** – Die Spielenden ordnen die drei Aktenstationen richtig: laufende Angebotserweiterung 2020, einmalige Nachzahlung 2021, Fortschreibung in der Planung 2022.
 2. **Der Denkfehler im Haushalt** – Die Spielenden erkennen, dass eine einmalige Einnahme zur dauerhaften Finanzierung wiederkehrender Ausgaben verwendet und später als wiederkehrend behandelt wurde.
-3. **Die Folgekosten beziffern** – Die jährlichen Kosten von 350.000 €, 250.000 € und 100.000 € werden zu 700.000 € addiert. Über drei volle Betriebsjahre ergibt das 2.100.000 € kumulierte Belastung.
+3. **Die Folgekosten beziffern** – Die Kostenhochrechnungen 2026 für Personal (350.000 €), Gebäudebetrieb (250.000 €) und Unterhaltung (100.000 €) ergeben 700.000 € pro Jahr. Als Modellwert für drei volle Betriebsjahre ergibt das 2.100.000 €; es ist keine historische Ist-Kostensumme 2021–2023.
 4. **Die Lehre für die Zukunft** – Die Spielenden wählen eine tragfähige Planungsregel: Einmalige und wiederkehrende Erträge getrennt planen, dauerhafte Ausgaben mit wiederkehrenden Finanzierungsquellen unterlegen und mehrjährige Annahmen regelmäßig aktualisieren.
 
 ### Hilfesystem und Rückmeldung
 Alle Rätsel verfügen über drei gestufte Hinweise. Richtige Antworten werden fachlich erläutert und müssen aktiv bestätigt werden, bevor das nächste Rätsel erscheint. Falsche Antworten können ohne Punktabzug erneut versucht werden. Der Fortschritt wird kapitelbezogen lokal gespeichert.
 
 ### Kapitelabschluss und Übergang
-Der Abschluss fasst den strukturellen Fehler und die jährlichen Folgekosten von 700.000 € zusammen; über drei volle Betriebsjahre entstehen 2,1 Mio. €. Kapitel 10 bildet die abschließende Sitzung: Das Krisenteam muss die Ursachen erklären, den bisherigen Maßnahmenplan einordnen und einen verantwortbaren Ausblick vertreten.
+Der Abschluss fasst den strukturellen Fehler und die jährlichen Folgekosten von 700.000 € zusammen; auf Basis der Kostenhochrechnungen 2026 ergibt die Modellrechnung für drei volle Betriebsjahre 2,1 Mio. €. Kapitel 10 bildet die abschließende Sitzung: Das Krisenteam muss die Ursachen erklären, den bisherigen Maßnahmenplan einordnen und einen verantwortbaren Ausblick vertreten.
 
 ### Fachliche Abgrenzung
 Die Archivakte ist eine fiktive didaktische Konstruktion. Sie illustriert das Risiko, einmalige Erträge als dauerhafte Finanzierungsgrundlage für wiederkehrende Aufwendungen zu behandeln. Sie behauptet nicht, dass die beschriebenen Entscheidungen oder Beträge in einer realen Kommune vorgekommen seien. Die konkrete Bewertung einer Haushaltsplanung erfordert die vollständigen Unterlagen und die örtlichen Rahmenbedingungen.
@@ -348,7 +348,7 @@ Die Kapitel 3 bis 10 wurden hinsichtlich ihrer Prüfgrundlage überarbeitet. Jed
 Die Aktenauszüge trennen Kostenrahmen, bereits geleistete Zahlungen, vertragliche Bindungen und erwartete Mehrkosten. Eine Ursachenmatrix unterscheidet notwendige bauliche Arbeiten (750.000 €), noch zu prüfende Preis- und Vertragsanpassungen (450.000 €) sowie noch nicht beauftragte zusätzliche Wünsche (600.000 €). Die Abschlussentscheidung verlangt eine differenzierte Behandlung dieser drei Bindungsgrade; ein pauschaler Baustopp oder eine pauschale Streichung ist keine belastbare Lösung.
 
 ### Kapitel 4 – Die Akte Fördermittel
-Die Förderakte enthält jetzt zwei aufeinander wirkende Grenzen: 3,4 Mio. € grundsätzlich förderfähige Kostenarten und eine Bemessungsgrenze von 3,0 Mio. €. Die Spielenden müssen die niedrigere Grenze anwenden, danach die Förderquote von 40 % und den Höchstbetrag von 1,2 Mio. € prüfen. Die Finanzierungsrechnung kennzeichnet den Zuschuss ausdrücklich als noch nicht bewilligt. Der letzte Prüfauftrag stellt dem Risiko eines vorzeitigen Maßnahmenbeginns auch mögliche Termin- und Folgekosten einer Verschiebung gegenüber.
+Die Förderakte enthält jetzt zwei aufeinander wirkende Grenzen: 3,4 Mio. € grundsätzlich förderfähige Kostenarten und eine Bemessungsgrenze von 3,0 Mio. €. Die Spielenden müssen die niedrigere Grenze anwenden, danach die Förderquote von 35 % und den Höchstbetrag von 1,2 Mio. € prüfen. Die Finanzierungsrechnung kennzeichnet den Zuschuss ausdrücklich als noch nicht bewilligt. Der letzte Prüfauftrag stellt dem Risiko eines vorzeitigen Maßnahmenbeginns auch mögliche Termin- und Folgekosten einer Verschiebung gegenüber.
 
 ### Kapitel 5 – Der Preis der Pflichtaufgaben
 Eine Prüfmatrix stellt gesetzliche Ansprüche, gesetzliche Pflichtaufgaben, laufende Verträge und freiwillige Angebote gegenüber. Auch bei freiwilligen Angeboten werden bereits ausgelöste Einzelverpflichtungen berücksichtigt. Die 480.000 € werden ausdrücklich als noch nicht gebundener Brutto-Spielraum bezeichnet, nicht als sichere Nettoeinsparung. Die Abschlussaufgabe verlangt die Prüfung von Rechtsgrundlagen, Verträgen, Nutzerfolgen, Abwicklungskosten und zeitlicher Wirkung.
@@ -363,7 +363,7 @@ Die Entscheidungsmatrix enthält vier Maßnahmen mit unterschiedlichen jährlich
 Die Konsolidierungswerkstatt führt wiederkehrende Maßnahmenpotenziale, eine Gewerbesteuer-Prognoseabweichung, einen möglichen Projektzuschuss und Investitionsmehrkosten zusammen. Die Unterlagen machen deutlich, dass nur die wiederkehrenden Einsparungsansätze als Maßnahmenpaket addiert werden dürfen. Die Restlücke von 3,22 Mio. € wird unter der Annahme voller Maßnahmenwirkung berechnet und darf nicht als bereits geschlossener Fehlbetrag dargestellt werden.
 
 ### Kapitel 9 – Die Spur im Archiv
-Die Archivakte enthält drei datierte Vorgänge und ein Betriebskostenblatt. Die Spielenden rekonstruieren nicht nur die zeitliche Reihenfolge, sondern müssen den Unterschied zwischen einer einmaligen Einnahme und dauerhaft wiederkehrenden Folgekosten erklären. Die jährlichen Folgekosten werden aus Personal (350.000 €), Gebäudebetrieb (250.000 €) und Unterhaltung (100.000 €) zusammengesetzt.
+Die Archivakte enthält drei datierte Vorgänge und ein Betriebskostenblatt. Die Spielenden rekonstruieren nicht nur die zeitliche Reihenfolge, sondern müssen den Unterschied zwischen einer einmaligen Einnahme und dauerhaft wiederkehrenden Folgekosten erklären. Die jährlichen Folgekosten werden aus den Kostenhochrechnungen 2026 für Personal (350.000 €), Gebäudebetrieb (250.000 €) und Unterhaltung (100.000 €) zusammengesetzt; die Dreijahressumme ist eine Modellrechnung, keine historische Ist-Ausgabe.
 
 ### Kapitel 10 – Die letzte Sitzung
 Die Abschlussakte bündelt die zentralen Werte der Kampagne und verlangt, Ergebnisfehlbetrag, Steuerabweichung, Investitionsmehrkosten, Fördermittel und Maßnahmenpotenzial sauber voneinander abzugrenzen. Zusätzlich werden Potenzial, politischer Beschluss, Umsetzungsbeginn und tatsächliche Wirkung unterschieden. Die letzte Wahl bleibt bewusst eine strategische Entscheidung mit drei unterschiedlichen erzählerischen Konsequenzen.
@@ -691,7 +691,7 @@ Die Prüfung ging über die optische Zuordnung der Dokumenttypen hinaus. Für je
 | 8 · plan-decision | Der Haushalt wird nicht als ausgeglichen bezeichnet; Potenzial, Beschluss, Umsetzung und verbleibende Lücke bleiben sichtbar. |
 | 9 · archive-timeline | Ratsbeschluss 17.12.2020, einmalige Nachzahlung 18.11.2021 und Fortschreibung 2022 sind chronologisch nachvollziehbar und mit Archivdaten versehen. |
 | 9 · archive-cause | Der Einmaleffekt von 2,2 Mio. € wird der dauerhaft eingerichteten Leistung mit laufenden Kosten gegenübergestellt. |
-| 9 · archive-cost | Personal 350.000 €, Gebäudebetrieb 250.000 € und Unterhaltung 100.000 € ergeben 700.000 € jährlich bzw. 2,1 Mio. € über drei volle Betriebsjahre. |
+| 9 · archive-cost | Die Kostenhochrechnungen 2026 für Personal 350.000 €, Gebäudebetrieb 250.000 € und Unterhaltung 100.000 € ergeben 700.000 € jährlich bzw. 2,1 Mio. € als Modellrechnung über drei volle Betriebsjahre. |
 | 9 · archive-remedy | Die Folgerung verlangt mehrjährige Vollkosten und eine wiederkehrende Finanzierungsgrundlage für dauerhafte Verpflichtungen. |
 | 10 · final-dossier | Der ursprüngliche Fehlbetrag, die aktualisierte Lücke, die Steuerabweichung, der historische Einmaleffekt, Investitionsmehrkosten, möglicher Zuschuss und jährliche Potenziale bleiben getrennte Finanzgrößen. |
 | 10 · final-status | Identifiziertes Potenzial, politischer Beschluss, Umsetzungsbeginn und nachgewiesene Netto-Wirkung sind getrennte Statusstufen. |
@@ -820,7 +820,7 @@ Die 40 Grundunterlagen sind redaktionell individuell verfasst; durch die Qualit�
 | 8 · plan-decision | Die Vorlage zeigt vorsichtiges Szenario, Basisszenario und Volljahrespotenzial getrennt. Der Restfehlbetrag, Umsetzungsrisiken, Zuständigkeiten und erforderliche Ratsbeschlüsse bleiben sichtbar. |
 | 9 · archive-timeline | Beschlussdatum, Zahlungseingang, Erfassungsdatum und Zeitpunkt der Planfortschreibung werden getrennt. Die Digitalisierung 2024 ist kein Datum des historischen Vorgangs. |
 | 9 · archive-cause | Die Fehlerkette wird auf Entscheidung, Planung und Kontrolle zurückgeführt: dauerhafte Folgekosten ohne wiederkehrende Deckung, dokumentierter Einmaleffekt und fehlender Gegencheck bei der Fortschreibung. |
-| 9 · archive-cost | Die jährlichen Folgekosten betragen 700.000 €. Über drei volle Betriebsjahre ergibt das ohne Kostensteigerung **2,1 Mio. €** kumulierte Belastung. |
+| 9 · archive-cost | Die Kostenhochrechnungen 2026 ergeben 700.000 € jährliche Folgekosten. Als Modellrechnung über drei volle Betriebsjahre ohne Kostensteigerung sind das **2,1 Mio. €**; keine historische Ist-Kostensumme 2021–2023. |
 | 9 · archive-remedy | Dauerhafte Leistungen benötigen eine wiederkehrende Deckungsquelle und eine Mehrjahres-Folgekostenrechnung. Einmalige Erträge werden gekennzeichnet und nicht automatisch in Folgejahre übertragen. |
 | 10 · final-dossier | Die Abschlusslage unterscheidet den ursprünglichen Fehlbetrag von 3,5 Mio. €, die aktualisierte Lücke von 4,2 Mio. € vor Maßnahmen, Gewerbesteuerprognose, Investitionsmehrkosten, noch unbewilligte Förderung und Maßnahmenstatus. Für 2027 verbleiben nach dem bislang bezifferten rechnerischen Entlastungsbetrag vor vollständiger Folgekostenprüfung modellhaft 3,74 Mio. €. |
 | 10 · final-status | Potenzial, Ratsbeschluss, Umsetzungsbeginn und nachgewiesene Ist-Wirkung benötigen jeweils eigene Nachweise und dürfen nicht zusammengefasst werden. |
