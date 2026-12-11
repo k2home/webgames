@@ -476,7 +476,7 @@ test('Chapters eight and ten keep the corrected full-year potential separate fro
   assert.ok(source.includes('Späteres rechnerisches Brutto-Volljahrespotenzial: 480.000 € + 500.000 € = 980.000 €'));
   assert.ok(source.includes('3.740.000 €'));
   assert.ok(source.includes('3.220.000 €'));
-  assert.ok(source.includes('Maßnahmenpotenzial im Volljahreslauf: 980.000 € rechnerisches jährliches Potenzial'));
+  assert.ok(source.includes('Maßnahmenpotenzial im Volljahreslauf: 980.000 € rechnerisches Brutto-Potenzial vor vollständiger Folgekostenprüfung'));
   assert.ok(source.includes('aktualisierte Lücke auf 4.200.000 €'));
   assert.ok(source.includes('3.740.000 €'));
   assert.ok(source.includes('3.220.000 €'));
