@@ -31,6 +31,10 @@ test('Case-document renderer displays complete tabular attachments', () => {
   assert.match(source, /Die Gewerbesteuer-Jahresprognose von 9\.100\.000 € ist in den 18\.400\.000 € Steuern und ähnlichen Abgaben bereits enthalten/);
 });
 
+test('Chapter three percentage answer has a matching input label', () => {
+  assert.match(source, /answer: "21\.4", placeholder: 'Überschreitung in Prozent'/);
+});
+
 test('Every numeric puzzle has a selectable reply matching its correct answer', () => {
   const numericAnswers = [
     ['gap', '3500000'], ['tax-gap', '26.6'], ['tax-causes', '1100000'],
