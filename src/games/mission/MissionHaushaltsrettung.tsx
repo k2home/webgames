@@ -518,7 +518,8 @@ puzzleDocumentContext['grant-eligibility'].supplementaryDocuments.push({
   from: 'Fördermittelkoordination · Projektprüfung',
   subject: 'Nachweise für die Kostenarten des Stadtteilzentrums',
   content: 'Für Rohbau und Tragwerk, technische Gebäudeausrüstung sowie barrierefreie Erschließung sind jeweils Kostenstelle, Auftrag, Leistungszeitraum, Rechnung oder prüffähiges Angebot und die Zuordnung zum genehmigten Raumprogramm nachzuweisen. Die bisher ermittelte Summe von 3.400.000 € bezeichnet nur grundsätzlich passende Kostenarten. Wegen der programmspezifischen Bemessungsgrenze dürfen höchstens 3.000.000 € in die Zuschussberechnung eingehen. Eine endgültige Anerkennung erfolgt erst durch die Bewilligungsstelle.',
-  origin: 'Förderakte STZ-26 · Prüfliste'
+  origin: 'Förderakte STZ-26 · Prüfliste',
+  sourceDate: '02.12.2026'
 });
 puzzleDocumentContext['duties-recurring'].supplementaryDocuments.push({
   id: 'extra-duties-furniture',
@@ -666,7 +667,8 @@ puzzleDocumentContext.briefing.supplementaryDocuments.push({
   from: 'Kämmerei · Haushaltssteuerung',
   subject: 'Einheitliche Rückmeldung der Fachbereiche',
   content: 'Je Fachbereich sind die drei betragsmäßig größten Ertrags- und Aufwandspositionen zu bestätigen.\n\nFür jede Position sind anzugeben: aktueller Planwert, aktualisierte Prognose, Datenstand und Belegquelle, bereits eingegangene rechtliche oder vertragliche Bindungen, noch disponibler Anteil, Einmaligkeit oder Wiederholungswirkung sowie offene Risiken.\n\nAbweichungen sind mit einer kurzen Begründung und einer verantwortlichen Ansprechperson zu versehen. Nicht bestätigte Werte bleiben als Prüfbedarf gekennzeichnet und dürfen nicht als gesicherte Konsolidierungswirkung ausgewiesen werden.',
-  origin: 'Kämmerei · Haushaltssteuerung'
+  origin: 'Kämmerei · Haushaltssteuerung',
+  sourceDate: '03.12.2026'
 });
 
 puzzleDocumentContext['tax-forecast'].supplementaryDocuments.push({
