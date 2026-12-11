@@ -863,6 +863,7 @@ Die Kapitel 4 bis 10 wurden einzeln auf Aufgabenlogik, Rechenwege, Beleglage, Ab
 | 9 · archive-cause | Aktennotiz · Jährliche Plausibilitätskontrolle | Ergänzt die historische Fehlerkette um die fehlende Abstimmung der Planfortschreibung |
 | 10 · final-dossier | Kennzahlenregister · Stand vor der Ratssitzung | Unterstützt die abschließende Abgrenzung unterschiedlicher Finanzkennzahlen |
 | 10 · final-nextsteps | Kontrollkalender · Haushaltskonsolidierung 2027 | Konkretisiert Prüf-, Berichts- und Wiedervorlagefristen und verankert die jährliche Kontrolle übernommener Einmaleffekte |
+| 10 · final-nextsteps | Muster · Quartalsbericht zur Maßnahmenwirkung | Ergänzt ein einheitliches Raster für Beschluss, Umsetzungsbeginn, belegte Ist-Wirkung, Abweichungen, Risiken und Wiedervorlage; Planwerte bleiben ausdrücklich von Ist-Ergebnissen getrennt |
 
 
 ### Weitere Ergänzungen aus den Prüfungen der Kapitel 1 bis 3
@@ -890,7 +891,7 @@ Die Prüfung der technischen Umsetzung wurde über die Repository-Tests und den 
 
 ### Nachprüfung der Dokumentenansicht und des Rätselablaufs
 
-Die Dokumenten- und Antwortlogik wurde für alle 40 Rätsel systematisch durchgeprüft. Jedes Rätsel besitzt eine Aufgaben-E-Mail, mindestens einen Belegauszug, einen vollständigen Dokumentenkontext und drei Hinweise. Insgesamt werden aus den hinterlegten Daten 40 Aufgaben-E-Mails, 154 Belegauszüge, zwei tabellarische Anlagen sowie 60 ergänzende Dokumente erzeugt – zusammen 256 Dokumenteinträge über alle Rätsel. Die tabellarischen Anlagen werden als eigenständige Tabellenansicht gerendert; sie dürfen nicht auf einen beschreibenden Platzhaltertext reduziert werden.
+Die Dokumenten- und Antwortlogik wurde für alle 40 Rätsel systematisch durchgeprüft. Jedes Rätsel besitzt eine Aufgaben-E-Mail, mindestens einen Belegauszug, einen vollständigen Dokumentenkontext und drei Hinweise. Insgesamt werden aus den hinterlegten Daten 40 Aufgaben-E-Mails, 154 Belegauszüge, zwei tabellarische Anlagen sowie 61 ergänzende Dokumente erzeugt – zusammen 257 Dokumenteinträge über alle Rätsel. Die tabellarischen Anlagen werden als eigenständige Tabellenansicht gerendert; sie dürfen nicht auf einen beschreibenden Platzhaltertext reduziert werden.
 
 Für Kapitel 1 steht das vollständige Kontenblatt sowohl bei der ersten Alarmmeldung als auch bei der anschließenden Rechenfrage zur Verfügung. Es enthält vier ordentliche Ertragspositionen (18.400.000 €, 10.200.000 €, 7.800.000 € und 12.200.000 €), vier ordentliche Aufwandspositionen (23.400.000 €, 8.600.000 €, 16.800.000 € und 3.300.000 €), die beiden Kontrollsummen (48.600.000 € und 52.100.000 €) sowie den außerordentlichen Grundstücksertrag von 900.000 € als gesonderte Position. Zusätzlich wird erläutert, dass die Gewerbesteuerprognose von 9.100.000 € bereits in der Steuerposition enthalten ist.
 
