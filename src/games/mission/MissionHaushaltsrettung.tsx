@@ -608,6 +608,19 @@ puzzleDocumentContext['final-nextsteps'].supplementaryDocuments.push({
   sourceDate: '08.12.2026'
 });
 
+
+puzzleDocumentContext['final-nextsteps'].supplementaryDocuments.push({
+  id: 'extra-final-impact-report-template',
+  title: 'Muster · Quartalsbericht zur Maßnahmenwirkung',
+  kind: 'Berichtsvorlage',
+  presentationType: 'report',
+  from: 'Kämmerei · Konsolidierungssteuerung',
+  subject: 'Einheitlicher Nachweis von Beschluss, Umsetzung und Ist-Wirkung',
+  content: 'Berichtszeitraum: Quartal und Haushaltsjahr. Für jede Maßnahme sind folgende Felder getrennt zu führen: verantwortlicher Fachbereich; Beschlussdatum und Beschlussnummer oder Status „noch offen“; geplanter und tatsächlicher Umsetzungsbeginn; ursprünglicher Planwert und beschlossene Nettozielwirkung; gebuchte Ist-Wirkung mit Buchungs- oder Leistungsnachweis; Abweichung zum Zielwert; einmalige Umstellungs- und Folgekosten; Auswirkungen auf Leistungsumfang und betroffene Nutzergruppen; Risiko, Gegenmaßnahme und nächster Prüftermin.\n\nBeispielhafte Prüfreihen: freiwillige Angebote – Zielwirkung 200.000 € netto 2027, Volljahrespotenzial 480.000 €; Prozesspaket A + C – Zielwirkung 260.000 € netto 2027, Volljahrespotenzial 500.000 €. Beide Werte sind Planannahmen und keine Ist-Ergebnisse. Die Felder für Beschluss, tatsächlichen Start, gebuchte Wirkung und Abweichung bleiben bis zum jeweiligen Nachweis offen.\n\nSteuererträge und Stadtteilzentrum werden als separate Risikoberichte geführt und nicht als Konsolidierungseinsparungen addiert. Ein nicht erreichter Zielwert erhält eine Begründung, eine verantwortliche Stelle und einen konkreten Wiedervorlagetermin. Der Bericht ist erst nach fachlicher Freigabe und Belegabgleich als Ist-Bericht zu kennzeichnen.',
+  origin: 'Konsolidierungsakte · Berichtswesen',
+  sourceDate: '08.12.2026'
+});
+
 puzzleDocumentContext.notice.supplementaryDocuments.push({
   id: 'extra-notice-cashflow',
   title: 'Zahlungsvorschau Januar 2027 · Einzelpositionen',
