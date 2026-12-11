@@ -37,7 +37,9 @@ const chapterOnePuzzles: Puzzle[] = [
       title: 'Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen',
       columns: ['Bereich', 'Position', 'Betrag'],
       rows: [
-        ['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18.400.000 €'],
+        ['Ordentliche Erträge', 'Gewerbesteuer (Teilbetrag der Steuern und ähnlichen Abgaben)', '9.100.000 €'],
+        ['Ordentliche Erträge', 'Übrige Steuern und ähnliche Abgaben', '9.300.000 €'],
+        ['Summe', 'Steuern und ähnliche Abgaben', '18.400.000 €'],
         ['Ordentliche Erträge', 'Zuwendungen und allgemeine Umlagen', '10.200.000 €'],
         ['Ordentliche Erträge', 'Leistungsentgelte', '7.800.000 €'],
         ['Ordentliche Erträge', 'Sonstige ordentliche Erträge', '12.200.000 €'],
@@ -73,7 +75,9 @@ const chapterOnePuzzles: Puzzle[] = [
       title: 'Kontenblatt Ergebnisrechnung 2027 · Einzelpositionen',
       columns: ['Bereich', 'Position', 'Betrag'],
       rows: [
-        ['Ordentliche Erträge', 'Steuern und ähnliche Abgaben', '18.400.000 €'],
+        ['Ordentliche Erträge', 'Gewerbesteuer (Teilbetrag der Steuern und ähnlichen Abgaben)', '9.100.000 €'],
+        ['Ordentliche Erträge', 'Übrige Steuern und ähnliche Abgaben', '9.300.000 €'],
+        ['Summe', 'Steuern und ähnliche Abgaben', '18.400.000 €'],
         ['Ordentliche Erträge', 'Zuwendungen und allgemeine Umlagen', '10.200.000 €'],
         ['Ordentliche Erträge', 'Leistungsentgelte', '7.800.000 €'],
         ['Ordentliche Erträge', 'Sonstige ordentliche Erträge', '12.200.000 €'],
