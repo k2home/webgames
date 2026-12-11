@@ -49,7 +49,7 @@ const chapterOnePuzzles: Puzzle[] = [
         ['Ordentliche Aufwendungen', 'Transferaufwendungen', '16.800.000 €'],
         ['Ordentliche Aufwendungen', 'Bilanzielle Abschreibungen', '3.300.000 €'],
         ['Summe', 'Ordentliche Aufwendungen', '52.100.000 €'],
-        ['Außerordentlich · separat', 'Einmaliger Grundstücksvorgang (nicht in den ordentlichen Summen enthalten)', '900.000 €']
+        ['Außerordentliche Erträge · separat', 'Einmaliger Grundstücksverkauf (nicht in den ordentlichen Erträgen enthalten)', '900.000 €']
       ]
     },
     type: 'choice',
@@ -87,7 +87,7 @@ const chapterOnePuzzles: Puzzle[] = [
         ['Ordentliche Aufwendungen', 'Transferaufwendungen', '16.800.000 €'],
         ['Ordentliche Aufwendungen', 'Bilanzielle Abschreibungen', '3.300.000 €'],
         ['Summe', 'Ordentliche Aufwendungen', '52.100.000 €'],
-        ['Außerordentlich · separat', 'Einmaliger Grundstücksvorgang (nicht in den ordentlichen Summen enthalten)', '900.000 €']
+        ['Außerordentliche Erträge · separat', 'Einmaliger Grundstücksverkauf (nicht in den ordentlichen Erträgen enthalten)', '900.000 €']
       ]
     },
     type: 'number', answer: '3500000', placeholder: 'Fehlbetrag in Euro',
