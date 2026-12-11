@@ -459,7 +459,7 @@ test('Chapter eight classifies both identified savings as recurring gross potent
   assert.ok(source.includes('Erstattungsaufwendungen +150.000 €'));
   assert.match(source, /rechnerische jährliche Bruttoentlastung vor Prüfung laufender Folgekosten/);
   assert.match(source, /260\.000 € rechnerischer Entlastungsbetrag 2027 vor Prüfung weiterer laufender Folgekosten/);
-  assert.match(source, /tatsächliche Netto-Wirkung bleibt offen/);
+  assert.match(source, /tatsächliche Netto-Wirkung ist noch zu prüfen/);
 });
 
 test('Chapter five applies one-time transition costs only in the first year', () => {
