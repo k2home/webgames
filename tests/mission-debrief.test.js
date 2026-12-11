@@ -252,6 +252,8 @@ test('All final choices are accepted and the selected ending is saved and shown 
 });
 
 test('Chapter one presents a detailed evidence dossier and higher-difficulty reasoning tasks', () => {
+  assert.equal((source.match(/Außerordentliche Erträge · separat/g) || []).length, 2);
+  assert.equal((source.match(/Einmaliger Grundstücksverkauf \(nicht in den ordentlichen Erträgen enthalten\)/g) || []).length, 2);
   assert.match(source, /DIGITALE FALLAKTE · STADT SCHLUCHZ/);
   assert.match(source, /Außerordentliche Erträge aus einem einmaligen Vorgang: 900\.000 €/);
   assert.match(source, /Liquiditätsengpass ist weder belegt noch ausgeschlossen/);
