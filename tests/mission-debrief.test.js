@@ -220,6 +220,7 @@ test('Chapter eight does not confuse grants and forecast variances with recurrin
 
 test('Chapter nine labels the three-year follow-up-cost total as a 2026-based model calculation', () => {
   assert.match(source, /Kostenhochrechnungen 2026 für das erweiterte Angebot[\s\S]*?nicht eine historische Ist-Ausgabe der Jahre 2021 bis 2023/);
+  assert.match(spec, /keine historische Ist-Kostensumme 2021–2023/);
 });
 
 test('Chapter nine reconstructs the one-off revenue and recurring expenditure mismatch', () => {
