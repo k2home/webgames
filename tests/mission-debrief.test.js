@@ -610,3 +610,11 @@ test('Document renderers show only available metadata and omit empty memo fields
   assert.ok(styles.includes('campaign-table-total'));
 });
 
+test('Chapter ten includes an auditable quarterly impact-report template without presenting targets as actual savings', () => {
+  assert.match(source, /id: 'extra-final-impact-report-template'/);
+  assert.match(source, /Muster · Quartalsbericht zur Maßnahmenwirkung/);
+  assert.match(source, /gebuchte Ist-Wirkung mit Buchungs- oder Leistungsnachweis/);
+  assert.match(source, /Beide Werte sind Planannahmen und keine Ist-Ergebnisse/);
+  assert.match(spec, /61 ergänzende Dokumente/);
+  assert.match(spec, /257 Dokumenteinträge/);
+});
