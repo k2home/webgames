@@ -133,6 +133,7 @@ test('Chapter four adds four grant puzzles with consistent funding calculations'
   assert.match(source, /Der riskante nächste Schritt/);
   assert.match(source, /answer:\s*['"]1050000['"]/);
   assert.match(source, /answer:\s*['"]6050000['"]/);
+  assert.match(source, /gesamten förderfähigen Kosten von 3\.400\.000 €[\s\S]*?keine förderfähigen Kosten enthalten/);
   assert.match(spec, /Kapitel 4 – Die Akte Fördermittel/);
   assert.match(spec, /Förderquote von 35 %/);
 });
