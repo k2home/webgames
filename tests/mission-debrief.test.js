@@ -662,6 +662,11 @@ test('Chapter ten includes an auditable quarterly impact-report template without
 });
 
 
+test('Source-document metadata distinguishes original dates from file intake dates', () => {
+  assert.match(source, /Originaldatum: ' \+ openDocument\.sourceDate \+ ' · in die Akte übernommen am ' \+ openDocument\.date/);
+  assert.match(source, /documentDateByChapter: Record<number, string>/);
+});
+
 test('Tabular attachment notes render actual line breaks as separate paragraphs', () => {
   assert.ok(source.includes("openDocument.content.split('\\n')"));
   assert.ok(!source.includes("openDocument.content.split('\\\\n')"));
