@@ -465,7 +465,7 @@ test('All 40 puzzle records have distinct assignment emails and tailored support
   const extraIds = [...contexts.matchAll(/"id":"(extra-[^"]+)"/g)].map(match => match[1]);
   const extraTypes = [...contexts.matchAll(/"presentationType":"([^"]+)"/g)].map(match => match[1]);
   assert.ok(extraIds.length >= 40, 'each puzzle must have at least one supporting document; additional documents are welcome');
-  assert.equal(new Set(extraIds).size, 40);
+  assert.equal(new Set(extraIds).size, extraIds.length, 'supporting document IDs must remain unique');
   assert.ok(new Set(extraTypes).size >= 3);
   assert.match(contexts, /Presseanfrage zur Haushaltslage/);
   assert.match(contexts, /Bautagebuch/);
