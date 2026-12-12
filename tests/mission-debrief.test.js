@@ -214,6 +214,13 @@ test('Chapter seven documents the internal scoring method and distinguishes it f
   assert.match(source, /7: chapterSevenPuzzles/);
 });
 
+test('Chapter eight reconciliation exhibit carries forward the underlying measure values', () => {
+  assert.match(source, /680\.000 € Planansatz, 200\.000 € bekannte Bindungen und 480\.000 € rechnerisch nicht gebundener Jahresansatz/);
+  assert.match(source, /Kostenstelle 111\.05[\s\S]*?280\.000 € Brutto-Volljahrespotenzial[\s\S]*?Produkt 571\.20[\s\S]*?220\.000 € Brutto-Volljahrespotenzial/);
+  assert.match(source, /Für 2027 ergeben sich bei den vorgesehenen Startterminen und 60\.000 € einmaligen Einführungskosten rechnerisch 260\.000 €/);
+  assert.match(source, /keine realisierten Netto-Ist-Einsparungen/);
+});
+
 test('Chapter eight integrates earlier measures and preserves the remaining deficit', () => {
   assert.match(source, /Kostenstelle 111\.05/);
   assert.match(source, /Produkt 571\.20/);
