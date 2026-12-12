@@ -325,6 +325,8 @@ test('Case file documents open in a modal and preserve readable source formattin
 
 test('Document metadata preserves original archive dates, provenance and document-specific sign-offs', () => {
   assert.match(source, /function archiveSourceAuthor/);
+  assert.match(source, /Digitale Vorgangsakte · übernommener Quellenbeleg/);
+  assert.match(source, /isEmail \? department\.lead : 'Übernommener Originalbeleg'/);
   assert.match(source, /Rat der Stadt Schluchz · Beschlussauszug/);
   assert.match(source, /Stadtkasse \/ Steuerstelle · Kassenjournal/);
   assert.match(source, /vom\|Stand\|Arbeitsstand\|Datenstand\|Aktenstand/);
