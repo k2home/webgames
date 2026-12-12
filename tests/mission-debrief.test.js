@@ -177,7 +177,7 @@ test('Chapter six catches a duplicated commitment and recalculates the forecast'
 });
 
 test('Chapter six source exhibits substantiate the duplicate-order correction and the revised forecast', () => {
-  assert.match(source, /ursprüngliche[nr]? Gesamtaufwandsplan 2027 von 52\\.100\\.000 €[\s\S]*?Summe 400\.000 €[\s\S]*?bereits Bestandteil der 52\.100\.000 €/);
+  assert.match(source, /ursprüngliche[nr]? Gesamtaufwandsplan 2027 von 52\.100\.000 €[\s\S]*?Summe 400\.000 €[\s\S]*?bereits Bestandteil der 52\.100\.000 €/);
   assert.match(source, /Personalamt: \+450\.000 €[\s\S]*?Gebäudemanagement: \+300\.000 €[\s\S]*?Fachbereich Soziales: \+150\.000 €[\s\S]*?Personalamt: −120\.000 €[\s\S]*?Gebäudemanagement: −80\.000 €/);
   assert.match(source, /Nettoveränderung: \+700\.000 €[\s\S]*?52\.800\.000 €/);
   assert.match(source, /Version 1\.3 wies 53\.400\.000 € aus[\s\S]*?600\.000 €[\s\S]*?Folgeverwendung/);
