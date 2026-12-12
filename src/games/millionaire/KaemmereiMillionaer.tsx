@@ -18,6 +18,9 @@ import generatedData from './generated_questions.json';
 
 const uid = () => Math.random().toString(36).slice(2,10);
 
+// Sicherheitsstufen wie bei "Wer wird Millionär?" (Level 2, 4, 6, 8, 10, 12, 15)
+const SAFETY_LEVELS = [2, 4, 6, 8, 10, 12, 15] as const;
+
 export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const [teams,setTeams] = useState<Team[]>([{id:uid(),name:'Team 1'},{id:uid(),name:'Team 2'}]);
   const generatedQuestions = useMemo(() => generateInitialQuestions(), []);
@@ -27,6 +30,9 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
   const [runs,setRuns] = useState<Run[]>([]);
   const [activeTeam,setActiveTeam] = useState(0);
   const [phase,setPhase] = useState<'setup'|'question'|'locked'|'reveal'|'team-result'|'finished'>('setup');
+  
+  // Joker-Status für aktives Team
+  const [jokers, setJokers] = useState({ fiftyFifty: false, wrongSignal: false });
   const [selected,setSelected] = useState<number|null>(null);
   const [hiddenOptions,setHiddenOptions] = useState<number[]>([]);
   const [usedFiftyFifty,setUsedFiftyFifty] = useState<string[]>([]);
@@ -56,14 +62,17 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
 
   const start = () => {
     if(teams.length<2 || teams.some(t=>!t.name.trim())) return setMessage('Bitte mindestens zwei Teams mit Namen eintragen.');
-    setRuns(teams.map(t=>({teamId:t.id,level:1,secured:0,status:'waiting'})));
+    setRuns(teams.map(t=>({teamId:t.id,level:1,secured:0,status:'waiting'})) as Run[]);
     setActiveTeam(0);setSelected(null);setHiddenOptions([]);setUsedFiftyFifty([]);setMessage('');setWrongSignaled(false);
+    setJokers({fiftyFifty:false, wrongSignal:false}); // Joker reseten bei Spielstart
   };
 
-  const chooseTeam = (index:number) => { setActiveTeam(index); setSelected(null); setHiddenOptions([]); setShowNote(false); setPhase('question'); setWrongSignaled(false); };
+  const chooseTeam = (index:number) => { setActiveTeam(index); setSelected(null); setHiddenOptions([]); setShowNote(false); setPhase('question'); setWrongSignaled(false); setJokers({fiftyFifty:false, wrongSignal:false}); }; // Reset Joker beim Team-Switch
   const useFiftyFifty = () => { if(!currentRun||selected!==null||usedFiftyFifty.includes(currentRun.teamId))return;const wrong=currentQuestion.options.map((_,i)=>i).filter(i=>i!==currentQuestion.correct).slice(0,2);setHiddenOptions(wrong);setUsedFiftyFifty(old=>[...old,currentRun.teamId]); };
   const lockAnswer = () => { if(selected!==null)setPhase('locked'); }
-  const reveal = () => { if(selected===null)return;const correct=selected===currentQuestion.correct;setRuns(old=>old.map((r,i)=>i!==activeTeam?r:correct ? {...r,secured:r.level===10?10:r.level===5?5:r.secured,status:r.level===10?'won':'playing'} : {...r,status:'lost'}));setPhase('reveal'); };
+  const reveal = () => { if(selected===null)return;const correct=selected===currentQuestion.correct;
+    // Sicherheitsstufen bei [2,4,6,8,10,12,15] - nur aktives Team aktualisieren
+    setRuns(runs.map((r,i)=>i===activeTeam && correct ? {...r, secured: Math.max(r.secured, currentRun.level) as number, status: (currentRun.level>=15?'won':'playing')} : runs[i])); setPhase('reveal'); };
   const continueTeam = () => { const run=runs[activeTeam];if(run.status==='won'||run.status==='lost'){const next=runs.findIndex((r,i)=>i>activeTeam&&r.status==='waiting');if(next>=0)chooseTeam(next);else setPhase('finished');}else{setRuns(old=>old.map((r,i)=>i===activeTeam?{...r,level:r.level+1}:r));setSelected(null);setHiddenOptions([]);setShowNote(false);setPhase('question');setWrongSignaled(false);}};
   const currentStatus=runs[activeTeam]?.status;
 
@@ -167,8 +176,8 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
         </div>
 
         <div className="millionaire-progress">
-          <div className="millionaire-question-meta"><span>STUFE {Math.min(currentRun.level,10)} VON 10</span><span>{currentRun.secured} gesicherte Stufen</span></div>
-          <div className="millionaire-rungs">{Array.from({length:10},(_,i)=>10-i).map(n=><div key={n} className={(n===currentRun.level?'current ':'')+(n===5||n===10?'safe ':'')+(n<currentRun.level?'passed':'')}>{n===5||n===10?<Shield />:null}{n}</div>)}</div>
+          <div className="millionaire-question-meta"><span>STUFE {Math.min(currentRun.level, 15)} VON 15</span><span>{currentRun.secured} gesicherte Stufen</span></div>
+          <div className="millionaire-rungs">{Array.from({length:15},(_,i)=>15-i).map(n=><div key={n} className={(n===currentRun.level?'current ':'')+(Array.isArray(SAFETY_LEVELS)&&SAFETY_LEVELS.includes(n)?'safe ':'')+(n<currentRun.level?'passed':'')}>{SAFETY_LEVELS.includes(n as any)?<Shield />:null}{n}</div>)}</div>
         </div>
 
         <article className="millionaire-question" aria-label={`Frage ${currentRun.level}`}>
@@ -182,22 +191,22 @@ export default function KaemmereiMillionaer({onExit}:{onExit:()=>void}) {
 
           <h2>{currentQuestion.text || 'Frage wird geladen…'}</h2>
 
-          {phase==='question'&&<button className="subtle-button millionaire-help-button" disabled={selected!==null||usedFiftyFifty.includes(currentRun.teamId)} onClick={useFiftyFifty}>50:50-Hilfe einsetzen</button>}
-          
+          {phase==='question'&&<button className="subtle-button millionaire-help-button" disabled={selected!==null||usedFiftyFifty.includes(currentRun.teamId)||jokers.fiftyFifty} onClick={useFiftyFifty}>50:50-Hilfe einsetzen</button>}
+
           <div className="millionaire-answer-grid" role="list">
             {currentQuestion.options.map((option,i)=><button key={i} id={`answer-${i}`} role="listitem" className={(selected===i?'selected ':'')+(hiddenOptions.includes(i)?'eliminated ':'')+(phase==='reveal'&&i===currentQuestion.correct?'correct ':'')+(phase==='reveal'&&selected===i&&selected!==currentQuestion.correct?'wrong':'')} disabled={phase!=='question'||hiddenOptions.includes(i)} onClick={()=>setSelected(i)}>
               <b>{String.fromCharCode(65+i)}</b>
               {hiddenOptions.includes(i) ? 'Ausgeblendet' : (option || `Antwort ${String.fromCharCode(65+i)}`)}
               {phase==='reveal'&&i===currentQuestion.correct?<Check />:null}
-            </button>)}
-          </div>
+            </button>)}</div>
 
           {currentQuestion.note&&<div className="millionaire-note">
             <button className="subtle-button" onClick={()=>setShowNote(v=>!v)} aria-expanded={showNote}>{showNote?'Notiz verbergen':'Moderationsnotiz anzeigen'}</button>
             {showNote&&<p>{currentQuestion.note}</p>}
           </div>}
-          
-          {phase==='question' && currentRun.level < 5 && currentRun.level < 10 && (
+
+          {/* Falsch signalisieren: alle Levels 1-15, nur wenn !jokers.wrongSignal */}
+          {phase==='question' && currentRun.level <= 15 && !jokers.wrongSignal && (
             <button className="danger-button" onClick={() => setWrongSignaled(true)} disabled={wrongSignaled} style={{marginLeft:'8px',padding:'4px 8px'}} aria-label="Falsch signalisieren">❌ Falsch signalisieren (Spielleitung)</button>
           )}
 
