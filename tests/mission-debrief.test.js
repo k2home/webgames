@@ -159,6 +159,13 @@ test('Chapter five ties legal classifications to documented case-file review', (
   assert.match(source, /5: chapterFivePuzzles/);
 });
 
+test('Chapter five binding register contains the amounts behind the available-budget calculation', () => {
+  assert.match(source, /Planansatz 260\.000 €[\s\S]*?Bereits gebunden sind 80\.000 €[\s\S]*?Rechnerisch noch nicht gebunden: 180\.000 €/);
+  assert.match(source, /Planansatz 420\.000 €[\s\S]*?Bereits gebunden sind 120\.000 €[\s\S]*?Rechnerisch noch nicht gebunden: 300\.000 €/);
+  assert.match(source, /Planansätze 680\.000 €; bekannte Bindungen 200\.000 €; rechnerisch nicht gebundener Anteil 480\.000 €/);
+  assert.match(source, /keine Freigabe zur Kürzung[\s\S]*?Ratsbeschlüsse/);
+});
+
 test('Chapter six catches a duplicated commitment and recalculates the forecast', () => {
   assert.match(source, /Die verdächtige Zusatzzeile/);
   assert.match(source, /Die korrigierte Summe/);
@@ -183,6 +190,13 @@ test('Chapter seven models recurring savings, acceptance and transparent decisio
   assert.match(source, /answer:\s*['"]260000['"]/);
   assert.match(source, /gewichteten Bewertungsindikator von mindestens 7,5/);
   assert.match(spec, /Kapitel 7 – Der politische Preis/);
+});
+
+test('Chapter seven supporting analysis quantifies both selected measures and preserves open net-cost checks', () => {
+  assert.match(source, /Maßnahme A[\s\S]*?120\.000 € weniger externe Prozessleistungen, 90\.000 € vermiedene Eilbeschaffungen und 70\.000 € geringere manuelle Bearbeitungskosten/);
+  assert.match(source, /Maßnahme C[\s\S]*?Absenkung des jährlichen Ansatzes um 220\.000 €/);
+  assert.match(source, /Beschlussentwurf ist noch kein Ratsbeschluss/);
+  assert.match(source, /laufende Lizenz-, Wartungs-, Support- und Personalaufwände sind noch nicht vollständig gegengerechnet/);
 });
 
 test('Chapter seven qualitative scores have an explicit weighted methodology', () => {
