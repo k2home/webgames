@@ -662,6 +662,12 @@ test('Chapter ten includes an auditable quarterly impact-report template without
 });
 
 
+test('Grant financing exhibit substantiates the unpaid eligible-cost allocation', () => {
+  assert.match(source, /Zuordnung der bisher bezahlten Rechnungen: 1\.250\.000 € Rohbau, 950\.000 € technische Gebäudeausrüstung und 900\.000 € Außenanlagen/);
+  assert.match(source, /Zuordnung der noch offenen Kosten: 2\.100\.000 € förderfähige Bauleistungen[\s\S]*?3\.400\.000 €[\s\S]*?3\.000\.000 € begrenzt/);
+  assert.match(source, /Die Zuordnung ist eine Planungsannahme[\s\S]*?Einzelrechnungen mit der Förderstelle abzugleichen/);
+});
+
 test('Source-document metadata distinguishes original dates from file intake dates', () => {
   assert.match(source, /Originaldatum: ' \+ openDocument\.sourceDate \+ ' · in die Akte übernommen am ' \+ openDocument\.date/);
   assert.match(source, /documentDateByChapter: Record<number, string>/);
