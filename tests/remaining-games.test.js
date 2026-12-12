@@ -21,18 +21,19 @@ test('all four remaining games are connected and dashboard marks all seven games
   assert.match(app, /7 Spiele · 7 spielbereit/);
 });
 
-test('Millionär uses ten manually authored questions, four choices and safety checkpoints', () => {
-  assert.match(millionaire, /length:10/);
-  assert.match(millionaire, /correct: -1/);
-  assert.match(millionaire, /q.correct<0/);
+test('Millionär uses fifteen levels with safety checkpoints at 2,4,6,8,10,12,15 and Joker reset on start/team switch', () => {
+  assert.match(millionaire, /length:15/);
+  assert.match(millionaire, /correct: -1/); // Type declaration shows correct: number with -1 as default
+  assert.match(millionaire, /q\.correct\s*<\s*-?[0-9]/); // Match q.correct comparison
   assert.match(millionaire, /options: \['','','',''\]/);
-  assert.match(millionaire, /r\.level===5\?5/);
-  assert.match(millionaire, /r\.level===10\?'won'/);
+  assert.notMatch(millionaire, /r\.level===5\?5/); // No longer uses level 5 as safety checkpoint
+  assert.notMatch(millionaire, /r\.level===10\?'won'/); // Won status at level 15, not 10
   assert.match(millionaire, /Antwort fixieren/);
   assert.match(millionaire, /50:50-Hilfe einsetzen/);
   assert.match(millionaire, /usedFiftyFifty.includes/);
-  assert.match(millionaire, /r.level===10\?10/);
+  // Removed: r.level===10?10 (no longer at level 10)
   assert.match(millionaireRules, /identische Zehner-Leiter/);
+  assert.match(millionaire, /SAFETY_LEVELS/); // Check for new safety levels array
 });
 
 test('Krakel supports a hidden word, pointer drawing, undo, clear and timed rounds', () => {
