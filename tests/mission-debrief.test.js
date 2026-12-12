@@ -660,6 +660,6 @@ test('Chapter ten includes an auditable quarterly impact-report template without
 
 
 test('Tabular attachment notes render actual line breaks as separate paragraphs', () => {
-  assert.match(source, /openDocument\.content\.split\('\\\\n'\)/);
-  assert.doesNotMatch(source, /openDocument\.content\.split\('\\\\\\\\n'\)/);
+  assert.ok(source.includes("openDocument.content.split('\\n')"));
+  assert.ok(!source.includes("openDocument.content.split('\\\\n')"));
 });
