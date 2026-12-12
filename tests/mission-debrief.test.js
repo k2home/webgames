@@ -176,6 +176,13 @@ test('Chapter six catches a duplicated commitment and recalculates the forecast'
   assert.match(spec, /Kapitel 6 – Die falsche Rechnung/);
 });
 
+test('Chapter six source exhibits substantiate the duplicate-order correction and the revised forecast', () => {
+  assert.match(source, /ursprünglichen Gesamtaufwandsplan 2027 von 52\.100\.000 €[\s\S]*?Summe 400\.000 €[\s\S]*?bereits Bestandteil der 52\.100\.000 €/);
+  assert.match(source, /Personalamt: \+450\.000 €[\s\S]*?Gebäudemanagement: \+300\.000 €[\s\S]*?Fachbereich Soziales: \+150\.000 €[\s\S]*?Personalamt: −120\.000 €[\s\S]*?Gebäudemanagement: −80\.000 €/);
+  assert.match(source, /Nettoveränderung: \+700\.000 €[\s\S]*?52\.800\.000 €/);
+  assert.match(source, /Version 1\.3 wies 53\.400\.000 € aus[\s\S]*?600\.000 €[\s\S]*?Folgeverwendung/);
+});
+
 test('Chapter six explicitly distinguishes correction of an error from a saving', () => {
   assert.match(source, /Ein Rechenfehler ist keine Einsparung/);
   assert.match(spec, /Doppelzählung/);
@@ -243,6 +250,11 @@ test('Chapter eight does not confuse grants and forecast variances with recurrin
 test('Chapter nine labels the three-year follow-up-cost total as a 2026-based model calculation', () => {
   assert.match(source, /Kostenhochrechnungen 2026 für das erweiterte Angebot[\s\S]*?nicht eine historische Ist-Ausgabe der Jahre 2021 bis 2023/);
   assert.match(spec, /keine historische Ist-Kostensumme 2021–2023/);
+});
+
+test('Chapter nine provides a separate current source for the three-year cost model', () => {
+  assert.match(source, /Kostenhochrechnung 2026 · erweitertes Stadtteilangebot[\s\S]*?350\.000 € jährlich[\s\S]*?250\.000 € jährlich[\s\S]*?100\.000 € jährlich[\s\S]*?700\.000 € pro Jahr[\s\S]*?2\.100\.000 €/);
+  assert.match(source, /keine historische Ist-Abrechnung der Jahre 2021 bis 2023/);
 });
 
 test('Chapter nine reconstructs the one-off revenue and recurring expenditure mismatch', () => {
