@@ -128,17 +128,31 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
 
   async function startUpdate() {
     if (busy || status?.updating || !token.trim()) return;
-    if (!window.confirm('Den aktuellen Stand aus GitHub (main) jetzt laden, bauen und veröffentlichen? Lokale Serveränderungen werden überschrieben. Die Webseite ist währenddessen kurz nicht erreichbar.')) return;
-    setBusy(true); setError(''); setMessage('');
-    try {
-      const response = await fetch('/api/update', { method: 'POST', headers: { Authorization: `Bearer ${token.trim()}` } });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Update konnte nicht gestartet werden.');
-      setMessage(data.message || 'Update aus GitHub wurde gestartet.');
-      setStatus({ branch: 'main', localCommit: status?.localCommit || 'wird ermittelt', remoteCommit: status?.remoteCommit || 'wird ermittelt', updateAvailable: false, updating: true, lastLog: status?.lastLog || '' });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Update konnte nicht gestartet werden.');
-    } finally { setBusy(false); }
+    // First attempt may fail while server is restarting from status check, retry automatically
+    const maxRetries = 2;
+    let retryCount = 0;
+    while (retryCount < maxRetries) {
+      try {
+        setBusy(true); setError(''); setMessage('');
+        if (!window.confirm('Den aktuellen Stand aus GitHub (main) jetzt laden, bauen und veröffentlichen? Lokale Serveränderungen werden überschrieben. Die Webseite ist währenddessen kurz nicht erreichbar.')) return;
+        const response = await fetch('/api/update', { method: 'POST', headers: { Authorization: `Bearer ${token.trim()}` } });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Update konnte nicht gestartet werden.');
+        setMessage(data.message || 'Update aus GitHub wurde gestartet.');
+        setStatus({ branch: 'main', localCommit: status?.localCommit || 'wird ermittelt', remoteCommit: status?.remoteCommit || 'wird ermittelt', updateAvailable: false, updating: true, lastLog: status?.lastLog || '' });
+        break; // Success, exit retry loop
+      } catch (err) {
+        if (retryCount < maxRetries - 1) {
+          setError(`Zu früh geklickt? Server noch am Starten… (${retryCount+1}/${maxRetries})`);
+        } else {
+          throw err; // Max retries exhausted
+        }
+      } finally {
+        retryCount++;
+        if (retryCount < maxRetries) await new Promise(r => setTimeout(r, 2000));
+        if (!status?.updating || status?.updateAvailable) setBusy(false);
+      }
+    }
   }
 
   useEffect(() => {
