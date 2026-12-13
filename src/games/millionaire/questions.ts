@@ -341,7 +341,7 @@ export function validateQuestionBank(questions: GeneratedQuestion[] = questionBa
     if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.options.length) errors.push(`Frage ${q.questionNumber}: richtige Antwort ist ungültig.`);
     if (!q.explanation?.trim()) errors.push(`Frage ${q.questionNumber}: Erklärung fehlt.`);
     if (!q.hint?.trim()) errors.push(`Frage ${q.questionNumber}: Joker-Hinweis fehlt.`);
-  },
+  }
   return errors;
 }
 
