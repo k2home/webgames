@@ -363,24 +363,29 @@ function shuffleAnswers(question: GeneratedQuestion): GeneratedQuestion {
 export function getRandomQuestions(count: number = 15): GeneratedQuestion[] {
   const requested = Math.max(1, Math.min(15, Math.floor(count)));
   const selected: GeneratedQuestion[] = [];
-  const levels = shuffle([1, 2, 3, 4, 5]);
   const categoryOrder = shuffle([...CATEGORIES]);
-  levels.forEach((level, levelIndex) => {
-    if (selected.length >= requested) return;
+
+  // Die Schwierigkeit steigt verbindlich mit dem Spielfortschritt:
+  // Fragen 1–3: Level 1, 4–6: Level 2, ... 13–15: Level 5.
+  // Innerhalb jeder Dreiergruppe werden drei unterschiedliche Kategorien gewählt.
+  for (let level = 1; level <= 5 && selected.length < requested; level++) {
     const perLevel = Math.min(3, requested - selected.length);
-    // Bei 15 Fragen kommen exakt drei Fragen je Schwierigkeitsstufe und
-    // drei Fragen je Kategorie vor. So wird keine Kategorie übergewichtet.
+    const levelIndex = level - 1;
     const categories = Array.from({ length: perLevel }, (_, index) =>
       categoryOrder[(levelIndex * 3 + index) % categoryOrder.length]
     );
+
     for (const category of categories) {
       const pool = shuffle(questionBank.filter(question =>
         question.difficultyLevel === level && question.category === category
       ));
       if (pool[0]) selected.push(pool[0]);
     }
-  });
-  return shuffle(selected).map(shuffleAnswers);
+  }
+
+  // Die Reihenfolge bleibt erhalten, damit die Schwierigkeitsstufen nicht
+  // durch eine abschließende Zufallsmischung wieder durcheinandergeraten.
+  return selected.map(shuffleAnswers);
 }
 
 export function getQuestionBank(): GeneratedQuestion[] {
