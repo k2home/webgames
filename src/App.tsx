@@ -203,7 +203,7 @@ export default function App() {
   if (tabu) return <Suspense fallback={<GameLoading />}><TabuGame onExit={() => setTabu(false)} /></Suspense>;
   if (selectedGame === 'schaetzmeister') return <Suspense fallback={<GameLoading />}><Schaetzmeister onExit={() => setSelectedGame(null)} /></Suspense>;
   if (selectedGame === 'kaemmerei-buzzer') return <Suspense fallback={<GameLoading />}><KaemmereiBuzzer onExit={() => setSelectedGame(null)} /></Suspense>;
-  if (selectedGame === 'kaemmerei-millionaer') return <Suspense fallback={<GameLoading />}><KaemmereiMillionaer onExit={() => setSelectedGame(null)} /></Suspense>;
+  if (selectedGame === 'kaemmerei-millionaer') return <Suspense fallback={<GameLoading />}><KaemmereiMillionaer /></Suspense>;
   if (selectedGame === 'kaemmerei-krakel') return <Suspense fallback={<GameLoading />}><KaemmereiKrakel onExit={() => setSelectedGame(null)} /></Suspense>;
   if (selectedGame === 'mission-haushaltsrettung') return <Suspense fallback={<GameLoading />}><MissionHaushaltsrettung onExit={() => setSelectedGame(null)} /></Suspense>;
   if (selectedGame === '100-kaemmereimitarbeiter') return <Suspense fallback={<GameLoading />}><HundertKaemmereimitarbeiter onExit={() => setSelectedGame(null)} /></Suspense>;
