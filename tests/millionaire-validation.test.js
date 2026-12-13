@@ -31,7 +31,7 @@ test('Millionaire question bank contains 100 complete questions', () => {
 
 test('question bank is evenly distributed across five difficulty levels', () => {
   for (let level = 1; level <= 5; level++) {
-    assert.equal(questions.filter(question => question.difficulty === level ).length, 20, `Difficulty ${level} must contain ten questions`);
+    assert.equal(questions.filter(question => question.difficulty === level ).length, 20, `Difficulty ${level} must contain twenty questions`);
   }
 });
 
@@ -44,7 +44,7 @@ test('question bank is evenly distributed across all five categories', () => {
 test('each difficulty level contains questions from every category', () => {
   for (let level = 1; level <= 5; level++) {
     for (const category of ['Allgemeinwissen', 'Hagen', 'Haushaltsführung', 'Verwaltungsalltag', 'Humor']) {
-      assert.equal(questions.filter(question => question.difficulty === level && question.category === category ).length, 4, `Level ${level} / ${category} must contain two questions`);
+      assert.equal(questions.filter(question => question.difficulty === level && question.category === category ).length, 4, `Level ${level} / ${category} must contain four questions`);
     }
   }
 });
