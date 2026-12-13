@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import ts from 'typescript';
 import { readFile } from 'node:fs/promises';
 
 const bank = await readFile(new URL('../src/games/millionaire/questions.ts', import.meta.url), 'utf8');
@@ -49,10 +50,47 @@ test('each difficulty level contains questions from every category', () => {
   }
 });
 
-test('round generator selects by difficulty and balances categories', () => {
-  assert.match(bank, /categoryOrder = shuffle\(\[\.\.\.CATEGORIES\]\)/);
+test('round generator keeps difficulty aligned with question progress', () => {
+  assert.match(bank, /for \(let level = 1; level <= 5 && selected\.length < requested; level\+\+\)/);
   assert.match(bank, /question\.difficultyLevel === level && question\.category === category/);
-  assert.match(bank, /return shuffle\(selected\)\.map\(shuffleAnswers\)/);
+  assert.match(bank, /return selected\.map\(shuffleAnswers\)/);
+  assert.doesNotMatch(bank, /return shuffle\(selected\)\.map\(shuffleAnswers\)/);
+});
+
+test('generated rounds increase difficulty in three-question blocks', async () => {
+  const compiled = ts.transpileModule(bank, {
+    compilerOptions: {
+      module: ts.ModuleKind.ES2022,
+      target: ts.ScriptTarget.ES2022
+    }
+  }).outputText;
+  const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`;
+  const { getRandomQuestions, getQuestionBank } = await import(moduleUrl);
+  const originalQuestions = new Map(getQuestionBank().map(question => [question.questionNumber, question]));
+
+  for (let sample = 0; sample < 30; sample++) {
+    const round = getRandomQuestions();
+    assert.equal(round.length, 15);
+
+    round.forEach((question, index) => {
+      assert.equal(question.difficultyLevel, Math.floor(index / 3) + 1, `Question ${index + 1} has the wrong difficulty`);
+      const original = originalQuestions.get(question.questionNumber);
+      assert.ok(original, `Question ${question.questionNumber} must exist in the bank`);
+      assert.equal(question.options[question.correct], original.options[original.correct], 'The correct answer must remain correct after shuffling');
+    });
+
+    for (let start = 0; start < 15; start += 3) {
+      assert.equal(new Set(round.slice(start, start + 3).map(question => question.category)).size, 3, 'Each difficulty block must use three different categories');
+    }
+  }
+});
+
+test('all answer options stay concise enough for the game interface', () => {
+  for (const question of questions) {
+    for (const option of question.options) {
+      assert.ok(option.length <= 80, `Question ${question.number} has an overly long option: ${option}`);
+    }
+  }
 });
 
 test('answer options are shuffled together with their correct-answer index', () => {
