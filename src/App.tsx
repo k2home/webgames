@@ -134,7 +134,6 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
     while (retryCount < maxRetries) {
       try {
         setBusy(true); setError(''); setMessage('');
-        if (!window.confirm('Den aktuellen Stand aus GitHub (main) jetzt laden, bauen und veröffentlichen? Lokale Serveränderungen werden überschrieben. Die Webseite ist währenddessen kurz nicht erreichbar.')) return;
         const response = await fetch('/api/update', { method: 'POST', headers: { Authorization: `Bearer ${token.trim()}` } });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Update konnte nicht gestartet werden.');
@@ -184,7 +183,7 @@ function UpdateManager({ onClose }: { onClose: () => void }) {
       </div>
       {status && <div className="update-version-card">
         <div><span>Installiert</span><strong>{status.localCommit.slice(0, 10)}</strong></div>
-        <div><span>GitHub · {status.branch}</span><strong>{status.remoteCommit.slice(0, 10)}</strong></div>
+        <div><span>GitHub · {status.branch}</span><strong>{status.remoteCommit ? status.remoteCommit.slice(0, 10) : 'wird ermittelt'}</strong></div>
         <p>{status.updating ? 'Die neue Version wird gerade gebaut und veröffentlicht.' : status.updateAvailable ? 'Eine neuere Version ist verfügbar.' : 'Der Server ist auf dem aktuellen GitHub-Stand.'}</p>
       </div>}
       {message && <div className="update-message"><CheckCircle2 size={16}/>{message}</div>}
