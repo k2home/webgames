@@ -16,9 +16,9 @@ const questions = [...bank.matchAll(/\{category:'([^']+)',difficultyLevel:(\d+),
   hint: match[8]
 }));
 
-test('Millionaire question bank contains 150 complete questions', () => {
-  assert.equal(questions.length, 150);
-  assert.equal(new Set(questions.map(question => question.number)).size, 150);
+test('Millionaire question bank contains 300 complete questions', () => {
+  assert.equal(questions.length, 300);
+  assert.equal(new Set(questions.map(question => question.number)).size, 300);
   for (const question of questions) {
     assert.ok(question.text.trim(), `Frage ${question.number} needs text`);
     assert.equal(question.options.length, 4, `Frage ${question.number} needs four options`);
@@ -31,20 +31,20 @@ test('Millionaire question bank contains 150 complete questions', () => {
 
 test('question bank is evenly distributed across five difficulty levels', () => {
   for (let level = 1; level <= 5; level++) {
-    assert.equal(questions.filter(question => question.difficulty === level ).length, 30, `Difficulty ${level} must contain thirty questions`);
+    assert.equal(questions.filter(question => question.difficulty === level ).length, 60, `Difficulty ${level} must contain sixty questions`);
   }
 });
 
 test('question bank is evenly distributed across all five categories', () => {
   for (const category of ['Allgemeinwissen', 'Hagen', 'Haushaltsführung', 'Verwaltungsalltag', 'Humor']) {
-    assert.equal(questions.filter(question => question.category === category ).length, 30, `${category} must contain thirty questions`);
+    assert.equal(questions.filter(question => question.category === category ).length, 60, `${category} must contain sixty questions`);
   }
 });
 
 test('each difficulty level contains questions from every category', () => {
   for (let level = 1; level <= 5; level++) {
     for (const category of ['Allgemeinwissen', 'Hagen', 'Haushaltsführung', 'Verwaltungsalltag', 'Humor']) {
-      assert.equal(questions.filter(question => question.difficulty === level && question.category === category ).length, 6, `Level ${level} / ${category} must contain six questions`);
+      assert.equal(questions.filter(question => question.difficulty === level && question.category === category ).length, 12, `Level ${level} / ${category} must contain twelve questions`);
     }
   }
 });
