@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Check, RotateCcw, Award } from 'lucide-react';
 
 import type { GeneratedQuestion } from './questions';
@@ -17,8 +17,8 @@ export default function KaemmereiQuiz() {
   // Zufällige 15 Fragen beim Spielstart auswählen
   const startQuiz = () => {
     if (!playerName.trim()) return;
-    const randomPool = getRandomQuestions(60, 15); // Top 15 aus ~65 im Pool
-    setQuestions(randomPool.map((q, i) => ({ ...q, id: q.questionNumber })));
+    const randomQuestions = getRandomQuestions(15); // Zufällige 15 Fragen auswählen
+    setQuestions(randomQuestions); // Direkte Zuweisung (kein map nötig)
     setCurrentQuestionIndex(0);
     setSelectedAnswer(null);
     setShowResult(false);
@@ -148,10 +148,7 @@ export default function KaemmereiQuiz() {
               {score === 1 ? '✅ Korrekt!' : '❌ Falsch'}
             </div>
             <div style={{ marginTop: '8px', fontSize: '14px' }}>
-              Geschildert: {questions.filter(q => {
-                // Einfache Logik für Ergebnis-Tracking (besser mit State)
-                return true; 
-              }).length} von {currentQuestionIndex + 1} Fragen
+              Antworten gegeben: {currentQuestionIndex + 1} von {questions.length} Fragen
             </div>
           </div>
         )}
