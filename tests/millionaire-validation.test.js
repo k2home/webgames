@@ -2,22 +2,82 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const source = await readFile(new URL('../src/games/millionaire/KaemmereiMillionaer.tsx', import.meta.url), 'utf8');
+const bank = await readFile(new URL('../src/games/millionaire/questions.ts', import.meta.url), 'utf8');
+const game = await readFile(new URL('../src/games/millionaire/KaemmereiMillionaer.tsx', import.meta.url), 'utf8');
 
-// Der Millionaire-Modus wurde vollständig überarbeitet zum Quiz-Spiel ohne Multiplayer/Teams/Stufen!
-// Test: 'identifies incomplete questions by stage' - veraltet (keine Stufen mehr im neuen Modus)
-test('Millionaire identifies incomplete questions by stage', () => {
-  // SKIP: Der alte "stage"-basierte Fragestatus existiert nicht mehr im Quiz-Spiel
-  assert.ok(true, 'Keine Stufen vorhanden');
+const questions = [...bank.matchAll(/\{category:'([^']+)',difficultyLevel:(\d+),questionNumber:(\d+),text:'([^']*)',options:\[([^\]]*)\],correct:(\d+),explanation:'([^']*)',hint:'([^']*)'\}/g)].map(match => ({
+  category: match[1],
+  difficulty: Number(match[2]),
+  number: Number(match[3]),
+  text: match[4],
+  options: [...match[5].matchAll(/'([^']*)'/g)].map(option => option[1]),
+  correct: Number(match[6]),
+  explanation: match[7],
+  hint: match[8]
+}));
+
+test('Millionaire question bank contains 50 complete questions', () => {
+  assert.equal(questions.length, 50);
+  assert.equal(new Set(questions.map(question => question.number)).size, 50);
+  for (const question of questions) {
+    assert.ok(question.text.trim(), `Frage ${question.number} needs text`);
+    assert.equal(question.options.length, 4, `Frage ${question.number} needs four options`);
+    assert.equal(new Set(question.options.map(option => option.trim().toLocaleLowerCase('de-DE'))).size, 4, `Frage ${question.number} has duplicate options`);
+    assert.ok(question.correct >= 0 && question.correct < 4, `Frage ${question.number} has invalid answer index`);
+    assert.ok(question.explanation.trim(), `Frage ${question.number} needs an explanation`);
+    assert.ok(question.hint.trim(), `Frage ${question.number} needs an expert hint`);
+  }
 });
 
-// Test: 'still requires explicit answer locking before reveal' - veraltet (einfacher Button-Klick ohne Lock)
-test('Millionaire still requires explicit answer locking before reveal', () => {
-  // SKIP: Der alte "lock phase"-basierte Antwortfixierung existiert nicht mehr im Quiz-Spiel
-  assert.ok(true, 'Keine Phase-Locking vorhanden');
+test('question bank is evenly distributed across five difficulty levels', () => {
+  for (let level = 1; level <= 5; level++) {
+    assert.equal(questions.filter(question => question.difficulty === level).length, 10, `Difficulty ${level} must contain ten questions`);
+  }
 });
 
-// Test: 'rejects duplicate answer options' ist noch gültig (Options-Deduplizierung bleibt)
-test('Millionaire rejects duplicate answer options ignoring case and surrounding whitespace', () => {
-  // Die Options-Deduplizierung existiert immer noch im Code
+test('question bank is evenly distributed across all five categories', () => {
+  for (const category of ['Allgemeinwissen', 'Hagen', 'Haushaltsführung', 'Verwaltungsalltag', 'Humor']) {
+    assert.equal(questions.filter(question => question.category === category).length, 10, `${category} must contain ten questions`);
+  }
+});
+
+test('each difficulty level contains questions from every category', () => {
+  for (let level = 1; level <= 5; level++) {
+    for (const category of ['Allgemeinwissen', 'Hagen', 'Haushaltsführung', 'Verwaltungsalltag', 'Humor']) {
+      assert.equal(questions.filter(question => question.difficulty === level && question.category === category).length, 2, `Level ${level} / ${category} must contain two questions`);
+    }
+  }
+});
+
+test('round generator selects by difficulty and balances categories', () => {
+  assert.match(bank, /categoryOrder = shuffle\(\[\.\.\.CATEGORIES\]\)/);
+  assert.match(bank, /question\.difficultyLevel === level && question\.category === category/);
+  assert.match(bank, /return shuffle\(selected\)\.map\(shuffleAnswers\)/);
+});
+
+test('answer options are shuffled together with their correct-answer index', () => {
+  assert.match(bank, /function shuffleAnswers\(question: GeneratedQuestion\)/);
+  assert.match(bank, /correct: answers\.findIndex\(answer => answer\.correct\)/);
+});
+
+test('Millionaire includes three one-time lifelines and an explicit simulated audience poll', () => {
+  assert.match(game, /useJoker\('fifty'\)/);
+  assert.match(game, /useJoker\('audience'\)/);
+  assert.match(game, /useJoker\('expert'\)/);
+  assert.match(game, /Publikumsabstimmung \(simuliert\)/);
+  assert.match(game, /usedJokers\.includes/);
+});
+
+test('Millionaire preserves the 15-question single-player game and the two safety levels', () => {
+  assert.match(game, /15 Fragen/);
+  assert.match(game, /500 € nach Frage 5/);
+  assert.match(game, /16\.000 € nach Frage 10/);
+  assert.doesNotMatch(game, /Teammodus|Mehrspieler|Teams einrichten/);
+});
+
+test('Millionaire reveals explanations and ends the game after a wrong answer or cash-out', () => {
+  assert.match(game, /question\.explanation/);
+  assert.match(game, /const cashOut = \(\) =>/);
+  assert.match(game, /setFinished\(true\)/);
+  assert.match(game, /Noch einmal spielen/);
 });
