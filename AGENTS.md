@@ -15,3 +15,7 @@ npm run build
 ```
 
 The layout contract is covered by `tests/tabu-card-layout.test.js`. Extend those tests whenever card dimensions, typography hierarchy, or responsive breakpoints change.
+
+## Git workflow (always applies in this repo)
+- Small, contained changes (bugfixes, refactors, documentation): commit directly on `main` and push.
+- Deep-reaching changes or extensive extensions (new games, architectural changes, broad refactors): create a feature branch and open a pull request against `main` instead of pushing directly.
