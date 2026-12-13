@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Award, Check, ChevronRight, CircleHelp, Coins, Lightbulb, Phone, RotateCcw, Shield, Sparkles, Users, X } from 'lucide-react';
+import { Award, Check, ChevronRight, Coins, Lightbulb, Phone, RotateCcw, Shield, Sparkles, Users, X } from 'lucide-react';
 import type { GeneratedQuestion } from './questions';
 import { getRandomQuestions } from './questions';
 
