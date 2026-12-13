@@ -37,7 +37,7 @@ test('question bank is evenly distributed across five difficulty levels', () => 
 
 test('question bank is evenly distributed across all five categories', () => {
   for (const category of ['Allgemeinwissen', 'Hagen', 'Haushaltsführung', 'Verwaltungsalltag', 'Humor']) {
-    assert.equal(questions.filter(question => question.category === category ).length, 30, `${category} must contain thirty questions`);
+    assert.equal(questions.filter(question => question.category === category ).length, 60, `${category} must contain sixty questions`);
   }
 });
 
