@@ -112,12 +112,22 @@ export function getRandomQuestions(count: number = 15): GeneratedQuestion[] {
   const requested = Math.max(1, Math.min(15, Math.floor(count)));
   const selected: GeneratedQuestion[] = [];
   const levels = shuffle([1, 2, 3, 4, 5]);
-  for (const level of levels) {
-    const pool = shuffle(questionBank.filter(question => question.difficultyLevel === level));
+  const categoryOrder = shuffle([...CATEGORIES]);
+  levels.forEach((level, levelIndex) => {
+    if (selected.length >= requested) return;
     const perLevel = Math.min(3, requested - selected.length);
-    selected.push(...pool.slice(0, Math.max(0, perLevel)));
-    if (selected.length >= requested) break;
-  }
+    // Bei 15 Fragen kommen exakt drei Fragen je Schwierigkeitsstufe und
+    // drei Fragen je Kategorie vor. So wird keine Kategorie übergewichtet.
+    const categories = Array.from({ length: perLevel }, (_, index) =>
+      categoryOrder[(levelIndex * 3 + index) % categoryOrder.length]
+    );
+    for (const category of categories) {
+      const pool = shuffle(questionBank.filter(question =>
+        question.difficultyLevel === level && question.category === category
+      ));
+      if (pool[0]) selected.push(pool[0]);
+    }
+  });
   return shuffle(selected).map(shuffleAnswers);
 }
 
