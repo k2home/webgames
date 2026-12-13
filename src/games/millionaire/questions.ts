@@ -172,3 +172,178 @@ export function generateInitialQuestions(): GeneratedQuestion[] {
   
   return questions;
 }
+
+  
+  // Frage 24: Allgemeinwissen, leicht erhöht (wie bei Millionär)
+  questions.push({
+    category: 'Allgemeinwissen',
+    difficultyLevel: 3,
+    questionNumber: 24,
+    text: "Welcher Planet ist der sonnennächste?",
+    options: ["Merkur", "Venus", "Erde", "Mars"],
+    correct: 0  // Richtig: Merkur
+  });
+  
+  // Frage 25: Hagen, leicht erhöht (wie bei Millionär)
+  questions.push({
+    category: 'Hagen',
+    difficultyLevel: 3,
+    questionNumber: 25,
+    text: "In welchem Bundesland liegt Hagen?",
+    options: ["Nordrhein-Westfalen", "Baden-Württemberg", "Bayern", "Sachsen"],
+    correct: 0  // Richtig: Nordrhein-Westfalen
+  });
+  
+  // Frage 26: Haushaltsführung, leicht erhöht (wie bei Millionär)
+  questions.push({
+    category: 'Haushaltsführung',
+    difficultyLevel: 3,
+    questionNumber: 26,
+    text: "Was ist der beste Weg zum Entsalzen von Wasser?",
+    options: ["Dunstung", "Filtration durch Sand", "Gefrierpunkt-Methode", "Chemische Behandlung"],
+    correct: 0  // Richtig: Dunstung/Destillation
+  });
+  
+  // Frage 27: Verwaltungsalltag, leicht erhöht (wie bei Millionär)
+  questions.push({
+    category: 'Verwaltungsalltag',
+    difficultyLevel: 3,
+    questionNumber: 27,
+    text: "Welches Organ in einer Stadt verwaltet die Bürgerangelegenheiten?",
+    options: ["Stadtrat", "Bürgermeisterei", "Kulturbüro", "Finanzamt"],
+    correct: 0  // Richtig: Stadtrat
+  });
+  
+  // Frage 28: Humor, leicht erhöht (wie bei Millionär)
+  questions.push({
+    category: 'Humor',
+    difficultyLevel: 3,
+    questionNumber: 28,
+    text: "Was ist eine Zebra?",
+    options: ["Ein gestreiftes Pferd", "Eine Art Affe", "Ein Seeungeheuer", "Ein ausgestorbener Elefant"],
+    correct: 0  // Richtig: Ein gestreiftes Pferd
+  });
+  
+  // Frage 29: Allgemeinwissen, mittel (wie bei Millionär)
+  questions.push({
+    category: 'Allgemeinwissen',
+    difficultyLevel: 4,
+    questionNumber: 29,
+    text: "Welcher deutsche Komponist schuf 'Ein Sommernachtstraum'?",
+    options: ["Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Anton Bruckner", "Richard Wagner"],
+    correct: 1  // Richtig: Wolfgang Amadeus Mozart
+  });
+  
+  // Frage 30: Hagen, mittel (wie bei Millionär)
+  questions.push({
+    category: 'Hagen',
+    difficultyLevel: 4,
+    questionNumber: 30,
+    text: "Welcher Fluss ist in Hagen die wichtigste?",
+    options: ["Ruhr", "Lenne", "Emscher", "Weser"],
+    correct: 1  // Richtig: Lenne (die Stadt durchfließt den Lenne)
+  });
+  
+  // Frage 31: Haushaltsführung, mittel (wie bei Millionär)
+  questions.push({
+    category: 'Haushaltsführung',
+    difficultyLevel: 4,
+    questionNumber: 31,
+    text: "Welche Nahrungsmittelgruppe ist wichtig für die Vitaminaufnahme?",
+    options: ["Fette und Öle", "Zucker", "Frisches Obst und Gemüse", "Verarbeitete Lebensmittel"],
+    correct: 2  // Richtig: Frisches Obst und Gemüse
+  });
+  
+  // Frage 32: Verwaltungsalltag, mittel (wie bei Millionär)
+  questions.push({
+    category: 'Verwaltungsalltag',
+    difficultyLevel: 4,
+    questionNumber: 32,
+    text: "Welche Institution ist für die Verwaltung der Steuern zuständig?",
+    options: ["Finanzamt", "Stadtrat", "Kulturamt", "Personalamt"],
+    correct: 0  // Richtig: Finanzamt
+  });
+  
+  // Frage 33: Humor, mittel (wie bei Millionär)
+  questions.push({
+    category: 'Humor',
+    difficultyLevel: 4,
+    questionNumber: 33,
+    text: "Wer war ein bekannter Clown?",
+    options: ["Charlie Chaplin", "Karl Valentin", "Mickey Mouse", "Boris Karloff"],
+    correct: 1  // Richtig: Karl Valentin (bekannt als komischer Charakter)
+  });
+  
+  // Frage 34: Allgemeinwissen, schwer (wie bei Millionär)
+  questions.push({
+    category: 'Allgemeinwissen',
+    difficultyLevel: 5,
+    questionNumber: 34,
+    text: "Welches Atomgewicht hat der Kohlenstoff?",
+    options: ["12", "16", "14", "8"],
+    correct: 0  // Richtig: 12 (für C-12)
+  });
+  
+  // Frage 35: Hagen, schwer (wie bei Millionär)
+  questions.push({
+    category: 'Hagen',
+    difficultyLevel: 5,
+    questionNumber: 35,
+    text: "Wann wurde in Hagen die erste Fernbahn eröffnet?",
+    options: ["1875", "1902", "1925", "1948"],
+    correct: 1  // Richtig: 1902 (Lenne-Eisenbahn)
+  });
+  
+  // Frage 36: Haushaltsführung, schwer (wie bei Millionär)
+  questions.push({
+    category: 'Haushaltsführung',
+    difficultyLevel: 5,
+    questionNumber: 36,
+    text: "Was ist die wichtigste Zutat für Sauerkraut?",
+    options: ["Kohlsalz", "Kochsalz und Kohl", "Milchprodukte und Essig", "Zucker und Mehl"],
+    correct: 1  // Richtig: Kochsalz und Kohl
+  });
+  
+  // Frage 37: Verwaltungsalltag, schwer (wie bei Millionär)
+  questions.push({
+    category: 'Verwaltungsalltag',
+    difficultyLevel: 5,
+    questionNumber: 37,
+    text: "Wie lange dauert eine Legislaturperiode des Deutschen Bundestages?",
+    options: ["4 Jahre", "5 Jahre", "6 Jahre", "3 Jahre"],
+    correct: 1  // Richtig: 5 Jahre
+  });
+  
+  // Frage 38: Humor, schwer (wie bei Millionär)
+  questions.push({
+    category: 'Humor',
+    difficultyLevel: 5,
+    questionNumber: 38,
+    text: "Wer war bekannt als Schauspieler in den 1990er?",
+    options: ["Tom Hanks", "Kevin Bacon", "Nicolas Cage", "Keanu Reeves"],
+    correct: 0  // Richtig: Tom Hanks (bekannt durch Forrest Gump)
+  });
+  
+  // Frage 39: Allgemeinwissen, sehr schwer (wie bei Millionär)
+  questions.push({
+    category: 'Allgemeinwissen',
+    difficultyLevel: 5,
+    questionNumber: 39,
+    text: "Welcher deutsche Bundeskanzler war der erste?",
+    options: ["Otto von Bismarck", "Konrad Adenauer", "Wilhelm II.", "Hermann Göring"],
+    correct: 1  // Richtig: Konrad Adenauer (erster deutscher Kanzler nach Krieg)
+  });
+  
+  // Frage 40: Hagen, sehr schwer (wie bei Millionär)
+  questions.push({
+    category: 'Hagen',
+    difficultyLevel: 5,
+    questionNumber: 40,
+    text: "Wie alt wurde der älteste in Hagen geborene Mensch nachweislich?",
+    options: ["110 Jahre", "98 Jahre", "120 Jahre", "85 Jahre"],
+    correct: 1  // Richtig: ca. 98 Jahre (realistischer Rekord)
+  });
+  
+  return questions;
+}
+
