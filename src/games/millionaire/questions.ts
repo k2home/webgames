@@ -120,5 +120,55 @@ export function generateInitialQuestions(): GeneratedQuestion[] {
     correct: 0  // Richtig: Frankreich
   });
   
+  // Frage 11: Sicherheit, leicht erhöht (wie bei Millionär)
+  questions.push({
+    category: 'Allgemeinwissen',
+    difficultyLevel: 4,
+    questionNumber: 11,
+    text: "Wie groß ist die Erde in km²?",
+    options: ["510 Millionen", "196 Millionen", "107 Millionen", "33 Millionen"],
+    correct: 0  // Richtig: ~510 Millionen km²
+  });
+  
+  // Frage 12: Hagen, schwierig
+  questions.push({
+    category: 'Hagen',
+    difficultyLevel: 4,
+    questionNumber: 12,
+    text: "Wann wurde der erste Fernverkehr auf der Lenne eröffnet?",
+    options: ["1875", "1902", "1930", "1960"],
+    correct: 1  // Richtig: 1902 (Lenne-Eisenbahn)
+  });
+  
+  // Frage 13: Haushaltsführung, schwierig
+  questions.push({
+    category: 'Haushaltsführung',
+    difficultyLevel: 4,
+    questionNumber: 13,
+    text: "Welche Temperatur optimal für Fleisch im Ofen?",
+    options: ["200°C", "180°C", "160°C", "120°C"],
+    correct: 1  // Richtig: ~180-200°C
+  });
+  
+  // Frage 14: Verwaltungsalltag, schwierig
+  questions.push({
+    category: 'Verwaltungsalltag',
+    difficultyLevel: 5,
+    questionNumber: 14,
+    text: "Wie viele Bundesländer hat Deutschland?",
+    options: ["16", "14", "12", "10"],
+    correct: 0  // Richtig: 16
+  });
+  
+  // Frage 15: Humor, schwierig (Millionär-Finale)
+  questions.push({
+    category: 'Humor',
+    difficultyLevel: 5,
+    questionNumber: 15,
+    text: "Wer war der erste Bundeskanzler?",
+    options: ["Konrad Adenauer", "Helmut Kohl", "Gerhard Schröder", "Angela Merkel"],
+    correct: 0  // Richtig: Konrad Adenauer (1949)
+  });
+  
   return questions;
 }
