@@ -1,41 +1,57 @@
 # Spielregelwerk: Kämmerei-Millionär
 
 ## Zweck
-Moderiertes Teamquiz im Stil einer Quizshow mit vier Antwortmöglichkeiten und zehn aufeinander aufbauenden Stufen.
+Einzelspieler-Quiz im Stil einer großen Quizshow. Eine Runde besteht aus 15 aufeinander aufbauenden Fragen mit jeweils vier Antwortmöglichkeiten. Ziel ist es, alle Fragen richtig zu beantworten und die Million zu erreichen.
 
-## Rollen
-- Spielmeister: pflegt Fragen, Antwortoptionen und Lösungen, steuert die Anzeige und bestätigt die Auflösung.
-- Teams: beraten sich gemeinsam und nennen ihre Antwort mündlich.
+## Spielablauf
+1. Der Spieler gibt vor Spielbeginn seinen Namen ein und startet eine neue Runde.
+2. Aus der zentralen Fragenbank werden 15 Fragen zufällig ausgewählt.
+3. Jede Runde enthält genau drei Fragen je Schwierigkeitsstufe (1 bis 5) und – bei voller Runde – genau drei Fragen je Kategorie.
+4. Die Antwortoptionen werden bei jeder Auswahl zufällig angeordnet. Die Zuordnung der richtigen Antwort wird dabei korrekt mitgeführt.
+5. Der Spieler wählt eine Antwort. Nach kurzer Auflösungsanimation wird die richtige Antwort kenntlich gemacht und eine Erklärung eingeblendet.
+6. Eine falsche Antwort beendet die Runde. Gesichert bleibt die zuletzt erreichte Sicherheitsstufe.
+7. Der Spieler kann vor der Antwort einer Frage freiwillig aussteigen und den Betrag der vorherigen Stufe mitnehmen.
+8. Nach der letzten richtigen Antwort ist die Million erreicht. Anschließend wird das Ergebnis angezeigt; eine neue Runde kann gestartet werden.
 
-## Teammodus und Ablauf
-1. Teams werden eingerichtet; jedes Team spielt die identische Zehner-Leiter vollständig nacheinander.
-2. Für jede der zehn Stufen pflegt die Spielleitung eine Frage, vier Antwortmöglichkeiten, die korrekte Antwort und optional eine Moderationsnotiz.
-3. Das aktive Team berät sich und nennt eine Antwort.
-4. Pro Team steht einmalig eine 50:50-Hilfe zur Verfügung, die zwei falsche Antwortoptionen ausblendet.
-5. Der Spielmeister markiert die Antwort und fixiert sie. Bis zur endgültigen Auflösung kann sie korrigiert werden.
-6. Nach der bewussten Auflösung wird die Lösung angezeigt und der Teamfortschritt aktualisiert.
-7. Bei einer falschen Antwort endet der Durchgang des Teams. Gesichert bleibt ausschließlich die zuletzt erreichte Sicherheitsstufe.
-8. Sicherheitsstufen liegen nach Stufe 5 und Stufe 10. Das Erreichen der zehnten Stufe beendet den Teamdurchgang erfolgreich.
-9. Danach spielt das nächste Team dieselbe Leiter. Sind alle Teams fertig, erscheint die Ergebnisübersicht.
+## Gewinnleiter und Sicherheitsstufen
+Die Gewinnstufen lauten:
+50 €, 100 €, 200 €, 300 €, 500 €, 1.000 €, 2.000 €, 4.000 €, 8.000 €, 16.000 €, 32.000 €, 64.000 €, 125.000 €, 500.000 € und 1.000.000 €.
 
-## Wertung
-- Keine Geldbeträge oder vorgegebenen Punktwerte.
-- Ergebnis ist die erreichte Sicherheitsstufe (0, 5 oder 10).
-- Ein Team, das vor der ersten Sicherheitsstufe ausscheidet, erhält keinen gesicherten Stufenstand.
-- Die Teamreihenfolge und erreichten Stufen werden übersichtlich dargestellt.
+- Sicherheitsstufe 1: 500 € nach Frage 5.
+- Sicherheitsstufe 2: 16.000 € nach Frage 10.
+- Bei einer falschen Antwort vor Frage 5 beträgt der gesicherte Gewinn 0 €.
+- Nach Erreichen einer Sicherheitsstufe bleibt mindestens dieser Betrag erhalten.
+
+## Joker
+Jeder Joker kann pro Runde einmal eingesetzt werden:
+- **50:50:** Zwei falsche Antwortmöglichkeiten werden ausgeblendet.
+- **Publikumsjoker:** Zeigt eine simulierte Abstimmung. Die Anzeige muss ausdrücklich als Simulation gekennzeichnet sein.
+- **Expertenrat:** Blendet einen redaktionell hinterlegten Hinweis zur aktuellen Frage ein.
+
+Joker können nur vor der Antwort eingesetzt werden. Bereits verwendete Joker sind für den Rest der Runde deaktiviert.
+
+## Fragenbank
+- Zentrale Quelle ist `src/games/millionaire/questions.ts`.
+- Jede Frage enthält Kategorie, Schwierigkeitsstufe, eindeutige Nummer, Fragetext, vier Antwortoptionen, Lösungsindex, Erklärung und Expertenhinweis.
+- Die fünf Kategorien sind Allgemeinwissen, Hagen, Haushaltsführung, Verwaltungsalltag und Humor.
+- Der Katalog enthält aktuell 50 Fragen: zehn je Kategorie und zehn je Schwierigkeitsstufe. Jede Kombination aus Kategorie und Schwierigkeitsstufe enthält zwei Fragen.
+- Fragen und Antwortoptionen müssen vollständig sein. Doppelte Antwortoptionen, ungültige Lösungsindizes oder fehlende Erklärungen/Hinweise verhindern die Aufnahme in den gültigen Fragenbestand.
 
 ## UI und technische Leitplanken
-- Setup: Teams sowie zehn vollständig editierbare Fragen mit je vier Optionen, korrekter Option und optionaler Moderationsnotiz.
-- Spielansicht: aktive Frage, Antwortauswahl, Stufenleiter, Sicherheitsstufen und Teamstatus.
-- Die Lösung bleibt bis zur bewussten Auflösung verborgen. Die 50:50-Hilfe ist je Team nur einmal nutzbar.
-- Die finale Antwort muss bewusst fixiert werden; Korrektur vor Auflösung ist möglich.
-- Moderationsnotizen sind nur separat durch die Spielleitung einblendbar.
-- Keine Teilnehmergeräte, kein vorbefüllter Fragenbestand und keine Dummy-Fragen.
-- Spielinhalte werden vor Spielbeginn vollständig durch den Spielmeister gepflegt.
-- Die vier Antwortoptionen jeder Frage müssen eindeutig sein; doppelte Optionen (auch bei abweichender Groß-/Kleinschreibung oder Leerzeichen) verhindern den Spielstart. Fehlende Angaben werden mit der betroffenen Stufe gemeldet.
+- Einzelspieler-Modus; keine Teams, kein Mehrspieler- und kein Spielleiter-Modus.
+- Die Oberfläche zeigt Spielername, aktuelle Frage, Fortschritt, Gewinnleiter, Punktestand und verfügbare Joker.
+- Die richtige Antwort bleibt bis zur Auflösung verborgen.
+- Die Publikumsabstimmung wird nicht als echte Befragung ausgegeben.
+- Die Oberfläche ist für Desktop, Tablet und Smartphone ausgelegt.
+- Ein Neustart setzt Fragen, Punktestand und Joker vollständig zurück.
 
 ## Zustände
-setup, question, locked, reveal, team-result, finished.
+Start, laufende Frage, Antwort ausgewählt, Antwort aufgelöst, Spiel beendet.
 
 ## Abnahme
-Alle Teams spielen dieselbe Zehner-Leiter; Fragen haben exakt vier Optionen; Antwortfixierung und Auflösung sind getrennte Schritte; Sicherheitsstufen und Ausscheiden sind korrekt; Ergebnisübersicht zeigt alle Teams.
+- Eine vollständige Runde enthält 15 Fragen mit ausgewogener Kategorie- und Schwierigkeitsverteilung.
+- Antwortpositionen werden zufällig gemischt, ohne den Lösungsindex zu verfälschen.
+- Alle drei Joker funktionieren höchstens einmal pro Runde.
+- Falsche Antwort, freiwilliger Ausstieg, Sicherheitsstufen und Millionengewinn führen zu korrekten Ergebnissen.
+- Zu jeder aufgelösten Frage werden die richtige Antwort und eine Erklärung angezeigt.
+- Fragenbank- und Spielfunktionstests sowie der Produktionsbuild laufen erfolgreich durch.
