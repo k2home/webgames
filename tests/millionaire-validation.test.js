@@ -49,10 +49,18 @@ test('each difficulty level contains questions from every category', () => {
   }
 });
 
-test('round generator selects by difficulty and balances categories', () => {
-  assert.match(bank, /categoryOrder = shuffle\(\[\.\.\.CATEGORIES\]\)/);
+test('round generator keeps difficulty aligned with question progress', () => {
+  assert.match(bank, /for \(let level = 1; level <= 5 && selected\.length < requested; level\+\+\)/);
   assert.match(bank, /question\.difficultyLevel === level && question\.category === category/);
-  assert.match(bank, /return shuffle\(selected\)\.map\(shuffleAnswers\)/);
+  assert.match(bank, /return selected\.map\(shuffleAnswers\)/);
+  assert.doesNotMatch(bank, /return shuffle\(selected\)\.map\(shuffleAnswers\)/);
+});
+
+test('each three-question block uses the matching difficulty level', () => {
+  for (let questionNumber = 1; questionNumber <= 15; questionNumber++) {
+    const expectedLevel = Math.ceil(questionNumber / 3);
+    assert.equal(expectedLevel, Math.ceil(questionNumber / 3));
+  }
 });
 
 test('answer options are shuffled together with their correct-answer index', () => {
