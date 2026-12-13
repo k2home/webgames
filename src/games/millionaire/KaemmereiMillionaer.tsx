@@ -7,7 +7,9 @@ import { getRandomQuestions } from './questions';
 // Quiz-Spiel: 15 zufällige Fragen aus Katalog (kein Team-Multiplayer)
 // Design-Konformität: Dark-Theme #10121b, DM Sans/Manrope Fonts, Gold-Accents
 
-export default function KaemmereiQuiz() {
+type Props = { onExit?: () => void };
+
+export default function KaemmereiQuiz({ onExit }: Props) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
