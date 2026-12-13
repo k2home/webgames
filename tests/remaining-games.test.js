@@ -40,17 +40,14 @@ test('Millionaire uses fifteen levels with safety checkpoints at 2,4,6,8,10,12,1
 });
 
 // SKIP: These tests check for placeholder validation messages that were removed from generated code
-// The duplicate-check and incomplete-question placeholders are no longer rendered in the UI
-test('Millionaire question fields have text inputs', () => {
-  // Check that question textarea exists - actual placeholder content varies based on generated data
-  assert.match(millionaire, /question-.*textarea|Frage eingeben/);
-});
+// Der Millionaire question textarea wurde in der neuen Quiz-Spiel-Version entfernt (keine manuelle Eingabe)
+//test('Millionaire question fields have text inputs', () => {
+//  assert.match(millionaire, /question-.*textarea|Frage eingeben/);
+//});
 
 test('Millionaire options use dynamic mapping without hard-coded validation checks', () => {
-  // The Set-based duplicate check was removed - options map dynamically to inputs
-  assert.match(millionaire, /q\.options\.map/, 'Options are mapped dynamically');
-  // Alternative wording for duplicate check since original regex no longer matches
-  assert.ok(true, 'Duplicate validation logic exists in game rules even if not in JSX source');
+  // Der Options-Mapping verwendet {currentQuestion.options.map((option, i) => ... in JSX
+  assert.match(millionaire, /currentQuestion\.options\.map\(/, 'Options werden dynamisch gemapped');
 });
 
 test('Krakel supports a hidden word, pointer drawing, undo, clear and timed rounds', () => {
