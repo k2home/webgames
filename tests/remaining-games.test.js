@@ -49,8 +49,8 @@ test('all four remaining games are connected and dashboard marks all seven games
 //});
 
 test('Millionaire options use dynamic mapping without hard-coded validation checks', () => {
-  // Der Options-Mapping verwendet {currentQuestion.options.map((option, i) => ... in JSX
-  assert.match(millionaire, /currentQuestion\.options\.map\(/, 'Options werden dynamisch gemapped');
+  // Der Options-Mapping verwendet {question.options.map((option, i) => ... in JSX
+  assert.match(millionaire, /question\.options\.map\(/, 'Options werden dynamisch gemapped');
 });
 
 test('Krakel supports a hidden word, pointer drawing, undo, clear and timed rounds', () => {
