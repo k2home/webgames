@@ -50,14 +50,7 @@ test('each difficulty level contains questions from every category', () => {
   }
 });
 
-test('round generator keeps difficulty aligned with question progress', () => {
-  assert.match(bank, /for \(let level = 1; level <= 5 && selected\.length < requested; level\+\+\)/);
-  assert.match(bank, /question\.difficultyLevel === level && question\.category === category/);
-  assert.match(bank, /return selected\.map\(shuffleAnswers\)/);
-  assert.doesNotMatch(bank, /return shuffle\(selected\)\.map\(shuffleAnswers\)/);
-});
-
-test('generated rounds increase difficulty in three-question blocks', async () => {
+async function loadBankModule() {
   const compiled = ts.transpileModule(bank, {
     compilerOptions: {
       module: ts.ModuleKind.ES2022,
@@ -65,7 +58,28 @@ test('generated rounds increase difficulty in three-question blocks', async () =
     }
   }).outputText;
   const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`;
-  const { getRandomQuestions, getQuestionBank } = await import(moduleUrl);
+  return import(moduleUrl);
+}
+
+test('question bank passes the built-in validation without errors', async () => {
+  const { validateQuestionBank } = await loadBankModule();
+  const errors = validateQuestionBank();
+  assert.deepEqual(errors, [], `Question bank has validation errors: ${errors.join('; ')}`);
+});
+
+test('round generator keeps difficulty aligned with question progress', async () => {
+  const { getRandomQuestions } = await loadBankModule();
+  for (let sample = 0; sample < 20; sample++) {
+    const round = getRandomQuestions();
+    assert.equal(round.length, 15);
+    for (let index = 0; index < round.length; index++) {
+      assert.equal(round[index].difficultyLevel, Math.floor(index / 3) + 1, `Question ${index + 1} has the wrong difficulty`);
+    }
+  }
+});
+
+test('generated rounds increase difficulty in three-question blocks', async () => {
+  const { getRandomQuestions, getQuestionBank } = await loadBankModule();
   const originalQuestions = new Map(getQuestionBank().map(question => [question.questionNumber, question]));
 
   for (let sample = 0; sample < 30; sample++) {
@@ -93,9 +107,37 @@ test('all answer options stay concise enough for the game interface', () => {
   }
 });
 
-test('answer options are shuffled together with their correct-answer index', () => {
-  assert.match(bank, /function shuffleAnswers\(question: GeneratedQuestion\)/);
-  assert.match(bank, /correct: answers\.findIndex\(answer => answer\.correct\)/);
+test('answer options are shuffled together with their correct-answer index', async () => {
+  const { getRandomQuestions, getQuestionBank } = await loadBankModule();
+  const originalQuestions = new Map(getQuestionBank().map(question => [question.questionNumber, question]));
+  let reshuffled = 0;
+  for (let sample = 0; sample < 40; sample++) {
+    const round = getRandomQuestions();
+    for (const question of round) {
+      const original = originalQuestions.get(question.questionNumber);
+      assert.equal(question.options.length, 4);
+      // Die Optionen müssen eine Permutation der originals sein, die richtige
+      // Antwort bleibt inhaltlich korrekt an ihrer neuen Position.
+      assert.deepEqual([...question.options].sort(), [...original.options].sort(), `Question ${question.questionNumber} options must be a permutation`);
+      assert.equal(question.options[question.correct], original.options[original.correct], 'The correct answer must remain correct after shuffling');
+      if (question.options.indexOf(original.options[original.correct]) !== original.correct) reshuffled++;
+    }
+  }
+  assert.ok(reshuffled > 0, 'At least one generated round must actually reshuffle answer positions');
+});
+
+test('recently seen questions are avoided when the bank allows it', async () => {
+  const { getRandomQuestions, getQuestionBank } = await loadBankModule();
+  const bankIds = getQuestionBank().map(question => question.questionNumber);
+  // Alle Fragen einer Stufe als „gesehen“ markieren: Die Runde muss trotzdem
+  // vollständig sein, da der Fallback auf den jeweiligen Pool greift.
+  const seenIds = bankIds.slice(0, 150);
+  for (let sample = 0; sample < 10; sample++) {
+    const round = getRandomQuestions(15, seenIds);
+    assert.equal(round.length, 15);
+    const freshCount = round.filter(question => !seenIds.includes(question.questionNumber)).length;
+    assert.ok(freshCount >= 10, 'Most questions should be fresh when unseen questions remain');
+  }
 });
 
 test('Millionaire includes three one-time lifelines and an explicit simulated audience poll', () => {

@@ -5,13 +5,13 @@ Einzelspieler-Quiz im Stil einer großen Quizshow. Eine Runde besteht aus 15 auf
 
 ## Spielablauf
 1. Der Spieler gibt vor Spielbeginn seinen Namen ein und startet eine neue Runde.
-2. Aus der zentralen Fragenbank werden 15 Fragen zufällig ausgewählt.
+2. Aus der zentralen Fragenbank werden 15 Fragen zufällig ausgewählt. Fragen aus den letzten Runden werden dabei bevorzugt vermieden; der Browser speichert die letzten 60 Fragennummern lokal (im Privacy-Modus entfällt dieses Gedächtnis).
 3. Jede Runde enthält genau drei Fragen je Schwierigkeitsstufe (1 bis 5) und – bei voller Runde – genau drei Fragen je Kategorie.
 4. Die Antwortoptionen werden bei jeder Auswahl zufällig angeordnet. Die Zuordnung der richtigen Antwort wird dabei korrekt mitgeführt.
 5. Der Spieler wählt eine Antwort. Nach kurzer Auflösungsanimation wird die richtige Antwort kenntlich gemacht und eine Erklärung eingeblendet.
 6. Eine falsche Antwort beendet die Runde. Gesichert bleibt die zuletzt erreichte Sicherheitsstufe.
-7. Der Spieler kann vor der Antwort einer Frage freiwillig aussteigen und den Betrag der vorherigen Stufe mitnehmen.
-8. Nach der letzten richtigen Antwort ist die Million erreicht. Anschließend wird das Ergebnis angezeigt; eine neue Runde kann gestartet werden.
+7. Der Spieler kann vor der Antwort einer Frage freiwillig aussteigen und den Betrag der vorherigen Stufe mitnehmen. Bei der ersten Frage ist der Ausstieg nicht möglich, da dort noch kein Gewinn gesichert ist.
+8. Nach der letzten richtigen Antwort ist die Million erreicht. Anschließend wird das Ergebnis angezeigt; bei einer falschen Antwort wird die letzte Frage samt richtiger Antwort und Erklärung eingeblendet, ebenso die im Spiel eingesetzten Joker. Eine neue Runde kann gestartet werden.
 
 ## Gewinnleiter und Sicherheitsstufen
 Die Gewinnstufen lauten:
@@ -25,7 +25,7 @@ Die Gewinnstufen lauten:
 ## Joker
 Jeder Joker kann pro Runde einmal eingesetzt werden:
 - **50:50:** Zwei falsche Antwortmöglichkeiten werden ausgeblendet.
-- **Publikumsjoker:** Zeigt eine simulierte Abstimmung. Die Anzeige muss ausdrücklich als Simulation gekennzeichnet sein.
+- **Publikumsjoker:** Zeigt eine simulierte Abstimmung über die jeweils noch sichtbaren Antwortoptionen; nach einem 50:50 werden ausgeblendete Optionen in der Abstimmung nicht mehr angezeigt. Die Anzeige muss ausdrücklich als Simulation gekennzeichnet sein. Jede falsche Option erhält mindestens einen Prozentpunkt.
 - **Expertenrat:** Blendet einen redaktionell hinterlegten Hinweis zur aktuellen Frage ein.
 
 Joker können nur vor der Antwort eingesetzt werden. Bereits verwendete Joker sind für den Rest der Runde deaktiviert.
@@ -43,6 +43,9 @@ Joker können nur vor der Antwort eingesetzt werden. Bereits verwendete Joker si
 - Die richtige Antwort bleibt bis zur Auflösung verborgen.
 - Die Publikumsabstimmung wird nicht als echte Befragung ausgegeben.
 - Die Oberfläche ist für Desktop, Tablet und Smartphone ausgelegt.
+- Die Styles liegen in `src/games/millionaire/millionaire.css` (kein Inline-Style-Block im Component).
+- Tastatursteuerung: die Tasten 1 bis 4 wählen eine Antwort, Enter löst auf bzw. geht zur nächsten Frage.
+- Barrierefreiheit: Auflösung und Erklärung stehen in einem aria-live-Bereich, Joker und Fortschrittsanzeige tragen sprechende aria-Label, die Abstimmungsbalken sind als Bilder mit Prozentangabe gekennzeichnet.
 - Ein Neustart setzt Fragen, Punktestand und Joker vollständig zurück.
 
 ## Zustände

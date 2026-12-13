@@ -359,8 +359,10 @@ function shuffleAnswers(question: GeneratedQuestion): GeneratedQuestion {
   return { ...question, options: answers.map(answer => answer.text), correct: answers.findIndex(answer => answer.correct) };
 }
 
-/** Liefert 15 Fragen: exakt drei je Schwierigkeitsstufe, anschließend zufällig gemischt. */
-export function getRandomQuestions(count: number = 15): GeneratedQuestion[] {
+/** Liefert 15 Fragen: exakt drei je Schwierigkeitsstufe, anschließend zufällig gemischt.
+ *  avoidNumbers listet Fragen aus vergangenen Runden; diese werden bevorzugt
+ *  übersprungen, sind aber nicht ausgeschlossen, falls der Pool erschöpft ist. */
+export function getRandomQuestions(count: number = 15, avoidNumbers: number[] = []): GeneratedQuestion[] {
   const requested = Math.max(1, Math.min(15, Math.floor(count)));
   const selected: GeneratedQuestion[] = [];
   const categoryOrder = shuffle([...CATEGORIES]);
@@ -379,7 +381,9 @@ export function getRandomQuestions(count: number = 15): GeneratedQuestion[] {
       const pool = shuffle(questionBank.filter(question =>
         question.difficultyLevel === level && question.category === category
       ));
-      if (pool[0]) selected.push(pool[0]);
+      const fresh = pool.find(question => !avoidNumbers.includes(question.questionNumber));
+      const chosen = fresh ?? pool[0];
+      if (chosen) selected.push(chosen);
     }
   }
 
