@@ -1,5 +1,11 @@
-import type { WORD_BANK, WORD_CATEGORIES } from './wordBank.js';
-export type WordCategory = typeof WORD_CATEGORIES[number];
+export type WordCategory = 'allgemein' | 'fach' | 'humor' | 'stadt';
 export type WordDifficulty = 3 | 4 | 5;
-export type KrakelWord = (typeof WORD_BANK)[number];
+export interface KrakelWord {
+  id: string;
+  word: string;
+  category: WordCategory;
+  difficulty: WordDifficulty;
+}
+export declare const WORD_CATEGORIES: readonly WordCategory[];
+export declare const WORD_BANK: readonly KrakelWord[];
 export declare function getAvailableWords(categories?: readonly WordCategory[]): KrakelWord[];
